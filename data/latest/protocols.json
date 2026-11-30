@@ -1,24 +1,24 @@
 {
- "generatedAt": "2026-11-30T14:26:55.667Z",
+ "generatedAt": "2026-11-30T18:49:39.226Z",
  "protocols": [
   {
    "protocol": "aave-v3",
    "protocolName": "Aave V3",
    "markets": 192,
    "chains": 12,
-   "supplyUsd": 25711600000,
-   "borrowUsd": 10392000000,
+   "supplyUsd": 25633500000,
+   "borrowUsd": 10349800000,
    "pricedMarkets": 174,
    "pricedShare": 0.9063
   },
   {
    "protocol": "morpho-blue",
    "protocolName": "Morpho Blue",
-   "markets": 374,
+   "markets": 373,
    "chains": 8,
-   "supplyUsd": 4675850000,
-   "borrowUsd": 4005520000,
-   "pricedMarkets": 374,
+   "supplyUsd": 4672900000,
+   "borrowUsd": 4029370000,
+   "pricedMarkets": 373,
    "pricedShare": 1
   }
  ]
