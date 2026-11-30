@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lending markets | open data</title>
+<meta name="description" content="Live risk and rate data for every major onchain lending market, read from protocol contracts. Free, open, no key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><b>Lending</b> <span>open data</span></div>
+  <div class="topbar-meta mono" id="topbar-meta">loading</div>
+  <button class="theme" id="theme" type="button" title="Toggle theme">◐</button>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1 class="page-title">Every major lending market, read from the contracts</h1>
+    <p class="lede">
+      Rates, parameters and balances for <span id="lede-count">…</span> markets across
+      <span id="lede-chains">…</span> chains. Read directly from protocol contracts, not scraped
+      from an aggregator. Nothing here is estimated: a figure that cannot be sourced is blank.
+    </p>
+  </section>
+
+  <section class="metrics" id="metrics"></section>
+
+  <section class="section">
+    <h2 class="section-title">Protocols</h2>
+    <div class="table-wrap"><table class="grid" id="protocols"></table></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Chains</h2>
+    <div class="table-wrap"><table class="grid" id="chains"></table></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Markets</h2>
+      <div class="controls">
+        <input type="search" id="q" placeholder="filter by asset, protocol or chain" autocomplete="off" spellcheck="false">
+        <select id="f-protocol"><option value="">all protocols</option></select>
+        <select id="f-chain"><option value="">all chains</option></select>
+        <select id="f-kind">
+          <option value="">all types</option>
+          <option value="pooled">pooled</option>
+          <option value="isolated">isolated</option>
+        </select>
+        <label class="check"><input type="checkbox" id="f-zombie"> show flagged</label>
+      </div>
+    </div>
+    <div class="result-note mono" id="result-note"></div>
+    <div class="table-wrap">
+      <table class="grid sortable" id="markets">
+        <thead>
+          <tr>
+            <th data-k="loanSymbol" class="t-left">Asset</th>
+            <th data-k="collateralSymbol" class="t-left">Collateral</th>
+            <th data-k="marketName" class="t-left">Market</th>
+            <th data-k="chain" class="t-left">Chain</th>
+            <th data-k="supplyUsd" class="t-num sorted-desc">Supplied</th>
+            <th data-k="borrowUsd" class="t-num">Borrowed</th>
+            <th data-k="utilization" class="t-num">Util</th>
+            <th data-k="supplyApy" class="t-num">Supply APY</th>
+            <th data-k="borrowApy" class="t-num">Borrow APY</th>
+            <th data-k="lltv" class="t-num">LLTV</th>
+          </tr>
+        </thead>
+        <tbody id="markets-body"></tbody>
+      </table>
+    </div>
+    <div class="more"><button type="button" id="more">Show more</button></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Use the data</h2>
+    <p class="lede">
+      These files are the product. No key, no rate limit, no signup. Updated every three hours by a
+      scheduled job that commits to the repository.
+    </p>
+    <div class="table-wrap"><table class="grid" id="api"></table></div>
+  </section>
+
+  <footer class="foot mono">
+    <span id="foot-meta">—</span>
+    <span class="sep">|</span>
+    <a href="https://github.com/Imdavid21/Tokos-DEX" rel="noopener">source</a>
+    <span class="sep">|</span>
+    <a href="data/README.md" rel="noopener">methodology</a>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
