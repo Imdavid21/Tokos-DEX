@@ -69,24 +69,18 @@ function rateRisk(rows) {
 function calibration(rows) {
   const k = state.ratingsFile?.calibration;
   const head = k ? tiles([
-    { label: "Rank correlation with worst 7 day move", value: k.rhoWorst7d != null ? k.rhoWorst7d.toFixed(2) : "n/a", sub: `${k.backtested} markets, 1 is perfect, 0 is no skill` },
+    { label: "Rank correlation with replayed loss", value: k.rhoUnderwater7d != null ? k.rhoUnderwater7d.toFixed(2) : "n/a", sub: `${k.backtested} markets, 1 is perfect, 0 is no skill` },
     { label: "Realized bad debt, AUC", value: k.realized?.auc != null ? k.realized.auc.toFixed(2) : "n/a", sub: k.realized ? `${k.realized.withBadDebt} of ${k.realized.markets} markets lost lender money` : "after the onchain history backfill" },
     { label: "Methodology", value: esc(state.ratingsFile?.methodologyVersion ?? ""), sub: "published with every run" },
   ]) : "";
   return head + calibrationChart(rows);
 }
 function calibrationChart(rows) {
-  const pts = rows.filter((m) => m.grade && m.grade !== "NR").map((m) => ({ m, bt: state.rating.get(m.id)?.backtest })).filter((x) => x.bt);
-  if (pts.length < 8) return `<p class="d-sub">The one year stress replay appears after the next data update.</p>`;
-  const rank = (a) => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = []; let i = 0; while (i < o.length) { let j = i; while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2; i = j + 1; } return r; };
-  const xs = rank(pts.map((p) => p.m.psl)), ys = rank(pts.map((p) => p.bt.liquidatableShare7d)), n = xs.length;
-  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-  const rho = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / Math.sqrt(xs.reduce((a, x) => a + (x - mx) ** 2, 0) * ys.reduce((a, y) => a + (y - my) ** 2, 0) || 1);
-  const dots = pts.map((p) => ({ x: p.m.psl, y: p.bt.liquidatableShare7d, s: p.m.supplyUsd, c: gcls(p.m.grade), href: `#/market/${enc(p.m.id)}`, t: `${marketTitle(p.m)} · worst 7 day move ${pct(p.bt.worst7d, 1)} · ${pct(p.bt.liquidatableShare7d, 0)} of debt liquidatable` }));
-  const noInfo = rho < 0.3;
-  return `<p class="d-sub">Each dot is a rated market. Horizontal is the model's loss probability, vertical is the share of borrower debt that its worst one year, seven day collateral move would have pushed past liquidation. If grades mean something, dots should climb to the right.</p>
-    ${scatter({ pts: dots, xlab: "model PSL (square root scale)", ylab: "debt liquidatable in worst 7 days of last year", xmin: 0, xmax: 1, ymin: 0, ymax: 1, xf: sq, xt: pslTicks, yt: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, fmtPct0(v)]) })}
-    <p class="notice" style="margin-top:10px">Rank correlation ${rho.toFixed(2)} across ${n} markets. ${noInfo ? "That is weak. Grades do not yet line up with what last year's price moves would have done to borrowers, so treat them as unproven." : "Grades and last year's price moves broadly agree. This is a price replay, not a record of realized losses."}</p>`;
+  const pts = rows.filter((m) => m.grade && m.grade !== "NR").map((m) => ({ m, r: state.rating.get(m.id) })).filter((x) => x.r?.replay);
+  if (pts.length < 8) return `<p class="d-sub">The stress replay appears after the next data update.</p>`;
+  const dots = pts.map(({ m, r }) => ({ x: r.psl, y: r.replay.underwater7d, s: m.supplyUsd, c: gcls(m.grade), href: `#/market/${enc(m.id)}`, t: `${marketTitle(m)} · worst 7 day move ${pct(r.backtest.worst7d, 1)} · ${pct(r.replay.underwater7d, 0)} of debt underwater with ${r.replay.positions} positions` }));
+  return `<p class="d-sub" style="margin-top:20px">Each dot is a graded market. Across is the modeled PSL. Up is the share of debt that last year's worst seven day move would have left underwater, using the positions borrowers hold today. Good grades sit low on the left.</p>
+    ${scatter({ pts: dots, xlab: "model PSL (square root scale)", ylab: "debt underwater in last year's worst 7 days", xmin: 0, xmax: 1, ymin: 0, ymax: 1, xf: sq, xt: pslTicks, yt: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, fmtPct0(v)]) })}`;
 }
 
 /* ---- home and entity hydration ---- */
@@ -131,7 +125,7 @@ function vaultsView() {
   const chip = (x) => (x.grade ? `<span class="grade ${gradeClass(x.grade)}" title="${why(x)}">${x.grade}</span>` : `<span class="grade nr" title="${why(x)}">NR</span>`);
   return `${crumb}<h1 class="d-title">Vaults</h1><p class="d-sub">A vault's grade starts from the supply weighted PSL of the graded markets it holds, then moves for concentration, timelock and whether a curator is set. Vaults with less than 80% of deposits in graded markets are not graded. Hover a grade for its adjustments.</p>
   ${tiles([{ label: "Vaults tracked", value: v.length.toLocaleString(), sub: "above $250K" }, { label: "Deposits", value: usd(tot), sub: "across all vaults" }, { label: "Graded", value: `${graded.length}`, sub: `${usd(sum(graded, "totalAssetsUsd"))} of deposits` }])}
-  <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Mix</th><th class="t-num">Top market</th><th class="t-num">Timelock</th><th class="t-left">Adjustments</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left">${chip(x)}</td><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null ? pct(x.netApy, 2) : "n/a"}</td><td>${pslFmt(x.gradePsl ?? x.psl)}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "n/a"}</td><td>${days(x.timelockSeconds)}</td><td class="t-left dim">${why(x)}</td></tr>`).join("")}</tbody></table></div>`;
+  <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Mix</th><th class="t-num">Top market</th><th class="t-num">Timelock</th><th class="t-left">Adjustments</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left">${chip(x)}</td><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null && x.netApy >= 0 && x.netApy < 1 ? pct(x.netApy, 2) : "n/a"}</td><td>${pslFmt(x.gradePsl ?? x.psl)}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "n/a"}</td><td>${days(x.timelockSeconds)}</td><td class="t-left dim">${why(x)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 /* ---- screener filters, csv, global search, deltas, fee estimate ---- */
