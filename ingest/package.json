@@ -8,8 +8,8 @@
     "ingest": "node src/index.mjs"
   },
   "dependencies": {
-    "@bgd-labs/aave-address-book": "^4",
-    "@morpho-org/blue-sdk": "^4",
-    "viem": "^2"
+    "@bgd-labs/aave-address-book": "^4.44.22",
+    "@morpho-org/blue-sdk": "^8.4.1",
+    "viem": "^2.58.8"
   }
 }

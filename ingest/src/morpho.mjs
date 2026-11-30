@@ -34,13 +34,30 @@ const WAD = 10n ** 18n;
 const SECONDS_PER_YEAR = 31_536_000;
 const ZERO = "0x0000000000000000000000000000000000000000";
 
-/** Chains where Morpho is deployed and we have a free RPC configured. */
+/**
+ * Chains where Morpho is deployed and we have a free RPC configured.
+ *
+ * Throws rather than returning an empty list. A dependency whose shape changed
+ * under us is the failure mode that quietly turns a working ingest into one that
+ * reports zero markets forever, which is worse than a loud break.
+ */
 export function morphoChains() {
-  const out = [];
-  for (const [id, addrs] of Object.entries(addressesRegistry)) {
-    const chainId = Number(id);
-    if (!CHAINS[chainId] || !addrs?.blue) continue;
-    out.push({ chainId, blue: addrs.blue, irm: addrs.adaptiveCurveIrm ?? null });
+  const entries = Object.entries(addressesRegistry ?? {});
+  if (!entries.length) {
+    throw new Error("@morpho-org/blue-sdk exported an empty address registry: the package shape changed");
+  }
+  const withBlue = entries.filter(([, a]) => a?.blue);
+  if (!withBlue.length) {
+    throw new Error(
+      `address registry has ${entries.length} chains but none expose a 'blue' address: the package shape changed. ` +
+        `Sample keys: ${Object.keys(entries[0][1] ?? {}).slice(0, 8).join(",")}`,
+    );
+  }
+  const out = withBlue
+    .map(([id, a]) => ({ chainId: Number(id), blue: a.blue, irm: a.adaptiveCurveIrm ?? null }))
+    .filter((c) => CHAINS[c.chainId]);
+  if (!out.length) {
+    throw new Error(`Morpho is deployed on ${withBlue.length} chains but none are in the RPC config. Add chains to chains.mjs.`);
   }
   return out;
 }
