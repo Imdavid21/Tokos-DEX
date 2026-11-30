@@ -9,6 +9,7 @@
  * Pooled reserves are not rated: the borrower collateral mix is not modelled, and a grade on a guess is worse than none.
  */
 import fs from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { llamaKey } from "./chains.mjs";
@@ -39,6 +40,28 @@ async function getJson(url, tries = 2) {
  *        would have pushed past liquidation (a stress replay for checking grades, not a loss history)
  * Null when there is too little history or the series looks broken.
  */
+
+/**
+ * Protocol level annual loss probability from a published scorecard (data/protocol-risk.json).
+ * Starts at 1.5% for an unseasoned unaudited protocol and falls with age, audits, formal verification,
+ * immutability, governance quality and a live bounty. Each loss incident multiplies it by 2.
+ * Floor 0.05%, cap 5%. Unknown protocols return null so the engine uses its flat prior and coverage drops.
+ */
+let SCORECARD = null;
+function protocolPd(id) {
+  if (SCORECARD === null) { try { SCORECARD = JSON.parse(readFileSync(new URL("../../data/protocol-risk.json", import.meta.url), "utf8")); } catch { SCORECARD = false; } }
+  const p = SCORECARD?.protocols?.[id];
+  if (!p) return null;
+  let pd = 0.015;
+  pd *= Math.exp(-0.25 * Math.min(p.age, 5));
+  pd *= Math.pow(0.9, Math.min(p.audits, 8));
+  if (p.formalVerification) pd *= 0.8;
+  if (p.immutable) pd *= 0.7;
+  pd *= 1.3 - 0.4 * (p.governanceScore ?? 0.5);
+  if (p.bounty) pd *= 0.85;
+  pd *= Math.pow(2, p.lossIncidents ?? 0);
+  return Math.min(0.05, Math.max(0.0005, pd));
+}
 const BUCKETS = [[0.6, 0.35], [0.8, 0.35], [0.9, 0.2], [0.96, 0.1]];
 async function ratioStats(m) {
   const ck = llamaKey(m.chainId);
@@ -117,7 +140,7 @@ export async function rateMarkets(markets) {
       loanSymbol: m.loan.symbol, collateralSymbol: m.collateral.symbol, marketType: "lending",
       supplyUsd: m.supplyUsd, utilization: m.utilization, lltv: m.lltv, liquidationBonus: m.liquidationBonus,
       observedVol: vol, priceImpact: d?.priceImpact ?? null, depthNotionalUsd: d?.depthNotionalUsd ?? null,
-      liquidityUsd: m.availableUsd, rateVolatility30d: null, oracleLagDays: null, protocolPd: null, supplyApy: m.supplyApy,
+      liquidityUsd: m.availableUsd, rateVolatility30d: null, oracleLagDays: null, protocolPd: protocolPd(m.protocol), supplyApy: m.supplyApy,
     }, { previous: p && p.grade !== "NR" ? { grade: p.grade, psl: p.psl, outlook: p.outlook } : null });
     const graded = out.coverage >= engine.COVERAGE_FLOOR;
     const row = {

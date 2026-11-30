@@ -41,7 +41,8 @@ const ago = (iso) => {
 
 async function load() {
   const optional = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [ratingsFile, actionsFile] = await Promise.all([optional("data/latest/ratings.json"), optional("data/latest/actions.json")]);
+  const [ratingsFile, actionsFile, vaultsFile] = await Promise.all([optional("data/latest/ratings.json"), optional("data/latest/actions.json"), optional("data/latest/vaults.json")]);
+  state.vaults = vaultsFile?.vaults ?? [];
   const [meta, markets, protocols, chains] = await Promise.all([
     fetch("data/meta.json").then((r) => r.json()),
     fetch("data/latest/markets.json").then((r) => r.json()),
@@ -511,8 +512,8 @@ function directoryView(kind) {
   return `${crumb}<h1 class="d-title">${kind === "protocols" ? "Protocols" : "Chains"}</h1><p class="d-sub">Open one for its markets, breakdowns and parameters.</p><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="t-left sym"><a class="row-link" href="${r.href}">${esc(r.name)}</a></td><td>${r.markets.toLocaleString()}</td><td>${usd(r.supplyUsd)}</td><td>${usd(r.borrowUsd)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 async function route() {
-  const sp = location.hash.match(/^#\/(ratings|methodology|stress)$/);
-  if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : sp[1] === "stress" ? stressView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); if (sp[1] === "stress") wireStress(); hydrateCharts(); return; }
+  const sp = location.hash.match(/^#\/(ratings|methodology|stress|vaults)$/);
+  if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : sp[1] === "stress" ? stressView() : sp[1] === "vaults" ? vaultsView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); if (sp[1] === "stress") wireStress(); hydrateCharts(); return; }
   const m = location.hash.match(/^#\/(protocols|assets|chains)$/);
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === (m ? location.hash : "") || (location.hash.startsWith("#/protocol/") && a.getAttribute("href") === "#/protocols") || (location.hash.startsWith("#/asset/") && a.getAttribute("href") === "#/assets") || (location.hash.startsWith("#/chain/") && a.getAttribute("href") === "#/chains")));
   if (m) { $("view-detail").innerHTML = directoryView(m[1]); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${m[1]} | Lending`; window.scrollTo(0, 0); return; }

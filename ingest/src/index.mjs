@@ -15,6 +15,7 @@ import { ingestAave } from "./aave.mjs";
 import { ingestMorpho } from "./morpho.mjs";
 import { fetchPrices, toUsd } from "./prices.mjs";
 import { rateMarkets } from "./ratings.mjs";
+import { buildVaults } from "./vaults.mjs";
 import { appendDailyHistory, storeSize, writeLatest } from "./write.mjs";
 
 const started = Date.now();
@@ -185,6 +186,12 @@ async function main() {
   } catch (e) {
     console.log(`  ratings failed, previous ratings kept: ${e.message}`);
     sources.ratings = { ok: false, error: String(e.message) };
+  }
+  try {
+    sources.vaults = { ok: true, ...(await buildVaults()) };
+  } catch (e) {
+    console.log(`  vaults failed, previous vaults kept: ${e.message}`);
+    sources.vaults = { ok: false, error: String(e.message) };
   }
   console.log("\nwrite:");
   const runtimeMs = Date.now() - started;

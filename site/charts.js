@@ -147,3 +147,16 @@ function wireStress() {
   };
   $("s-d").addEventListener("input", run); $("s-m").addEventListener("change", run); run();
 }
+
+/* ---- vaults ---- */
+function vaultsView() {
+  const v = [...(state.vaults ?? [])].sort((a, b) => b.totalAssetsUsd - a.totalAssetsUsd);
+  const crumb = `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>Vaults</span></div>`;
+  if (!v.length) return `${crumb}<h1 class="d-title">Vaults</h1><p class="notice">Vault data appears after the next ingest run.</p>`;
+  const tot = sum(v, "totalAssetsUsd");
+  const mix = (x) => { const e = Object.entries(x.gradeMix ?? {}); return `<div class="mixbar">${e.map(([g, s]) => `<i class="${gradeClass(g)}" style="width:${(s * 100).toFixed(1)}%" title="${g} ${(s * 100).toFixed(0)}%"></i>`).join("")}${x.ratedShare < 1 ? `<i class="nr" style="width:${((1 - x.ratedShare) * 100).toFixed(1)}%" title="unrated ${((1 - x.ratedShare) * 100).toFixed(0)}%"></i>` : ""}</div>`; };
+  const name = (id) => state.chains.find((c) => String(c.chainId) === String(id))?.chain ?? id;
+  return `${crumb}<h1 class="d-title">Vaults</h1><p class="d-sub">Morpho vaults rated by look-through: each vault's loss probability is the supply weighted PSL of the markets it holds. Curator quality is shown, not scored.</p>
+  ${tiles([{ label: "Vaults tracked", value: v.length.toLocaleString(), sub: "above $250k" }, { label: "Deposits", value: usd(tot), sub: "across all vaults" }, { label: "Fully look-through rated", value: `${v.filter((x) => x.ratedShare > 0.95).length}`, sub: "over 95% in rated markets" }])}
+  <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-left">Curator</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Worst held</th><th class="t-left">Mix</th><th class="t-num">Top market</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td class="t-left mono">${x.curator ? esc(x.curator.slice(0, 8)) + "…" : "?"}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null ? pct(x.netApy, 2) : "?"}</td><td>${pslFmt(x.psl)}</td><td class="t-left">${x.worstGrade ? gradeBadge(x.worstGrade, x) : "NR"}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "?"}</td></tr>`).join("")}</tbody></table></div>`;
+}

@@ -229,3 +229,7 @@ a.row-link:hover { border-color: var(--verdigris); color: var(--verdigris); }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .legend span { margin-right: 14px; }
 .controls label { display: flex; gap: 8px; align-items: center; }
+
+.mixbar { display: flex; width: 120px; height: 8px; border-radius: 2px; overflow: hidden; background: #2a2d33; }
+.mixbar i { display: block; height: 100%; }
+.mixbar i.ig { background: #5fae96; } .mixbar i.sp { background: #d6b45a; } .mixbar i.ds { background: #d9663d; } .mixbar i.nr { background: #4a4f58; }

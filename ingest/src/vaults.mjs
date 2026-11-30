@@ -1,0 +1,50 @@
+/**
+ * Morpho vault layer. A vault is a basket of isolated markets run by a curator, so its credit quality is the
+ * look-through of the market ratings it holds. Vault list and allocations come from the free Morpho API
+ * (blue-api.morpho.org); every market it points at is rated by our own engine, not taken from Morpho.
+ * Writes data/latest/vaults.json. Failure leaves the previous file in place.
+ */
+import { readJson, writeJson } from "./write.mjs";
+
+const API = "https://blue-api.morpho.org/graphql";
+const CHAINS = [1, 8453, 137, 42161, 10, 130, 480, 747474, 999];
+const GRADE_ORDER = ["AAA", "AA", "A", "BBB", "BB", "B", "CCC", "CC", "C", "D"];
+
+const QUERY = `query($chains:[Int!],$skip:Int!){vaults(first:100,skip:$skip,orderBy:TotalAssetsUsd,orderDirection:Desc,where:{chainId_in:$chains,totalAssetsUsd_gte:250000}){items{address chain{id} name symbol asset{symbol} state{totalAssetsUsd apy netApy fee curator timelock allocation{supplyAssetsUsd market{uniqueKey}}}}}}`;
+
+async function gql(skip) {
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: QUERY, variables: { chains: CHAINS, skip } }), signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`morpho api ${r.status}`);
+  const j = await r.json();
+  if (j.errors) throw new Error(`morpho api: ${j.errors[0]?.message}`);
+  return j.data.vaults.items;
+}
+
+export async function buildVaults() {
+  const ratings = (await readJson("latest/ratings.json", null))?.ratings ?? [];
+  const byKey = new Map(ratings.map((r) => [`${r.id.split(":")[1]}:${r.id.split(":")[2].toLowerCase()}`, r]));
+  const items = [];
+  for (let skip = 0; skip < 500; skip += 100) { const page = await gql(skip); items.push(...page); if (page.length < 100) break; }
+  if (!items.length) throw new Error("no vaults returned");
+  const out = items.map((v) => {
+    const alloc = (v.state?.allocation ?? []).filter((a) => a.supplyAssetsUsd > 0);
+    const total = alloc.reduce((s, a) => s + a.supplyAssetsUsd, 0) || 1;
+    let rated = 0, pslW = 0, worst = null; const dist = {};
+    const holdings = alloc.map((a) => {
+      const r = byKey.get(`${v.chain.id}:${a.market.uniqueKey.toLowerCase()}`);
+      if (r && r.grade !== "NR") { rated += a.supplyAssetsUsd; pslW += r.psl * a.supplyAssetsUsd; dist[r.grade] = (dist[r.grade] ?? 0) + a.supplyAssetsUsd; if (worst == null || GRADE_ORDER.indexOf(r.grade) > GRADE_ORDER.indexOf(worst)) worst = r.grade; }
+      return { marketId: r?.id ?? null, key: a.market.uniqueKey, usd: a.supplyAssetsUsd, share: a.supplyAssetsUsd / total, grade: r?.grade ?? null, psl: r?.psl ?? null };
+    }).sort((a, b) => b.usd - a.usd);
+    const psl = rated > 0 ? pslW / rated : null;
+    return {
+      id: `vault:${v.chain.id}:${v.address.toLowerCase()}`, address: v.address, chainId: v.chain.id, name: v.name, symbol: v.symbol, asset: v.asset?.symbol ?? null,
+      curator: v.state?.curator ?? null, timelockSeconds: v.state?.timelock ?? null, fee: v.state?.fee ?? null,
+      totalAssetsUsd: v.state?.totalAssetsUsd ?? 0, netApy: v.state?.netApy ?? null,
+      ratedShare: rated / total, psl, worstGrade: worst, gradeMix: Object.fromEntries(Object.entries(dist).map(([g, u]) => [g, u / total])),
+      topShare: holdings[0]?.share ?? null, marketCount: holdings.length, holdings: holdings.slice(0, 25),
+    };
+  });
+  const file = { generatedAt: new Date().toISOString(), count: out.length, note: "Look-through of Indenture market ratings. Share of a vault in unrated markets is shown as ratedShare below 1.", vaults: out };
+  await writeJson("latest/vaults.json", file);
+  return { count: out.length, totalUsd: out.reduce((s, v) => s + v.totalAssetsUsd, 0) };
+}

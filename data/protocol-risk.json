@@ -1,0 +1,16 @@
+{
+  "reviewed": "2026-12-01",
+  "note": "Curated by hand from public audit reports, docs and incident history. Review quarterly. Edit this file to change a score; pull requests welcome.",
+  "factors": {
+    "age": "years in production with meaningful TVL",
+    "audits": "independent audits plus formal verification",
+    "immutability": "core contracts cannot be upgraded or paused by an admin",
+    "governance": "timelock, multisig or onchain vote on parameter and upgrade powers",
+    "bounty": "live bug bounty",
+    "incidents": "past exploits with user losses"
+  },
+  "protocols": {
+    "morpho-blue": { "age": 2.9, "audits": 5, "formalVerification": true, "immutable": true, "governanceScore": 0.8, "bounty": true, "lossIncidents": 0, "curatorRisk": "each market is permissionless and isolated; oracle and LLTV are chosen by the market creator and cannot be changed" },
+    "aave-v3": { "age": 4.7, "audits": 8, "formalVerification": true, "immutable": false, "governanceScore": 0.7, "bounty": true, "lossIncidents": 0, "curatorRisk": "reserves listed through DAO governance with risk provider parameters" }
+  }
+}
