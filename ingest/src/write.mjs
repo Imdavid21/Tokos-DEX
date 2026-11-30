@@ -19,7 +19,7 @@ export const HISTORY_MIN_USD = 250_000;
 
 const ROOT = new URL("../../data/", import.meta.url).pathname;
 
-export async function writeJson(relPath, value) {
+async function writeJson(relPath, value) {
   const full = join(ROOT, relPath);
   await mkdir(dirname(full), { recursive: true });
   // Stable key order and a trailing newline keep diffs small and reviewable.
