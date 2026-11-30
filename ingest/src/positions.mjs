@@ -12,6 +12,7 @@ import { createPublicClient, decodeEventLog, fallback, http, parseAbi, parseAbiI
 import { addressesRegistry, deployments } from "@morpho-org/blue-sdk";
 import { rpcClient } from "./chains.mjs";
 import { readJson, writeJson } from "./write.mjs";
+import { topBorrowers, badDebtByMarket } from "./morpho-api.mjs";
 
 const BORROW = parseAbiItem("event Borrow(bytes32 indexed id, address caller, address indexed onBehalf, address indexed receiver, uint256 assets, uint256 shares)");
 const LIQUIDATE = parseAbiItem("event Liquidate(bytes32 indexed id, address indexed caller, address indexed borrower, uint256 repaidAssets, uint256 repaidShares, uint256 seizedAssets, uint256 badDebtAssets, uint256 badDebtShares)");
@@ -52,6 +53,7 @@ async function blockscoutLogs(chainId, address, topic0, from, to) {
 const EDGES = [0.5, 0.7, 0.8, 0.85, 0.9, 0.95, 0.98, 1.0];
 
 const scans = new Map();
+let apiWarned = false, badDebtMemo = null;
 function scanChain(chainId) {
   if (!scans.has(chainId)) scans.set(chainId, doScan(chainId).catch((e) => { console.log(`  positions: chain ${chainId} scan failed: ${e.shortMessage ?? e.message}`); return null; }));
   return scans.get(chainId);
@@ -65,6 +67,8 @@ async function doScan(chainId) {
   const file = `cache/morpho-borrowers-${chainId}.json`;
   const cache = (await readJson(file, null)) ?? { lastBlock: Number(start) - 1, pairs: {}, liq: {} };
   cache.liq ??= {};
+  // Caches written before sources were tracked: chains without Blockscout were only ever scanned over RPC.
+  cache.sources ??= BLOCKSCOUT[chainId] ? ["unknown"] : ["rpc"];
   const head = Number(await c.getBlockNumber());
   let from = cache.lastBlock + 1, step = 20_000;
   const t0 = Date.now();
@@ -114,6 +118,7 @@ async function doScan(chainId) {
     }
   }
   cache.caughtUp = head - cache.lastBlock < 5_000;
+  cache.sources = [...new Set([...(cache.sources ?? []), mode])];
   cache.head = head;
   for (const k of Object.keys(cache.pairs)) cache.pairs[k].sort();
   await writeJson(file, cache);
@@ -125,15 +130,18 @@ async function doScan(chainId) {
 export async function positionsFor(m) {
   if (m.protocol !== "morpho-blue" || !m.marketId || !m.oracle || !m.lltv) return null;
   const s = await scanChain(m.chainId);
-  if (!s?.cache?.caughtUp) return null;
-  const users = s.cache.pairs[m.marketId.toLowerCase()] ?? [];
-  if (!users.length) return null;
+  const blue = s?.blue ?? addressesRegistry?.[m.chainId]?.blue;
+  if (!blue) return null;
+  // Union of every source of borrower addresses. Coverage below decides whether the result is complete enough.
+  const users = new Set(s?.cache?.pairs?.[m.marketId.toLowerCase()] ?? []);
+  try { for (const u of await topBorrowers(m.chainId, m.marketId)) users.add(u); } catch (e) { if (!apiWarned) { apiWarned = true; console.log(`  positions: API discovery unavailable: ${e.message.slice(0, 160)}`); } }
+  if (!users.size) return null;
   const c = rpcClient(m.chainId);
   try {
-    const [mk, price] = await c.multicall({ contracts: [{ address: s.blue, abi: BLUE, functionName: "market", args: [m.marketId] }, { address: m.oracle, abi: ORACLE, functionName: "price" }], allowFailure: false });
+    const [mk, price] = await c.multicall({ contracts: [{ address: blue, abi: BLUE, functionName: "market", args: [m.marketId] }, { address: m.oracle, abi: ORACLE, functionName: "price" }], allowFailure: false });
     const [, , tba, tbs] = mk;
     if (tbs === 0n || price === 0n) return null;
-    const res = await c.multicall({ contracts: users.map((u) => ({ address: s.blue, abi: BLUE, functionName: "position", args: [m.marketId, u] })), allowFailure: true });
+    const res = await c.multicall({ contracts: [...users].map((u) => ({ address: blue, abi: BLUE, functionName: "position", args: [m.marketId, u] })), allowFailure: true });
     const lltv = m.lltv, dec = m.loan?.decimals ?? 18, px = m.loan?.priceUsd ?? null;
     const bins = EDGES.map(() => ({ debt: 0n, wsum: 0 }));
     let total = 0n, n = 0;
@@ -150,23 +158,34 @@ export async function positionsFor(m) {
       total += debt; n++;
     }
     if (total === 0n || n === 0) return null;
+    // Only trust the distribution when the positions found account for nearly all of the market's debt.
+    const coverage = Number((total * 10_000n) / tba) / 10_000;
+    if (coverage < 0.9) return { buckets: null, borrowers: n, coverage, debtUsd: null, source: "incomplete" };
     const scale = (v) => Number(v / 10n ** BigInt(Math.max(0, dec - 6)));
     const tot = scale(total);
     const buckets = bins.filter((b) => b.debt > 0n).map((b) => ({ ltvOfLltv: Math.round((b.wsum / scale(b.debt)) * 1000) / 1000, debtShare: Math.round((scale(b.debt) / tot) * 10000) / 10000 }));
-    return { buckets, borrowers: n, debtUsd: px != null ? (tot / 1e6) * px : null, source: "onchain" };
+    return { buckets, borrowers: n, coverage: Math.min(1, coverage), debtUsd: px != null ? (tot / 1e6) * px : null, source: "onchain" };
   } catch (e) {
     console.log(`  positions: ${m.id} read failed: ${e.shortMessage ?? e.message}`);
     return null;
   }
 }
 
-/** Realized liquidation history for a market, in loan asset units, once its chain has been scanned to the head. */
+/**
+ * Lender loss history for a market. Bad debt comes from the Morpho API's record of each market; liquidation counts
+ * come from our own event scan, and only when that scan read exact RPC logs from deployment to now.
+ */
 export async function liquidationsFor(m) {
   if (m.protocol !== "morpho-blue" || !m.marketId) return null;
-  const s = await scanChain(m.chainId);
-  if (!s?.cache?.caughtUp) return null;
-  const q = s.cache.liq[m.marketId.toLowerCase()];
+  badDebtMemo ??= badDebtByMarket([1, 8453, 10, 42161, 130, 137, 999, 747474]).catch((e) => { console.log(`  history: bad debt unavailable: ${e.message.slice(0, 160)}`); return null; });
+  const [bd, sc] = await Promise.all([badDebtMemo, scanChain(m.chainId)]);
+  const rec = bd?.get(m.marketId.toLowerCase());
+  const exact = sc?.cache?.caughtUp && (sc.cache.sources ?? []).every((x) => x === "rpc");
+  const q = exact ? sc.cache.liq[m.marketId.toLowerCase()] : null;
+  if (!rec && !exact) return null;
   const dec = m.loan?.decimals ?? 18, px = m.loan?.priceUsd ?? null;
   const usdOf = (raw) => (px == null ? null : (Number(BigInt(raw) / 10n ** BigInt(Math.max(0, dec - 6))) / 1e6) * px);
-  return { liquidations: q?.n ?? 0, repaidUsd: q ? usdOf(q.repaid) : 0, badDebtUsd: q ? usdOf(q.badDebt) : 0, since: "market creation" };
+  const scanned = q ? usdOf(q.badDebt) : exact ? 0 : null;
+  const badDebtUsd = rec ? (rec.realizedUsd ?? 0) + (rec.openUsd ?? 0) : scanned;
+  return { liquidations: exact ? (q?.n ?? 0) : null, repaidUsd: exact ? (q ? usdOf(q.repaid) : 0) : null, badDebtUsd, source: rec ? "morpho api" : "onchain events" };
 }

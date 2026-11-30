@@ -276,8 +276,8 @@ function positionPanel(m) {
     <div><dt>Collateral family</dt><dd>${f ? `${esc(f)}, ${usd(famUsd)} lent against it across all markets` : "Pooled reserve, mixed collateral"}</dd></div>
     <div><dt>Loan asset family</dt><dd>${esc(famLoan(m))}</dd></div>
     <div><dt>Price feed</dt><dd>${m.oracle ? `${addr(m.chainId, m.oracle)}${peers.length ? `, also read by ${peers.length} other markets holding ${usd(peers.reduce((a, x) => a + (x.supplyUsd ?? 0), 0))}` : ", not shared"}` : "protocol oracle"}</dd></div>
-    ${r?.positions ? `<div><dt>Borrowers</dt><dd>${r.positions.borrowers.toLocaleString()} open positions${r.positions.debtUsd != null ? `, ${usd(r.positions.debtUsd)} owed` : ""}, ${pct(r.inputs.find((i) => i.key === "borrowers_near_liquidation")?.value ?? 0, 0)} of debt within 10% of LLTV</dd></div>` : ""}
-    ${r?.history ? `<div><dt>Liquidation history</dt><dd>${r.history.liquidations.toLocaleString()} liquidations since launch${r.history.repaidUsd ? `, ${usd(r.history.repaidUsd)} repaid` : ""}, ${r.history.badDebtUsd > 0 ? `<span class="down">${usd(r.history.badDebtUsd)} bad debt realized</span>` : "no bad debt realized"}</dd></div>` : ""}
+    ${r?.positions?.source === "onchain" ? `<div><dt>Borrowers</dt><dd>${r.positions.borrowers.toLocaleString()} open positions${r.positions.debtUsd != null ? `, ${usd(r.positions.debtUsd)} owed` : ""}, ${pct(r.inputs.find((i) => i.key === "borrowers_near_liquidation")?.value ?? 0, 0)} of debt within 10% of LLTV</dd></div>` : ""}
+    ${r?.history && r.history.badDebtUsd != null ? `<div><dt>Loss history</dt><dd>${r.history.liquidations != null ? `${r.history.liquidations.toLocaleString()} liquidations since launch, ` : ""}${r.history.badDebtUsd > 1000 ? `<span class="down">${usd(r.history.badDebtUsd)} bad debt on record</span>` : "no bad debt on record"}</dd></div>` : ""}
     ${r?.depth ? `<div><dt>Exit depth</dt><dd>${pct(r.depth.priceImpact, 2)} price impact to sell ${usd(r.depth.notionalUsd)} of collateral</dd></div>` : ""}
   </dl></div></div></section>`;
 }
