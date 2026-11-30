@@ -65,8 +65,25 @@ async function main() {
     sources.prices = { ok: false, error: String(e).slice(0, 300) };
   }
 
+  // Decimals are read on chain, but the price API reports them independently.
+  // Two sources disagreeing means one is wrong, and a wrong exponent turns a
+  // $57k market into a $57 quadrillion one. Cross-check, log, and trust the
+  // source that is not the odd one out.
+  const decimalMismatches = [];
   for (const m of markets) {
     const lp = m.loan?.address ? priceMap.get(`${m.chainId}:${m.loan.address.toLowerCase()}`) : null;
+    if (lp?.decimals != null && m.loan.decimals != null && lp.decimals !== m.loan.decimals) {
+      decimalMismatches.push({
+        token: m.loan.symbol,
+        address: m.loan.address,
+        chainId: m.chainId,
+        onchain: m.loan.decimals,
+        priceApi: lp.decimals,
+      });
+      m.loan.decimalsOnchain = m.loan.decimals;
+      m.loan.decimals = lp.decimals;
+      m.loan.decimalsSource = "price-api";
+    }
     m.loan.priceUsd = lp?.priceUsd ?? null;
     m.supplyUsd = toUsd(m.supplyRaw, m.loan.decimals, lp?.priceUsd ?? null);
     m.borrowUsd = toUsd(m.borrowRaw, m.loan.decimals, lp?.priceUsd ?? null);
@@ -75,6 +92,15 @@ async function main() {
       const cp = priceMap.get(`${m.chainId}:${m.collateral.address.toLowerCase()}`);
       m.collateral.priceUsd = cp?.priceUsd ?? null;
     }
+  }
+
+  if (decimalMismatches.length) {
+    const distinct = new Map(decimalMismatches.map((d) => [`${d.chainId}:${d.address.toLowerCase()}`, d]));
+    console.warn(`  decimals: ${decimalMismatches.length} markets across ${distinct.size} tokens disagreed, using the price API value:`);
+    for (const d of [...distinct.values()].slice(0, 15)) {
+      console.warn(`    ${d.token.padEnd(12)} chain ${String(d.chainId).padEnd(7)} onchain=${d.onchain} priceApi=${d.priceApi}  ${d.address}`);
+    }
+    sources.decimals = { mismatchedMarkets: decimalMismatches.length, mismatchedTokens: distinct.size };
   }
 
   markets.sort((a, b) => (b.supplyUsd ?? -1) - (a.supplyUsd ?? -1));
