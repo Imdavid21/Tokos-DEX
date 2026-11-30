@@ -1,6 +1,6 @@
-# Deleted branches
+# Branches at the time static-rebuild was merged
 
-Deleted on 2026-12-01 after static-rebuild was merged into main. Restore one with: git push origin <sha>:refs/heads/<name> (GitHub keeps unreferenced commits for a limited time).
+Snapshot taken 2026-12-01, when static-rebuild was merged into main. If any of these are later deleted, restore one with: git push origin <sha>:refs/heads/<name> (GitHub keeps unreferenced commits for a limited time).
 
 | branch | last commit |
 |---|---|
