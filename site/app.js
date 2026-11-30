@@ -511,17 +511,23 @@ function assetTable(rows) {
 function renderAssetsHome() { $("assets").innerHTML = assetTable(assetRows().slice(0, 12)); }
 
 function directoryView(kind) {
-  const crumb = `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>${kind}</span></div>`;
+  const crumb = `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Explore</span></div><div class="chips" style="margin-bottom:18px">${["protocols", "assets", "chains"].map((k) => `<a class="chip${k === kind ? " on" : ""}" href="#/${k}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</div>`;
   if (kind === "assets") return `${crumb}<h1 class="d-title">Assets</h1><p class="d-sub">Every loan asset tracked, with where it is lent and the best rate on offer. Open one to compare venues.</p>${assetTable(assetRows())}`;
   const list = kind === "protocols" ? state.protocols : state.chains;
   const rows = list.map((x) => ({ href: kind === "protocols" ? `#/protocol/${enc(x.protocol)}` : `#/chain/${x.chainId}`, name: kind === "protocols" ? x.protocolName : x.chain, ...x }));
   return `${crumb}<h1 class="d-title">${kind === "protocols" ? "Protocols" : "Chains"}</h1><p class="d-sub">Open one for its markets, breakdowns and parameters.</p><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="t-left sym"><a class="row-link" href="${r.href}">${esc(r.name)}</a></td><td>${r.markets.toLocaleString()}</td><td>${usd(r.supplyUsd)}</td><td>${usd(r.borrowUsd)}</td></tr>`).join("")}</tbody></table></div>`;
 }
+function setNav() {
+  const hs = location.hash || "#/";
+  const sec = hs === "#/" || hs === "" ? "#/" : /^#\/(ratings|market)/.test(hs) ? "#/ratings" : /^#\/vaults/.test(hs) ? "#/vaults" : /^#\/stress/.test(hs) ? "#/stress" : /^#\/methodology/.test(hs) ? "#/methodology" : "#/protocols";
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === sec));
+}
 async function route() {
+  setNav();
   const sp = location.hash.match(/^#\/(ratings|methodology|stress|vaults)$/);
   if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : sp[1] === "stress" ? stressView() : sp[1] === "vaults" ? vaultsView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); if (sp[1] === "stress") wireStress(); hydrateCharts(); return; }
   const m = location.hash.match(/^#\/(protocols|assets|chains)$/);
-  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === (m ? location.hash : "") || (location.hash.startsWith("#/protocol/") && a.getAttribute("href") === "#/protocols") || (location.hash.startsWith("#/asset/") && a.getAttribute("href") === "#/assets") || (location.hash.startsWith("#/chain/") && a.getAttribute("href") === "#/chains")));
+
   if (m) { $("view-detail").innerHTML = directoryView(m[1]); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${m[1]} | Lending`; window.scrollTo(0, 0); return; }
   return routeDetail();
 }
