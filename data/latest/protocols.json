@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-11-30T19:16:19.785Z",
+ "generatedAt": "2026-11-30T19:24:52.971Z",
  "protocols": [
   {
    "protocol": "aave-v3",
    "protocolName": "Aave V3",
    "markets": 192,
    "chains": 12,
-   "supplyUsd": 25593000000,
-   "borrowUsd": 10352900000,
+   "supplyUsd": 25564800000,
+   "borrowUsd": 10347400000,
    "pricedMarkets": 174,
    "pricedShare": 0.9063
   },
@@ -16,8 +16,8 @@
    "protocolName": "Morpho Blue",
    "markets": 373,
    "chains": 8,
-   "supplyUsd": 4676690000,
-   "borrowUsd": 4029240000,
+   "supplyUsd": 4672220000,
+   "borrowUsd": 4029530000,
    "pricedMarkets": 373,
    "pricedShare": 1
   },
@@ -26,8 +26,8 @@
    "protocolName": "Spark Lend",
    "markets": 16,
    "chains": 1,
-   "supplyUsd": 4555210000,
-   "borrowUsd": 1617920000,
+   "supplyUsd": 4549740000,
+   "borrowUsd": 1617560000,
    "pricedMarkets": 16,
    "pricedShare": 1
   }
