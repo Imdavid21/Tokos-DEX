@@ -32,25 +32,39 @@ async function getJson(url, tries = 2) {
   return null;
 }
 
-/** Annualised volatility of ln(collateral/loan) from daily closes. Null when there is too little history. */
-async function observedVol(m) {
+/**
+ * One year of daily collateral/loan ratio, reduced to two things:
+ *   vol: annualised volatility over the last 90 days (feeds the model)
+ *   bt:  realised worst moves over the full window and the share of borrower debt that a replay of those moves
+ *        would have pushed past liquidation (a stress replay for checking grades, not a loss history)
+ * Null when there is too little history or the series looks broken.
+ */
+const BUCKETS = [[0.6, 0.35], [0.8, 0.35], [0.9, 0.2], [0.96, 0.1]];
+async function ratioStats(m) {
   const ck = llamaKey(m.chainId);
-  if (!ck || !m.collateral?.address || !m.loan?.address) return null;
+  if (!ck || !m.collateral?.address || !m.loan?.address) return { vol: null, bt: null };
   const a = `${ck}:${m.collateral.address.toLowerCase()}`, b = `${ck}:${m.loan.address.toLowerCase()}`;
-  const start = Math.floor(Date.now() / 1000) - 95 * 86400;
-  const j = await getJson(`https://coins.llama.fi/chart/${a},${b}?start=${start}&span=90&period=1d`);
+  const start = Math.floor(Date.now() / 1000) - 370 * 86400;
+  const j = await getJson(`https://coins.llama.fi/chart/${a},${b}?start=${start}&span=365&period=1d`);
   const pa = j?.coins?.[a]?.prices, pb = j?.coins?.[b]?.prices;
-  if (!pa || !pb) return null;
+  if (!pa || !pb) return { vol: null, bt: null };
   const bm = new Map(pb.map((p) => [Math.round(p.timestamp / 86400), p.price]));
   const ratio = pa.map((p) => { const d = bm.get(Math.round(p.timestamp / 86400)); return d ? p.price / d : null; }).filter((x) => x && x > 0);
-  if (ratio.length < 30) return null;
-  // Daily moves beyond 30% in a ratio are almost always bad price points, not markets. Clip so one glitch cannot dominate.
+  if (ratio.length < 30) return { vol: null, bt: null };
+  // Daily moves beyond 30% are almost always bad price points, not markets. Clip so one glitch cannot dominate.
   const rets = ratio.slice(1).map((x, i) => Math.max(-0.3, Math.min(0.3, Math.log(x / ratio[i]))));
-  const mean = rets.reduce((s, x) => s + x, 0) / rets.length;
-  const sd = Math.sqrt(rets.reduce((s, x) => s + (x - mean) ** 2, 0) / (rets.length - 1));
-  const ann = sd * Math.sqrt(365);
+  const sd = (arr) => { const mean = arr.reduce((s2, x) => s2 + x, 0) / arr.length; return Math.sqrt(arr.reduce((s2, x) => s2 + (x - mean) ** 2, 0) / (arr.length - 1)); };
+  const ann = sd(rets.slice(-90)) * Math.sqrt(365);
   // Above 250% annualised the series is broken (depeg glitch or thin oracle); fall back to the archetype prior instead.
-  return Number.isFinite(ann) && ann > 0 && ann <= 2.5 ? ann : null;
+  const vol = Number.isFinite(ann) && ann > 0 && ann <= 2.5 ? ann : null;
+  if (vol == null) return { vol: null, bt: null };
+  const worst = (k) => { let w = 0; for (let i = k; i < ratio.length; i++) w = Math.max(w, 1 - ratio[i] / ratio[i - k]); return w; };
+  let peak = ratio[0], dd = 0;
+  for (const x of ratio) { peak = Math.max(peak, x); dd = Math.max(dd, 1 - x / peak); }
+  const w1 = worst(1), w7 = worst(7), w30 = worst(30);
+  // A drop of x pushes a borrower at (ltvOfLltv * lltv) to liquidation when 1 - ltvOfLltv <= x.
+  const hit = (x) => BUCKETS.reduce((t, [o, sh]) => t + (1 - o <= x ? sh : 0), 0);
+  return { vol, bt: { days: ratio.length, worst1d: w1, worst7d: w7, worst30d: w30, maxDrawdown: dd, liquidatableShare1d: hit(w1), liquidatableShare7d: hit(w7), liquidatableShare30d: hit(w30) } };
 }
 
 /** Price impact (fraction) of selling `notionalUsd` of collateral into the loan asset. */
@@ -90,13 +104,13 @@ export async function rateMarkets(markets) {
   console.log(`  rating ${candidates.length} isolated markets over $${MIN_RATED_USD / 1e6}M`);
 
   const facts = await pool(candidates, 6, async (m) => {
-    const [vol, d] = await Promise.all([observedVol(m), depth(m)]);
-    return { m, vol, d };
+    const [{ vol, bt }, d] = await Promise.all([ratioStats(m), depth(m)]);
+    return { m, vol, bt, d };
   });
   console.log(`  observed volatility for ${facts.filter((x) => x.vol != null).length}, depth for ${facts.filter((x) => x.d).length}`);
 
   const ratings = [], actions = await readActions();
-  for (const { m, vol, d } of facts) {
+  for (const { m, vol, bt, d } of facts) {
     const p = prevById.get(m.id);
     const out = engine.rateMarket({
       marketId: m.id, marketName: m.marketName, provider: m.protocol, protocolSlug: m.protocol,
@@ -112,7 +126,7 @@ export async function rateMarkets(markets) {
       stabilityHeld: out.stabilityHeld, topDriver: out.drivers[0]?.label ?? null,
       drivers: out.drivers.map((x) => ({ key: x.key, label: x.label, share: x.share, detail: x.detail })),
       inputs: out.inputs, limitations: out.limitations, methodologyVersion: out.methodologyVersion, seed: out.seed, paths: out.paths,
-      observed: { volatility: vol != null, depth: d != null }, computedAt: now,
+      observed: { volatility: vol != null, depth: d != null }, depth: d ? { priceImpact: d.priceImpact, notionalUsd: d.depthNotionalUsd } : null, backtest: bt, computedAt: now,
     };
     ratings.push(row);
     if (p && p.grade !== row.grade && p.grade !== "NR" && row.grade !== "NR") {
