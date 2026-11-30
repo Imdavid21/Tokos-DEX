@@ -41,11 +41,19 @@ const sig = (n, digits = 6) => (n == null || !Number.isFinite(n) ? null : Number
 export async function writeLatest(markets, meta) {
   const generatedAt = new Date().toISOString();
 
-  await writeJson("latest/markets.json", { generatedAt, count: markets.length, markets });
+  await writeJson("latest/markets.json", {
+    generatedAt,
+    count: markets.length,
+    // Stated plainly so a consumer of this file knows the totals exclude them.
+    degenerateCount: markets.filter((m) => m.degenerate).length,
+    markets,
+  });
 
   // Protocol rollup, computed here so the site never has to aggregate at render time.
+  const live = markets.filter((m) => !m.degenerate);
+
   const byProtocol = new Map();
-  for (const m of markets) {
+  for (const m of live) {
     const key = m.protocol;
     if (!byProtocol.has(key)) {
       byProtocol.set(key, {
@@ -81,7 +89,7 @@ export async function writeLatest(markets, meta) {
 
   // Chain rollup.
   const byChain = new Map();
-  for (const m of markets) {
+  for (const m of live) {
     if (!byChain.has(m.chainId)) byChain.set(m.chainId, { chainId: m.chainId, chain: m.chain, markets: 0, supplyUsd: 0, borrowUsd: 0 });
     const c = byChain.get(m.chainId);
     c.markets += 1;
@@ -123,7 +131,7 @@ export async function appendDailyHistory(markets) {
     return { appended: 0, day, file: rel };
   }
 
-  const eligible = markets.filter((m) => (m.supplyUsd ?? 0) >= HISTORY_MIN_USD);
+  const eligible = markets.filter((m) => !m.degenerate && (m.supplyUsd ?? 0) >= HISTORY_MIN_USD);
   const lines = eligible.map((m) =>
     JSON.stringify({
       d: day,

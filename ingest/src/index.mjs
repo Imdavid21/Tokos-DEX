@@ -123,6 +123,28 @@ async function main() {
   }
   if (outliers.length) sources.sanity = { droppedValuations: outliers.length, thresholdUsd: IMPLAUSIBLE_USD };
 
+  // Zombie markets. A Morpho market pinned at full utilization keeps accruing
+  // interest that nobody can pay, and the AdaptiveCurve IRM ratchets upward without
+  // bound while it stays there. totalSupplyAssets then compounds into a number that
+  // is correct on chain and fictional economically: a handful of abandoned markets
+  // reported $24B of cbBTC at 291,686% APY, more than the venue's entire real size.
+  //
+  // These are flagged, not deleted. The row keeps its real on-chain fields so the
+  // state is inspectable, but it is excluded from every aggregate and from history.
+  const DEGENERATE_BORROW_APY = 5.0; // 500%
+  let degenerate = 0;
+  for (const m of markets) {
+    const runaway = (m.borrowApy ?? 0) > DEGENERATE_BORROW_APY;
+    if (!runaway) continue;
+    m.degenerate = true;
+    m.degenerateReason = `borrow APY ${(m.borrowApy * 100).toFixed(0)}% at ${(m.utilization * 100).toFixed(1)}% utilization: interest has compounded past anything repayable`;
+    degenerate += 1;
+  }
+  if (degenerate) {
+    console.warn(`  zombie markets: ${degenerate} flagged and excluded from aggregates (borrow APY above ${DEGENERATE_BORROW_APY * 100}%)`);
+    sources.zombies = { flagged: degenerate, borrowApyThreshold: DEGENERATE_BORROW_APY };
+  }
+
   // Coverage filter. Morpho Blue is permissionless, so its registry carries a long
   // tail of spam markets created with worthless tokens. Morpho's own `listed` flag
   // is too narrow to use alone: it cut the universe from 7,724 markets to 615 and
@@ -167,15 +189,15 @@ async function main() {
   const history = await appendDailyHistory(markets);
   const size = await storeSize();
 
-  const totalSupply = markets.reduce((a, m) => a + (m.supplyUsd ?? 0), 0);
+  const totalSupply = markets.filter((m) => !m.degenerate).reduce((a, m) => a + (m.supplyUsd ?? 0), 0);
   console.log(`\n=== ingest done in ${(runtimeMs / 1000).toFixed(1)}s ===`);
   console.log(`markets:   ${markets.length} (${markets.filter((m) => m.supplyUsd != null).length} priced)`);
   console.log(`protocols: ${protocols.length}  chains: ${chains.length}`);
   console.log(`supply:    $${(totalSupply / 1e9).toFixed(2)}B`);
   console.log(`history:   +${history.appended} rows in ${history.file}`);
   console.log(`store:     latest ${(size.latest.bytes / 1024).toFixed(0)}KB in ${size.latest.files} files, history ${(size.history.bytes / 1024).toFixed(0)}KB in ${size.history.files} files`);
-  console.log(`\ntop 10 by supply:`);
-  for (const m of markets.slice(0, 10)) {
+  console.log(`\ntop 10 by supply (zombie markets excluded):`);
+  for (const m of markets.filter((m) => !m.degenerate).slice(0, 10)) {
     const usd = m.supplyUsd != null ? `$${(m.supplyUsd / 1e6).toFixed(1)}M` : "unpriced";
     console.log(`  ${m.loan.symbol.padEnd(10)} ${m.marketName.padEnd(26)} ${usd.padStart(10)}  util ${(m.utilization * 100).toFixed(1).padStart(5)}%  supplyAPY ${(m.supplyApy * 100).toFixed(2)}%`);
   }
