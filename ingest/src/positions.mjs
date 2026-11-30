@@ -8,7 +8,7 @@
  *
  * Until a chain's backfill reaches the head, its markets keep the published borrower prior.
  */
-import { decodeEventLog, parseAbi, parseAbiItem, toEventSelector } from "viem";
+import { createPublicClient, decodeEventLog, fallback, http, parseAbi, parseAbiItem, toEventSelector } from "viem";
 import { addressesRegistry, deployments } from "@morpho-org/blue-sdk";
 import { rpcClient } from "./chains.mjs";
 import { readJson, writeJson } from "./write.mjs";
@@ -25,6 +25,13 @@ const SCAN_BUDGET_MS = 170_000;
 // Free public RPCs refuse eth_getLogs on most chains. Blockscout's keyless API serves the same logs, 1,000 at a
 // time, so it is the fallback wherever the RPC says no.
 const BLOCKSCOUT = { 1: "https://eth.blockscout.com", 8453: "https://base.blockscout.com", 42161: "https://arbitrum.blockscout.com", 10: "https://optimism.blockscout.com", 130: "https://unichain.blockscout.com", 137: "https://polygon.blockscout.com" };
+// Keyless RPCs that have served eth_getLogs over wide ranges. Tried after the chain's default RPCs refuse.
+const LOG_RPCS = {
+  8453: ["https://base.llamarpc.com", "https://base-mainnet.public.blastapi.io", "https://1rpc.io/base", "https://base.meowrpc.com"],
+  42161: ["https://arbitrum.llamarpc.com", "https://arbitrum-one.public.blastapi.io", "https://1rpc.io/arb"],
+  999: ["https://rpc.hyperliquid.xyz/evm", "https://hyperliquid.drpc.org"],
+};
+const logClient = (chainId) => LOG_RPCS[chainId] ? createPublicClient({ transport: fallback(LOG_RPCS[chainId].map((u) => http(u, { timeout: 30_000, retryCount: 1 })), { rank: false }) }) : null;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function blockscoutLogs(chainId, address, topic0, from, to) {
   const base = BLOCKSCOUT[chainId];
@@ -59,9 +66,10 @@ async function doScan(chainId) {
   const cache = (await readJson(file, null)) ?? { lastBlock: Number(start) - 1, pairs: {}, liq: {} };
   cache.liq ??= {};
   const head = Number(await c.getBlockNumber());
-  let from = cache.lastBlock + 1, step = 50_000;
+  let from = cache.lastBlock + 1, step = 20_000;
   const t0 = Date.now();
-  let added = 0, mode = BLOCKSCOUT[chainId] && chainId !== 747474 ? "blockscout" : "rpc";
+  let added = 0, mode = BLOCKSCOUT[chainId] ? "blockscout" : "rpc", lc = c;
+  const tried = new Set();
   const ingestLog = (l) => {
     const id = l.args.id.toLowerCase();
     if (l.eventName === "Liquidate") {
@@ -76,31 +84,33 @@ async function doScan(chainId) {
   while (from <= head && Date.now() - t0 < SCAN_BUDGET_MS) {
     const to = Math.min(head, from + step - 1);
     try {
-      let logs;
-      if (mode === "rpc") logs = await c.getLogs({ address: blue, events: [BORROW, LIQUIDATE], fromBlock: BigInt(from), toBlock: BigInt(to) });
-      else {
-        // Blockscout pages by count, not range: ask for both events from `from` to head and move to the last block seen.
+      let logs = [];
+      if (mode === "rpc") {
+        // One event per request: some RPCs reject topic OR lists.
+        for (const ev of [BORROW, LIQUIDATE]) logs.push(...(await lc.getLogs({ address: blue, event: ev, fromBlock: BigInt(from), toBlock: BigInt(to) })));
+      } else {
+        // Blockscout returns at most 1,000 logs per request. Ranges are chunked and halved whenever a page is full,
+        // so nothing is skipped whatever order the API returns rows in.
         const raw = [];
-        for (const t of [TOPIC_BORROW, TOPIC_LIQ]) raw.push(...(await blockscoutLogs(chainId, blue, t, from, head)));
-        const lastFull = raw.length ? Math.min(...[TOPIC_BORROW, TOPIC_LIQ].map((t) => { const r = raw.filter((x) => x.topics[0] === t); return r.length >= 1000 ? Number(r[r.length - 1].blockNumber) - 1 : head; })) : head;
-        if (lastFull < from) throw new Error(`more than 1000 logs in block ${from}`);
-        logs = raw.filter((x) => Number(x.blockNumber) <= lastFull).map((x) => ({ ...decodeEventLog({ abi: [BORROW, LIQUIDATE], data: x.data, topics: x.topics.filter(Boolean) }) }));
-        cache.lastBlock = Math.max(cache.lastBlock, lastFull); from = lastFull + 1;
-        for (const l of logs) ingestLog(l);
-        await sleep(250);
-        continue;
+        let full = false;
+        for (const t of [TOPIC_BORROW, TOPIC_LIQ]) { const r = await blockscoutLogs(chainId, blue, t, from, to); if (r.length >= 1000) full = true; raw.push(...r); }
+        if (full) { if (step <= 500) throw new Error(`more than 1000 logs within 500 blocks at ${from}`); step = Math.max(500, Math.floor(step / 4)); continue; }
+        logs = raw.map((x) => decodeEventLog({ abi: [BORROW, LIQUIDATE], data: x.data, topics: x.topics.filter(Boolean) }));
+        await sleep(150);
       }
       for (const l of logs) ingestLog(l);
       cache.lastBlock = to; from = to + 1;
-      if (step < 200_000 && logs.length < 2_000) step = Math.min(200_000, step * 2);
+      if (logs.length < 300) step = Math.min(mode === "rpc" ? 200_000 : 2_000_000, step * 2);
     } catch (e) {
-      if (mode === "rpc" && step <= 1_000) {
-        if (!BLOCKSCOUT[chainId]) throw new Error(`getLogs refused at ${from}: ${String(e.shortMessage ?? e.message).slice(0, 120)}`);
-        console.log(`  positions: chain ${chainId} RPC refused logs (${String(e.shortMessage ?? e.message).slice(0, 80)}), using Blockscout`);
-        mode = "blockscout"; continue;
-      }
-      if (mode === "blockscout") throw e;
-      step = Math.max(1_000, Math.floor(step / 4));
+      const why = String(e.shortMessage ?? e.message).slice(0, 100);
+      if (mode === "rpc" && step > 1_000) { step = Math.max(1_000, Math.floor(step / 4)); continue; }
+      tried.add(mode === "rpc" ? `rpc:${lc === c ? "default" : "logs"}` : "blockscout");
+      // Fall through the sources in order: Blockscout, extra log RPCs, the chain's default RPCs.
+      if (BLOCKSCOUT[chainId] && !tried.has("blockscout")) { mode = "blockscout"; }
+      else if (logClient(chainId) && !tried.has("rpc:logs")) { mode = "rpc"; lc = logClient(chainId); step = 2_000; }
+      else if (!tried.has("rpc:default")) { mode = "rpc"; lc = c; step = 2_000; }
+      else throw new Error(`no log source worked at block ${from}: ${why}`);
+      console.log(`  positions: chain ${chainId} switching log source after: ${why}`);
     }
   }
   cache.caughtUp = head - cache.lastBlock < 5_000;
