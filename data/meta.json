@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T13:29:06.802Z",
- "runtimeMs": 9824,
+ "generatedAt": "2026-11-30T13:32:59.454Z",
+ "runtimeMs": 30497,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -10,16 +10,29 @@
   },
   "morpho-blue": {
    "ok": true,
-   "markets": 614,
+   "markets": 3716,
    "failures": 0,
    "detail": []
   },
   "prices": {
    "ok": true,
-   "resolved": 448,
-   "requested": 489
+   "resolved": 815,
+   "requested": 1725
+  },
+  "sanity": {
+   "droppedValuations": 6,
+   "thresholdUsd": 100000000000
+  },
+  "coverage": {
+   "kept": 1358,
+   "considered": 3951,
+   "minMarketUsd": 25000,
+   "dropped": {
+    "dust": 2349,
+    "unpriced": 244
+   }
   }
  },
- "marketCount": 849,
- "pricedCount": 831
+ "marketCount": 1358,
+ "pricedCount": 1340
 }
