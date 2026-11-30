@@ -209,3 +209,23 @@ a.row-link:hover { border-color: var(--verdigris); color: var(--verdigris); }
 .notice { border: 1px solid var(--border); border-left: 3px solid var(--ember); padding: 10px 14px; border-radius: var(--r); color: var(--muted); max-width: 760px; }
 @media (max-width: 760px) { .bar-row { grid-template-columns: 48px 1fr 110px; } }
 .sub-title { font-family: var(--font-display); font-weight: 300; font-size: 20px; margin: 0 0 10px; letter-spacing: -.01em; }
+
+/* charts */
+.ch { width: 100%; height: auto; display: block; font: 11px "IBM Plex Mono", monospace; fill: var(--muted, #8a8f98); }
+.ch .gl { stroke: currentColor; stroke-opacity: .12; }
+.ch .tm { stroke: var(--bg, #0e0f12); stroke-width: 1; opacity: .92; }
+.ch .tm:hover { opacity: 1; stroke: var(--text, #fff); }
+.ch .tm-t { fill: #0e0f12; font-size: 11px; font-weight: 600; }
+.ch .tm-s { fill: #0e0f12; font-size: 10px; opacity: .8; }
+.ch .hm-t { fill: var(--text, #fff); font-size: 10px; }
+.ch .hm0 { fill: currentColor; fill-opacity: .05; }
+.ch .dot { fill-opacity: .55; stroke-width: 1; }
+.ch .dot:hover { fill-opacity: .95; }
+.ch .frontier { fill: none; stroke: var(--ember, #e0793a); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.ch .tm.ig, .ch .dot.ig, .sw.ig { fill: #5fae96; background: #5fae96; stroke: #5fae96; }
+.ch .tm.sp, .ch .dot.sp, .sw.sp { fill: #d6b45a; background: #d6b45a; stroke: #d6b45a; }
+.ch .tm.ds, .ch .dot.ds, .sw.ds { fill: #d9663d; background: #d9663d; stroke: #d9663d; }
+.ch .tm.nr, .ch .dot.nr, .sw.nr { fill: #4a4f58; background: #4a4f58; stroke: #4a4f58; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend span { margin-right: 14px; }
+.controls label { display: flex; gap: 8px; align-items: center; }

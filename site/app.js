@@ -67,6 +67,7 @@ async function load() {
   renderChains(chains.chains);
   renderAssetsHome();
   renderRatingsHome();
+  if (typeof renderHomeCharts === "function") renderHomeCharts();
   renderApi(meta);
   buildFilters(protocols.protocols, chains.chains);
   applyFilters();
@@ -510,8 +511,8 @@ function directoryView(kind) {
   return `${crumb}<h1 class="d-title">${kind === "protocols" ? "Protocols" : "Chains"}</h1><p class="d-sub">Open one for its markets, breakdowns and parameters.</p><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="t-left sym"><a class="row-link" href="${r.href}">${esc(r.name)}</a></td><td>${r.markets.toLocaleString()}</td><td>${usd(r.supplyUsd)}</td><td>${usd(r.borrowUsd)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 async function route() {
-  const sp = location.hash.match(/^#\/(ratings|methodology)$/);
-  if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); return; }
+  const sp = location.hash.match(/^#\/(ratings|methodology|stress)$/);
+  if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : sp[1] === "stress" ? stressView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); if (sp[1] === "stress") wireStress(); hydrateCharts(); return; }
   const m = location.hash.match(/^#\/(protocols|assets|chains)$/);
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === (m ? location.hash : "") || (location.hash.startsWith("#/protocol/") && a.getAttribute("href") === "#/protocols") || (location.hash.startsWith("#/asset/") && a.getAttribute("href") === "#/assets") || (location.hash.startsWith("#/chain/") && a.getAttribute("href") === "#/chains")));
   if (m) { $("view-detail").innerHTML = directoryView(m[1]); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${m[1]} | Lending`; window.scrollTo(0, 0); return; }
@@ -625,7 +626,8 @@ function ratingsView() {
   const recent = state.actions.slice(-12).reverse().map((a) => ({ ...a, m: state.markets.find((x) => x.id === a.entityId) })).filter((a) => a.m);
   return `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>Ratings</span></div>
   <h1 class="d-title">Ratings</h1><p class="d-sub">Grades on the annual probability of losing more than 1% of principal. Investment grade is BBB or better.</p>
-  <p class="notice">Provisional. The model has not been backtested against realised losses, and protocol and borrower level risk use flat priors. Read grades as relative, not as default forecasts.</p>
+  <p class="notice">Provisional. Grades are checked below against a replay of last year's price moves, not against realised losses, and protocol and borrower level risk use flat priors. Read grades as relative, not as default forecasts.</p>
+  <section class="section"><h2 class="section-title">Do the grades hold up</h2><div id="calib"></div></section>
   <section class="section"><div class="two"><div><h3 class="sub-title">Distribution by supply</h3><div class="bars">${d.html}</div></div>
   <div><h3 class="sub-title">Scale</h3>${scale.length ? `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-num">PSL up to</th><th class="t-left">Meaning</th></tr></thead><tbody>${scale.map((b) => `<tr><td class="t-left"><span class="grade ${gradeClass(b.grade)}">${b.grade}</span></td><td class="mono">${b.maxPsl == null || b.maxPsl >= 1 ? "above" : pct(b.maxPsl, 2)}</td><td class="t-left dim">${esc(b.label)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="note mono">scale loads with the next run</div>'}</div></div></section>
   <section class="section"><div class="section-head"><h2 class="section-title">Rated markets</h2><select id="r-grade"><option value="">all grades</option>${GRADE_ORDER.filter((g) => d.g.has(g)).map((g) => `<option>${g}</option>`).join("")}</select></div><div id="r-table">${ratedTable(rows)}</div></section>
