@@ -142,6 +142,8 @@ export async function appendDailyHistory(markets) {
       sa: sig(m.supplyApy, 4),
       ba: sig(m.borrowApy, 4),
       l: m.lltv,
+      g: m.grade ?? undefined,
+      p: m.psl != null ? sig(m.psl, 3) : undefined,
     }),
   );
 

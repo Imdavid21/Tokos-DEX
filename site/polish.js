@@ -124,7 +124,7 @@
     const box = document.getElementById("ticker"); if (!box || box.dataset.done || typeof live !== "function") return;
     const rows = live().filter((m) => m.grade && m.grade !== "NR").sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0)).slice(0, 16);
     if (rows.length < 6) return;
-    const one = rows.map((m) => `<a class="tick" href="#/market/${enc(m.id)}">${gradeBadge(m.grade, m)}<b>${esc(m.collateralSymbol)} / ${esc(m.loanSymbol)}</b><span class="dim">${apy(m.supplyApy)}</span></a>`).join("");
+    const one = rows.map((m) => `<a class="tick" href="#/market/${enc(m.id)}"><span class="grade ${gradeClass(m.grade)}">${esc(m.grade)}</span><b>${esc(m.collateralSymbol)} / ${esc(m.loanSymbol)}</b><span class="dim">${apy(m.supplyApy)}</span></a>`).join("");
     box.innerHTML = `<div class="tick-track">${one}${one}</div>`; box.dataset.done = "1";
   };
 

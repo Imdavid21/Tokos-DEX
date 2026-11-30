@@ -1,0 +1,54 @@
+/* Soft palette. One source of colour for the whole site, loaded last.
+   Ink and paper surfaces, muted mint, sand and coral for grades, periwinkle for interaction.
+   Grade colours keep their meaning: mint is investment grade, sand is BB and B, coral is CCC and below. */
+
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #15181d; --surface-2: #1c2027;
+  --text: #e8eaee; --text-soft: rgba(232,234,238,.86); --muted: rgba(232,234,238,.6); --muted-2: rgba(232,234,238,.4);
+  --border: rgba(255,255,255,.08); --border-strong: rgba(255,255,255,.2); --grid: rgba(255,255,255,.055);
+  --fill: rgba(255,255,255,.035); --fill-2: rgba(255,255,255,.07);
+  --verdigris: #96d4bd; --verdigris-soft: rgba(150,212,189,.13);
+  --amber: #e9c98f; --ember: #eea592; --ember-soft: rgba(238,165,146,.13);
+  --accent: #a9b5f2; --warn: #eea592; --blue-glow: rgba(150,162,240,.16);
+  --glass: rgba(255,255,255,.035); --glass-2: rgba(255,255,255,.06); --glass-line: rgba(255,255,255,.085);
+  --on-grade: #12151b;
+}
+:root[data-theme="light"] {
+  --bg: #f5f4f0; --surface: #ffffff; --surface-2: #eceae4;
+  --text: #1c1f25; --text-soft: rgba(28,31,37,.86); --muted: rgba(28,31,37,.62); --muted-2: rgba(28,31,37,.42);
+  --border: rgba(28,31,37,.1); --border-strong: rgba(28,31,37,.24); --grid: rgba(28,31,37,.07);
+  --fill: rgba(28,31,37,.035); --fill-2: rgba(28,31,37,.07);
+  --verdigris: #2e8a6c; --verdigris-soft: rgba(46,138,108,.12);
+  --amber: #b4842e; --ember: #c4604a; --ember-soft: rgba(196,96,74,.12);
+  --accent: #5562c4; --warn: #c4604a; --blue-glow: rgba(85,98,196,.1);
+  --glass: rgba(255,255,255,.72); --glass-2: rgba(255,255,255,.92); --glass-line: rgba(28,31,37,.09);
+  --on-grade: #ffffff;
+}
+
+a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.grade.ig, .grade.sp, .grade.ds, .v-grade.ig, .v-grade.sp, .v-grade.ds, .rating-head .big.ig, .rating-head .big.sp, .rating-head .big.ds { color: var(--on-grade); }
+.ch .tm-t, .ch .tm-s { fill: var(--on-grade); }
+.ch .frontier { stroke: var(--accent); }
+.nav a.on, .chip.on, .pillbtn.on { background: var(--text); color: var(--bg); }
+.star.on { color: var(--amber); }
+.metric::after, .verdict::after { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.shine { background-image: linear-gradient(100deg, var(--text) 35%, var(--accent) 48%, var(--verdigris) 55%, var(--text) 68%); }
+
+/* new components */
+.pick { background: var(--glass); border: 1px solid var(--glass-line); color: var(--text); border-radius: 999px; padding: 7px 14px; font: inherit; min-width: 240px; }
+.pick.num { min-width: 0; width: 120px; text-align: right; border-radius: 8px; padding: 4px 8px; }
+.shock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin: 12px 0 16px; }
+.shock { display: grid; grid-template-columns: 1fr 120px 44px; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--glass-line); border-radius: 12px; background: var(--glass); }
+.shock span { color: var(--text-soft); }
+.shock b { text-align: right; font-weight: 500; }
+input[type="range"] { accent-color: var(--accent); }
+table.cmp td, table.cmp th { text-align: left; vertical-align: top; }
+table.cmp td.best { color: var(--verdigris); font-weight: 600; }
+table.hm td { text-align: right; }
+.bar-row .fill { background: var(--verdigris); }
+.bar-row .fill.ds { background: var(--ember); }
+.empty span { max-width: 460px; }
+.pick { min-width: 300px; }
+.pick { min-width: 300px; }
+.pick.num { min-width: 0; }

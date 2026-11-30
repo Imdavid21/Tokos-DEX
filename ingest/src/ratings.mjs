@@ -92,7 +92,8 @@ async function ratioStats(m) {
   const w1 = worst(1), w7 = worst(7), w30 = worst(30);
   // A drop of x pushes a borrower at (ltvOfLltv * lltv) to liquidation when 1 - ltvOfLltv <= x.
   const hit = (x) => BUCKETS.reduce((t, [o, sh]) => t + (1 - o <= x ? sh : 0), 0);
-  return { vol, bt: ratio.length < 150 ? null : { days: ratio.length, worst1d: w1, worst7d: w7, worst30d: w30, maxDrawdown: dd, liquidatableShare1d: hit(w1), liquidatableShare7d: hit(w7), liquidatableShare30d: hit(w30) } };
+  const cx = pa.map((p) => [Math.round(p.timestamp / 86400), p.price]).filter((x) => x[1] > 0);
+  return { vol, cx, bt: ratio.length < 150 ? null : { days: ratio.length, worst1d: w1, worst7d: w7, worst30d: w30, maxDrawdown: dd, liquidatableShare1d: hit(w1), liquidatableShare7d: hit(w7), liquidatableShare30d: hit(w30) } };
 }
 
 /** Price impact (fraction) of selling `notionalUsd` of collateral into the loan asset. */
@@ -132,8 +133,8 @@ export async function rateMarkets(markets) {
   console.log(`  rating ${candidates.length} isolated markets over $${MIN_RATED_USD / 1e6}M`);
 
   const facts = await pool(candidates, 6, async (m) => {
-    const [{ vol, bt }, d] = await Promise.all([ratioStats(m), depth(m)]);
-    return { m, vol, bt, d };
+    const [{ vol, bt, cx }, d] = await Promise.all([ratioStats(m), depth(m)]);
+    return { m, vol, bt, cx, d };
   });
   console.log(`  observed volatility for ${facts.filter((x) => x.vol != null).length}, depth for ${facts.filter((x) => x.d).length}`);
 
@@ -167,8 +168,69 @@ export async function rateMarkets(markets) {
   const kept = actions.filter((a) => Date.parse(a.observedAt) >= cutoff).slice(-5000);
   await writeJson("latest/ratings.json", { generatedAt: now, methodologyVersion: engine.METHODOLOGY_VERSION, floor: engine.COVERAGE_FLOOR, scale: engine.BANDS, lossThreshold: engine.LOSS_THRESHOLD, horizonDays: engine.HORIZON_DAYS, count: ratings.length, ratings });
   await writeJson("latest/actions.json", { generatedAt: now, actions: kept });
+  try { await writeCorrelations(facts, ratings, now); } catch (e) { console.log(`  correlations skipped: ${e.message}`); }
+  try { await writeFeed(kept, candidates, now); } catch (e) { console.log(`  feed skipped: ${e.message}`); }
+  // Carry the grade onto each market row so markets.json and the daily history record it.
+  const byId = new Map(ratings.map((r) => [r.id, r]));
+  for (const m of markets) { const r = byId.get(m.id); if (r && r.grade !== "NR") { m.grade = r.grade; m.psl = r.psl; } }
   const g = {};
   for (const r of ratings) g[r.grade] = (g[r.grade] ?? 0) + 1;
   console.log("  grades:", JSON.stringify(g));
   return { rated: ratings.filter((r) => r.grade !== "NR").length, considered: ratings.length, grades: g, observedVol: facts.filter((x) => x.vol != null).length, observedDepth: facts.filter((x) => x.d).length };
+}
+
+
+/**
+ * Pairwise correlation of daily log returns for the largest collateral assets, over the last 90 days.
+ * Answers "which collateral falls together", which is what turns several small losses into one large one.
+ */
+async function writeCorrelations(facts, ratings, now) {
+  const graded = new Set(ratings.filter((r) => r.grade !== "NR").map((r) => r.id));
+  const bySym = new Map();
+  for (const f of facts) {
+    const sym = f.m.collateral?.symbol ?? f.m.collateralSymbol;
+    if (!sym || !f.cx?.length) continue;
+    const e = bySym.get(sym) ?? { sym, usd: 0, cx: null };
+    e.usd += graded.has(f.m.id) ? f.m.supplyUsd ?? 0 : 0;
+    if (!e.cx || f.cx.length > e.cx.length) e.cx = f.cx;
+    bySym.set(sym, e);
+  }
+  const assets = [...bySym.values()].filter((e) => e.usd > 0 && e.cx.length >= 40).sort((a, b) => b.usd - a.usd).slice(0, 18);
+  if (assets.length < 3) throw new Error("not enough collateral history");
+  const rets = assets.map((e) => {
+    const m = new Map(e.cx.slice(-91).map(([d, p]) => [d, p]));
+    const out = new Map();
+    for (const [d, p] of m) { const q = m.get(d - 1); if (q) out.set(d, Math.max(-0.3, Math.min(0.3, Math.log(p / q)))); }
+    return out;
+  });
+  const corr = (a, b) => {
+    const xs = [], ys = [];
+    for (const [d, x] of a) { const y = b.get(d); if (y != null) { xs.push(x); ys.push(y); } }
+    if (xs.length < 30) return [null, xs.length];
+    const mx = xs.reduce((s, v) => s + v, 0) / xs.length, my = ys.reduce((s, v) => s + v, 0) / ys.length;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < xs.length; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+    return [sxx && syy ? Math.round((sxy / Math.sqrt(sxx * syy)) * 1000) / 1000 : null, xs.length];
+  };
+  const matrix = [], n = [];
+  for (let i = 0; i < assets.length; i++) { matrix.push([]); n.push([]); for (let j = 0; j < assets.length; j++) { const [c, k] = i === j ? [1, rets[i].size] : corr(rets[i], rets[j]); matrix[i].push(c); n[i].push(k); } }
+  const stats = assets.map((e, i) => {
+    const r = [...rets[i].values()], mean = r.reduce((s, v) => s + v, 0) / (r.length || 1);
+    const vol = Math.sqrt(r.reduce((s, v) => s + (v - mean) ** 2, 0) / Math.max(1, r.length - 1)) * Math.sqrt(365);
+    let peak = 0, dd = 0; for (const [, p] of e.cx.slice(-91)) { peak = Math.max(peak, p); dd = Math.max(dd, 1 - p / peak); }
+    return { symbol: e.sym, ratedSupplyUsd: e.usd, vol90d: Math.round(vol * 1000) / 1000, maxDrawdown90d: Math.round(dd * 1000) / 1000, days: r.length };
+  });
+  await writeJson("latest/correlations.json", { generatedAt: now, window: "90d daily log returns, clipped at 30%", assets: stats, matrix, n });
+}
+
+/** Atom feed of rating actions, so anyone can subscribe to upgrades and downgrades in a feed reader. */
+async function writeFeed(actions, markets, now) {
+  const name = new Map(markets.map((m) => [m.id, `${m.collateral?.symbol ?? m.collateralSymbol ?? "?"} / ${m.loan?.symbol ?? m.loanSymbol ?? "?"} on ${m.protocolName ?? m.protocol} ${m.chain ?? ""}`.trim()]));
+  const x = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const items = actions.slice(-60).reverse().map((a) => {
+    const title = a.action === "initiate" ? `${a.toGrade} initiated: ${name.get(a.entityId) ?? a.entityId}` : `${a.fromGrade} to ${a.toGrade}: ${name.get(a.entityId) ?? a.entityId}`;
+    return `<entry><id>urn:indenture:${x(a.id)}</id><title>${x(title)}</title><updated>${a.observedAt}</updated><link href="https://tokos-lending.vercel.app/#/market/${encodeURIComponent(a.entityId)}"/><summary>${x(`PSL ${a.fromPsl ?? "n/a"} to ${a.toPsl}`)}</summary></entry>`;
+  }).join("");
+  const xml = `<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Indenture rating actions</title><id>urn:indenture:actions</id><updated>${now}</updated>${items}</feed>\n`;
+  await fs.writeFile(path.join(DATA, "latest/actions.atom"), xml, "utf8");
 }

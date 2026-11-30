@@ -82,7 +82,7 @@ function verdict(m) {
   const bt = r.backtest;
   return `<section class="verdict ${cls}"><div class="v-grade ${cls}">${esc(r.grade)}</div><div class="v-body">
     <p class="v-line"><b>${tone}.</b> The model puts the chance of losing more than 1% of principal at <b>${pslFmt(r.psl)}</b> a year${d ? `, driven mostly by ${esc(d.label.toLowerCase())} (${(d.share * 100).toFixed(0)}%)` : ""}.</p>
-    <p class="v-line dim">You earn ${apy(m.supplyApy)}. After ${pct(r.expectedLoss, 2)} expected loss that is <b>${apy(r.riskAdjustedApy)}</b>.${bt ? ` Its worst 7 day collateral drop in the last year was ${pct(bt.worst7d, 0)}.` : ""} Outlook ${esc(r.outlook)}, coverage ${(r.coverage * 100).toFixed(0)}%.</p></div><div class="v-act">${star(m.id)}</div></section>`;
+    <p class="v-line dim">You earn ${apy(m.supplyApy)}. After ${pct(r.expectedLoss, 2)} expected loss that is <b>${apy(r.riskAdjustedApy)}</b>.${bt ? ` Its worst 7 day collateral drop in the last year was ${pct(bt.worst7d, 0)}.` : ""} PSL range ${pslFmt(r.pslLow)} to ${pslFmt(r.pslHigh)}, ${pct(r.lgd, 0)} lost when a loss happens. Outlook ${esc(r.outlook)}, coverage ${(r.coverage * 100).toFixed(0)}%${r.stabilityHeld ? ", held by the stability rule" : ""}.</p></div><div class="v-act">${star(m.id)}</div></section>`;
 }
 function alternatives(m) {
   const r = state.rating.get(m.id);

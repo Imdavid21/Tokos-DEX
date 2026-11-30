@@ -76,7 +76,7 @@ async function load() {
 
 function renderMeta(meta, markets, chains) {
   const live = state.markets.filter((m) => !m.degenerate).length;
-  $("topbar-meta").textContent = `${live.toLocaleString()} markets | updated ${ago(meta.generatedAt)}`;
+  $("topbar-meta").textContent = `${live.toLocaleString()} markets · updated ${ago(meta.generatedAt)}`;
   $("lede-count").textContent = live.toLocaleString();
   $("lede-chains").textContent = chains.chains.length;
   $("foot-meta").textContent = `snapshot ${meta.generatedAt} | run took ${(meta.runtimeMs / 1000).toFixed(1)}s`;
@@ -116,10 +116,11 @@ function renderMetrics(meta, markets, protocols, chains) {
 }
 
 function renderProtocols(rows) {
+  if (!$("protocols")) return;
   $("protocols").innerHTML = `
     <thead><tr>
       <th class="t-left">Protocol</th><th class="t-num">Markets</th><th class="t-num">Chains</th>
-      <th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Utilisation</th><th class="t-num">Priced</th>
+      <th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Utilization</th><th class="t-num">Priced</th>
     </tr></thead>
     <tbody>${rows
       .map(
@@ -137,6 +138,7 @@ function renderProtocols(rows) {
 }
 
 function renderChains(rows) {
+  if (!$("chains")) return;
   $("chains").innerHTML = `
     <thead><tr>
       <th class="t-left">Chain</th><th class="t-num">Markets</th>
@@ -322,7 +324,7 @@ try {
 }
 
 $("markets-body").innerHTML = `<tr><td colspan="11" class="t-left loading">Loading…</td></tr>`;
-load().then(route).catch((e) => {
+load().then(() => route()).catch((e) => {
   console.error(e);
   $("markets-body").innerHTML = `<tr><td colspan="11" class="t-left error">Could not load the data files: ${esc(e.message)}</td></tr>`;
   $("topbar-meta").textContent = "data unavailable";
@@ -386,7 +388,7 @@ function entityView({ kind, title, sub, rows, crumb }) {
     `<h1 class="d-title">${esc(title)}</h1><p class="d-sub">${esc(sub)}</p>`,
     tiles([
       { label: "Supplied", value: usd(supply), sub: "loan side only" },
-      { label: "Borrowed", value: usd(borrow), sub: supply ? `${pct(borrow / supply, 1)} utilisation` : "" },
+      { label: "Borrowed", value: usd(borrow), sub: supply ? `${pct(borrow / supply, 1)} utilization` : "" },
       { label: "Markets", value: rows.length.toLocaleString(), sub: `${new Set(rows.map((m) => m.chain)).size} chains | ${new Set(rows.map((m) => m.protocol)).size} protocols` },
       { label: "Best supply APY", value: best ? apy(best.supplyApy) : '<span class="na">—</span>', sub: best ? `${best.loanSymbol} on ${best.protocolName}, markets above $1M` : "no market above $1M" },
     ]),
@@ -452,7 +454,7 @@ async function marketView(id) {
     tiles([
       { label: "Supplied", value: usd(m.supplyUsd), sub: "loan asset deposited" },
       { label: "Borrowed", value: usd(m.borrowUsd), sub: `${usd(m.availableUsd)} available` },
-      { label: "Utilisation", value: pct(m.utilization, 1), sub: "borrowed over supplied" },
+      { label: "Utilization", value: pct(m.utilization, 1), sub: "borrowed over supplied" },
       { label: "Supply APY", value: apy(m.supplyApy), sub: "what lenders earn now" },
       { label: "Borrow APY", value: apy(m.borrowApy), sub: "what borrowers pay now" },
     ]),
@@ -508,7 +510,7 @@ function assetTable(rows) {
     <td class="t-left sym"><a class="row-link" href="#/asset/${enc(a.sym)}">${esc(a.sym)}</a></td><td>${a.rs.length}</td><td>${a.protocols}</td><td>${a.chains}</td><td>${usd(a.supply)}</td><td>${usd(a.borrow)}</td>
     <td>${a.best ? `${apy(a.best.supplyApy)} <span class="dim">on <a class="row-link" href="#/market/${enc(a.best.id)}">${esc(a.best.protocolName)}</a></span>` : '<span class="na">—</span>'}</td></tr>`).join("")}</tbody></table></div>`;
 }
-function renderAssetsHome() { $("assets").innerHTML = assetTable(assetRows().slice(0, 12)); }
+function renderAssetsHome() { if (!$("assets")) return; $("assets").innerHTML = assetTable(assetRows().slice(0, 12)); }
 
 function directoryView(kind) {
   const crumb = `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Explore</span></div><div class="chips" style="margin-bottom:18px">${["protocols", "assets", "chains"].map((k) => `<a class="chip${k === kind ? " on" : ""}" href="#/${k}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</div>`;
@@ -540,7 +542,7 @@ const GRADE_ORDER = ["AAA", "AA", "A", "BBB", "BB", "B", "CCC", "CC", "C", "D"];
 const gradeClass = (g) => (IG.includes(g) ? "ig" : SP.includes(g) ? "sp" : g === "NR" || !g ? "nr" : "ds");
 function gradeBadge(g, m) {
   if (g) return `<a class="grade ${gradeClass(g)} row-link" href="#/market/${enc(m.id)}" title="annual probability of losing more than 1% of principal">${g}</a>`;
-  return `<span class="grade nr" title="${m && m.kind === "pooled" ? "pooled reserve: borrower collateral mix not modelled" : (m && (m.supplyUsd ?? 0) < 1e6 ? "under $1M supplied" : "not rated")}">NR</span>`;
+  return `<span class="grade nr" title="${m && m.kind === "pooled" ? "pooled reserve: borrower collateral mix not modeled" : (m && (m.supplyUsd ?? 0) < 1e6 ? "under $1M supplied" : "not rated")}">NR</span>`;
 }
 const pslFmt = (p) => (p == null ? "—" : p < 0.001 ? "<0.1%" : pct(p, p < 0.1 ? 2 : 1));
 
@@ -607,15 +609,8 @@ function ratingPanel(m) {
   const r = state.rating.get(m.id);
   if (!r) return `<section class="section"><h2 class="section-title">Rating</h2><p class="notice">${m.kind === "pooled" ? "Not rated. This is a pooled reserve: lenders share one pool and borrowers post a changing mix of collateral, which the model does not yet represent. A grade on a guessed mix would be worse than none." : (m.supplyUsd ?? 0) < 1e6 ? "Not rated. Markets under $1M supplied are not rated." : "Not rated in the latest run."}</p></section>`;
   const acts = state.actions.filter((a) => a.entityId === m.id).slice(-5).reverse();
-  return `<section class="section"><h2 class="section-title">Rating</h2>
-    <div class="rating-head"><span class="big ${gradeClass(r.grade)}">${r.grade}</span><span class="pill">Outlook ${r.outlook}</span><span class="pill">Coverage ${(r.coverage * 100).toFixed(0)}%</span>${r.stabilityHeld ? '<span class="pill">Held by the stability rule</span>' : ""}<span class="pill">${esc(r.methodologyVersion)}</span></div>
-    ${tiles([
-      { label: "Loss probability (PSL)", value: pslFmt(r.psl), sub: `range ${pslFmt(r.pslLow)} to ${pslFmt(r.pslHigh)}` },
-      { label: "Loss given default", value: pct(r.lgd, 0), sub: "share lost when it happens" },
-      { label: "Expected loss", value: pslFmt(r.expectedLoss), sub: "PSL times loss given default" },
-      { label: "Risk adjusted APY", value: r.riskAdjustedApy == null ? '<span class="na">—</span>' : apy(r.riskAdjustedApy), sub: "supply APY minus expected loss" },
-    ])}
-    <p class="d-sub" style="margin-top:12px">PSL is the modeled chance of losing more than 1% of principal within a year. ${r.observed.volatility ? "" : "Collateral volatility is assumed from its asset class, not observed. "}${r.observed.depth ? "" : "Exit depth is assumed, not observed. "}</p>
+  return `<section class="section"><h2 class="section-title">Why this grade</h2>
+    <p class="d-sub">PSL is the modeled chance of losing more than 1% of principal within a year. ${r.observed.volatility ? "" : "Collateral volatility is assumed from its asset class, not observed. "}${r.observed.depth ? "" : "Exit depth is assumed, not observed. "}</p>
     <div class="two"><div><h3 class="sub-title">What drives it</h3><div class="bars">${r.drivers.filter((d) => d.share > 0.005).map((d) => `<div class="bar-row drv"><span class="mono dim">${esc(d.label)}</span><div class="track"><div class="fill" style="width:${(d.share * 100).toFixed(0)}%"></div></div><span class="val mono">${(d.share * 100).toFixed(0)}%</span></div>`).join("") || '<div class="note mono">no single driver</div>'}</div></div>
     <div><h3 class="sub-title">Limitations</h3><ul class="prose" style="padding-left:18px;margin:0">${r.limitations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <h3 class="sub-title" style="margin-top:20px">Inputs</h3><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Input</th><th class="t-num">Value</th><th class="t-left">Unit</th><th class="t-left">Source</th><th class="t-left">Note</th></tr></thead><tbody>${r.inputs.map((i) => `<tr><td class="t-left">${esc(i.key.replaceAll("_", " "))}</td><td class="mono">${typeof i.value === "number" ? (Math.abs(i.value) >= 1000 ? Math.round(i.value).toLocaleString() : +i.value.toFixed(4)) : esc(i.value)}</td><td class="t-left dim">${esc(i.unit)}</td><td class="t-left src-${i.source}">${i.source}</td><td class="t-left dim">${esc(i.note ?? "")}</td></tr>`).join("")}</tbody></table></div>
