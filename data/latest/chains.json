@@ -1,0 +1,89 @@
+{
+ "generatedAt": "2026-11-30T13:14:31.508Z",
+ "chains": [
+  {
+   "chainId": 1,
+   "chain": "Ethereum",
+   "markets": 94,
+   "supplyUsd": 22688000000,
+   "borrowUsd": 9149350000
+  },
+  {
+   "chainId": 9745,
+   "chain": "Plasma",
+   "markets": 18,
+   "supplyUsd": 918795000,
+   "borrowUsd": 415438000
+  },
+  {
+   "chainId": 8453,
+   "chain": "Base",
+   "markets": 15,
+   "supplyUsd": 745398000,
+   "borrowUsd": 312017000
+  },
+  {
+   "chainId": 42161,
+   "chain": "Arbitrum",
+   "markets": 20,
+   "supplyUsd": 735026000,
+   "borrowUsd": 291294000
+  },
+  {
+   "chainId": 43114,
+   "chain": "Avalanche",
+   "markets": 18,
+   "supplyUsd": 323819000,
+   "borrowUsd": 114293000
+  },
+  {
+   "chainId": 56,
+   "chain": "BNB Chain",
+   "markets": 8,
+   "supplyUsd": 230232000,
+   "borrowUsd": 65552100
+  },
+  {
+   "chainId": 137,
+   "chain": "Polygon",
+   "markets": 21,
+   "supplyUsd": 155643000,
+   "borrowUsd": 51418800
+  },
+  {
+   "chainId": 10,
+   "chain": "Optimism",
+   "markets": 14,
+   "supplyUsd": 57755900,
+   "borrowUsd": 22908100
+  },
+  {
+   "chainId": 100,
+   "chain": "Gnosis",
+   "markets": 9,
+   "supplyUsd": 50264100,
+   "borrowUsd": 13345400
+  },
+  {
+   "chainId": 59144,
+   "chain": "Linea",
+   "markets": 9,
+   "supplyUsd": 9293100,
+   "borrowUsd": 4115270
+  },
+  {
+   "chainId": 146,
+   "chain": "Sonic",
+   "markets": 4,
+   "supplyUsd": 3803010,
+   "borrowUsd": 1126740
+  },
+  {
+   "chainId": 534352,
+   "chain": "Scroll",
+   "markets": 5,
+   "supplyUsd": 1380110,
+   "borrowUsd": 221740
+  }
+ ]
+}

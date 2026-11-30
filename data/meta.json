@@ -1,0 +1,19 @@
+{
+ "generatedAt": "2026-11-30T13:14:31.508Z",
+ "runtimeMs": 3807,
+ "sources": {
+  "aave-v3": {
+   "ok": true,
+   "markets": 235,
+   "failures": 0,
+   "detail": []
+  },
+  "prices": {
+   "ok": true,
+   "resolved": 201,
+   "requested": 219
+  }
+ },
+ "marketCount": 235,
+ "pricedCount": 217
+}
