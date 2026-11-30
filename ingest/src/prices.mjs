@@ -66,12 +66,20 @@ export async function fetchPrices(tokens) {
   return out;
 }
 
-/** Convert a raw integer token amount to USD. Returns null when any input is missing. */
+/**
+ * Convert a raw integer token amount to USD. Returns null when any input is missing.
+ *
+ * Scaling happens in bigint space so a large balance does not lose precision, and
+ * tokens with fewer than six decimals scale up rather than being silently divided
+ * by the wrong power of ten.
+ */
 export function toUsd(raw, decimals, price) {
   if (raw == null || decimals == null || price == null) return null;
   const v = typeof raw === "bigint" ? raw : BigInt(raw);
   if (v === 0n) return 0;
-  // Scale down in bigint space first so very large balances do not lose precision.
-  const scaled = Number(v / 10n ** BigInt(Math.max(0, decimals - 6))) / 1e6;
-  return scaled * price;
+  const d = BigInt(decimals);
+  const scaled = d >= 6n ? v / 10n ** (d - 6n) : v * 10n ** (6n - d);
+  const amount = Number(scaled) / 1e6;
+  if (!Number.isFinite(amount)) return null;
+  return amount * price;
 }

@@ -10,3 +10,6 @@ test-results
 .DS_Store
 *.log
 .vercel
+
+# Ingest runs standalone outside the pnpm workspace
+ingest/node_modules

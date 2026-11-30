@@ -76,6 +76,12 @@ async function discoverMarketIds() {
   while (pages < 120) {
     const url = new URL("https://api.morpho.org/v0/blue/markets");
     url.searchParams.set("limit", "1000");
+    // Morpho Blue is permissionless, so the raw registry carries a long tail of
+    // spam and test markets created with worthless tokens. Base alone registers
+    // 4,475 markets against 1,907 on Ethereum. `listed` is Morpho's own curation
+    // flag; using it is a documented editorial choice, not a silent filter, and
+    // the unlisted count is reported in meta.json.
+    url.searchParams.set("listed", "true");
     if (cursor) url.searchParams.set("cursor", cursor);
 
     const res = await fetch(url, {

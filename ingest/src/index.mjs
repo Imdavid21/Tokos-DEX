@@ -79,6 +79,24 @@ async function main() {
 
   markets.sort((a, b) => (b.supplyUsd ?? -1) - (a.supplyUsd ?? -1));
 
+  // Sanity guard. No honest lending market holds more than this, so a figure above
+  // it means a bad price or a fake token rather than a real position. Such markets
+  // keep their on-chain fields and lose only the USD figure, and the count is
+  // reported so the filter is visible rather than silent.
+  const IMPLAUSIBLE_USD = 100e9;
+  const outliers = markets.filter((m) => (m.supplyUsd ?? 0) > IMPLAUSIBLE_USD);
+  for (const m of outliers) {
+    console.warn(
+      `  implausible: ${m.protocol} ${m.loan.symbol} on ${m.chain} reported $${(m.supplyUsd / 1e9).toFixed(0)}B ` +
+        `(raw ${m.supplyRaw}, decimals ${m.loan.decimals}, price ${m.loan.priceUsd}). Dropping the USD figure.`,
+    );
+    m.supplyUsd = null;
+    m.borrowUsd = null;
+    m.availableUsd = null;
+    m.implausibleValuation = true;
+  }
+  if (outliers.length) sources.sanity = { droppedValuations: outliers.length, thresholdUsd: IMPLAUSIBLE_USD };
+
   // --- Write ------------------------------------------------------------------
   console.log("\nwrite:");
   const runtimeMs = Date.now() - started;
