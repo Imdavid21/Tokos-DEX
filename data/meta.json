@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T13:26:41.560Z",
- "runtimeMs": 166840,
+ "generatedAt": "2026-11-30T13:29:06.802Z",
+ "runtimeMs": 9824,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -10,16 +10,16 @@
   },
   "morpho-blue": {
    "ok": true,
-   "markets": 3716,
+   "markets": 614,
    "failures": 0,
    "detail": []
   },
   "prices": {
    "ok": true,
-   "resolved": 815,
-   "requested": 1725
+   "resolved": 448,
+   "requested": 489
   }
  },
- "marketCount": 3951,
- "pricedCount": 3695
+ "marketCount": 849,
+ "pricedCount": 831
 }
