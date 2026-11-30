@@ -6,6 +6,10 @@ name: Probe free data sources
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/probe-sources.mjs"
+      - ".github/workflows/probe-sources.yml"
   schedule:
     - cron: "17 6 * * 1"
 
