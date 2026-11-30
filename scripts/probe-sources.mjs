@@ -54,49 +54,71 @@ async function probeMorphoMarkets() {
   }
 }
 
-async function probeMorphoGraphql() {
-  const name = "morpho.graphql.markets";
-  const query = `{ markets(first: 3) { items { uniqueKey lltv oracleAddress irmAddress
-    loanAsset { symbol address decimals priceUsd }
-    collateralAsset { symbol address decimals priceUsd }
-    state { supplyAssetsUsd borrowAssetsUsd utilization supplyApy borrowApy } } } }`;
+async function probeMorphoMarketCount() {
+  const name = "morpho.rest.markets.pagination";
   try {
-    const { body, ms } = await getJson("https://api.morpho.org/graphql", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ query }),
-    });
-    if (body.errors) return fail(name, `graphql errors: ${JSON.stringify(body.errors).slice(0, 300)}`);
-    const items = body?.data?.markets?.items ?? [];
-    if (!items.length) return fail(name, "no items returned");
-    pass(name, `${items.length} markets, ${ms}ms, no auth, lltv + state present`);
-    console.log(`      sample: ${JSON.stringify(items[0]).slice(0, 600)}`);
+    const { body, ms } = await getJson("https://api.morpho.org/v0/blue/markets?limit=1");
+    const keys = Object.keys(body ?? {});
+    const total = body?.total ?? body?.count ?? body?.pagination?.total ?? null;
+    pass(
+      name,
+      `${ms}ms. envelope keys: ${keys.join(",")}. total reported: ${total ?? "not exposed"}. ` +
+        `pagination hints: ${JSON.stringify(body?.next ?? body?.cursor ?? body?.pagination ?? null)}`,
+    );
   } catch (e) {
     fail(name, String(e));
   }
 }
 
-async function probeMorphoVaults() {
-  const name = "morpho.graphql.vaults";
-  const query = `{ vaults(first: 3, orderBy: TotalAssetsUsd, orderDirection: Desc) { items {
-    address name symbol
-    asset { symbol }
-    state { totalAssetsUsd netApy fee
-      allocation { market { uniqueKey } supplyAssetsUsd supplyCapUsd } } } } }`;
+async function probeMorphoMarketState() {
+  const name = "morpho.rest.market.state";
+  try {
+    const { body: list } = await getJson("https://api.morpho.org/v0/blue/markets?limit=20");
+    const items = list?.items ?? list?.data ?? (Array.isArray(list) ? list : []);
+    // Pick a market that is likely to have real state rather than the first registry entry.
+    const candidates = items.filter((m) => m.chain_id === 1 && m.irm_address !== "0x0000000000000000000000000000000000000000");
+    const m = candidates[0] ?? items[0];
+    const selector = `${m.chain_id}:${m.market_id}`;
+    const { body, ms } = await getJson(`https://api.morpho.org/v0/blue/markets/${selector}/state`);
+    pass(name, `selector ${selector}, ${ms}ms. state keys: ${Object.keys(body ?? {}).join(",")}`);
+    console.log(`      state: ${JSON.stringify(body).slice(0, 800)}`);
+  } catch (e) {
+    fail(name, String(e));
+  }
+}
+
+async function probeMorphoVaultsRest() {
+  for (const path of ["/v0/vaults-v1", "/v0/vaults-v2"]) {
+    const name = `morpho.rest${path}`;
+    try {
+      const { body, ms } = await getJson(`https://api.morpho.org${path}?limit=5`);
+      const items = body?.items ?? body?.data ?? (Array.isArray(body) ? body : []);
+      if (!items.length) {
+        fail(name, `no items. envelope keys: ${Object.keys(body ?? {}).join(",")}`, false);
+        continue;
+      }
+      pass(name, `${items.length} vaults, ${ms}ms. keys: ${Object.keys(items[0]).slice(0, 18).join(",")}`);
+      console.log(`      sample: ${JSON.stringify(items[0]).slice(0, 900)}`);
+    } catch (e) {
+      fail(name, String(e), false);
+    }
+  }
+}
+
+async function probeMorphoGraphqlIntrospect() {
+  const name = "morpho.graphql.introspect";
+  const query = `{ __schema { queryType { fields { name } } } }`;
   try {
     const { body, ms } = await getJson("https://api.morpho.org/graphql", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ query }),
     });
-    if (body.errors) return fail(name, `graphql errors: ${JSON.stringify(body.errors).slice(0, 400)}`);
-    const items = body?.data?.vaults?.items ?? [];
-    if (!items.length) return fail(name, "no vaults returned");
-    const alloc = items[0]?.state?.allocation?.length ?? 0;
-    pass(name, `${items.length} vaults, ${ms}ms, top vault has ${alloc} allocations (this is the vault layer input)`);
-    console.log(`      sample: ${JSON.stringify(items[0]).slice(0, 700)}`);
+    if (body.errors) return fail(name, `errors: ${JSON.stringify(body.errors).slice(0, 300)}`, false);
+    const fields = (body?.data?.__schema?.queryType?.fields ?? []).map((f) => f.name);
+    pass(name, `${fields.length} root fields, ${ms}ms: ${fields.slice(0, 40).join(",")}`);
   } catch (e) {
-    fail(name, String(e));
+    fail(name, String(e), false);
   }
 }
 
@@ -279,8 +301,10 @@ async function main() {
 
   console.log("--- Morpho (primary venue) ---");
   await probeMorphoMarkets();
-  await probeMorphoGraphql();
-  await probeMorphoVaults();
+  await probeMorphoMarketCount();
+  await probeMorphoMarketState();
+  await probeMorphoVaultsRest();
+  await probeMorphoGraphqlIntrospect();
 
   console.log("\n--- Pendle ---");
   await probePendle();
