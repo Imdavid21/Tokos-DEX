@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T19:50:33.065Z",
- "runtimeMs": 351276,
+ "generatedAt": "2026-11-30T20:09:06.334Z",
+ "runtimeMs": 349554,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -13,6 +13,33 @@
    "markets": 3716,
    "failures": 0,
    "detail": []
+  },
+  "compound-v3": {
+   "ok": true,
+   "markets": 9,
+   "failures": 0,
+   "detail": []
+  },
+  "euler-v2": {
+   "ok": false,
+   "markets": 0,
+   "failures": 0,
+   "detail": []
+  },
+  "fluid": {
+   "ok": true,
+   "markets": 7,
+   "failures": 0,
+   "detail": []
+  },
+  "morphoSchema": {
+   "ok": true,
+   "Query": [],
+   "MarketPosition": [],
+   "MarketPositionState": [],
+   "Market": [],
+   "MarketState": [],
+   "VaultState": []
   },
   "prices": {
    "ok": true,
@@ -28,11 +55,11 @@
    "borrowApyThreshold": 5
   },
   "coverage": {
-   "kept": 1374,
-   "considered": 3971,
+   "kept": 1389,
+   "considered": 3987,
    "minMarketUsd": 25000,
    "dropped": {
-    "dust": 2370,
+    "dust": 2371,
     "unpriced": 227
    }
   },
@@ -43,9 +70,9 @@
    "grades": {
     "CC": 41,
     "C": 34,
-    "CCC": 11,
-    "BBB": 20,
-    "BB": 5,
+    "CCC": 13,
+    "BBB": 19,
+    "BB": 4,
     "A": 20,
     "B": 10,
     "AA": 2
@@ -56,9 +83,9 @@
   "vaults": {
    "ok": true,
    "count": 102,
-   "totalUsd": 3274312737.70467
+   "totalUsd": 3274431652.0637693
   }
  },
- "marketCount": 1374,
- "pricedCount": 1356
+ "marketCount": 1389,
+ "pricedCount": 1371
 }
