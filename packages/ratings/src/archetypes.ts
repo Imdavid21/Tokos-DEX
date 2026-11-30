@@ -59,8 +59,28 @@ const LST = /^(steth|wsteth|reth|cbeth|meth|oseth|sfrxeth|frxeth|ankreth|sweth|l
 const LRT = /^(ezeth|weeth|eeth|rseth|pufeth|pzeth|uniethh?|ynetx|agETH|ageth|rswETH|bedrock|lbtc|solvbtc|ebtc|unibtc|pumpbtc|ynbtc|enzobtc|xsolvbtc|swbtc)$/i;
 const WBTC = /^(wbtc|cbbtc|tbtc|fbtc|btcb|ubtc|kbtc|sbtc)$/i;
 
-/** Classify a collateral symbol into an archetype. Case-insensitive, conservative by default. */
+/**
+ * Wrapped, bridged and vault receipt tokens carry the risk of what they wrap plus a structural layer.
+ * vbETH (vault bridge), yvUSDC (Yearn), aEthWETH (Aave), USDC.e (bridged) and similar are classified by their
+ * core asset. A prefix is only stripped when what remains is a known asset, so an unknown token stays unknown.
+ */
+const WRAPPER_PREFIXES = ["yvvb", "vb", "yv", "aeth", "abas", "aarb", "aopt", "sy", "st", "w", "a", "s", "c", "m"];
 export function classifyAsset(symbol: string | null | undefined, hints?: { assetGroup?: string | null; marketType?: string | null; provider?: string | null }): Archetype {
+  const direct = classifyCore(symbol, hints);
+  if (direct !== "alt" && direct !== "unknown") return direct;
+  const s = (symbol ?? "").trim().replace(/(\.e|\.b|₮0|0)$/i, "");
+  if (s !== (symbol ?? "").trim()) { const c = classifyCore(s, hints); if (c !== "alt" && c !== "unknown") return c; }
+  for (const p of WRAPPER_PREFIXES) {
+    if (s.toLowerCase().startsWith(p) && s.length - p.length >= 3) {
+      const c = classifyCore(s.slice(p.length), hints);
+      if (c !== "alt" && c !== "unknown") return c === "major" ? "lst" : c === "stable-fiat" ? "stable-synthetic" : c;
+    }
+  }
+  return direct;
+}
+
+/** Classify a collateral symbol into an archetype. Case-insensitive, conservative by default. */
+function classifyCore(symbol: string | null | undefined, hints?: { assetGroup?: string | null; marketType?: string | null; provider?: string | null }): Archetype {
   const s = (symbol ?? "").trim();
   const group = (hints?.assetGroup ?? "").toLowerCase();
   if (hints?.provider === "pendle" || /^pt[-_ ]/i.test(s) || /principal/i.test(hints?.marketType ?? "")) return "principal-token";
