@@ -1,0 +1,14 @@
+{
+  "name": "tokos-ingest",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Standalone zero-cost ingestion. Deliberately outside the pnpm workspace so the scheduled job needs no monorepo build.",
+  "scripts": {
+    "ingest": "node src/index.mjs"
+  },
+  "dependencies": {
+    "@bgd-labs/aave-address-book": "^4",
+    "viem": "^2"
+  }
+}

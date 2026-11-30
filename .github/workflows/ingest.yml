@@ -1,0 +1,83 @@
+name: Ingest
+
+# The whole backend. Runs on GitHub's free public-repo runners, reads free APIs
+# and public RPCs, commits JSON back to the repo. Cloudflare Pages builds from
+# that commit. No server, no database, no paid service anywhere in this path.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ingest/**"
+      - ".github/workflows/ingest.yml"
+  schedule:
+    # Every 3 hours, on a minute nobody else picks, to stay off the scheduler's
+    # busiest moment. GitHub delays scheduled jobs at peak times regardless.
+    - cron: "37 */3 * * *"
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install
+        working-directory: ingest
+        run: npm install --no-audit --no-fund
+
+      - name: Run ingest
+        working-directory: ingest
+        run: node src/index.mjs
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "tokos-ingest"
+          git config user.email "noreply@github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data change, nothing to commit."
+            exit 0
+          fi
+          COUNT=$(node -e "console.log(require('./data/meta.json').marketCount)")
+          git commit -m "data: snapshot $(date -u +%Y-%m-%dT%H:%MZ), ${COUNT} markets"
+          # The scheduled run races nothing but itself; rebase and retry once in
+          # case a push landed between checkout and commit.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Ingest"
+            echo ""
+            if [ -f data/meta.json ]; then
+              node -e "
+                const m = require('./data/meta.json');
+                console.log('- generated: ' + m.generatedAt);
+                console.log('- markets: ' + m.marketCount + ' (' + m.pricedCount + ' priced)');
+                console.log('- runtime: ' + (m.runtimeMs/1000).toFixed(1) + 's');
+                console.log('');
+                console.log('| source | ok | markets | failures |');
+                console.log('|---|---|---|---|');
+                for (const [k,v] of Object.entries(m.sources ?? {})) {
+                  console.log('| ' + k + ' | ' + (v.ok ? 'yes' : 'NO') + ' | ' + (v.markets ?? v.resolved ?? '') + ' | ' + (v.failures ?? '') + ' |');
+                }
+              "
+            else
+              echo "No meta.json written: the run produced nothing."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

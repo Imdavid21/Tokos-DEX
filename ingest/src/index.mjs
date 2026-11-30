@@ -1,0 +1,100 @@
+/**
+ * Ingestion entry point.
+ *
+ * Runs on a GitHub Actions schedule, writes JSON into ../data, and exits. There is
+ * no server, no database and no paid service anywhere in this path.
+ *
+ * Failure policy: a source that fails degrades the run, it does not fail it. A
+ * partial snapshot with an honest source-health block beats no snapshot. The run
+ * only exits non-zero if it produced nothing at all, so a broken upstream shows up
+ * as a stale-but-labelled site rather than an empty one.
+ */
+
+import { ingestAave } from "./aave.mjs";
+import { fetchPrices, toUsd } from "./prices.mjs";
+import { appendDailyHistory, storeSize, writeLatest } from "./write.mjs";
+
+const started = Date.now();
+
+async function main() {
+  console.log(`=== ingest start ${new Date().toISOString()} ===\n`);
+
+  const sources = {};
+  let markets = [];
+
+  // --- Aave v3 and forks ------------------------------------------------------
+  try {
+    const { rows, failures } = await ingestAave();
+    markets.push(...rows);
+    sources["aave-v3"] = { ok: rows.length > 0, markets: rows.length, failures: failures.length, detail: failures };
+  } catch (e) {
+    console.error(`aave: hard failure: ${e}`);
+    sources["aave-v3"] = { ok: false, markets: 0, error: String(e).slice(0, 300) };
+  }
+
+  if (!markets.length) {
+    console.error("\nNo markets ingested from any source. Refusing to overwrite the store with nothing.");
+    process.exitCode = 1;
+    return;
+  }
+
+  // --- Pricing ----------------------------------------------------------------
+  console.log("\nprices:");
+  const tokens = [];
+  for (const m of markets) {
+    if (m.loan?.address) tokens.push({ chainId: m.chainId, address: m.loan.address });
+    if (m.collateral?.address) tokens.push({ chainId: m.chainId, address: m.collateral.address });
+  }
+  let priceMap = new Map();
+  try {
+    priceMap = await fetchPrices(tokens);
+    sources.prices = { ok: priceMap.size > 0, resolved: priceMap.size, requested: new Set(tokens.map((t) => `${t.chainId}:${t.address.toLowerCase()}`)).size };
+  } catch (e) {
+    console.error(`prices: hard failure: ${e}`);
+    sources.prices = { ok: false, error: String(e).slice(0, 300) };
+  }
+
+  for (const m of markets) {
+    const lp = m.loan?.address ? priceMap.get(`${m.chainId}:${m.loan.address.toLowerCase()}`) : null;
+    m.loan.priceUsd = lp?.priceUsd ?? null;
+    m.supplyUsd = toUsd(m.supplyRaw, m.loan.decimals, lp?.priceUsd ?? null);
+    m.borrowUsd = toUsd(m.borrowRaw, m.loan.decimals, lp?.priceUsd ?? null);
+    m.availableUsd = m.supplyUsd != null && m.borrowUsd != null ? m.supplyUsd - m.borrowUsd : null;
+    if (m.collateral?.address) {
+      const cp = priceMap.get(`${m.chainId}:${m.collateral.address.toLowerCase()}`);
+      m.collateral.priceUsd = cp?.priceUsd ?? null;
+    }
+  }
+
+  markets.sort((a, b) => (b.supplyUsd ?? -1) - (a.supplyUsd ?? -1));
+
+  // --- Write ------------------------------------------------------------------
+  console.log("\nwrite:");
+  const runtimeMs = Date.now() - started;
+  const { protocols, chains } = await writeLatest(markets, {
+    runtimeMs,
+    sources,
+    marketCount: markets.length,
+    pricedCount: markets.filter((m) => m.supplyUsd != null).length,
+  });
+  const history = await appendDailyHistory(markets);
+  const size = await storeSize();
+
+  const totalSupply = markets.reduce((a, m) => a + (m.supplyUsd ?? 0), 0);
+  console.log(`\n=== ingest done in ${(runtimeMs / 1000).toFixed(1)}s ===`);
+  console.log(`markets:   ${markets.length} (${markets.filter((m) => m.supplyUsd != null).length} priced)`);
+  console.log(`protocols: ${protocols.length}  chains: ${chains.length}`);
+  console.log(`supply:    $${(totalSupply / 1e9).toFixed(2)}B`);
+  console.log(`history:   +${history.appended} rows in ${history.file}`);
+  console.log(`store:     latest ${(size.latest.bytes / 1024).toFixed(0)}KB in ${size.latest.files} files, history ${(size.history.bytes / 1024).toFixed(0)}KB in ${size.history.files} files`);
+  console.log(`\ntop 10 by supply:`);
+  for (const m of markets.slice(0, 10)) {
+    const usd = m.supplyUsd != null ? `$${(m.supplyUsd / 1e6).toFixed(1)}M` : "unpriced";
+    console.log(`  ${m.loan.symbol.padEnd(10)} ${m.marketName.padEnd(26)} ${usd.padStart(10)}  util ${(m.utilization * 100).toFixed(1).padStart(5)}%  supplyAPY ${(m.supplyApy * 100).toFixed(2)}%`);
+  }
+}
+
+main().catch((e) => {
+  console.error("ingest crashed:", e);
+  process.exitCode = 1;
+});
