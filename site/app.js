@@ -60,6 +60,7 @@ async function load() {
   renderMetrics(meta, markets, protocols, chains);
   renderProtocols(protocols.protocols);
   renderChains(chains.chains);
+  renderAssetsHome();
   renderApi(meta);
   buildFilters(protocols.protocols, chains.chains);
   applyFilters();
@@ -243,9 +244,9 @@ function renderMarkets() {
           : `<span class="util">${pct(u, 1)}<span class="util-bar"><span class="util-fill ${u > 0.9 ? "high" : ""}" style="width:${Math.min(100, u * 100).toFixed(0)}%"></span></span></span>`;
       return `<tr>
         <td class="t-left sym"><a class="row-link" href="#/market/${encodeURIComponent(m.id)}">${esc(m.loanSymbol)}</a>${m.degenerate ? ' <span class="tag flag">flagged</span>' : ""}</td>
-        <td class="t-left dim">${m.collateralSymbol ? esc(m.collateralSymbol) : '<span class="na">pooled</span>'}</td>
-        <td class="t-left dim">${esc(m.marketName)}</td>
-        <td class="t-left dim">${esc(m.chain)}</td>
+        <td class="t-left dim">${m.collateralSymbol ? `<a class="row-link" href="#/asset/${encodeURIComponent(m.collateralSymbol)}">${esc(m.collateralSymbol)}</a>` : '<span class="na">pooled</span>'}</td>
+        <td class="t-left dim"><a class="row-link" href="#/protocol/${encodeURIComponent(m.protocol)}">${esc(m.protocolName)}</a></td>
+        <td class="t-left dim"><a class="row-link" href="#/chain/${m.chainId}">${esc(m.chain)}</a></td>
         <td>${usd(m.supplyUsd)}</td>
         <td>${usd(m.borrowUsd)}</td>
         <td>${util}</td>
@@ -337,7 +338,7 @@ function mini(rows, { limit = 50, hideProtocol = false } = {}) {
     <th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Util</th><th class="t-num">Supply APY</th><th class="t-num">Borrow APY</th><th class="t-num">LLTV</th>
   </tr></thead><tbody>${shown.map((m) => `<tr>
     <td class="t-left sym"><a class="row-link" href="#/market/${enc(m.id)}">${esc(m.loanSymbol)}</a></td>
-    <td class="t-left dim">${m.collateralSymbol ? esc(m.collateralSymbol) : '<span class="na">pooled</span>'}</td>
+    <td class="t-left dim">${m.collateralSymbol ? `<a class="row-link" href="#/asset/${encodeURIComponent(m.collateralSymbol)}">${esc(m.collateralSymbol)}</a>` : '<span class="na">pooled</span>'}</td>
     ${hideProtocol ? "" : `<td class="t-left dim"><a class="row-link" href="#/protocol/${enc(m.protocol)}">${esc(m.protocolName)}</a></td>`}
     <td class="t-left dim"><a class="row-link" href="#/chain/${m.chainId}">${esc(m.chain)}</a></td>
     <td>${usd(m.supplyUsd)}</td><td>${usd(m.borrowUsd)}</td><td>${pct(m.utilization, 1)}</td><td>${apy(m.supplyApy)}</td><td>${apy(m.borrowApy)}</td>
@@ -444,7 +445,7 @@ async function marketView(id) {
   ].join("");
 }
 
-async function route() {
+async function routeDetail() {
   const home = $("view-home"), detail = $("view-detail");
   const m = location.hash.match(/^#\/(market|protocol|chain|asset)\/(.+)$/);
   if (!m) { home.hidden = false; detail.hidden = true; document.title = "Lending"; return; }
@@ -469,3 +470,36 @@ async function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", () => { if (state.meta) route(); });
+
+
+/* ---------- assets on home, directory pages, nav state ---------- */
+
+function assetRows() {
+  const g = new Map();
+  for (const m of live()) { const x = g.get(m.loanSymbol) ?? []; x.push(m); g.set(m.loanSymbol, x); }
+  return [...g.entries()].map(([sym, rs]) => {
+    const rates = rs.filter((m) => m.supplyApy != null && (m.supplyUsd ?? 0) >= 1e6);
+    const best = rates.sort((a, b) => b.supplyApy - a.supplyApy)[0];
+    return { sym, rs, supply: sum(rs, "supplyUsd"), borrow: sum(rs, "borrowUsd"), protocols: new Set(rs.map((m) => m.protocol)).size, chains: new Set(rs.map((m) => m.chainId)).size, best };
+  }).sort((a, b) => b.supply - a.supply);
+}
+function assetTable(rows) {
+  return `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Asset</th><th class="t-num">Markets</th><th class="t-num">Protocols</th><th class="t-num">Chains</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Best supply APY</th></tr></thead><tbody>${rows.map((a) => `<tr>
+    <td class="t-left sym"><a class="row-link" href="#/asset/${enc(a.sym)}">${esc(a.sym)}</a></td><td>${a.rs.length}</td><td>${a.protocols}</td><td>${a.chains}</td><td>${usd(a.supply)}</td><td>${usd(a.borrow)}</td>
+    <td>${a.best ? `${apy(a.best.supplyApy)} <span class="dim">on <a class="row-link" href="#/market/${enc(a.best.id)}">${esc(a.best.protocolName)}</a></span>` : '<span class="na">—</span>'}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderAssetsHome() { $("assets").innerHTML = assetTable(assetRows().slice(0, 12)); }
+
+function directoryView(kind) {
+  const crumb = `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>${kind}</span></div>`;
+  if (kind === "assets") return `${crumb}<h1 class="d-title">Assets</h1><p class="d-sub">Every loan asset tracked, with where it is lent and the best rate on offer. Open one to compare venues.</p>${assetTable(assetRows())}`;
+  const list = kind === "protocols" ? state.protocols : state.chains;
+  const rows = list.map((x) => ({ href: kind === "protocols" ? `#/protocol/${enc(x.protocol)}` : `#/chain/${x.chainId}`, name: kind === "protocols" ? x.protocolName : x.chain, ...x }));
+  return `${crumb}<h1 class="d-title">${kind === "protocols" ? "Protocols" : "Chains"}</h1><p class="d-sub">Open one for its markets, breakdowns and parameters.</p><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="t-left sym"><a class="row-link" href="${r.href}">${esc(r.name)}</a></td><td>${r.markets.toLocaleString()}</td><td>${usd(r.supplyUsd)}</td><td>${usd(r.borrowUsd)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function route() {
+  const m = location.hash.match(/^#\/(protocols|assets|chains)$/);
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === (m ? location.hash : "") || (location.hash.startsWith("#/protocol/") && a.getAttribute("href") === "#/protocols") || (location.hash.startsWith("#/asset/") && a.getAttribute("href") === "#/assets") || (location.hash.startsWith("#/chain/") && a.getAttribute("href") === "#/chains")));
+  if (m) { $("view-detail").innerHTML = directoryView(m[1]); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${m[1]} | Lending`; window.scrollTo(0, 0); return; }
+  return routeDetail();
+}
