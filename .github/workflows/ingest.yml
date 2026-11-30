@@ -60,7 +60,7 @@ jobs:
           git commit -m "data: snapshot $(date -u +%Y-%m-%dT%H:%MZ), ${COUNT} markets"
           # The scheduled run races nothing but itself; rebase and retry once in
           # case a push landed between checkout and commit.
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Summary

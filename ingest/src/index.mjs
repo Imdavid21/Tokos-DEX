@@ -1,3 +1,4 @@
+// Snapshot is fully regenerated each run; on a push race the workflow keeps the fresh data.
 /**
  * Ingestion entry point.
  *
