@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T19:19:42.271Z",
+ "generatedAt": "2026-11-30T19:35:20.318Z",
  "actions": [
   {
    "id": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836@2026-11-30T14:18:25.287Z",
@@ -1980,6 +1980,17 @@
    "toPsl": 0.04185,
    "notches": 2,
    "observedAt": "2026-11-30T19:19:42.271Z"
+  },
+  {
+   "id": "morpho-blue:8453:0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e@2026-11-30T19:35:20.318Z",
+   "entityId": "morpho-blue:8453:0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
+   "action": "upgrade",
+   "fromGrade": "BBB",
+   "toGrade": "A",
+   "fromPsl": 0.00945,
+   "toPsl": 0.0062,
+   "notches": 1,
+   "observedAt": "2026-11-30T19:35:20.318Z"
   }
  ]
 }

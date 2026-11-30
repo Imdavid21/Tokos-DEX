@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T19:24:52.971Z",
- "runtimeMs": 340177,
+ "generatedAt": "2026-11-30T19:38:28.249Z",
+ "runtimeMs": 213833,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -44,9 +44,9 @@
     "CC": 43,
     "C": 33,
     "CCC": 11,
-    "BBB": 21,
+    "BBB": 20,
     "BB": 5,
-    "A": 18,
+    "A": 19,
     "B": 10,
     "AA": 2
    },
