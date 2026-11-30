@@ -3,7 +3,7 @@
  * the probability that a supplier loses more than LOSS_THRESHOLD of principal within one year.
  * Band edges are published and versioned; a change in edges is a methodology version change.
  */
-export const METHODOLOGY_VERSION = "indenture-psl-v1";
+export const METHODOLOGY_VERSION = "indenture-psl-v2";
 export const LOSS_THRESHOLD = 0.01;
 export const HORIZON_DAYS = 365;
 

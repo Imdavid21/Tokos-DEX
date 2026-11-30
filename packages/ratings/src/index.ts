@@ -6,9 +6,9 @@ export { Rng, fnv1a, stableStringify } from "./rng.js";
 
 /** Human-readable methodology record used to seed the methodology registry. */
 export const METHODOLOGY_RECORD = {
-  slug: "indenture-psl-v1",
+  slug: "indenture-psl-v2",
   name: "Indenture Loss Probability Rating",
-  version: "indenture-psl-v1",
+  version: "indenture-psl-v2",
   scope: "credit-risk",
   description:
     "Annual Probability of Significant Loss (PSL): the chance a supplier loses more than 1% of principal within one year, estimated by Monte Carlo simulation of the collateral-to-loan price ratio through the market's liquidation rule, exit liquidity, oracle lag, and independent structural and protocol events. Graded AAA to D on published PSL bands.",

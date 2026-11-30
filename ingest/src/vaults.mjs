@@ -33,7 +33,7 @@ async function gql(skip) {
 const norm = (v, key) => ({ ...v, state: v.state && { ...v.state, allocation: (v.state.allocation ?? []).map((a) => ({ ...a, market: { uniqueKey: String(a.market?.[key] ?? "") } })) } });
 
 export async function buildVaults() {
-  const ratings = (await readJson("latest/ratings.json", null))?.ratings ?? [];
+  const rf = await readJson("latest/ratings.json", null), ratings = rf?.ratings ?? [], scale = rf?.scale ?? [];
   const byKey = new Map(ratings.map((r) => [`${r.id.split(":")[1]}:${r.id.split(":")[2].toLowerCase()}`, r]));
   const items = [];
   for (let skip = 0; skip < 500; skip += 100) { const page = await gql(skip); items.push(...page); if (page.length < 100) break; }
@@ -54,6 +54,7 @@ export async function buildVaults() {
       totalAssetsUsd: v.state?.totalAssetsUsd ?? 0, netApy: v.state?.netApy ?? null,
       ratedShare: rated / total, psl, worstGrade: worst, gradeMix: Object.fromEntries(Object.entries(dist).map(([g, u]) => [g, u / total])),
       topShare: holdings[0]?.share ?? null, marketCount: holdings.length, holdings: holdings.slice(0, 25),
+      ...score({ psl, ratedShare: rated / total, topShare: holdings[0]?.share ?? 0, timelock: v.state?.timelock ?? null, curator: v.state?.curator ?? null }, scale),
     };
   });
   const file = { generatedAt: new Date().toISOString(), count: out.length, note: "Look-through of Indenture market ratings. Share of a vault in unrated markets is shown as ratedShare below 1.", vaults: out };
@@ -74,4 +75,28 @@ export async function probeMorphoSchema() {
     console.log(`  schema ${k}: ${out[k].join(" ")}`.slice(0, 3000));
   }
   return { ok: true, ...out };
+}
+
+/**
+ * Vault grade. Starts from the supply weighted PSL of the graded markets the vault holds, then adjusts for
+ * what the curator controls, in the spirit of published vault methodologies:
+ *   concentration: more than half the vault in one market raises PSL in proportion to the excess;
+ *   timelock: under 1 day raises PSL by 25%, 3 days or more lowers it by 5%;
+ *   curator: no curator address set raises PSL by 10%.
+ * A vault is graded only when at least 80% of its deposits sit in graded markets. Every factor is returned so
+ * the grade can be checked by hand.
+ */
+function score(v, scale) {
+  if (v.psl == null || v.ratedShare < 0.8) return { grade: null, gradePsl: null, factors: [{ key: "coverage", note: `${Math.round(v.ratedShare * 100)}% of deposits in graded markets, 80% needed` }] };
+  const f = [];
+  let m = 1;
+  if (v.topShare > 0.5) { const x = 1 + (v.topShare - 0.5); m *= x; f.push({ key: "concentration", mult: x, note: `${Math.round(v.topShare * 100)}% in one market` }); }
+  if (v.timelock != null) {
+    if (v.timelock < 86400) { m *= 1.25; f.push({ key: "timelock", mult: 1.25, note: "timelock under 1 day" }); }
+    else if (v.timelock >= 3 * 86400) { m *= 0.95; f.push({ key: "timelock", mult: 0.95, note: `timelock ${Math.round(v.timelock / 86400)} days` }); }
+  }
+  if (!v.curator || /^0x0{40}$/i.test(v.curator)) { m *= 1.1; f.push({ key: "curator", mult: 1.1, note: "no curator address set" }); }
+  const p = Math.min(1, v.psl * m);
+  const band = scale.find((b) => p <= b.maxPsl);
+  return { grade: band ? band.grade : "D", gradePsl: p, factors: f };
 }

@@ -9,7 +9,7 @@ const BASE=`https://raw.githubusercontent.com/${REPO}/${BRANCH}/data`;
 const slug=(v:string)=>v.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const group=(s:string)=>{const x=s.toUpperCase();if(["USDC","USDBC","USDT","DAI","USDE","SUSDE","USDS","PYUSD","FDUSD","GHO","RLUSD"].includes(x))return"usd";if(["ETH","WETH","WSTETH","WEETH","CBETH","RETH"].includes(x))return"eth";if(["BTC","WBTC","CBBTC","TBTC","LBTC"].includes(x))return"btc";return slug(x)};
 
-export const isLendingId=(id:string)=>id.startsWith("aave-v3:")||id.startsWith("spark:")||id.startsWith("morpho-blue:");
+export const isLendingId=(id:string)=>id.startsWith("aave-v3:")||id.startsWith("spark:")||id.startsWith("compound-v3:")||id.startsWith("euler-v2:")||id.startsWith("fluid:")||id.startsWith("morpho-blue:");
 
 // The snapshot is over Next's 2MB fetch-cache limit, so keep it in memory for ten minutes instead.
 let memo:{at:number;value:{rows:Raw[];asOf:string}}|null=null;

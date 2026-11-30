@@ -21,6 +21,12 @@ export interface MarketFacts {
   liquidationBonus: number | null;
   /** Observed annualized volatility of the collateral/loan ratio, if price history exists. */
   observedVol: number | null;
+  /** Annualized ratio volatility over the longest window available (up to a year), which carries past stress. */
+  observedVolLong?: number | null;
+  /** Largest peak to trough fall of the ratio over that long window. */
+  observedMaxDrawdown?: number | null;
+  /** Observed borrower positions as LTV over LLTV buckets with their share of debt. */
+  borrowerBuckets?: ReadonlyArray<{ ltvOfLltv: number; debtShare: number }> | null;
   /** Observed execution price impact (fraction) at `depthNotionalUsd`. */
   priceImpact: number | null;
   depthNotionalUsd: number | null;
@@ -104,8 +110,17 @@ export const PRIORS = {
 } as const;
 
 export function buildInputs(f: MarketFacts): { inputs: MarketInputs; records: InputRecord[]; coverage: number; archetypes: { collateral: Archetype; loan: Archetype }; limitations: string[] } {
-  const collateral = classifyAsset(f.collateralSymbol, { assetGroup: f.collateralAssetGroup ?? null, marketType: f.marketType ?? null, provider: f.provider ?? null });
+  let collateral = classifyAsset(f.collateralSymbol, { assetGroup: f.collateralAssetGroup ?? null, marketType: f.marketType ?? null, provider: f.provider ?? null });
   const loan = classifyAsset(f.loanSymbol, { assetGroup: f.loanAssetGroup ?? null, marketType: null, provider: null });
+  // v2: an unlisted symbol is classified by how it has actually traded against the loan asset. A token that held
+  // within 15% of its peak with under 12% annual volatility for a year behaves like a dollar or a wrapper, not a
+  // long-tail coin, and the long-tail floor would otherwise overrule a year of evidence.
+  let behavioral = false;
+  if ((collateral === "alt" || collateral === "unknown") && f.observedVolLong != null && f.observedMaxDrawdown != null && f.observedVolLong < 0.12 && f.observedMaxDrawdown < 0.15) {
+    const lf = ARCHETYPES[loan].family;
+    collateral = lf === "stable" ? "stable-synthetic" : lf === "btc" ? "wrapped-btc" : lf === "eth" ? "lrt" : collateral;
+    behavioral = collateral !== "alt" && collateral !== "unknown";
+  }
   const ca = ARCHETYPES[collateral];
   const la = ARCHETYPES[loan];
   const records: InputRecord[] = [];
@@ -115,7 +130,7 @@ export function buildInputs(f: MarketFacts): { inputs: MarketInputs; records: In
     records.push(note ? { key, value, unit, source, note } : { key, value, unit, source });
   };
 
-  rec("collateral_archetype", collateral, "class", "derived", ca.label);
+  rec("collateral_archetype", collateral, "class", "derived", behavioral ? `${ca.label}, classified by a year of observed prices` : ca.label);
   rec("loan_archetype", loan, "class", "derived", la.label);
 
   // Ratio volatility = volatility of each leg versus its family anchor, plus the anchors' own relative volatility.
@@ -129,9 +144,11 @@ export function buildInputs(f: MarketFacts): { inputs: MarketInputs; records: In
   const combinedFloor = Math.sqrt(ca.volFloor ** 2 + la.volFloor ** 2 + anchorVol ** 2);
   let vol: number;
   if (f.observedVol != null && Number.isFinite(f.observedVol) && f.observedVol > 0) {
-    vol = Math.max(combinedFloor, f.observedVol);
+    // v2: take the larger of recent and long window volatility, so a calm quarter cannot hide last year's stress.
+    const seen = Math.max(f.observedVol, f.observedVolLong ?? 0);
+    vol = Math.max(combinedFloor, seen);
     coverage += COVERAGE_WEIGHTS.volatility;
-    rec("ratio_volatility", vol, "annualized", "observed", vol > f.observedVol ? "raised to archetype floor" : undefined);
+    rec("ratio_volatility", vol, "annualized", "observed", vol > seen ? "raised to archetype floor" : seen > f.observedVol ? "long window, higher than the last 90 days" : undefined);
   } else {
     vol = combinedPriorVol;
     rec("ratio_volatility", vol, "annualized", "prior", "no collateral/loan price history; archetype prior");
@@ -213,9 +230,15 @@ export function buildInputs(f: MarketFacts): { inputs: MarketInputs; records: In
     loanStructuralLgd: PRIORS.loanStructuralLgd,
     protocolPd,
     protocolLgd: PRIORS.protocolLgd,
-    borrowerBuckets: DEFAULT_BUCKETS,
+    borrowerBuckets: f.borrowerBuckets?.length ? f.borrowerBuckets : DEFAULT_BUCKETS,
   };
-  limitations.push("Borrower leverage distribution is a published prior; position-level data is not yet ingested.");
+  if (f.borrowerBuckets?.length) {
+    const top = f.borrowerBuckets.filter((b) => b.ltvOfLltv >= 0.9).reduce((a, b) => a + b.debtShare, 0);
+    rec("borrowers_near_liquidation", Math.round(top * 1000) / 1000, "share of debt", "observed", "debt within 10% of LLTV");
+  } else {
+    rec("borrowers_near_liquidation", 0.3, "share of debt", "prior", "published borrower distribution");
+    limitations.push("Borrower positions use a published distribution because position data was not available for this market.");
+  }
   return { inputs, records, coverage: Math.round(coverage * 100) / 100, archetypes: { collateral, loan }, limitations };
 }
 

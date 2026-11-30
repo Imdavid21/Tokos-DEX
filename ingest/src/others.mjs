@@ -94,6 +94,9 @@ async function eulerChain([chainId, factory]) {
   const ok = (k) => res[k]?.status === "success" ? res[k].result : null;
   const raw = vaults.map((v, i) => { const o = i * fns.length; return { v, asset: ok(o), ta: ok(o + 1), tb: ok(o + 2), rate: ok(o + 3), fee: ok(o + 4), colls: ok(o + 5) ?? [], name: ok(o + 6) }; })
     .filter((x) => x.asset && x.ta != null && x.ta > 0n && x.colls.length);
+  const okCount = fns.map((f, k) => res.filter((r, i) => i % fns.length === k && r.status === "success").length);
+  console.log(`  euler chain ${chainId}: ${len} proxies, reads ok ${fns.map((f, k) => `${f} ${okCount[k]}`).join(", ")}, ${raw.length} lending vaults`);
+  if (!raw.length) return [];
   const meta = await tokenMeta(c, raw.flatMap((x) => [x.asset, ...x.colls]));
   return raw.map((x) => {
     const am = meta.get(x.asset.toLowerCase()), util = x.ta > 0n ? Number((x.tb * 1_000_000n) / x.ta) / 1e6 : 0;
