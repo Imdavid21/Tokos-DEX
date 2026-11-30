@@ -51,20 +51,47 @@ Competitive references include Token Terminal, Dune, DeFiLlama, Portals Explorer
 
 ## Production architecture
 
+Being rebuilt (branch `static-rebuild`, Nov 2026) from a Railway server plus
+TimescaleDB to a zero-cost static architecture. The operating constraint is that
+the whole thing must run forever with no overhead cost.
+
 ```text
-Pendle + 1delta
--> direct ingestion scheduler
--> raw + normalized PostgreSQL/Timescale observations
--> Fastify API/read models on :4000
--> Next.js web on :3000
--> tokos.fun/data
+free protocol contracts + free public RPC + coins.llama.fi
+-> GitHub Actions cron (free and unlimited on public repos)
+-> JSON committed into data/
+-> Cloudflare Pages static build (unmetered static bandwidth, commercial use allowed)
 ```
 
-The combined production runtime is started with `pnpm start:railway:full`. It runs migrations, Fastify, the direct ingestion scheduler, and Next.js in one application service. Redis/BullMQ remain available for future queue separation but are not required by the current low-resource production layout.
+There is no server, no database and no paid service in this path. The repository
+is the store and the committed JSON is simultaneously the site's build input and a
+free public API.
 
-Provider work includes Pendle and 1delta. 1delta belongs here for broader data aggregation; it is not currently part of Tokos V2 execution.
+Key decisions and why:
 
-The web retains an explicitly labelled live Pendle fallback only for resilience if the persisted API/database is unavailable.
+- **Contract reads, not aggregators.** Every rate, balance and parameter comes from
+  the protocol's own contracts via Multicall3. No subgraph (The Graph's free tier
+  needs an API key) and no third-party API in the critical path. Addresses come from
+  the protocols' maintained packages so a new deployment is a dependency bump.
+- **`ingest/` sits outside the pnpm workspace.** The scheduled job installs two
+  packages and runs plain Node. It must not depend on the monorepo building.
+- **DefiLlama is enrichment only, never primary.** Its free yields host at
+  `yields.llama.fi` is documented upstream as shutting down. Only `/protocols` and
+  `coins.llama.fi` prices are used, and prices are the one HTTP dependency that
+  cannot be replaced with a contract read.
+- **Cloudflare Pages, not Vercel.** Vercel's Hobby terms restrict it to personal
+  non-commercial use. Cloudflare Pages has no such restriction and unmetered static
+  egress.
+- **Pin exact dependency versions.** A `^4` pin against a package on 8.x silently
+  produced an empty address registry and zero markets. Shape changes in upstream
+  packages must throw, not return empty.
+
+Run the source probe (`.github/workflows/probe-sources.yml`) before changing
+ingestion. The dev sandbox has no open internet access, so CI is the test harness
+for anything that talks to an upstream.
+
+The Railway deployment and Fastify/Timescale runtime are still present in the tree
+and still described below. They are being retired, not extended. Do not add
+features to them.
 
 ## Current work to preserve
 
