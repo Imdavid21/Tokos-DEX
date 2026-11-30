@@ -8,7 +8,7 @@
  *
  * Until a chain's backfill reaches the head, its markets keep the published borrower prior.
  */
-import { parseAbi, parseAbiItem } from "viem";
+import { decodeEventLog, parseAbi, parseAbiItem, toEventSelector } from "viem";
 import { addressesRegistry, deployments } from "@morpho-org/blue-sdk";
 import { rpcClient } from "./chains.mjs";
 import { readJson, writeJson } from "./write.mjs";
@@ -19,8 +19,29 @@ const BLUE = parseAbi([
   "function position(bytes32 id, address user) view returns (uint256 supplyShares, uint128 borrowShares, uint128 collateral)",
   "function market(bytes32 id) view returns (uint128 totalSupplyAssets, uint128 totalSupplyShares, uint128 totalBorrowAssets, uint128 totalBorrowShares, uint128 lastUpdate, uint128 fee)",
 ]);
+const TOPIC_BORROW = toEventSelector(BORROW), TOPIC_LIQ = toEventSelector(LIQUIDATE);
 const ORACLE = parseAbi(["function price() view returns (uint256)"]);
-const SCAN_BUDGET_MS = 150_000;
+const SCAN_BUDGET_MS = 170_000;
+// Free public RPCs refuse eth_getLogs on most chains. Blockscout's keyless API serves the same logs, 1,000 at a
+// time, so it is the fallback wherever the RPC says no.
+const BLOCKSCOUT = { 1: "https://eth.blockscout.com", 8453: "https://base.blockscout.com", 42161: "https://arbitrum.blockscout.com", 10: "https://optimism.blockscout.com", 130: "https://unichain.blockscout.com", 137: "https://polygon.blockscout.com" };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function blockscoutLogs(chainId, address, topic0, from, to) {
+  const base = BLOCKSCOUT[chainId];
+  if (!base) throw new Error("no blockscout host");
+  const url = `${base}/api?module=logs&action=getLogs&address=${address}&topic0=${topic0}&fromBlock=${from}&toBlock=${to}`;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { accept: "application/json" } });
+      if (r.status === 429) { await sleep(1500 * (i + 1)); continue; }
+      const j = await r.json();
+      if (j.status === "0" && /no records/i.test(j.message ?? "")) return [];
+      if (!Array.isArray(j.result)) throw new Error(String(j.message ?? j.result).slice(0, 120));
+      return j.result;
+    } catch (e) { if (i === 3) throw e; await sleep(800 * (i + 1)); }
+  }
+  return [];
+}
 const EDGES = [0.5, 0.7, 0.8, 0.85, 0.9, 0.95, 0.98, 1.0];
 
 const scans = new Map();
@@ -40,26 +61,45 @@ async function doScan(chainId) {
   const head = Number(await c.getBlockNumber());
   let from = cache.lastBlock + 1, step = 50_000;
   const t0 = Date.now();
-  let added = 0;
+  let added = 0, mode = BLOCKSCOUT[chainId] && chainId !== 747474 ? "blockscout" : "rpc";
+  const ingestLog = (l) => {
+    const id = l.args.id.toLowerCase();
+    if (l.eventName === "Liquidate") {
+      const q = (cache.liq[id] ??= { n: 0, repaid: "0", badDebt: "0" });
+      q.n++; q.repaid = (BigInt(q.repaid) + l.args.repaidAssets).toString(); q.badDebt = (BigInt(q.badDebt) + l.args.badDebtAssets).toString();
+      return;
+    }
+    const who = l.args.onBehalf.toLowerCase();
+    const set = (cache.pairs[id] ??= []);
+    if (!set.includes(who)) { set.push(who); added++; }
+  };
   while (from <= head && Date.now() - t0 < SCAN_BUDGET_MS) {
     const to = Math.min(head, from + step - 1);
     try {
-      const logs = await c.getLogs({ address: blue, events: [BORROW, LIQUIDATE], fromBlock: BigInt(from), toBlock: BigInt(to) });
-      for (const l of logs) {
-        const id = l.args.id.toLowerCase();
-        if (l.eventName === "Liquidate") {
-          const q = (cache.liq[id] ??= { n: 0, repaid: "0", badDebt: "0" });
-          q.n++; q.repaid = (BigInt(q.repaid) + l.args.repaidAssets).toString(); q.badDebt = (BigInt(q.badDebt) + l.args.badDebtAssets).toString();
-          continue;
-        }
-        const who = l.args.onBehalf.toLowerCase();
-        const set = (cache.pairs[id] ??= []);
-        if (!set.includes(who)) { set.push(who); added++; }
+      let logs;
+      if (mode === "rpc") logs = await c.getLogs({ address: blue, events: [BORROW, LIQUIDATE], fromBlock: BigInt(from), toBlock: BigInt(to) });
+      else {
+        // Blockscout pages by count, not range: ask for both events from `from` to head and move to the last block seen.
+        const raw = [];
+        for (const t of [TOPIC_BORROW, TOPIC_LIQ]) raw.push(...(await blockscoutLogs(chainId, blue, t, from, head)));
+        const lastFull = raw.length ? Math.min(...[TOPIC_BORROW, TOPIC_LIQ].map((t) => { const r = raw.filter((x) => x.topics[0] === t); return r.length >= 1000 ? Number(r[r.length - 1].blockNumber) - 1 : head; })) : head;
+        if (lastFull < from) throw new Error(`more than 1000 logs in block ${from}`);
+        logs = raw.filter((x) => Number(x.blockNumber) <= lastFull).map((x) => ({ ...decodeEventLog({ abi: [BORROW, LIQUIDATE], data: x.data, topics: x.topics.filter(Boolean) }) }));
+        cache.lastBlock = Math.max(cache.lastBlock, lastFull); from = lastFull + 1;
+        for (const l of logs) ingestLog(l);
+        await sleep(250);
+        continue;
       }
+      for (const l of logs) ingestLog(l);
       cache.lastBlock = to; from = to + 1;
       if (step < 200_000 && logs.length < 2_000) step = Math.min(200_000, step * 2);
-    } catch {
-      if (step <= 1_000) throw new Error(`getLogs refused even 1000 blocks at ${from}`);
+    } catch (e) {
+      if (mode === "rpc" && step <= 1_000) {
+        if (!BLOCKSCOUT[chainId]) throw new Error(`getLogs refused at ${from}: ${String(e.shortMessage ?? e.message).slice(0, 120)}`);
+        console.log(`  positions: chain ${chainId} RPC refused logs (${String(e.shortMessage ?? e.message).slice(0, 80)}), using Blockscout`);
+        mode = "blockscout"; continue;
+      }
+      if (mode === "blockscout") throw e;
       step = Math.max(1_000, Math.floor(step / 4));
     }
   }

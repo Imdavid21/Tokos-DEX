@@ -90,7 +90,9 @@ async function eulerChain([chainId, factory]) {
   const vaults = [];
   for (let i = 0; i < len; i += 500) vaults.push(...(await c.readContract({ address: factory, abi: FACTORY, functionName: "getProxyListSlice", args: [BigInt(i), BigInt(Math.min(len, i + 500))] })));
   const fns = ["asset", "totalAssets", "totalBorrows", "interestRate", "interestFee", "LTVList", "name"];
-  const res = await c.multicall({ contracts: vaults.flatMap((v) => fns.map((functionName) => ({ address: v, abi: EVK, functionName }))), allowFailure: true });
+  const res = [];
+  for (let i = 0; i < vaults.length; i += 100) res.push(...(await c.multicall({ contracts: vaults.slice(i, i + 100).flatMap((v) => fns.map((functionName) => ({ address: v, abi: EVK, functionName }))), allowFailure: true })));
+  if (!res.some((r) => r.status === "success")) console.log(`  euler chain ${chainId}: first read error: ${String(res[0]?.error?.shortMessage ?? res[0]?.error?.message ?? "none").slice(0, 200)}`);
   const ok = (k) => res[k]?.status === "success" ? res[k].result : null;
   const raw = vaults.map((v, i) => { const o = i * fns.length; return { v, asset: ok(o), ta: ok(o + 1), tb: ok(o + 2), rate: ok(o + 3), fee: ok(o + 4), colls: ok(o + 5) ?? [], name: ok(o + 6) }; })
     .filter((x) => x.asset && x.ta != null && x.ta > 0n && x.colls.length);
