@@ -44,10 +44,13 @@ async function observedVol(m) {
   const bm = new Map(pb.map((p) => [Math.round(p.timestamp / 86400), p.price]));
   const ratio = pa.map((p) => { const d = bm.get(Math.round(p.timestamp / 86400)); return d ? p.price / d : null; }).filter((x) => x && x > 0);
   if (ratio.length < 30) return null;
-  const rets = ratio.slice(1).map((x, i) => Math.log(x / ratio[i]));
+  // Daily moves beyond 30% in a ratio are almost always bad price points, not markets. Clip so one glitch cannot dominate.
+  const rets = ratio.slice(1).map((x, i) => Math.max(-0.3, Math.min(0.3, Math.log(x / ratio[i]))));
   const mean = rets.reduce((s, x) => s + x, 0) / rets.length;
   const sd = Math.sqrt(rets.reduce((s, x) => s + (x - mean) ** 2, 0) / (rets.length - 1));
-  return Number.isFinite(sd) && sd > 0 ? sd * Math.sqrt(365) : null;
+  const ann = sd * Math.sqrt(365);
+  // Above 250% annualised the series is broken (depeg glitch or thin oracle); fall back to the archetype prior instead.
+  return Number.isFinite(ann) && ann > 0 && ann <= 2.5 ? ann : null;
 }
 
 /** Price impact (fraction) of selling `notionalUsd` of collateral into the loan asset. */
