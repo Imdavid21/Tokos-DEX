@@ -13,6 +13,7 @@
 import { ingestAave } from "./aave.mjs";
 import { ingestMorpho } from "./morpho.mjs";
 import { fetchPrices, toUsd } from "./prices.mjs";
+import { rateMarkets } from "./ratings.mjs";
 import { appendDailyHistory, storeSize, writeLatest } from "./write.mjs";
 
 const started = Date.now();
@@ -178,6 +179,12 @@ async function main() {
   sources.coverage = { kept: markets.length, considered: before, minMarketUsd: MIN_MARKET_USD, dropped };
 
   // --- Write ------------------------------------------------------------------
+  try {
+    sources.ratings = { ok: true, ...(await rateMarkets(markets)) };
+  } catch (e) {
+    console.log(`  ratings failed, previous ratings kept: ${e.message}`);
+    sources.ratings = { ok: false, error: String(e.message) };
+  }
   console.log("\nwrite:");
   const runtimeMs = Date.now() - started;
   const { protocols, chains } = await writeLatest(markets, {

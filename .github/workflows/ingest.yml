@@ -38,6 +38,9 @@ jobs:
         working-directory: ingest
         run: npm install --no-audit --no-fund
 
+      - name: Build rating engine
+        run: npx --yes -p typescript@5.9 tsc -p packages/ratings/tsconfig.build.json
+
       - name: Run ingest
         working-directory: ingest
         run: node src/index.mjs
