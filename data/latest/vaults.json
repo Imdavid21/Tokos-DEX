@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T20:34:45.572Z",
- "count": 102,
+ "generatedAt": "2026-11-30T20:44:18.236Z",
+ "count": 101,
  "note": "Look-through of Indenture market ratings. Share of a vault in unrated markets is shown as ratedShare below 1.",
  "vaults": [
   {
@@ -13,19 +13,19 @@
    "curator": "0xf630D85a72628d73d7c7ffDf8fb4974c2b68a997",
    "timelockSeconds": 1209600,
    "fee": 0.5,
-   "totalAssetsUsd": 1529589626.6829557,
+   "totalAssetsUsd": 1529607777.601594,
    "netApy": 53.59815003132197,
    "ratedShare": 0,
    "psl": null,
    "worstGrade": null,
    "gradeMix": {},
-   "topShare": 0.9999999999999327,
+   "topShare": 0.9999999999999326,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": null,
      "key": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129",
-     "usd": 1529589626.6828527,
+     "usd": 1529607777.601491,
      "share": 0.9999999999999326,
      "grade": null,
      "psl": null
@@ -33,8 +33,8 @@
     {
      "marketId": null,
      "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
-     "usd": 0.000102978054408,
-     "share": 6.732397540595029e-14,
+     "usd": 0.00010297927639999998,
+     "share": 6.732397540595028e-14,
      "grade": null,
      "psl": null
     }
@@ -58,7 +58,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 0,
    "fee": 0,
-   "totalAssetsUsd": 815517953.2795482,
+   "totalAssetsUsd": 815648119.1314585,
    "netApy": 2979.9579868427436,
    "ratedShare": 0,
    "psl": null,
@@ -70,7 +70,7 @@
     {
      "marketId": null,
      "key": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129",
-     "usd": 815517953.2795482,
+     "usd": 815648119.1314585,
      "share": 1,
      "grade": null,
      "psl": null
@@ -95,74 +95,74 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 604800,
    "fee": 0,
-   "totalAssetsUsd": 394612111.0461393,
-   "netApy": 0.042619311083923556,
-   "ratedShare": 0.9994197485550453,
-   "psl": 0.17677940884083232,
+   "totalAssetsUsd": 394617040.29540575,
+   "netApy": 0.042620221565580575,
+   "ratedShare": 0.9994197484653117,
+   "psl": 0.16336448823561026,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.0015783117651707592,
-    "BBB": 0.056924973515197416,
-    "CC": 0.9409164632746772
+    "C": 0.001578312026926018,
+    "BBB": 0.056924982960721925,
+    "CC": 0.9409164534776637
    },
-   "topShare": 0.930335955091129,
+   "topShare": 0.9303359435411751,
    "marketCount": 6,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 367121835.2206366,
-     "share": 0.930335955091129,
+     "usd": 367126416.52065223,
+     "share": 0.9303359435411751,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     },
     {
      "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
      "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
-     "usd": 22463283.97007762,
-     "share": 0.056924973515197416,
+     "usd": 22463568.29482649,
+     "share": 0.056924982960721925,
      "grade": "BBB",
-     "psl": 0.00945
+     "psl": 0.00875
     },
     {
      "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
      "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
-     "usd": 4175196.67025091,
-     "share": 0.010580508183548207,
+     "usd": 4175249.5159532633,
+     "share": 0.010580509936488602,
      "grade": "CC",
-     "psl": 0.17505
+     "psl": 0.1737
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 622820.9375429917,
-     "share": 0.0015783117651707592,
+     "usd": 622828.8207281879,
+     "share": 0.001578312026926018,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     },
     {
      "marketId": null,
      "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
-     "usd": 202165.19525033794,
-     "share": 0.0005123137115948785,
+     "usd": 202167.7533943283,
+     "share": 0.0005123137947691967,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xdba352d93a64b17c71104cbddc6aef85cd432322a1446b5b65163cbbc615cd0c",
-     "usd": 26809.052380773253,
-     "share": 0.00006793773335973122,
+     "usd": 26809.389851260814,
+     "share": 0.00006793773991916723,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.24021124735555718,
+   "gradePsl": 0.22198279445052266,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.430335955091129,
+     "mult": 1.430335943541175,
      "note": "93% in one market"
     },
     {
@@ -182,66 +182,66 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.25,
-   "totalAssetsUsd": 100311182.37596747,
-   "netApy": 0.03179242299526312,
-   "ratedShare": 0.9999999930513782,
-   "psl": 0.1839649929856968,
+   "totalAssetsUsd": 100309160.18483138,
+   "netApy": 0.03179247447133887,
+   "ratedShare": 0.9999999930511457,
+   "psl": 0.17023234313802235,
    "worstGrade": "C",
    "gradeMix": {
-    "CC": 0.9842213642906511,
-    "BBB": 0.014338404782017302,
-    "C": 0.0014402239787099026
+    "CC": 0.9842208446038426,
+    "BBB": 0.01433887703133251,
+    "C": 0.0014402714159706847
    },
-   "topShare": 0.9531868336971165,
+   "topShare": 0.9531852918709605,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 95615298.31336242,
-     "share": 0.9531868336971165,
+     "usd": 95613216.12810943,
+     "share": 0.9531852918709605,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     },
     {
      "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
      "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
-     "usd": 3113110.4583205944,
-     "share": 0.031034530593534636,
+     "usd": 3113150.230507456,
+     "share": 0.031035552732882145,
      "grade": "CC",
-     "psl": 0.17505
+     "psl": 0.1737
     },
     {
      "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
      "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
-     "usd": 1438302.3370693815,
-     "share": 0.014338404782017302,
+     "usd": 1438320.713006532,
+     "share": 0.01433887703133251,
      "grade": "BBB",
-     "psl": 0.00945
+     "psl": 0.00875
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 144470.5701906105,
-     "share": 0.0014402239787099026,
+     "usd": 144472.41617423733,
+     "share": 0.0014402714159706847,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     },
     {
      "marketId": null,
      "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
-     "usd": 0.6970244575319281,
-     "share": 6.948621689249684e-9,
+     "usd": 0.6970337285911998,
+     "share": 6.94885419543772e-9,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.2539687303845971,
+   "gradePsl": 0.2350101803864593,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.4531868336971165,
+     "mult": 1.4531852918709605,
      "note": "95% in one market"
     },
     {
@@ -261,95 +261,95 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 70294497.84133384,
-   "netApy": 0.028731658088969304,
+   "totalAssetsUsd": 70294526.4214129,
+   "netApy": 0.028597676670437368,
    "ratedShare": 1,
-   "psl": 0.12286056174811885,
+   "psl": 0.11976020777916783,
    "worstGrade": "C",
    "gradeMix": {
-    "B": 0.05833703940982023,
-    "BBB": 0.8009971942573547,
-    "A": 0.022548666892929062,
-    "C": 0.1181170994398958
+    "B": 0.0583370411068781,
+    "BBB": 0.4442463854653384,
+    "A": 0.37929947402586517,
+    "C": 0.11811709940191845
    },
-   "topShare": 0.4125029482076409,
+   "topShare": 0.4125029472122051,
    "marketCount": 9,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 28996687.60232586,
-     "share": 0.4125029482076409,
+     "usd": 28996699.321719043,
+     "share": 0.4125029472122051,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     },
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
-     "usd": 25077618.90014001,
-     "share": 0.35675080796144654,
-     "grade": "BBB",
-     "psl": 0.00885
+     "usd": 25077629.03870923,
+     "share": 0.3567508071449239,
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
      "key": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
-     "usd": 8302982.191602372,
-     "share": 0.1181170994398958,
+     "usd": 8302985.56472881,
+     "share": 0.11811709940191845,
      "grade": "C",
-     "psl": 0.94755
+     "psl": 0.94525
     },
     {
      "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
      "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
-     "usd": 3076271.39019635,
-     "share": 0.04376261990148925,
+     "usd": 3076272.6334799277,
+     "share": 0.04376261979542753,
      "grade": "B",
-     "psl": 0.0436
+     "psl": 0.04215
     },
     {
      "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
      "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
-     "usd": 1339927.3616090056,
-     "share": 0.019061625059665983,
+     "usd": 1339927.9059632777,
+     "share": 0.0190616250535705,
      "grade": "A",
-     "psl": 0.0068
+     "psl": 0.00555
     },
     {
      "marketId": "morpho-blue:1:0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
      "key": "0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
-     "usd": 1189223.2267967241,
-     "share": 0.01691772846120894,
+     "usd": 1189223.717485782,
+     "share": 0.016917728563336964,
      "grade": "BBB",
-     "psl": 0.0095
+     "psl": 0.00895
     },
     {
      "marketId": "morpho-blue:1:0xa6a4c1f15490a1ff39d9de3a366b408dd5647a436d8b179726d3e0562aff1292",
      "key": "0xa6a4c1f15490a1ff39d9de3a366b408dd5647a436d8b179726d3e0562aff1292",
-     "usd": 1042165.8133755012,
-     "share": 0.014825709627058429,
+     "usd": 1042166.2415055847,
+     "share": 0.01482570968979632,
      "grade": "BBB",
-     "psl": 0.0112
+     "psl": 0.0097
     },
     {
      "marketId": "morpho-blue:1:0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
      "key": "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
-     "usd": 1024501.5006670656,
-     "share": 0.014574419508330974,
+     "usd": 1024502.0439545657,
+     "share": 0.014574421311450574,
      "grade": "B",
-     "psl": 0.0476
+     "psl": 0.04605
     },
     {
      "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
      "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
-     "usd": 245119.8546209523,
-     "share": 0.0034870418332630785,
+     "usd": 245119.9538666883,
+     "share": 0.0034870418273707953,
      "grade": "A",
-     "psl": 0.00595
+     "psl": 0.0063
     }
    ],
    "grade": "CCC",
-   "gradePsl": 0.1167175336607129,
+   "gradePsl": 0.11377219739020944,
    "factors": [
     {
      "key": "timelock",
@@ -368,103 +368,103 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 56537503.85136477,
-   "netApy": 0.033564256653439935,
-   "ratedShare": 0.9999973289592711,
-   "psl": 0.45790723058029303,
+   "totalAssetsUsd": 56527710.27459313,
+   "netApy": 0.03375516879111858,
+   "ratedShare": 0.9999973556545261,
+   "psl": 0.4613687493957168,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.426375553892652,
-    "BBB": 0.32040337031056343,
-    "CC": 0.23960677936178465,
-    "A": 0.013611625394270986
+    "C": 0.4308027160735513,
+    "BBB": 0.325576513852471,
+    "CC": 0.2291990836889823,
+    "A": 0.014419042039521436
    },
-   "topShare": 0.426375553892652,
+   "topShare": 0.4308027160735513,
    "marketCount": 10,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 24106209.5203336,
-     "share": 0.426375553892652,
+     "usd": 24352291.119713515,
+     "share": 0.4308027160735513,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     },
     {
      "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
      "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
-     "usd": 14501085.298473522,
-     "share": 0.2564861253265867,
+     "usd": 14599863.449059613,
+     "share": 0.2582779910620517,
      "grade": "BBB",
-     "psl": 0.0123
+     "psl": 0.00685
     },
     {
      "marketId": "morpho-blue:1:0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
      "key": "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
-     "usd": 13038185.386029815,
-     "share": 0.2306112668204591,
+     "usd": 12956097.896242227,
+     "share": 0.22919905712270564,
      "grade": "CC",
-     "psl": 0.1948
+     "psl": 0.20575
     },
     {
      "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
      "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
-     "usd": 2128795.1592932297,
-     "share": 0.03765279706882288,
+     "usd": 2293775.8053239346,
+     "share": 0.04057790054084132,
      "grade": "BBB",
-     "psl": 0.00765
+     "psl": 0.00775
     },
     {
      "marketId": "morpho-blue:1:0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
      "key": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
-     "usd": 1074145.8122460567,
-     "share": 0.018998819174435976,
+     "usd": 1147800.9159987164,
+     "share": 0.02030510187699227,
      "grade": "BBB",
-     "psl": 0.00885
+     "psl": 0.008
     },
     {
      "marketId": "morpho-blue:1:0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
      "key": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
-     "usd": 548946.7730243067,
-     "share": 0.009709427117041985,
+     "usd": 607177.1869316361,
+     "share": 0.010741230875656696,
      "grade": "A",
-     "psl": 0.0069
-    },
-    {
-     "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
-     "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
-     "usd": 508583.8249501929,
-     "share": 0.00899551254132554,
-     "grade": "CC",
-     "psl": 0.21645
+     "psl": 0.006
     },
     {
      "marketId": "morpho-blue:1:0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
      "key": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
-     "usd": 410780.51291092084,
-     "share": 0.00726562874071783,
+     "usd": 362654.67688227334,
+     "share": 0.006415520372585684,
      "grade": "BBB",
-     "psl": 0.0115
+     "psl": 0.0113
     },
     {
      "marketId": "morpho-blue:1:0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
      "key": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
-     "usd": 220620.5501276236,
-     "share": 0.003902198277229001,
+     "usd": 207898.24391561022,
+     "share": 0.0036778111638647404,
      "grade": "A",
      "psl": 0.00845
     },
     {
      "marketId": null,
      "key": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
-     "usd": 151.01397550139188,
-     "share": 0.0000026710407289717393,
+     "usd": 149.47879481414876,
+     "share": 0.000002644345473892886,
      "grade": null,
      "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "usd": 1.5017307909603999,
+     "share": 2.6566276675023323e-8,
+     "grade": "CC",
+     "psl": 0.22145
     }
    ],
    "grade": "C",
-   "gradePsl": 0.43501186905127837,
+   "gradePsl": 0.43830031192593094,
    "factors": [
     {
      "key": "timelock",
@@ -483,130 +483,130 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 19745461.349859074,
-   "netApy": 0.0448510901690714,
-   "ratedShare": 0.9909215095621471,
-   "psl": 0.3642352583329469,
+   "totalAssetsUsd": 19745477.978591014,
+   "netApy": 0.045219518674677855,
+   "ratedShare": 0.9909215121606924,
+   "psl": 0.36303680133209554,
    "worstGrade": "C",
    "gradeMix": {
-    "BBB": 0.39157755411501427,
-    "C": 0.552888131185078,
-    "AA": 0.0005884054556861909,
-    "B": 0.02568130911713759,
-    "A": 0.02018610968923105
+    "A": 0.06824409356667081,
+    "BBB": 0.34351946018190066,
+    "C": 0.5528882526841021,
+    "AA": 0.000588405264485198,
+    "B": 0.02568130046353349
    },
-   "topShare": 0.30270558404448006,
+   "topShare": 0.3027054842874363,
    "marketCount": 16,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
      "key": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
-     "usd": 5977061.410136798,
-     "share": 0.30270558404448006,
+     "usd": 5977064.473996303,
+     "share": 0.3027054842874363,
      "grade": "C",
-     "psl": 0.94755
+     "psl": 0.94525
     },
     {
      "marketId": "morpho-blue:1:0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
      "key": "0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
-     "usd": 4939969.814973973,
-     "share": 0.25018254714059796,
+     "usd": 4939978.343999301,
+     "share": 0.2501827683966658,
      "grade": "C",
-     "psl": 0.2722
+     "psl": 0.2747
     },
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 3934111.0574488803,
-     "share": 0.19924128323681628,
+     "usd": 3934113.0456747883,
+     "share": 0.19924121613770707,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     },
     {
      "marketId": "morpho-blue:1:0x9105a5447f3eecdf768f04da12d580a878106e2e6b234312db2ee0f304539e35",
      "key": "0x9105a5447f3eecdf768f04da12d580a878106e2e6b234312db2ee0f304539e35",
-     "usd": 2568314.2056783508,
-     "share": 0.13007111660607926,
+     "usd": 2568316.0630738866,
+     "share": 0.13007110113305823,
      "grade": "BBB",
-     "psl": 0.0147
+     "psl": 0.01355
     },
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
-     "usd": 948927.5143190337,
-     "share": 0.04805800672395058,
-     "grade": "BBB",
-     "psl": 0.00885
+     "usd": 948927.9940137496,
+     "share": 0.04805799054561365,
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
      "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
-     "usd": 507089.29658622376,
-     "share": 0.02568130911713759,
+     "usd": 507089.5527642798,
+     "share": 0.02568130046353349,
      "grade": "B",
-     "psl": 0.0436
+     "psl": 0.04215
     },
     {
      "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
      "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
-     "usd": 350277.06561977696,
-     "share": 0.01773962428192527,
+     "usd": 350277.24517405184,
+     "share": 0.01773961843586866,
      "grade": "A",
-     "psl": 0.0068
+     "psl": 0.00555
     },
     {
      "marketId": "morpho-blue:1:0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
      "key": "0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
-     "usd": 280526.68280410004,
-     "share": 0.014207147548168188,
+     "usd": 280526.8274905191,
+     "share": 0.014207142911135378,
      "grade": "BBB",
-     "psl": 0.0095
+     "psl": 0.00895
     },
     {
      "marketId": null,
      "key": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
-     "usd": 68135.6419546206,
-     "share": 0.0034506989098589433,
+     "usd": 68135.68508895901,
+     "share": 0.0034506981883565923,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xc2c53d2b868e163da71de14a5113cc2743fc9b5ad7488334720ed2846566a8f6",
-     "usd": 56002.558781746055,
-     "share": 0.0028362243752864127,
+     "usd": 56002.58685342645,
+     "share": 0.0028362234084253167,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x3758a9e2abbd67b5621f23ec482608f2f98b3c792874661ce49df7843aadcfd2",
-     "usd": 51899.1809442243,
-     "share": 0.0026284106521823414,
+     "usd": 51899.20771640085,
+     "share": 0.0026284097945196584,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
      "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
-     "usd": 48306.98305295055,
-     "share": 0.002446485407305782,
+     "usd": 48307.007501802,
+     "share": 0.0024464845851885045,
      "grade": "A",
-     "psl": 0.00595
+     "psl": 0.0063
     },
     {
      "marketId": "morpho-blue:1:0x19cc9b90c4ecde78f4644f4d5ebc938fbadf30f6e4cae95485192f038b23e1f3",
      "key": "0x19cc9b90c4ecde78f4644f4d5ebc938fbadf30f6e4cae95485192f038b23e1f3",
-     "usd": 11618.3371832979,
-     "share": 0.0005884054556861909,
+     "usd": 11618.343192379501,
+     "share": 0.000588405264485198,
      "grade": "AA",
-     "psl": 0.00275
+     "psl": 0.00295
     },
     {
      "marketId": null,
      "key": "0xdc5333039bcf15f1237133f74d5806675d83d9cf19cfd4cfdd9be674842651bf",
-     "usd": 3221.29829488905,
-     "share": 0.00016314120180899397,
+     "usd": 3221.29997095935,
+     "share": 0.00016314114930274346,
      "grade": null,
      "psl": null
     },
@@ -614,7 +614,7 @@
      "marketId": null,
      "key": "0x0367161b7cb23dfd03747dd3815d1c445b0437b648a6d50346249c6e7b92ff1b",
      "usd": 0.27025385025,
-     "share": 1.3686884568636774e-8,
+     "share": 1.36868730421731e-8,
      "grade": null,
      "psl": null
     },
@@ -622,13 +622,13 @@
      "marketId": null,
      "key": "0xdb1966b0052cc35716936b66a42982563f5c1db86a181f0b0dc6feb36dffbc28",
      "usd": 0.03182635755,
-     "share": 1.6118315488347479e-9,
+     "share": 1.6118301914244694e-9,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "C",
-   "gradePsl": 0.34602349541629956,
+   "gradePsl": 0.34488496126549073,
    "factors": [
     {
      "key": "timelock",
@@ -647,13 +647,13 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 0,
    "fee": 0,
-   "totalAssetsUsd": 18085939.67481199,
+   "totalAssetsUsd": 18088838.96743414,
    "netApy": 2979.9579867487373,
-   "ratedShare": 5.5279789382046206e-14,
-   "psl": 0.007,
+   "ratedShare": 5.527158497015572e-14,
+   "psl": 0.00565,
    "worstGrade": "A",
    "gradeMix": {
-    "A": 5.5279789382046206e-14
+    "A": 5.527158497015572e-14
    },
    "topShare": 0.9999999999999448,
    "marketCount": 2,
@@ -661,7 +661,7 @@
     {
      "marketId": null,
      "key": "0x9e90aec7d768403dacc9dd0d8320307fda3f980eed4df43e3e52168a1c667709",
-     "usd": 18085939.67481099,
+     "usd": 18088838.96743314,
      "share": 0.9999999999999448,
      "grade": null,
      "psl": null
@@ -669,10 +669,10 @@
     {
      "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
      "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
-     "usd": 9.99786936e-7,
-     "share": 5.5279789382046206e-14,
+     "usd": 9.997987999999998e-7,
+     "share": 5.527158497015572e-14,
      "grade": "A",
-     "psl": 0.007
+     "psl": 0.00565
     }
    ],
    "grade": null,
@@ -697,7 +697,7 @@
    "totalAssetsUsd": 17125611.617430758,
    "netApy": 0.000016652218870657478,
    "ratedShare": 0.08416328136396473,
-   "psl": 0.03935,
+   "psl": 0.0406,
    "worstGrade": "B",
    "gradeMix": {
     "B": 0.08416328136396473
@@ -719,7 +719,7 @@
      "usd": 1441347.6690878079,
      "share": 0.08416328136396473,
      "grade": "B",
-     "psl": 0.03935
+     "psl": 0.0406
     },
     {
      "marketId": null,
@@ -757,83 +757,83 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 16000146.436782865,
-   "netApy": 0.03350333144112016,
+   "totalAssetsUsd": 16000364.408641841,
+   "netApy": 0.033648707876712834,
    "ratedShare": 1,
-   "psl": 0.5904823371000225,
+   "psl": 0.5889437562046111,
    "worstGrade": "C",
    "gradeMix": {
-    "BBB": 0.3815845377583272,
-    "A": 0.005067784346851733,
-    "CC": 8.941762571165995e-11,
-    "C": 0.6133476778054036
+    "BBB": 0.3815845288115455,
+    "A": 0.005067784418765139,
+    "CC": 8.94174686438559e-11,
+    "C": 0.6133476866802718
    },
-   "topShare": 0.6133476778054036,
+   "topShare": 0.6133476866802718,
    "marketCount": 7,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 9813652.661547173,
-     "share": 0.6133476778054036,
+     "usd": 9813786.49608183,
+     "share": 0.6133476866802718,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     },
     {
      "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
      "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
-     "usd": 6105408.479779839,
-     "share": 0.38158453761048494,
+     "usd": 6105491.511319095,
+     "share": 0.38158452866370357,
      "grade": "BBB",
-     "psl": 0.0123
+     "psl": 0.00685
     },
     {
      "marketId": "morpho-blue:1:0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
      "key": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
-     "usd": 70681.94325606184,
-     "share": 0.004417581022481804,
+     "usd": 70682.90762506412,
+     "share": 0.004417581113770639,
      "grade": "A",
      "psl": 0.00845
     },
     {
      "marketId": "morpho-blue:1:0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
      "key": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
-     "usd": 10403.348403601896,
-     "share": 0.0006502033243699292,
+     "usd": 10403.489819615292,
+     "share": 0.0006502033049944998,
      "grade": "A",
-     "psl": 0.0069
+     "psl": 0.006
     },
     {
      "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
      "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
-     "usd": 0.001430695105416,
-     "share": 8.941762571165995e-11,
+     "usd": 0.0014307120827999997,
+     "share": 8.94174686438559e-11,
      "grade": "CC",
-     "psl": 0.21645
+     "psl": 0.22145
     },
     {
      "marketId": "morpho-blue:1:0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
      "key": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
-     "usd": 0.00138470490636,
-     "share": 8.654326457767227e-11,
+     "usd": 0.0013847213379999997,
+     "share": 8.654311255886821e-11,
      "grade": "BBB",
-     "psl": 0.00885
+     "psl": 0.008
     },
     {
      "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
      "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
-     "usd": 0.0009807909842160002,
-     "share": 6.129887548786752e-11,
+     "usd": 0.0009808026228,
+     "share": 6.129876781245468e-11,
      "grade": "BBB",
-     "psl": 0.00765
+     "psl": 0.00775
     }
    ],
    "grade": "C",
-   "gradePsl": 0.6245415318556466,
+   "gradePsl": 0.6229142101274341,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.1133476778054034,
+     "mult": 1.1133476866802718,
      "note": "61% in one market"
     },
     {
@@ -853,57 +853,57 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 11558947.742394298,
-   "netApy": 0.040485057912994234,
-   "ratedShare": 0.9840042666874161,
-   "psl": 0.1985534613259854,
+   "totalAssetsUsd": 11558684.41890956,
+   "netApy": 0.04047237970655848,
+   "ratedShare": 0.984003698490937,
+   "psl": 0.1860549176496272,
    "worstGrade": "C",
    "gradeMix": {
-    "CC": 0.9661025088625868,
-    "C": 0.017901757824829473
+    "CC": 0.9661013046723813,
+    "C": 0.017902393818555736
    },
-   "topShare": 0.8434208714932677,
+   "topShare": 0.8434153089835095,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 9749057.77843534,
-     "share": 0.8434208714932677,
+     "usd": 9748771.390617484,
+     "share": 0.8434153089835095,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     },
     {
      "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
      "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
-     "usd": 1418070.635303326,
-     "share": 0.12268163736931899,
+     "usd": 1418088.7067873687,
+     "share": 0.12268599568887187,
      "grade": "CC",
-     "psl": 0.17505
+     "psl": 0.1737
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 206925.48319420213,
-     "share": 0.017901757824829473,
+     "usd": 206928.120491723,
+     "share": 0.017902393818555736,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     },
     {
      "marketId": null,
      "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
-     "usd": 184893.8454614313,
-     "share": 0.015995733312583756,
+     "usd": 184896.20101298546,
+     "share": 0.015996301509062952,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.2534038208499321,
+   "gradePsl": 0.23745157344806656,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.3434208714932678,
+     "mult": 1.3434153089835095,
      "note": "84% in one market"
     },
     {
@@ -923,40 +923,40 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 10783749.88713472,
+   "totalAssetsUsd": 10783877.852808258,
    "netApy": 0.0328781509400215,
    "ratedShare": 1,
-   "psl": 0.012250632860401003,
+   "psl": 0.006863670900196645,
    "worstGrade": "BBB",
    "gradeMix": {
     "BBB": 1
    },
-   "topShare": 0.9848101108926162,
+   "topShare": 0.9848101108926163,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
      "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
-     "usd": 10619945.922187382,
-     "share": 0.9848101108926162,
+     "usd": 10620071.944076529,
+     "share": 0.9848101108926163,
      "grade": "BBB",
-     "psl": 0.0123
+     "psl": 0.00685
     },
     {
      "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
      "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
-     "usd": 163803.96494733906,
-     "share": 0.015189889107383807,
+     "usd": 163805.90873172967,
+     "share": 0.01518988910738381,
      "grade": "BBB",
-     "psl": 0.00765
+     "psl": 0.00775
     }
    ],
-   "grade": "BB",
-   "gradePsl": 0.017280370359158904,
+   "grade": "BBB",
+   "gradePsl": 0.009681685552928834,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.4848101108926162,
+     "mult": 1.4848101108926164,
      "note": "98% in one market"
     },
     {
@@ -976,10 +976,10 @@
    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
    "timelockSeconds": 259200,
    "fee": 0.15,
-   "totalAssetsUsd": 10410871.686396569,
-   "netApy": 0.030265591274388708,
+   "totalAssetsUsd": 10411002.002508927,
+   "netApy": 0.029710621837609648,
    "ratedShare": 1,
-   "psl": 0.955,
+   "psl": 0.9559,
    "worstGrade": "C",
    "gradeMix": {
     "C": 1
@@ -990,10 +990,10 @@
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 10410871.686396569,
+     "usd": 10411002.002508927,
      "share": 1,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     }
    ],
    "grade": "D",
@@ -1021,49 +1021,49 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 10169058.007384498,
-   "netApy": 0.012702240823336278,
-   "ratedShare": 0.9000516752599171,
-   "psl": 0.01059462276858739,
+   "totalAssetsUsd": 10183047.122697916,
+   "netApy": 0.012875764400958094,
+   "ratedShare": 0.9000517259267106,
+   "psl": 0.014245934865067849,
    "worstGrade": "B",
    "gradeMix": {
-    "AA": 0.7234666548853571,
-    "B": 0.17658502037456014
+    "A": 0.7234666886807246,
+    "B": 0.17658503724598593
    },
-   "topShare": 0.7234666548853571,
+   "topShare": 0.7234666886807246,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 7356974.379937618,
-     "share": 0.7234666548853571,
-     "grade": "AA",
-     "psl": 0.0031
+     "usd": 7367095.382538042,
+     "share": 0.7234666886807246,
+     "grade": "A",
+     "psl": 0.00785
     },
     {
      "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
      "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
-     "usd": 1795703.3154240754,
-     "share": 0.17658502037456014,
+     "usd": 1798173.7554392412,
+     "share": 0.17658503724598593,
      "grade": "B",
-     "psl": 0.0413
+     "psl": 0.04045
     },
     {
      "marketId": null,
      "key": "0x58e212060645d18eab6d9b2af3d56fbc906a92ff5667385f616f662c70372284",
-     "usd": 1016380.3120228043,
-     "share": 0.09994832474008272,
+     "usd": 1017777.9847206328,
+     "share": 0.09994827407328945,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.012314059294533063,
+   "grade": "BB",
+   "gradePsl": 0.016557955418699553,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.2234666548853572,
+     "mult": 1.2234666886807246,
      "note": "72% in one market"
     },
     {
@@ -1083,85 +1083,85 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 10028941.252874369,
+   "totalAssetsUsd": 10029060.261589864,
    "netApy": 0.058994899347487126,
    "ratedShare": 0.9999894663783315,
-   "psl": 0.14599873387321538,
+   "psl": 0.14560002678356415,
    "worstGrade": "CC",
    "gradeMix": {
-    "BBB": 0.11438460511753265,
+    "BBB": 0.11438460511753266,
     "CC": 0.8856048612607987
    },
-   "topShare": 0.3300001496220259,
+   "topShare": 0.330000149622026,
    "marketCount": 8,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
      "key": "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
-     "usd": 3309552.1139990496,
-     "share": 0.3300001496220259,
+     "usd": 3309591.3868929697,
+     "share": 0.330000149622026,
      "grade": "CC",
-     "psl": 0.1687
+     "psl": 0.16975
     },
     {
      "marketId": "morpho-blue:1:0x2a0b893471c785a1f0fda00df7fca578b703eef7ae7186d2429c2824b5212467",
      "key": "0x2a0b893471c785a1f0fda00df7fca578b703eef7ae7186d2429c2824b5212467",
-     "usd": 3064892.151679278,
-     "share": 0.3056047567135621,
+     "usd": 3064928.5213088235,
+     "share": 0.30560475671356213,
      "grade": "CC",
-     "psl": 0.1711
+     "psl": 0.17155
     },
     {
      "marketId": "morpho-blue:1:0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
      "key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
-     "usd": 2507234.8611661787,
-     "share": 0.24999995492521074,
+     "usd": 2507264.613339688,
+     "share": 0.24999995492521077,
      "grade": "CC",
-     "psl": 0.14615
+     "psl": 0.1425
     },
     {
      "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
      "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
-     "usd": 880065.8215345825,
-     "share": 0.08775261509108442,
+     "usd": 880076.2648605859,
+     "share": 0.08775261509108445,
      "grade": "BBB",
-     "psl": 0.0136
+     "psl": 0.014
     },
     {
      "marketId": "morpho-blue:1:0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
      "key": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
-     "usd": 267090.6634223853,
+     "usd": 267093.8328613094,
      "share": 0.02663199002644822,
      "grade": "BBB",
-     "psl": 0.0115
+     "psl": 0.0113
     },
     {
      "marketId": null,
      "key": "0xeffa583f87a425f68b8ba0c62408b2afe5c30dac436c680fbd2ee3836f037e1d",
-     "usd": 104.22772009248835,
-     "share": 0.000010392694250015266,
+     "usd": 104.22895691368159,
+     "share": 0.000010392694250015267,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x22fe4c688161863c73571a2b8db65cc11a4a6bceee4f0dea4aa83e4b784f1bd9",
-     "usd": 1.311869428285464,
-     "share": 1.3080836702572891e-7,
+     "usd": 1.3118849956211998,
+     "share": 1.3080836702572894e-7,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x1a9ccaca2dba9469cd9cba3d077466761b05f465c412d2bf2c71614c4963dd84",
-     "usd": 0.10148337293868,
-     "share": 1.0119051491062839e-8,
+     "usd": 0.10148457719399999,
+     "share": 1.0119051491062842e-8,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.1386987971795546,
+   "gradePsl": 0.13832002544438593,
    "factors": [
     {
      "key": "timelock",
@@ -1180,44 +1180,44 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 8483385.173435308,
-   "netApy": 0.06568855526887862,
+   "totalAssetsUsd": 8483493.870163163,
+   "netApy": 0.0656886579603714,
    "ratedShare": 0,
    "psl": null,
    "worstGrade": null,
    "gradeMix": {},
-   "topShare": 0.5630640905396643,
+   "topShare": 0.5630636237846638,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": null,
      "key": "0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69",
-     "usd": 4631628.131080438,
-     "share": 0.5630640905396643,
+     "usd": 4631683.773466817,
+     "share": 0.5630636237846638,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x5fadb14df6523eb13a939f8024dbc54b10bdb4e521741e9995e2951337134b53",
-     "usd": 2606183.0762938336,
-     "share": 0.31683202150577977,
+     "usd": 2606216.536883149,
+     "share": 0.3168320203619048,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xba0ae12a5cdbf9a458566be68055f30c859771612950b5e43428a51becc6f6e9",
-     "usd": 944123.7131513541,
-     "share": 0.11477652023382309,
+     "usd": 944137.0825762654,
+     "share": 0.11477667152284074,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x64e6d549f61bef88b55e80dbff9258c23386675af8fa7734393d0848b5ffe610",
-     "usd": 43821.62992547915,
-     "share": 0.005327367720732745,
+     "usd": 43824.79709537649,
+     "share": 0.005327684330590684,
      "grade": null,
      "psl": null
     }
@@ -1241,36 +1241,36 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 7219062.137747363,
+   "totalAssetsUsd": 7276604.192263367,
    "netApy": 0.014952646189725935,
    "ratedShare": 0,
    "psl": null,
    "worstGrade": null,
    "gradeMix": {},
-   "topShare": 0.9995776458446358,
+   "topShare": 0.9995776482697345,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": null,
      "key": "0x655106914fc7605be5142315b123c51e6001086571bc6589c4687c3739403e4d",
-     "usd": 7216012.221417199,
-     "share": 0.9995776458446358,
+     "usd": 7273529.983162342,
+     "share": 0.9995776482697345,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x14f297e80b8d7410ad506f80f2d747ff9eb0d9d44ab8c298a444219fcaf3c2f2",
-     "usd": 1753.0558827124469,
-     "share": 0.0002428370987336894,
+     "usd": 1767.019080450825,
+     "share": 0.00024283570439299337,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x296a8139fbd0e764a517d26956bb868a6c07b30c8627df5ad9a720963622bf37",
-     "usd": 1295.944622193958,
-     "share": 0.0001795170566303782,
+     "usd": 1306.2669007271243,
+     "share": 0.00017951602587245027,
      "grade": null,
      "psl": null
     }
@@ -1294,53 +1294,53 @@
    "curator": "0xC684c6587712e5E7BDf9fD64415F23Bd2b05fAec",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 7089102.4081751285,
-   "netApy": 0.03207681442216785,
-   "ratedShare": 0.9500051766761293,
-   "psl": 0.40871323341086235,
+   "totalAssetsUsd": 7089191.089919291,
+   "netApy": 0.03197391535067639,
+   "ratedShare": 0.9500052088253376,
+   "psl": 0.40659217776183004,
    "worstGrade": "C",
    "gradeMix": {
-    "BBB": 0.550002921074472,
-    "C": 0.40000225560165725
+    "BBB": 0.5500029430209141,
+    "C": 0.4000022658044235
    },
-   "topShare": 0.40000225560165725,
+   "topShare": 0.4000022658044235,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 2835656.953461191,
-     "share": 0.40000225560165725,
+     "usd": 2835692.498688247,
+     "share": 0.4000022658044235,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     },
     {
      "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
      "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
-     "usd": 2835656.1907747267,
-     "share": 0.40000214801589806,
+     "usd": 2835691.7918204973,
+     "share": 0.40000216609378786,
      "grade": "BBB",
-     "psl": 0.0123
+     "psl": 0.00685
     },
     {
      "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
      "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
-     "usd": 1063370.8415176678,
-     "share": 0.150000773058574,
+     "usd": 1063384.1712727544,
+     "share": 0.1500007769271262,
      "grade": "BBB",
-     "psl": 0.00765
+     "psl": 0.00775
     },
     {
      "marketId": null,
      "key": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
-     "usd": 354418.4224215427,
-     "share": 0.04999482332387083,
+     "usd": 354422.628137793,
+     "share": 0.049994791174662497,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "C",
-   "gradePsl": 0.38827757174031924,
+   "gradePsl": 0.3862625688737385,
    "factors": [
     {
      "key": "timelock",
@@ -1359,7 +1359,7 @@
    "curator": "0x27DE5155c2407Bc0161e571b2086d0B700446D73",
    "timelockSeconds": 0,
    "fee": 0,
-   "totalAssetsUsd": 6857038.785237953,
+   "totalAssetsUsd": 6858142.782371821,
    "netApy": 2979.9579868427436,
    "ratedShare": 0,
    "psl": null,
@@ -1371,7 +1371,7 @@
     {
      "marketId": null,
      "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
-     "usd": 6857038.785237953,
+     "usd": 6858142.782371821,
      "share": 1,
      "grade": null,
      "psl": null
@@ -1396,79 +1396,79 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 6442846.001597022,
-   "netApy": 0.04738112249038409,
-   "ratedShare": 0.8031006273128941,
-   "psl": 0.034825186460349586,
+   "totalAssetsUsd": 6442927.437142178,
+   "netApy": 0.047205397451852225,
+   "ratedShare": 0.8031007794960338,
+   "psl": 0.035362609487110154,
    "worstGrade": "C",
    "gradeMix": {
-    "B": 0.46806278624977016,
-    "C": 5.052590521036194e-10,
-    "A": 0.33502049913752624,
-    "BBB": 0.000017341420338644976
+    "B": 0.4680628941563751,
+    "C": 5.052586614640573e-10,
+    "A": 0.3350205434122614,
+    "BBB": 0.000017341422138593143
    },
-   "topShare": 0.46806278624977016,
+   "topShare": 0.4680628941563751,
    "marketCount": 7,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
      "key": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
-     "usd": 3015656.450885225,
-     "share": 0.46806278624977016,
+     "usd": 3015695.263067816,
+     "share": 0.4680628941563751,
      "grade": "B",
-     "psl": 0.0551
+     "psl": 0.0557
     },
     {
      "marketId": "morpho-blue:1:0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d",
      "key": "0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d",
-     "usd": 2158485.483320914,
-     "share": 0.33502049913752624,
+     "usd": 2158513.051156806,
+     "share": 0.3350205434122614,
      "grade": "A",
-     "psl": 0.0065
+     "psl": 0.00695
     },
     {
      "marketId": null,
      "key": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
-     "usd": 1268226.593452069,
-     "share": 0.19684260544763973,
+     "usd": 1268241.6428988688,
+     "share": 0.19684245325935357,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x526d6d2e334afcb8ffc183eba1bdb1ed58e5a71fa9bd1a75a95eb71c6808081f",
-     "usd": 364.6042444060705,
-     "share": 0.000056590557079239636,
+     "usd": 364.60888592928796,
+     "share": 0.000056590562207397816,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
      "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
-     "usd": 111.72810069083471,
-     "share": 0.000017341420338644976,
+     "usd": 111.72952449578919,
+     "share": 0.000017341422138593143,
      "grade": "BBB",
-     "psl": 0.0136
+     "psl": 0.014
     },
     {
      "marketId": null,
      "key": "0xd3c7b3668b91b90f7571817009503826025159111743b95f542730b42c94d3ea",
-     "usd": 1.13833740959088,
-     "share": 1.766823868378805e-7,
+     "usd": 1.1383519175027998,
+     "share": 1.766824054141301e-7,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 0.0032553062636160005,
-     "share": 5.052590521036194e-10,
+     "usd": 0.0032553448928,
+     "share": 5.052586614640573e-10,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     }
    ],
    "grade": "B",
-   "gradePsl": 0.0330839271373321,
+   "gradePsl": 0.03359447901275465,
    "factors": [
     {
      "key": "timelock",
@@ -1487,79 +1487,79 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 6281374.724988006,
-   "netApy": 0.02861728486028816,
-   "ratedShare": 0.86874017013435,
-   "psl": 0.009546140650413438,
+   "totalAssetsUsd": 6280876.790748657,
+   "netApy": 0.02861707332901642,
+   "ratedShare": 0.8687297320026489,
+   "psl": 0.006195868984110945,
    "worstGrade": "BBB",
    "gradeMix": {
-    "BBB": 0.8687373771881453,
-    "A": 0.000002792946204786962
+    "BBB": 0.23710540035789354,
+    "A": 0.6316243316447555
    },
-   "topShare": 0.631571319689478,
+   "topShare": 0.6316215384763368,
    "marketCount": 9,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
-     "usd": 3967136.124524807,
-     "share": 0.631571319689478,
-     "grade": "BBB",
-     "psl": 0.00885
+     "usd": 3967137.061552984,
+     "share": 0.6316215384763368,
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 1489728.8791971805,
-     "share": 0.23716605749866723,
+     "usd": 1489229.806069062,
+     "share": 0.23710540035789354,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     },
     {
      "marketId": null,
      "key": "0xc2c53d2b868e163da71de14a5113cc2743fc9b5ad7488334720ed2846566a8f6",
-     "usd": 435918.73031487584,
-     "share": 0.06939861883748835,
+     "usd": 435918.83228447585,
+     "share": 0.06940413684384913,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x3758a9e2abbd67b5621f23ec482608f2f98b3c792874661ce49df7843aadcfd2",
-     "usd": 270478.0629784995,
-     "share": 0.043060329119119056,
+     "usd": 270478.1280895356,
+     "share": 0.043063753214827125,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
-     "usd": 117604.44288873464,
-     "share": 0.018722723613493572,
+     "usd": 117604.47763273305,
+     "share": 0.01872421344197631,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x29ae8cad946d861464d5e829877245a863a18157c0cde2c3524434dafa34e476",
-     "usd": 490.92961194435,
-     "share": 0.0000781563962409976,
+     "usd": 490.92964290870003,
+     "share": 0.00007816259723989635,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
      "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
-     "usd": 17.543541699,
-     "share": 0.000002792946204786962,
+     "usd": 17.54354669325,
+     "share": 0.0000027931684186339332,
      "grade": "A",
-     "psl": 0.00595
+     "psl": 0.0063
     },
     {
      "marketId": null,
      "key": "0xdf6ca97d41975a6996e9db491cb38152b65d7c00807dfe15d95d8d76e5d122e0",
      "usd": 0.0116625726,
-     "share": 1.8566911083341345e-9,
+     "share": 1.856838302763437e-9,
      "grade": null,
      "psl": null
     },
@@ -1567,17 +1567,17 @@
      "marketId": null,
      "key": "0xdbf4bc065d4e76f4505a523f2bba5e5ccdca94c16d67c3a6ff1dadbcbb26d4aa",
      "usd": 0.0002676918,
-     "share": 4.261675377128709e-11,
+     "share": 4.262013233475515e-11,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.010262032025043222,
+   "grade": "A",
+   "gradePsl": 0.006660809852397573,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.131571319689478,
+     "mult": 1.1316215384763368,
      "note": "63% in one market"
     },
     {
@@ -1597,13 +1597,13 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 5588409.560551972,
+   "totalAssetsUsd": 5596094.447178241,
    "netApy": 0.014371751519546005,
-   "ratedShare": 0.9942312307719325,
-   "psl": 0.0025852388715449713,
-   "worstGrade": "AA",
+   "ratedShare": 0.9942312307719324,
+   "psl": 0.0062413714735780335,
+   "worstGrade": "A",
    "gradeMix": {
-    "AA": 0.9942312307719325
+    "A": 0.9942312307719324
    },
    "topShare": 0.6397394878717405,
    "marketCount": 4,
@@ -1611,38 +1611,38 @@
     {
      "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
      "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "usd": 3575126.2702850574,
+     "usd": 3580042.5957196993,
      "share": 0.6397394878717405,
-     "grade": "AA",
-     "psl": 0.0023
+     "grade": "A",
+     "psl": 0.00535
     },
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 1981045.045160165,
-     "share": 0.3544917429001921,
-     "grade": "AA",
-     "psl": 0.0031
+     "usd": 1983769.2740143014,
+     "share": 0.354491742900192,
+     "grade": "A",
+     "psl": 0.00785
     },
     {
      "marketId": null,
      "key": "0x12dbf4937132ff2c6445212519295ce9afbee3c765ba626af5b197fe6c3941a0",
-     "usd": 32238.24292351966,
-     "share": 0.005768768837396281,
+     "usd": 32282.575258008204,
+     "share": 0.00576876883739628,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x62aad0b7cfadc9d66eafe559ecd2a084f74062f396c193973b124db9fee481c4",
-     "usd": 0.0021832306676460695,
-     "share": 3.90671199737628e-10,
+     "usd": 0.0021862329315242013,
+     "share": 3.906711997376279e-10,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "AA",
-   "gradePsl": 0.002799173886106742,
+   "grade": "A",
+   "gradePsl": 0.006757860650567461,
    "factors": [
     {
      "key": "concentration",
@@ -1666,41 +1666,41 @@
    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
    "timelockSeconds": 259200,
    "fee": 0.15,
-   "totalAssetsUsd": 5166841.969752112,
-   "netApy": 0.02544258194692455,
+   "totalAssetsUsd": 5166844.523505914,
+   "netApy": 0.025442974987394066,
    "ratedShare": 1,
-   "psl": 0.008989442137380985,
+   "psl": 0.005759366382245991,
    "worstGrade": "BBB",
    "gradeMix": {
-    "BBB": 0.054683191129798185,
-    "A": 0.9453168088702018
+    "BBB": 0.054683191122995904,
+    "A": 0.945316808877004
    },
-   "topShare": 0.9453168088702018,
+   "topShare": 0.945316808877004,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
-     "usd": 4884302.562782695,
-     "share": 0.9453168088702018,
-     "grade": "BBB",
-     "psl": 0.00885
+     "usd": 4884304.976924235,
+     "share": 0.945316808877004,
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 282539.40696941764,
-     "share": 0.05468319112979818,
+     "usd": 282539.5465816786,
+     "share": 0.054683191122995904,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.01234296223234667,
+   "grade": "A",
+   "gradePsl": 0.007907903588704208,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.4453168088702018,
+     "mult": 1.445316808877004,
      "note": "95% in one market"
     },
     {
@@ -1773,49 +1773,49 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 4928118.354079456,
-   "netApy": 0.014213779679104945,
+   "totalAssetsUsd": 4934898.03855854,
+   "netApy": 0.014381588382672509,
    "ratedShare": 1,
-   "psl": 0.008290095199793448,
+   "psl": 0.011871223950636337,
    "worstGrade": "B",
    "gradeMix": {
-    "B": 0.1405684091394888,
-    "AA": 0.8594315908605112
+    "B": 0.14056841412060903,
+    "A": 0.859431585879391
    },
-   "topShare": 0.6349090541917323,
+   "topShare": 0.6349090460011848,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 3128906.9631335037,
-     "share": 0.6349090541917323,
-     "grade": "AA",
-     "psl": 0.0031
+     "usd": 3133211.405774321,
+     "share": 0.6349090460011848,
+     "grade": "A",
+     "psl": 0.00785
     },
     {
      "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
      "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "usd": 1106473.633861887,
-     "share": 0.22452253666877892,
-     "grade": "AA",
-     "psl": 0.0023
+     "usd": 1107995.841657141,
+     "share": 0.22452253987820614,
+     "grade": "A",
+     "psl": 0.00535
     },
     {
      "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
      "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
-     "usd": 692737.757084065,
-     "share": 0.1405684091394888,
+     "usd": 693690.791127078,
+     "share": 0.14056841412060903,
      "grade": "B",
-     "psl": 0.0413
+     "psl": 0.04045
     }
    ],
    "grade": "BBB",
-   "gradePsl": 0.008938078897239151,
+   "gradePsl": 0.012799121476248947,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.1349090541917324,
+     "mult": 1.1349090460011848,
      "note": "63% in one market"
     },
     {
@@ -1835,7 +1835,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 86400,
    "fee": 0.1,
-   "totalAssetsUsd": 4134364.186881184,
+   "totalAssetsUsd": 4134413.2474309336,
    "netApy": 1338.430764305501,
    "ratedShare": 0,
    "psl": null,
@@ -1847,7 +1847,7 @@
     {
      "marketId": null,
      "key": "0xbd1ad3b968f5f0552dbd8cf1989a62881407c5cccf9e49fb3657c8731caf0c1f",
-     "usd": 4134364.186881184,
+     "usd": 4134413.2474309336,
      "share": 1,
      "grade": null,
      "psl": null
@@ -1872,7 +1872,7 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 3929399.0243222886,
+   "totalAssetsUsd": 3941360.7687260034,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -1884,7 +1884,7 @@
     {
      "marketId": null,
      "key": "0xa36e440fbc54d7ed744ae4895b2729642a8be5d488cdd477c59b54afbb90b5bf",
-     "usd": 3929319.924442383,
+     "usd": 3941281.428052902,
      "share": 0.9999798697257734,
      "grade": null,
      "psl": null
@@ -1892,7 +1892,7 @@
     {
      "marketId": null,
      "key": "0xab04bdfbeef6de62e3020d44710d6461eccfb901b9659f866844805fca115f2f",
-     "usd": 79.09987990537,
+     "usd": 79.34067310044536,
      "share": 0.00002013027422660709,
      "grade": null,
      "psl": null
@@ -1917,10 +1917,10 @@
    "curator": "0x9855475778aa3B492C14E4E12ca0d44c253C9884",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 3847272.7827217756,
-   "netApy": 0.038254959131297755,
+   "totalAssetsUsd": 3847321.489736808,
+   "netApy": 0.03825347485350152,
    "ratedShare": 1,
-   "psl": 0.1857,
+   "psl": 0.17135,
    "worstGrade": "CC",
    "gradeMix": {
     "CC": 1
@@ -1931,14 +1931,14 @@
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 3847272.7827217756,
+     "usd": 3847321.489736808,
      "share": 1,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.2646225,
+   "gradePsl": 0.24417374999999997,
    "factors": [
     {
      "key": "concentration",
@@ -1962,7 +1962,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 86400,
    "fee": 0,
-   "totalAssetsUsd": 3827750.028204393,
+   "totalAssetsUsd": 3827795.4503085422,
    "netApy": 2979.835065369869,
    "ratedShare": 0,
    "psl": null,
@@ -1974,7 +1974,7 @@
     {
      "marketId": null,
      "key": "0xc7670063349ac19dfa324ead7bd7da2985ae931e1b09fb0e31b62c6486b730bd",
-     "usd": 3827730.4042774364,
+     "usd": 3827775.8261487177,
      "share": 0.9999948732475182,
      "grade": null,
      "psl": null
@@ -1982,7 +1982,7 @@
     {
      "marketId": null,
      "key": "0xe6be8ab6e38852172dc56fe7964b6e9ced1b1641bc5685ba1ef12c3aaaa9d361",
-     "usd": 19.60427614435694,
+     "usd": 19.604508779055195,
      "share": 0.000005121618705480973,
      "grade": null,
      "psl": null
@@ -1990,15 +1990,15 @@
     {
      "marketId": null,
      "key": "0x7717f1e04510390518811b3133ea47c298094ddd1d806ed8f8867d88c727bad7",
-     "usd": 0.019649812440144,
-     "share": 5.133515066385298e-9,
+     "usd": 0.0196500456152,
+     "share": 5.133515066385299e-9,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x551dbcdcceaf9322986e0cddde993d49840522a9532dc441359acd98af8badff",
-     "usd": 9.99786936e-7,
+     "usd": 9.997987999999998e-7,
      "share": 2.611944167286709e-13,
      "grade": null,
      "psl": null
@@ -2023,10 +2023,10 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 3692888.9995530937,
-   "netApy": 0.06642566116442955,
+   "totalAssetsUsd": 3692937.6729966733,
+   "netApy": 0.06642808746123045,
    "ratedShare": 1,
-   "psl": 0.12155,
+   "psl": 0.11145,
    "worstGrade": "CC",
    "gradeMix": {
     "CC": 1
@@ -2037,14 +2037,14 @@
     {
      "marketId": "morpho-blue:1:0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
      "key": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
-     "usd": 3692888.9995530937,
+     "usd": 3692937.6729966733,
      "share": 1,
      "grade": "CC",
-     "psl": 0.12155
+     "psl": 0.11145
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.17320875,
+   "gradePsl": 0.15881624999999996,
    "factors": [
     {
      "key": "concentration",
@@ -2068,82 +2068,82 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 3553289.6232222533,
-   "netApy": 0.041255409481328595,
-   "ratedShare": 0.7340675414232377,
-   "psl": 0.6493664453793851,
+   "totalAssetsUsd": 3553334.7778156474,
+   "netApy": 0.04108206905021765,
+   "ratedShare": 0.734067476331447,
+   "psl": 0.6493743145886387,
    "worstGrade": "C",
    "gradeMix": {
-    "BBB": 0.23830234418670576,
-    "B": 0.000027408509444079515,
-    "C": 0.49573778872708796
+    "BBB": 0.2383023534406677,
+    "B": 0.000027408519024424228,
+    "C": 0.4957377143717548
    },
-   "topShare": 0.49573778872708796,
+   "topShare": 0.4957377143717548,
    "marketCount": 8,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 1761499.9405231073,
-     "share": 0.49573778872708796,
+     "usd": 1761522.061151996,
+     "share": 0.4957377143717548,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     },
     {
      "marketId": null,
      "key": "0x61765602144e91e5ac9f9e98b8584eae308f9951596fd7f5e0f59f21cd2bf664",
-     "usd": 779080.7939128281,
-     "share": 0.21925620383466773,
+     "usd": 779090.5787614976,
+     "share": 0.21925617130858424,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
      "key": "0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
-     "usd": 500007.49101662263,
-     "share": 0.14071678473627983,
+     "usd": 500013.933735175,
+     "share": 0.14071680970137865,
      "grade": "BBB",
-     "psl": 0.01455
+     "psl": 0.0152
     },
     {
      "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
      "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
-     "usd": 346749.75577153685,
-     "share": 0.09758555945042596,
+     "usd": 346754.10638086573,
+     "share": 0.09758554373928904,
      "grade": "BBB",
-     "psl": 0.0123
+     "psl": 0.00685
     },
     {
      "marketId": null,
      "key": "0xe4cfbee9af4ad713b41bf79f009ca02b17c001a0c0e7bd2e6a89b1111b3d3f08",
-     "usd": 137589.8887875368,
-     "share": 0.03872183339301378,
+     "usd": 137591.98829391255,
+     "share": 0.03872193218408059,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x729badf297ee9f2f6b3f717b96fd355fc6ec00422284ce1968e76647b258cf44",
-     "usd": 28081.516830630262,
-     "share": 0.007902963115391903,
+     "usd": 28081.86954682389,
+     "share": 0.007902961950600881,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
-     "usd": 182.84600779589968,
-     "share": 0.00005145823368883964,
+     "usd": 182.84830151828237,
+     "share": 0.000051458225287369436,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
      "key": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
-     "usd": 97.39037219563687,
-     "share": 0.000027408509444079515,
+     "usd": 97.39164385790839,
+     "share": 0.000027408519024424228,
      "grade": "B",
-     "psl": 0.0551
+     "psl": 0.0557
     }
    ],
    "grade": null,
@@ -2165,10 +2165,10 @@
    "curator": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
    "timelockSeconds": 864000,
    "fee": 0.1,
-   "totalAssetsUsd": 3553271.4881290123,
-   "netApy": 0.03824143686662943,
+   "totalAssetsUsd": 3553316.52883908,
+   "netApy": 0.03825436652661741,
    "ratedShare": 1,
-   "psl": 0.1857,
+   "psl": 0.17135,
    "worstGrade": "CC",
    "gradeMix": {
     "CC": 1
@@ -2179,14 +2179,14 @@
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 3553271.4881290123,
+     "usd": 3553316.52883908,
      "share": 1,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.2646225,
+   "gradePsl": 0.24417374999999997,
    "factors": [
     {
      "key": "concentration",
@@ -2210,51 +2210,43 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 3541253.7210647245,
-   "netApy": 0.026506706049089473,
+   "totalAssetsUsd": 3541255.650938814,
+   "netApy": 0.028336063439008366,
    "ratedShare": 1,
-   "psl": 0.24933621462458308,
+   "psl": 0.5314822646485818,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.235994998960005,
-    "BBB": 0.00045894334524276945,
-    "A": 0.031895098263608875,
-    "B": 0.7316509594311433
+    "C": 0.5527619883109947,
+    "BBB": 0.08114649762148046,
+    "A": 0.16515171430616668,
+    "B": 0.20093979976135812
    },
-   "topShare": 0.7316509594311433,
+   "topShare": 0.5527619883109947,
    "marketCount": 7,
    "holdings": [
     {
-     "marketId": "morpho-blue:1:0x26b178d49895f80ca3c39b2745efc4cd9adcddfcc73dae93e531e86977ec4d96",
-     "key": "0x26b178d49895f80ca3c39b2745efc4cd9adcddfcc73dae93e531e86977ec4d96",
-     "usd": 2590961.682606112,
-     "share": 0.7316509594311433,
-     "grade": "B",
-     "psl": 0.03485
-    },
-    {
      "marketId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
      "key": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
-     "usd": 835718.1682197835,
-     "share": 0.235994998960005,
+     "usd": 1957471.5147304847,
+     "share": 0.5527619883109947,
      "grade": "C",
-     "psl": 0.94755
+     "psl": 0.94525
     },
     {
-     "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
-     "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
-     "usd": 111910.35700060455,
-     "share": 0.03160190311553199,
-     "grade": "A",
-     "psl": 0.0068
+     "marketId": "morpho-blue:1:0x26b178d49895f80ca3c39b2745efc4cd9adcddfcc73dae93e531e86977ec4d96",
+     "key": "0x26b178d49895f80ca3c39b2745efc4cd9adcddfcc73dae93e531e86977ec4d96",
+     "usd": 711579.2014034232,
+     "share": 0.20093979976135812,
+     "grade": "B",
+     "psl": 0.037
     },
     {
-     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
-     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
-     "usd": 1038.2784091254,
-     "share": 0.0002931951480768873,
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 411865.93938288704,
+     "share": 0.11630505673141622,
      "grade": "A",
-     "psl": 0.00595
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
@@ -2267,27 +2259,43 @@
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 574.3515432708,
-     "share": 0.00016218875813792683,
+     "usd": 287334.6606137023,
+     "share": 0.08113920285239155,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
+    },
+    {
+     "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "usd": 171940.22316161834,
+     "share": 0.04855346241834748,
+     "grade": "A",
+     "psl": 0.00555
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 1038.27900444,
+     "share": 0.0002931951564029963,
+     "grade": "A",
+     "psl": 0.0063
     },
     {
      "marketId": "morpho-blue:1:0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
      "key": "0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
-     "usd": 25.83262727565,
-     "share": 0.000007294768833418432,
+     "usd": 25.8326422584,
+     "share": 0.000007294769088911039,
      "grade": "BBB",
-     "psl": 0.0095
+     "psl": 0.00895
     }
    ],
-   "grade": "CC",
-   "gradePsl": 0.2917404285651323,
+   "grade": "C",
+   "gradePsl": 0.5315481093992978,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.2316509594311433,
-     "note": "73% in one market"
+     "mult": 1.0527619883109947,
+     "note": "55% in one market"
     },
     {
      "key": "timelock",
@@ -2306,7 +2314,7 @@
    "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 3209727.337830798,
+   "totalAssetsUsd": 3209765.4261511834,
    "netApy": 1338.4307386234054,
    "ratedShare": 0,
    "psl": null,
@@ -2318,7 +2326,7 @@
     {
      "marketId": null,
      "key": "0x8e7cc042d739a365c43d0a52d5f24160fa7ae9b7e7c9a479bd02a56041d4cf77",
-     "usd": 2839093.455380309,
+     "usd": 2839127.145563228,
      "share": 0.8845279229540504,
      "grade": null,
      "psl": null
@@ -2326,23 +2334,23 @@
     {
      "marketId": null,
      "key": "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc",
-     "usd": 274940.62490875623,
-     "share": 0.0856585609837398,
+     "usd": 274943.88749947073,
+     "share": 0.08565856098373982,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
-     "usd": 95542.11175532134,
-     "share": 0.029766426147552687,
+     "usd": 95543.24550849717,
+     "share": 0.02976642614755269,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x1def309fa6c5b6ee7044b67154f15872af6c7e240f1e103f6a46cd82fb351688",
-     "usd": 151.1457864112472,
+     "usd": 151.14757998700358,
      "share": 0.000047089914657172954,
      "grade": null,
      "psl": null
@@ -2367,58 +2375,58 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 3157218.7194286375,
-   "netApy": 0.028476744130816623,
+   "totalAssetsUsd": 3157220.4574006684,
+   "netApy": 0.028485757720489543,
    "ratedShare": 1,
-   "psl": 0.010400145320120091,
+   "psl": 0.006976621884122299,
    "worstGrade": "B",
    "gradeMix": {
-    "BBB": 0.9843624214428307,
-    "A": 0.005339584289419214,
-    "B": 0.010297994267750158
+    "BBB": 0.47363718185021714,
+    "A": 0.5160648238859025,
+    "B": 0.010297994263880323
    },
-   "topShare": 0.5107252395780895,
+   "topShare": 0.5107252395932349,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
-     "usd": 1612471.2868806196,
-     "share": 0.5107252395780895,
-     "grade": "BBB",
-     "psl": 0.00885
+     "usd": 1612472.1745546192,
+     "share": 0.5107252395932349,
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 1495376.1768007865,
-     "share": 0.47363718186474113,
+     "usd": 1495376.9999231063,
+     "share": 0.47363718185021714,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     },
     {
      "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
      "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
-     "usd": 32513.0202747096,
-     "share": 0.010297994267750158,
+     "usd": 32513.0381601177,
+     "share": 0.010297994263880323,
      "grade": "B",
-     "psl": 0.0436
+     "psl": 0.04215
     },
     {
      "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
      "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
-     "usd": 16858.2354725214,
-     "share": 0.005339584289419214,
+     "usd": 16858.24476282525,
+     "share": 0.0053395842926675435,
      "grade": "A",
-     "psl": 0.00595
+     "psl": 0.0063
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.009986104901809059,
+   "grade": "A",
+   "gradePsl": 0.0066988754341118706,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.0107252395780895,
+     "mult": 1.010725239593235,
      "note": "51% in one market"
     },
     {
@@ -2438,60 +2446,60 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 3154385.3263319917,
-   "netApy": 0.0725624261245774,
-   "ratedShare": 0.9478701664742667,
-   "psl": 0.15039143061643495,
+   "totalAssetsUsd": 3154431.295196787,
+   "netApy": 0.0719538568153319,
+   "ratedShare": 0.9478701459934298,
+   "psl": 0.12801557622756587,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.9478701664742667
+    "CC": 0.9478701459934298
    },
-   "topShare": 0.3297838399910968,
+   "topShare": 0.3297838110216199,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xf8c5aa31ea6b2a068a9eddb46dd110cae57bf0f12be9583a3f9a818effecba89",
      "key": "0xf8c5aa31ea6b2a068a9eddb46dd110cae57bf0f12be9583a3f9a818effecba89",
-     "usd": 1040265.3057286736,
-     "share": 0.3297838399910968,
+     "usd": 1040280.3741352017,
+     "share": 0.3297838110216199,
      "grade": "CC",
-     "psl": 0.09535
+     "psl": 0.09705
     },
     {
      "marketId": "morpho-blue:1:0xe3df58f9d3011b7481ff36b939fa5f8da642f34ea5792d25d3958dbf1efa26d7",
      "key": "0xe3df58f9d3011b7481ff36b939fa5f8da642f34ea5792d25d3958dbf1efa26d7",
-     "usd": 978165.853403068,
-     "share": 0.31009713532402433,
+     "usd": 978180.3438796937,
+     "share": 0.3100972100326853,
      "grade": "CC",
-     "psl": 0.23685
+     "psl": 0.1738
     },
     {
      "marketId": "morpho-blue:1:0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
      "key": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
-     "usd": 719088.5390546221,
-     "share": 0.2279647109223826,
+     "usd": 719098.9245083707,
+     "share": 0.22796468117843915,
      "grade": "CC",
-     "psl": 0.12155
+     "psl": 0.11145
     },
     {
      "marketId": "morpho-blue:1:0x0c93c623fd2a78a2ffa36b019f74c400c3f3d81fcb22851c88e0c96e510f9689",
      "key": "0x0c93c623fd2a78a2ffa36b019f74c400c3f3d81fcb22851c88e0c96e510f9689",
-     "usd": 252428.0462060298,
-     "share": 0.08002448023676305,
+     "usd": 252431.60977926088,
+     "share": 0.08002444376068527,
      "grade": "CC",
-     "psl": 0.12435
+     "psl": 0.1254
     },
     {
      "marketId": null,
      "key": "0x973e9dd45799efe8775417bcc420a3ab84a583587b2108985746e2fe201d0c83",
-     "usd": 164437.58193759865,
-     "share": 0.05212983352573339,
+     "usd": 164440.0428922607,
+     "share": 0.05212985400657028,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.1428718590856132,
+   "gradePsl": 0.12161479741618758,
    "factors": [
     {
      "key": "timelock",
@@ -2510,7 +2518,7 @@
    "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 3103593.7282032957,
+   "totalAssetsUsd": 3103630.557086196,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -2522,7 +2530,7 @@
     {
      "marketId": null,
      "key": "0x5ec557cc91d5e27844ff87b2378e87498debb3f9ae6016e03a91da33673775f4",
-     "usd": 0.000002999360808,
+     "usd": 0.0000029993963999999997,
      "share": 1,
      "grade": null,
      "psl": null
@@ -2547,14 +2555,14 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 3020441.897133364,
+   "totalAssetsUsd": 3024595.4498193646,
    "netApy": 0.014305166976215294,
    "ratedShare": 1,
-   "psl": 0.011373409903523165,
+   "psl": 0.01449638274686211,
    "worstGrade": "B",
    "gradeMix": {
     "B": 0.22135434401207466,
-    "AA": 0.7786456559879253
+    "A": 0.7786456559879253
    },
    "topShare": 0.5507381088153163,
    "marketCount": 3,
@@ -2562,30 +2570,30 @@
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 1663472.458213775,
+     "usd": 1665759.9779649277,
      "share": 0.5507381088153163,
-     "grade": "AA",
-     "psl": 0.0031
+     "grade": "A",
+     "psl": 0.00785
     },
     {
      "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
      "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "usd": 688381.5041530469,
-     "share": 0.22790754717260905,
-     "grade": "AA",
-     "psl": 0.0023
+     "usd": 689328.1301577655,
+     "share": 0.22790754717260903,
+     "grade": "A",
+     "psl": 0.00535
     },
     {
      "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
      "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
-     "usd": 668587.934766542,
+     "usd": 669507.3416966713,
      "share": 0.22135434401207466,
      "grade": "B",
-     "psl": 0.0413
+     "psl": 0.04045
     }
    ],
    "grade": "BBB",
-   "gradePsl": 0.011352951452168853,
+   "gradePsl": 0.01447030670249583,
    "factors": [
     {
      "key": "concentration",
@@ -2609,13 +2617,13 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 3015342.016423027,
+   "totalAssetsUsd": 3019488.5560215577,
    "netApy": 0.0133038661156934,
-   "ratedShare": 0.9999994223285713,
-   "psl": 0.0029310255976355173,
-   "worstGrade": "AA",
+   "ratedShare": 0.9999994223285712,
+   "psl": 0.007321954992610991,
+   "worstGrade": "A",
    "gradeMix": {
-    "AA": 0.9999994223285713
+    "A": 0.9999994223285712
    },
    "topShare": 0.7887815413875732,
    "marketCount": 4,
@@ -2623,38 +2631,38 @@
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 2378446.1235248684,
+     "usd": 2381716.837420822,
      "share": 0.7887815413875732,
-     "grade": "AA",
-     "psl": 0.0031
+     "grade": "A",
+     "psl": 0.00785
     },
     {
      "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
      "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "usd": 636894.1510212282,
-     "share": 0.21121788094099814,
-     "grade": "AA",
-     "psl": 0.0023
+     "usd": 637769.9743284677,
+     "share": 0.2112178809409981,
+     "grade": "A",
+     "psl": 0.00535
     },
     {
      "marketId": null,
      "key": "0x58e212060645d18eab6d9b2af3d56fbc906a92ff5667385f616f662c70372284",
-     "usd": 0.9298480288829369,
-     "share": 3.083723252017615e-7,
+     "usd": 0.9311267069404771,
+     "share": 3.0837232520176147e-7,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x138eec0e4a1937eb92ebc70043ed539661dd7ed5a89fb92a720b341650288a40",
-     "usd": 0.8120289018504362,
-     "share": 2.692991035271388e-7,
+     "usd": 0.8131455612470603,
+     "share": 2.6929910352713876e-7,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "AA",
-   "gradePsl": 0.003947437013507656,
+   "grade": "BBB",
+   "gradePsl": 0.009861038461208274,
    "factors": [
     {
      "key": "concentration",
@@ -2686,7 +2694,7 @@
    "totalAssetsUsd": 2951202.3614616184,
    "netApy": 0.02800711073808029,
    "ratedShare": 1,
-   "psl": 0.015920805449677975,
+   "psl": 0.012445915585149547,
    "worstGrade": "B",
    "gradeMix": {
     "BBB": 0.8749983021856621,
@@ -2701,7 +2709,7 @@
      "usd": 2582297.055685233,
      "share": 0.8749983021856621,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     },
     {
      "marketId": "morpho-blue:1:0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
@@ -2709,7 +2717,7 @@
      "usd": 365765.2181996457,
      "share": 0.12393769501407421,
      "grade": "B",
-     "psl": 0.0476
+     "psl": 0.04605
     },
     {
      "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
@@ -2717,11 +2725,11 @@
      "usd": 3140.08757673975,
      "share": 0.0010640028002636133,
      "grade": "B",
-     "psl": 0.0436
+     "psl": 0.04215
     }
    ],
    "grade": "BB",
-   "gradePsl": 0.020796526439598676,
+   "gradePsl": 0.016257457158790362,
    "factors": [
     {
      "key": "concentration",
@@ -2745,63 +2753,63 @@
    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
    "timelockSeconds": 345600,
    "fee": 0.15,
-   "totalAssetsUsd": 2874316.7657571505,
-   "netApy": 0.013321294710832772,
-   "ratedShare": 0.5252900273251688,
-   "psl": 0.2096509534915087,
+   "totalAssetsUsd": 2878270.14098391,
+   "netApy": 0.013321271885897462,
+   "ratedShare": 0.5252900620831678,
+   "psl": 0.2400535145029187,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.22294898116011197,
-    "A": 0.3023410461650568
+    "C": 0.2229489959258017,
+    "A": 0.30234106615736606
    },
-   "topShare": 0.3023410461650568,
+   "topShare": 0.30234106615736606,
    "marketCount": 6,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
      "key": "0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
-     "usd": 869023.9379687795,
-     "share": 0.3023410461650568,
+     "usd": 870219.2631139875,
+     "share": 0.30234106615736606,
      "grade": "A",
-     "psl": 0.0055
+     "psl": 0.00615
     },
     {
      "marketId": null,
      "key": "0xfd0895ba253889c243bf59bc4b96fd1e06d68631241383947b04d1c293a0cfea",
-     "usd": 788471.4001875885,
-     "share": 0.27431611212130613,
+     "usd": 789555.9019895911,
+     "share": 0.2743161215992356,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
      "key": "0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
-     "usd": 640825.9944569849,
-     "share": 0.22294898116011197,
+     "usd": 641707.4379355783,
+     "share": 0.2229489959258017,
      "grade": "C",
-     "psl": 0.4865
+     "psl": 0.55725
     },
     {
      "marketId": null,
      "key": "0xe920c120b2e1c79e9f97c5219ab092f96e06ed0b58882737fe863b029395f36f",
-     "usd": 471961.3964363588,
-     "share": 0.16419950718689666,
+     "usd": 472610.4129023658,
+     "share": 0.16419946348080044,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xdc69cf2caae7b7d1783fb5a9576dc875888afad17ab3d1a3fc102f741441c165",
-     "usd": 77660.52751101513,
-     "share": 0.02701877831845644,
+     "usd": 77767.34832081493,
+     "share": 0.02701878020880656,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x3b3769cfca57be2eaed03fcc5299c25691b77781a1e124e7a8d520eb9a7eabb5",
-     "usd": 26373.5091964237,
-     "share": 0.009175575048171982,
+     "usd": 26409.776721572125,
+     "share": 0.009175572627989738,
      "grade": null,
      "psl": null
     }
@@ -2888,7 +2896,7 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 2751621.61473397,
+   "totalAssetsUsd": 2759998.0087442114,
    "netApy": 0.00021007698880870385,
    "ratedShare": 0,
    "psl": null,
@@ -2900,7 +2908,7 @@
     {
      "marketId": null,
      "key": "0xa36e440fbc54d7ed744ae4895b2729642a8be5d488cdd477c59b54afbb90b5bf",
-     "usd": 2311335.9218418393,
+     "usd": 2318372.012948154,
      "share": 0.8399904657913158,
      "grade": null,
      "psl": null
@@ -2908,16 +2916,16 @@
     {
      "marketId": null,
      "key": "0xf6a056627a51e511ec7f48332421432ea6971fc148d8f3c451e14ea108026549",
-     "usd": 440285.600185189,
-     "share": 0.1600095005169366,
+     "usd": 441625.90280690085,
+     "share": 0.16000950051693658,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x39d6cc9211d023cc16708a2378d821d394d8cfaa3640e3a4d4638d292e10035d",
-     "usd": 0.0927069412,
-     "share": 3.369174769655349e-8,
+     "usd": 0.09298915655359999,
+     "share": 3.3691747696553485e-8,
      "grade": null,
      "psl": null
     }
@@ -2941,13 +2949,13 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 2617212.6385954465,
+   "totalAssetsUsd": 2617173.855549664,
    "netApy": 0.047982311594256595,
    "ratedShare": 0.6756513860270992,
-   "psl": 0.0104,
-   "worstGrade": "BBB",
+   "psl": 0.00215,
+   "worstGrade": "AA",
    "gradeMix": {
-    "BBB": 0.6756513860270992
+    "AA": 0.6756513860270992
    },
    "topShare": 0.6756513860270992,
    "marketCount": 8,
@@ -2955,15 +2963,15 @@
     {
      "marketId": "morpho-blue:1:0x39d11026eae1c6ec02aa4c0910778664089cdd97c3fd23f68f7cd05e2e95af48",
      "key": "0x39d11026eae1c6ec02aa4c0910778664089cdd97c3fd23f68f7cd05e2e95af48",
-     "usd": 1768323.3467946546,
+     "usd": 1768297.1429760172,
      "share": 0.6756513860270992,
-     "grade": "BBB",
-     "psl": 0.0104
+     "grade": "AA",
+     "psl": 0.00215
     },
     {
      "marketId": null,
      "key": "0x1247f1c237eceae0602eab1470a5061a6dd8f734ba88c7cdc5d6109fb0026b28",
-     "usd": 784854.3720612038,
+     "usd": 784842.741732588,
      "share": 0.29988177517070375,
      "grade": null,
      "psl": null
@@ -2971,7 +2979,7 @@
     {
      "marketId": null,
      "key": "0x57f4e42c0707d3ae0ae39c9343dcba78ff79fa663da040eca45717a9b0b0557f",
-     "usd": 34913.919714751006,
+     "usd": 34913.402344428556,
      "share": 0.01334011581630139,
      "grade": null,
      "psl": null
@@ -2979,7 +2987,7 @@
     {
      "marketId": null,
      "key": "0xe475337d11be1db07f7c5a156e511f05d1844308e66e17d2ba5da0839d3b34d9",
-     "usd": 28551.35383918206,
+     "usd": 28550.930752251035,
      "share": 0.010909069220491169,
      "grade": null,
      "psl": null
@@ -2987,7 +2995,7 @@
     {
      "marketId": null,
      "key": "0xc581c5f70bd1afa283eed57d1418c6432cbff1d862f94eaf58fdd4e46afbb67f",
-     "usd": 495.1565385007424,
+     "usd": 495.14920104622337,
      "share": 0.00018919232285477316,
      "grade": null,
      "psl": null
@@ -2995,15 +3003,15 @@
     {
      "marketId": null,
      "key": "0x760b14c9003f08ac4bf0cfb02596ee4d6f0548a4fde5826bfd56befb9ed62ae9",
-     "usd": 58.080528050067905,
-     "share": 0.000022191749800366782,
+     "usd": 58.079667386419395,
+     "share": 0.00002219174980036678,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xb81eaed0df42ff6646c8daf4fe38afab93b13b6a89c9750d08e705223a45e2ef",
-     "usd": 14.01048055900584,
+     "usd": 14.010272945340468,
      "share": 0.000005353206824847334,
      "grade": null,
      "psl": null
@@ -3011,8 +3019,8 @@
     {
      "marketId": null,
      "key": "0xa458018cf1a6e77ebbcc40ba5776ac7990e523b7cc5d0c1e740a4bbc13190d8f",
-     "usd": 2.3986385450347334,
-     "share": 9.164859246293367e-7,
+     "usd": 2.3986030009191595,
+     "share": 9.164859246293368e-7,
      "grade": null,
      "psl": null
     }
@@ -3089,60 +3097,60 @@
    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 2472988.366601291,
-   "netApy": 0.038294079220868,
-   "ratedShare": 0.9929220045043994,
-   "psl": 0.14517318975265853,
+   "totalAssetsUsd": 2473020.0108812526,
+   "netApy": 0.038290815699934186,
+   "ratedShare": 0.9929220110489251,
+   "psl": 0.14483340760717311,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.9929220045043994
+    "CC": 0.9929220110489251
    },
-   "topShare": 0.42576361179866135,
+   "topShare": 0.425763614564435,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": "morpho-blue:999:0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
      "key": "0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
-     "usd": 1052908.458899812,
-     "share": 0.42576361179866135,
+     "usd": 1052921.9387225548,
+     "share": 0.425763614564435,
      "grade": "CC",
-     "psl": 0.1644
+     "psl": 0.162
     },
     {
      "marketId": "morpho-blue:999:0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
      "key": "0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
-     "usd": 859065.8454500106,
-     "share": 0.34737965493586215,
+     "usd": 859076.8440353138,
+     "share": 0.3473796573645726,
      "grade": "CC",
-     "psl": 0.11615
+     "psl": 0.12005
     },
     {
      "marketId": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
      "key": "0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
-     "usd": 543510.261730999,
-     "share": 0.21977873776987583,
+     "usd": 543517.2198095868,
+     "share": 0.21977873911991755,
      "grade": "CC",
-     "psl": 0.1538
+     "psl": 0.15075
     },
     {
      "marketId": null,
      "key": "0xbdceb93661a9efbd67f97ff2842d159a493f792e71f762c8ba426b586dc1c565",
-     "usd": 8890.404461186688,
-     "share": 0.003595004562600776,
+     "usd": 8890.51004340619,
+     "share": 0.00359500125526347,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xcd9898604b9b658fc3295f86d4cd7f02fa3a6b0a573879f1db9b83369f4951fb",
-     "usd": 8613.396058282871,
-     "share": 0.003482990932999829,
+     "usd": 8613.498269391213,
+     "share": 0.0034829876958113667,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.1379145302650256,
+   "gradePsl": 0.13759173722681445,
    "factors": [
     {
      "key": "timelock",
@@ -3161,58 +3169,58 @@
    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
    "timelockSeconds": 345600,
    "fee": 0.15,
-   "totalAssetsUsd": 2432195.9544650083,
-   "netApy": 0.03697229838253652,
-   "ratedShare": 0.9999850197874346,
-   "psl": 0.22040762300897135,
+   "totalAssetsUsd": 2432226.6930715004,
+   "netApy": 0.036952186160666076,
+   "ratedShare": 0.9999850197874847,
+   "psl": 0.20662442471550563,
    "worstGrade": "C",
    "gradeMix": {
-    "CC": 0.9551962845722407,
-    "BBB": 0.0002152404068454388,
-    "C": 0.044573494808348366
+    "CC": 0.9551962839713949,
+    "BBB": 0.00021524040805288072,
+    "C": 0.04457349540803691
    },
-   "topShare": 0.9551962845722407,
+   "topShare": 0.9551962839713949,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 2323224.539056611,
-     "share": 0.9551962845722407,
+     "usd": 2323253.8989979317,
+     "share": 0.9551962839713949,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 108411.47374923195,
-     "share": 0.044573494808348366,
+     "usd": 108412.84533492732,
+     "share": 0.04457349540803691,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     },
     {
      "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
      "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
-     "usd": 523.5068467668788,
-     "share": 0.0002152404068454388,
+     "usd": 523.5134658938184,
+     "share": 0.00021524040805288072,
      "grade": "BBB",
-     "psl": 0.00945
+     "psl": 0.00875
     },
     {
      "marketId": null,
      "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
-     "usd": 36.43481239877407,
-     "share": 0.000014980212565474956,
+     "usd": 36.435272747873995,
+     "share": 0.000014980212515414123,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.3046995363893515,
+   "gradePsl": 0.28564514027254445,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.4551962845722408,
+     "mult": 1.4551962839713948,
      "note": "96% in one market"
     },
     {
@@ -3235,11 +3243,11 @@
    "totalAssetsUsd": 2393034.503603029,
    "netApy": 0.028272881643463817,
    "ratedShare": 0.9990018833997767,
-   "psl": 0.008847553187752441,
+   "psl": 0.0056505484243921196,
    "worstGrade": "BBB",
    "gradeMix": {
-    "BBB": 0.9981589968508151,
-    "A": 0.0008428865489616029
+    "A": 0.9990018830278742,
+    "BBB": 3.719024312687613e-10
    },
    "topShare": 0.9981589964789126,
    "marketCount": 4,
@@ -3249,8 +3257,8 @@
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "usd": 2388628.9186558127,
      "share": 0.9981589964789126,
-     "grade": "BBB",
-     "psl": 0.00885
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": null,
@@ -3266,7 +3274,7 @@
      "usd": 2017.056594288,
      "share": 0.0008428865489616029,
      "grade": "A",
-     "psl": 0.00595
+     "psl": 0.0063
     },
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
@@ -3274,11 +3282,11 @@
      "usd": 0.00088997535,
      "share": 3.719024312687613e-10,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     }
    ],
    "grade": "BBB",
-   "gradePsl": 0.012592289334804151,
+   "gradePsl": 0.008042148959190658,
    "factors": [
     {
      "key": "concentration",
@@ -3302,56 +3310,56 @@
    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 2323151.618377693,
-   "netApy": 0.03848306557569123,
-   "ratedShare": 0.9110950055003225,
-   "psl": 0.16372346848277475,
+   "totalAssetsUsd": 2323181.37125445,
+   "netApy": 0.03847947501378879,
+   "ratedShare": 0.9110904131697936,
+   "psl": 0.16141180020165172,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.9110950055003225
+    "CC": 0.9110904131697936
    },
-   "topShare": 0.8983201974918772,
+   "topShare": 0.8983156051291845,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:999:0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
      "key": "0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
-     "usd": 2086934.0206246236,
-     "share": 0.8983201974918772,
+     "usd": 2086950.07934329,
+     "share": 0.8983156051291845,
      "grade": "CC",
-     "psl": 0.1644
+     "psl": 0.162
     },
     {
      "marketId": null,
      "key": "0xcac72237bf1391fd999e993cb8824dc38d4ef941856fc9c2680b96b8961b133b",
-     "usd": 201459.84203774208,
-     "share": 0.08671833574875575,
+     "usd": 201473.09570458188,
+     "share": 0.08672293011534966,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:999:0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
      "key": "0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
-     "usd": 29677.815899284036,
-     "share": 0.012774808008445307,
+     "usd": 29678.19606129458,
+     "share": 0.01277480804060908,
      "grade": "CC",
-     "psl": 0.11615
+     "psl": 0.12005
     },
     {
      "marketId": null,
      "key": "0xbdceb93661a9efbd67f97ff2842d159a493f792e71f762c8ba426b586dc1c565",
-     "usd": 5079.93981604358,
-     "share": 0.0021866587509217377,
+     "usd": 5080.000145283663,
+     "share": 0.002186656714856753,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.21749094114374426,
+   "gradePsl": 0.21441940712026544,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.398320197491877,
+     "mult": 1.3983156051291845,
      "note": "90% in one market"
     },
     {
@@ -3371,86 +3379,87 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0.115,
-   "totalAssetsUsd": 2306506.8418476298,
-   "netApy": 0.05535174826187815,
-   "ratedShare": 0.9376127598573633,
-   "psl": 0.13086039896642002,
+   "totalAssetsUsd": 2306508.657700994,
+   "netApy": 0.05535480521204266,
+   "ratedShare": 0.9376127824081671,
+   "psl": 0.13026672148628612,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.4333961426684607,
-    "B": 0.0032630297240611172,
-    "BBB": 0.5009535874648413
+    "C": 0.43339636967703965,
+    "B": 0.003263028400636255,
+    "A": 0.44203479977568805,
+    "BBB": 0.05891858455480309
    },
-   "topShare": 0.44203497901276373,
+   "topShare": 0.44203479977568805,
    "marketCount": 8,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
      "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
-     "usd": 1019556.7034289129,
-     "share": 0.44203497901276373,
-     "grade": "BBB",
-     "psl": 0.00885
+     "usd": 1019557.0926877499,
+     "share": 0.44203479977568805,
+     "grade": "A",
+     "psl": 0.00565
     },
     {
      "marketId": "morpho-blue:1:0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
      "key": "0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
-     "usd": 999631.1682951761,
-     "share": 0.4333961426684607,
+     "usd": 999632.4788762726,
+     "share": 0.43339636967703965,
      "grade": "C",
-     "psl": 0.2722
+     "psl": 0.2747
     },
     {
      "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
      "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
-     "usd": 135896.1735068586,
-     "share": 0.058918608452077616,
+     "usd": 135896.2253751414,
+     "share": 0.05891858455480309,
      "grade": "BBB",
-     "psl": 0.0114
+     "psl": 0.00765
     },
     {
      "marketId": null,
      "key": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
-     "usd": 65414.15481813811,
-     "share": 0.028360702700425563,
+     "usd": 65414.18610711435,
+     "share": 0.0283606939383075,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xc2c53d2b868e163da71de14a5113cc2743fc9b5ad7488334720ed2846566a8f6",
-     "usd": 60426.57500958646,
-     "share": 0.026198307290162506,
+     "usd": 60426.59789523765,
+     "share": 0.026198296587131693,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xdc5333039bcf15f1237133f74d5806675d83d9cf19cfd4cfdd9be674842651bf",
-     "usd": 18055.68636554235,
-     "share": 0.007828152094740297,
+     "usd": 18055.693463370448,
+     "share": 0.007828149009146754,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
      "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
-     "usd": 7526.20038369915,
-     "share": 0.0032630297240611172,
+     "usd": 7526.20325639175,
+     "share": 0.003263028400636255,
      "grade": "B",
-     "psl": 0.0436
+     "psl": 0.04215
     },
     {
      "marketId": null,
      "key": "0xdb1966b0052cc35716936b66a42982563f5c1db86a181f0b0dc6feb36dffbc28",
      "usd": 0.18003971594999998,
-     "share": 7.805730842999753e-8,
+     "share": 7.805724697753967e-8,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.12431737901809901,
+   "gradePsl": 0.12375338541197181,
    "factors": [
     {
      "key": "timelock",
@@ -3469,73 +3478,73 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 2100568.394371334,
-   "netApy": 0.047740650979168846,
-   "ratedShare": 0.9941842153982531,
-   "psl": 0.18335550034338535,
+   "totalAssetsUsd": 2100595.3899423047,
+   "netApy": 0.04790322064383897,
+   "ratedShare": 0.9941842155238866,
+   "psl": 0.1871585042278552,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.9899867991329516,
-    "B": 0.004197416265301416
+    "CC": 0.989986799439303,
+    "B": 0.004197416084583567
    },
-   "topShare": 0.9461068527154352,
+   "topShare": 0.9461068533026015,
    "marketCount": 6,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
      "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
-     "usd": 1987362.152510286,
-     "share": 0.9461068527154352,
+     "usd": 1987387.6944383727,
+     "share": 0.9461068533026015,
      "grade": "CC",
-     "psl": 0.18395
+     "psl": 0.18785
     },
     {
      "marketId": "morpho-blue:8453:0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
      "key": "0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
-     "usd": 92164.94791170182,
-     "share": 0.04387619472841446,
+     "usd": 92166.13178651598,
+     "share": 0.0438761944484393,
      "grade": "CC",
-     "psl": 0.18315
+     "psl": 0.18615
     },
     {
      "marketId": "morpho-blue:8453:0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
      "key": "0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
-     "usd": 8816.959944903923,
-     "share": 0.004197416265301416,
+     "usd": 8817.072876937526,
+     "share": 0.004197416084583567,
      "grade": "B",
-     "psl": 0.0515
+     "psl": 0.04185
     },
     {
      "marketId": null,
      "key": "0x67a66cbacb2fe48ec4326932d4528215ad11656a86135f2795f5b90e501eb538",
-     "usd": 8328.324347745756,
-     "share": 0.003964795609640797,
+     "usd": 8328.430537561133,
+     "share": 0.003964795208751654,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x0b2df036bb06b49d893a8f5578cb5a31619f46d7a79cbf11783838204cfdf9e3",
-     "usd": 3888.1289751438794,
-     "share": 0.001850988992106222,
+     "usd": 3888.179521849422,
+     "share": 0.0018509892673619157,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 7.880679553062024,
-     "share": 0.0000037516891019528483,
+     "usd": 7.880779068161999,
+     "share": 0.0000037516882622435715,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.251894063253155,
+   "gradePsl": 0.25711863583687705,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.446106852715435,
+     "mult": 1.4461068533026014,
      "note": "95% in one market"
     },
     {
@@ -3555,7 +3564,7 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 1911304.177836086,
+   "totalAssetsUsd": 1911326.8583812593,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -3583,45 +3592,45 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.1,
-   "totalAssetsUsd": 1782841.2433997293,
+   "totalAssetsUsd": 1782862.3995358518,
    "netApy": 0.031121160457347533,
    "ratedShare": 1,
-   "psl": 0.012129100929415796,
+   "psl": 0.006897339567674873,
    "worstGrade": "C",
    "gradeMix": {
-    "BBB": 0.9999999887024672,
-    "C": 1.1297532905536472e-8
+    "BBB": 0.9999999887024671,
+    "C": 1.129753290553647e-8
    },
-   "topShare": 0.9474123823121672,
+   "topShare": 0.9474123823121671,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
      "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
-     "usd": 1689085.8696937237,
-     "share": 0.9474123823121672,
+     "usd": 1689105.9132790482,
+     "share": 0.9474123823121671,
      "grade": "BBB",
-     "psl": 0.0123
+     "psl": 0.00685
     },
     {
      "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
      "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
-     "usd": 93755.353564298,
-     "share": 0.0525876063903,
+     "usd": 93756.46611485715,
+     "share": 0.05258760639029999,
      "grade": "BBB",
-     "psl": 0.00765
+     "psl": 0.00775
     },
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 0.020141707612656,
-     "share": 1.1297532905536472e-8,
+     "usd": 0.020141946624799997,
+     "share": 1.129753290553647e-8,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     }
    ],
-   "grade": "BB",
-   "gradePsl": 0.016678020327972918,
+   "grade": "BBB",
+   "gradePsl": 0.009484129960501048,
    "factors": [
     {
      "key": "concentration",
@@ -3645,66 +3654,66 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0.225,
-   "totalAssetsUsd": 1775568.3085075638,
-   "netApy": 0.05359363457026139,
-   "ratedShare": 0.9878414237913741,
-   "psl": 0.13836252460722442,
+   "totalAssetsUsd": 1775595.4891864485,
+   "netApy": 0.05581627294621267,
+   "ratedShare": 0.9878414306784679,
+   "psl": 0.13487258190835283,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.9156144310620377,
-    "BBB": 0.07219990251315363,
-    "A": 0.00002709021618278404
+    "CC": 0.9156144969889551,
+    "BBB": 0.07219984356318439,
+    "A": 0.000027090126328207785
    },
-   "topShare": 0.5176077583394622,
+   "topShare": 0.5176078509970621,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
      "key": "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
-     "usd": 919047.9319451905,
-     "share": 0.5176077583394622,
+     "usd": 919062.1653978748,
+     "share": 0.5176078509970621,
      "grade": "CC",
-     "psl": 0.1687
+     "psl": 0.16975
     },
     {
      "marketId": "morpho-blue:1:0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
      "key": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
-     "usd": 706688.0346607468,
-     "share": 0.3980066727225755,
+     "usd": 706698.8052894332,
+     "share": 0.39800664599189317,
      "grade": "CC",
-     "psl": 0.12155
+     "psl": 0.11145
     },
     {
      "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
      "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
-     "usd": 128195.85877969117,
-     "share": 0.07219990251315363,
+     "usd": 128197.71655075744,
+     "share": 0.07219984356318439,
      "grade": "BBB",
-     "psl": 0.0136
+     "psl": 0.014
     },
     {
      "marketId": null,
      "key": "0x95c28d447950ca6c8bbfd25fc05b80b1fd7a1cdd17a3610b4b3f1ffc8dc2e2ed",
-     "usd": 21588.38259261043,
-     "share": 0.012158576208626032,
+     "usd": 21588.700842272963,
+     "share": 0.012158569321532003,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
      "key": "0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
-     "usd": 48.10052932477008,
-     "share": 0.00002709021618278404,
+     "usd": 48.101106109856794,
+     "share": 0.000027090126328207785,
      "grade": "A",
-     "psl": 0.00645
+     "psl": 0.00565
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.14713472353641494,
+   "gradePsl": 0.14342353115472245,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.0176077583394623,
+     "mult": 1.017607850997062,
      "note": "52% in one market"
     },
     {
@@ -3729,36 +3738,36 @@
    "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1736944.7110124812,
-   "netApy": 1338.43068037405,
+   "totalAssetsUsd": 1738552.2968096181,
+   "netApy": 1338.430680458531,
    "ratedShare": 0,
    "psl": null,
    "worstGrade": null,
    "gradeMix": {},
-   "topShare": 0.999999999995395,
+   "topShare": 0.9999999999953993,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": null,
      "key": "0x1478d70d1fde3fd5b8eb5766e82b03aa56a1df72a54fc8cd33aad666b0bd5008",
-     "usd": 1736944.711004483,
-     "share": 0.9999999999953952,
+     "usd": 1738552.2968016197,
+     "share": 0.9999999999953993,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x04f7605a25699d0eff9f92908d25da8702ff59596d159e8bb66eca24b021d99f",
-     "usd": 0.00000499893468,
-     "share": 2.8780044916260312e-12,
+     "usd": 0.000004998994,
+     "share": 2.875377409798688e-12,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x669b68ae003954dde5b2be025fa373bfc6b6134fc3180ea746c31e892243ae81",
-     "usd": 0.000002999360808,
-     "share": 1.726802694975619e-12,
+     "usd": 0.0000029993963999999997,
+     "share": 1.7252264458792127e-12,
      "grade": null,
      "psl": null
     }
@@ -3782,72 +3791,72 @@
    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1599967.0506718003,
+   "totalAssetsUsd": 1600004.2608478807,
    "netApy": 0.05094879686682724,
-   "ratedShare": 0.8255304857030565,
-   "psl": 0.1398340426037824,
+   "ratedShare": 0.8255304857030564,
+   "psl": 0.14002535647549771,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.8255304857030565
+    "CC": 0.8255304857030564
    },
-   "topShare": 0.8248061762382355,
+   "topShare": 0.8248061762382354,
    "marketCount": 6,
    "holdings": [
     {
      "marketId": "morpho-blue:999:0xace279b5c6eff0a1ce7287249369fa6f4d3d32225e1629b04ef308e0eb568fb0",
      "key": "0xace279b5c6eff0a1ce7287249369fa6f4d3d32225e1629b04ef308e0eb568fb0",
-     "usd": 1319662.7051717746,
-     "share": 0.8248061762382355,
+     "usd": 1319693.3963548245,
+     "share": 0.8248061762382354,
      "grade": "CC",
-     "psl": 0.1398
+     "psl": 0.14
     },
     {
      "marketId": null,
      "key": "0x707dddc200e95dc984feb185abf1321cabec8486dca5a9a96fb5202184106e54",
-     "usd": 229488.53090601662,
-     "share": 0.14343328558526136,
+     "usd": 229493.86808382903,
+     "share": 0.14343328558526133,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xb39e45107152f02502c001a46e2d3513f429d2363323cdaffbc55a951a69b998",
-     "usd": 49648.22521189578,
-     "share": 0.031030779784527,
+     "usd": 49649.37987267547,
+     "share": 0.031030779784526997,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:999:0x78f6b57d825ef01a5dc496ad1f426a6375c685047d07a30cd07ac5107ffc7976",
      "key": "0x78f6b57d825ef01a5dc496ad1f426a6375c685047d07a30cd07ac5107ffc7976",
-     "usd": 1158.8712782033656,
-     "share": 0.0007243094648210252,
+     "usd": 1158.898229886088,
+     "share": 0.000724309464821025,
      "grade": "CC",
-     "psl": 0.1786
+     "psl": 0.1689
     },
     {
      "marketId": null,
      "key": "0xfea758e88403739fee1113b26623f43d3c37b51dc1e1e8231b78b23d1404e439",
-     "usd": 8.71810291079729,
-     "share": 0.000005448926530791181,
+     "usd": 8.718305666312949,
+     "share": 0.00000544892653079118,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x888679b2af61343a4c7c0da0639fc5ca5fc5727e246371c4425e4d634c09e1f6",
-     "usd": 9.989529234722966e-7,
+     "usd": 9.989761559595923e-7,
      "share": 6.243584347895492e-13,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.17599035312535888,
+   "gradePsl": 0.17623113423426492,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.3248061762382355,
+     "mult": 1.3248061762382353,
      "note": "82% in one market"
     },
     {
@@ -3867,98 +3876,98 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1568286.894616541,
-   "netApy": 0.03919123869902936,
-   "ratedShare": 0.9571459765723315,
-   "psl": 0.1577604115979477,
+   "totalAssetsUsd": 1568306.7495968891,
+   "netApy": 0.03919100988540506,
+   "ratedShare": 0.95714595985446,
+   "psl": 0.14589650780907992,
    "worstGrade": "C",
    "gradeMix": {
-    "CC": 0.7968499364777202,
-    "C": 0.0017454756220398908,
-    "BBB": 0.1585505644725714
+    "CC": 0.796849921627859,
+    "C": 0.0017454756141927817,
+    "BBB": 0.15855056261240838
    },
-   "topShare": 0.7819836561771831,
+   "topShare": 0.7819836415135708,
    "marketCount": 9,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 1226374.7197870035,
-     "share": 0.7819836561771831,
+     "usd": 1226390.223060087,
+     "share": 0.7819836415135708,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     },
     {
      "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
      "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
-     "usd": 248652.77239638867,
-     "share": 0.1585505644725714,
+     "usd": 248655.9174974242,
+     "share": 0.15855056261240838,
      "grade": "BBB",
-     "psl": 0.00945
+     "psl": 0.00875
     },
     {
      "marketId": null,
      "key": "0x52a2a376586d0775e3e80621facc464f6e96d81c8cb70fd461527dde195a079f",
-     "usd": 32808.99661522176,
-     "share": 0.020920277232338812,
+     "usd": 32809.43877947695,
+     "share": 0.020920294316089726,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
      "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
-     "usd": 23314.592567028252,
-     "share": 0.014866280300537014,
+     "usd": 23314.887444635984,
+     "share": 0.014866280114288068,
      "grade": "CC",
-     "psl": 0.17505
+     "psl": 0.1737
     },
     {
      "marketId": null,
      "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
-     "usd": 20635.44553246122,
-     "share": 0.013157953180184393,
+     "usd": 20635.706456329764,
+     "share": 0.013157952971658051,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x6a331b22b56c9c0ee32a1a7d6f852d2c682ea8b27a1b0f99a9c484a37a951eb7",
-     "usd": 13762.958550079382,
-     "share": 0.008775791341063613,
+     "usd": 13763.132546468103,
+     "share": 0.00877579118371181,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 2737.4065429178154,
-     "share": 0.0017454756220398908,
+     "usd": 2737.4411869953146,
+     "share": 0.0017454756141927817,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     },
     {
      "marketId": null,
      "key": "0xdba352d93a64b17c71104cbddc6aef85cd432322a1446b5b65163cbbc615cd0c",
-     "usd": 0.0015226755035280001,
-     "share": 9.709164240005378e-10,
+     "usd": 0.0015226935723999999,
+     "share": 9.7091565332572e-10,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xa066f3893b780833699043f824e5bb88b8df039886f524f62b9a1ac83cb7f1f0",
-     "usd": 0.001102764990408,
-     "share": 7.031653418730091e-10,
+     "usd": 0.0011027780763999998,
+     "share": 7.031647837283448e-10,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.19213395579733655,
+   "gradePsl": 0.1776850895469375,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.2819836561771831,
+     "mult": 1.2819836415135708,
      "note": "78% in one market"
     },
     {
@@ -3978,10 +3987,10 @@
    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1500595.9480077429,
+   "totalAssetsUsd": 1513812.0313953573,
    "netApy": 0.0059336322275800844,
-   "ratedShare": 0.9835521333385597,
-   "psl": 0.0961,
+   "ratedShare": 0.9835521333385598,
+   "psl": 0.09015,
    "worstGrade": "CCC",
    "gradeMix": {
     "CCC": 0.9835521333385598
@@ -3992,30 +4001,30 @@
     {
      "marketId": "morpho-blue:999:0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
      "key": "0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
-     "usd": 1475914.3459422144,
-     "share": 0.9835521333385597,
+     "usd": 1488913.0529524826,
+     "share": 0.9835521333385598,
      "grade": "CCC",
-     "psl": 0.0961
+     "psl": 0.09015
     },
     {
      "marketId": null,
      "key": "0xbcae0d8e381f600b2919194434a0733899697a4c3b6715a5fa75acf8b84bd755",
-     "usd": 23118.439095115424,
-     "share": 0.015406171878451672,
+     "usd": 23322.04834734496,
+     "share": 0.015406171878451676,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xa13b394993cb7006f2202338fe8a02e88156dd145c1582b5cc466d8ca3a33854",
-     "usd": 1563.1629704133948,
-     "share": 0.0010416947829885307,
+     "usd": 1576.9300955298143,
+     "share": 0.0010416947829885311,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.13544089201314383,
+   "gradePsl": 0.1270551135794476,
    "factors": [
     {
      "key": "concentration",
@@ -4039,49 +4048,49 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1403906.593472333,
-   "netApy": 0.013431015865771124,
-   "ratedShare": 0.985771475952853,
-   "psl": 0.01278784380767295,
+   "totalAssetsUsd": 1405837.9676442703,
+   "netApy": 0.013644672482432427,
+   "ratedShare": 0.9857714761370864,
+   "psl": 0.01611763664285529,
    "worstGrade": "B",
    "gradeMix": {
-    "AA": 0.7357714736206418,
-    "B": 0.25000000233221126
+    "A": 0.7357714645544936,
+    "B": 0.2500000115825929
    },
-   "topShare": 0.7357714736206418,
+   "topShare": 0.7357714645544936,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 1032954.4231048736,
-     "share": 0.7357714736206418,
-     "grade": "AA",
-     "psl": 0.0031
+     "usd": 1034375.4603799377,
+     "share": 0.7357714645544936,
+     "grade": "A",
+     "psl": 0.00785
     },
     {
      "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
      "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
-     "usd": 350976.65164229,
-     "share": 0.25000000233221126,
+     "usd": 351459.50819431647,
+     "share": 0.2500000115825929,
      "grade": "B",
-     "psl": 0.0413
+     "psl": 0.04045
     },
     {
      "marketId": null,
      "key": "0xc54d7acf14de29e0e5527cabd7a576506870346a78a11a6762e2cca66322ec41",
-     "usd": 19975.51872516929,
-     "share": 0.014228524047146982,
+     "usd": 20002.999070016434,
+     "share": 0.01422852386291358,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "BB",
-   "gradePsl": 0.015012709957306669,
+   "gradePsl": 0.018921829667333533,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.2357714736206418,
+     "mult": 1.2357714645544937,
      "note": "74% in one market"
     },
     {
@@ -4101,44 +4110,44 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0.115,
-   "totalAssetsUsd": 1358022.7155458338,
+   "totalAssetsUsd": 1358038.8305608605,
    "netApy": 0.048219408337667524,
-   "ratedShare": 0.9999757053033378,
-   "psl": 0.164655242492363,
+   "ratedShare": 0.9999757053033377,
+   "psl": 0.16328220333957408,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.9999757053033378
+    "CC": 0.9999757053033377
    },
-   "topShare": 0.7367496325706209,
+   "topShare": 0.7367496325706208,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
      "key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
-     "usd": 1000522.7367009497,
-     "share": 0.7367496325706209,
+     "usd": 1000534.6094323494,
+     "share": 0.7367496325706208,
      "grade": "CC",
-     "psl": 0.14615
+     "psl": 0.1425
     },
     {
      "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
      "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
-     "usd": 357466.98609494924,
-     "share": 0.26322607273271686,
+     "usd": 357471.2279870667,
+     "share": 0.2632260727327168,
      "grade": "CC",
-     "psl": 0.21645
+     "psl": 0.22145
     },
     {
      "marketId": null,
      "key": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
-     "usd": 32.99274993466101,
-     "share": 0.000024294696662272068,
+     "usd": 32.99314144406279,
+     "share": 0.000024294696662272065,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.19345544512059357,
+   "gradePsl": 0.19184224473626263,
    "factors": [
     {
      "key": "concentration",
@@ -4162,57 +4171,57 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 1319486.4020089475,
-   "netApy": 0.020144661253519578,
-   "ratedShare": 0.8382438701960049,
-   "psl": 0.015556558462997942,
-   "worstGrade": "CCC",
+   "totalAssetsUsd": 1324483.192377919,
+   "netApy": 0.020120115246689666,
+   "ratedShare": 0.8388020687390936,
+   "psl": 0.008397118816115162,
+   "worstGrade": "BB",
    "gradeMix": {
-    "A": 0.7423344542540943,
-    "CCC": 0.09590941594191062
+    "A": 0.7432236233321121,
+    "BB": 0.09557844540698147
    },
-   "topShare": 0.7423344542540943,
+   "topShare": 0.7432236233321121,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
      "key": "0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
-     "usd": 979500.2181310103,
-     "share": 0.7423344542540943,
+     "usd": 984387.1972816,
+     "share": 0.7432236233321121,
      "grade": "A",
-     "psl": 0.0086
+     "psl": 0.00695
     },
     {
      "marketId": null,
      "key": "0xa9b5142fa687a24c275faf731f13b52faa9873252bb4e1cb6077aa1f412edb0b",
-     "usd": 165968.34811858035,
-     "share": 0.12578253771004375,
+     "usd": 166021.9538379115,
+     "share": 0.12534847916027003,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
      "key": "0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
-     "usd": 126551.1701599712,
-     "share": 0.09590941594191062,
-     "grade": "CCC",
-     "psl": 0.0694
+     "usd": 126592.04449515749,
+     "share": 0.09557844540698147,
+     "grade": "BB",
+     "psl": 0.01965
     },
     {
      "marketId": null,
      "key": "0x7fc498ddcb7707d6f85f6dc81f61edb6dc8d7f1b47a83b55808904790564929a",
-     "usd": 47466.66559938536,
-     "share": 0.03597359209395133,
+     "usd": 47481.996763250005,
+     "share": 0.03584945210063625,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BB",
-   "gradePsl": 0.018360126139790437,
+   "grade": "BBB",
+   "gradePsl": 0.009917521656114899,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.2423344542540944,
+     "mult": 1.2432236233321121,
      "note": "74% in one market"
     },
     {
@@ -4232,30 +4241,30 @@
    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
    "timelockSeconds": 259200,
    "fee": 0.05,
-   "totalAssetsUsd": 1274458.0127809977,
-   "netApy": 0.04814282642051601,
-   "ratedShare": 0.5349633492059387,
-   "psl": 0.18395,
+   "totalAssetsUsd": 1274474.3642859655,
+   "netApy": 0.04813441722620476,
+   "ratedShare": 0.5349633753035424,
+   "psl": 0.18785,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.5349633492059387
+    "CC": 0.5349633753035424
    },
-   "topShare": 0.5349633492059387,
+   "topShare": 0.5349633753035424,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
      "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
-     "usd": 681788.3269396673,
-     "share": 0.5349633492059387,
+     "usd": 681797.1076562565,
+     "share": 0.5349633753035424,
      "grade": "CC",
-     "psl": 0.18395
+     "psl": 0.18785
     },
     {
      "marketId": null,
      "key": "0x67a66cbacb2fe48ec4326932d4528215ad11656a86135f2795f5b90e501eb538",
-     "usd": 592669.6858413302,
-     "share": 0.4650366507940614,
+     "usd": 592677.256629709,
+     "share": 0.46503662469645773,
      "grade": null,
      "psl": null
     }
@@ -4279,40 +4288,40 @@
    "curator": "0xe3ea927a0f41B4a84fA9900812E52F8BcB84f396",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1218254.6243297225,
-   "netApy": 0.03726060541309977,
-   "ratedShare": 0.17250185485812347,
-   "psl": 0.1538,
+   "totalAssetsUsd": 1218270.059506776,
+   "netApy": 0.03297883300702723,
+   "ratedShare": 0.17250185420840794,
+   "psl": 0.15075,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.17250185485812347
+    "CC": 0.17250185420840794
    },
-   "topShare": 0.43785001011396907,
+   "topShare": 0.43785003615667206,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": null,
      "key": "0x45af9c72aa97978e143a646498c8922058b7c6f18b6f7b05d7316c8cf7ab942f",
-     "usd": 533412.7995841586,
-     "share": 0.43785001011396907,
+     "usd": 533419.589603633,
+     "share": 0.43785003615667206,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xd13b1bad542045a8dc729fa0ffcc4f538b9771592c2666e1f09667dcf85804fc",
-     "usd": 474690.64235920034,
-     "share": 0.3896481350279074,
+     "usd": 474696.6257116367,
+     "share": 0.38964810963491986,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
      "key": "0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
-     "usd": 210151.18238636354,
-     "share": 0.17250185485812347,
+     "usd": 210153.8441915064,
+     "share": 0.17250185420840794,
      "grade": "CC",
-     "psl": 0.1538
+     "psl": 0.15075
     }
    ],
    "grade": null,
@@ -4443,40 +4452,40 @@
    "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
    "timelockSeconds": 259200,
    "fee": 0.18,
-   "totalAssetsUsd": 1175419.9093813787,
-   "netApy": 0.050764665808874246,
-   "ratedShare": 0.9995089355436578,
-   "psl": 0.9181499999999999,
+   "totalAssetsUsd": 1175435.2349498412,
+   "netApy": 0.050757742966912725,
+   "ratedShare": 0.9995089302263026,
+   "psl": 0.3588,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.9995089355436578
+    "C": 0.9995089302263026
    },
-   "topShare": 0.9995089355436578,
+   "topShare": 0.9995089302263026,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": "morpho-blue:1:0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
      "key": "0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
-     "usd": 1174842.7024386076,
-     "share": 0.9995089355436578,
+     "usd": 1174858.0142310215,
+     "share": 0.9995089302263026,
      "grade": "C",
-     "psl": 0.91815
+     "psl": 0.3588
     },
     {
      "marketId": null,
      "key": "0x278ca5513e54e0718a93515d453442f8ecc9a3640dfaf3a88db69f4c8a4880d9",
-     "usd": 577.2069387721723,
-     "share": 0.0004910644563421756,
+     "usd": 577.2207148207499,
+     "share": 0.0004910697736973532,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "D",
-   "gradePsl": 1,
+   "grade": "C",
+   "gradePsl": 0.5111226139569375,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.4995089355436577,
+     "mult": 1.4995089302263027,
      "note": "100% in one market"
     },
     {
@@ -4496,10 +4505,10 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 1153565.0892511138,
+   "totalAssetsUsd": 1153578.7780639257,
    "netApy": 0.03464123695442316,
    "ratedShare": 1,
-   "psl": 0.007649999999999999,
+   "psl": 0.007749999999999999,
    "worstGrade": "BBB",
    "gradeMix": {
     "BBB": 1
@@ -4510,14 +4519,14 @@
     {
      "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
      "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
-     "usd": 1153565.0892511138,
+     "usd": 1153578.7780639257,
      "share": 1,
      "grade": "BBB",
-     "psl": 0.00765
+     "psl": 0.00775
     }
    ],
    "grade": "BBB",
-   "gradePsl": 0.010901249999999998,
+   "gradePsl": 0.011043749999999998,
    "factors": [
     {
      "key": "concentration",
@@ -4541,56 +4550,56 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1054161.7284602807,
-   "netApy": 0.053868260753313905,
-   "ratedShare": 0.8160546656415835,
-   "psl": 0.007,
+   "totalAssetsUsd": 1054175.3452224173,
+   "netApy": 0.053960173045548426,
+   "ratedShare": 0.8160546618076271,
+   "psl": 0.00565,
    "worstGrade": "A",
    "gradeMix": {
-    "A": 0.8160546656415835
+    "A": 0.8160546618076271
    },
-   "topShare": 0.8160546656415835,
+   "topShare": 0.8160546618076271,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
      "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
-     "usd": 860253.5968410174,
-     "share": 0.8160546656415835,
+     "usd": 860264.7048216276,
+     "share": 0.8160546618076271,
      "grade": "A",
-     "psl": 0.007
+     "psl": 0.00565
     },
     {
      "marketId": null,
      "key": "0x33e0c8ab132390822b07e5dc95033cf250c963153320b7ffca73220664da2ea0",
-     "usd": 151376.74319418438,
-     "share": 0.14359916425443525,
+     "usd": 151378.70170495592,
+     "share": 0.14359916724739927,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xca83d02be579485cc10945c9597a6141e772f1cf0e0aa28d09a327b6cbd8642c",
-     "usd": 31576.429481871335,
-     "share": 0.02995406551929329,
+     "usd": 31576.83801765773,
+     "share": 0.02995406614385845,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xed3f9a960d927791a354cc4549b1b44af9dd06c11566ea9d0bff66b8e4969610",
-     "usd": 10954.958931210045,
-     "share": 0.010392104584688014,
+     "usd": 10955.100666178467,
+     "share": 0.01039210480111519,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.00875176352651653,
+   "grade": "A",
+   "gradePsl": 0.007063923397252438,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.3160546656415835,
+     "mult": 1.3160546618076272,
      "note": "82% in one market"
     },
     {
@@ -4610,13 +4619,13 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1046290.3577013409,
+   "totalAssetsUsd": 1047729.1611193744,
    "netApy": 0.01316819793788299,
    "ratedShare": 1,
-   "psl": 0.0031,
-   "worstGrade": "AA",
+   "psl": 0.00785,
+   "worstGrade": "A",
    "gradeMix": {
-    "AA": 1
+    "A": 1
    },
    "topShare": 1,
    "marketCount": 1,
@@ -4624,14 +4633,14 @@
     {
      "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
      "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 1046290.3577013409,
+     "usd": 1047729.1611193744,
      "share": 1,
-     "grade": "AA",
-     "psl": 0.0031
+     "grade": "A",
+     "psl": 0.00785
     }
    ],
-   "grade": "A",
-   "gradePsl": 0.0044174999999999996,
+   "grade": "BBB",
+   "gradePsl": 0.011186249999999998,
    "factors": [
     {
      "key": "concentration",
@@ -4655,21 +4664,21 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1033722.7260379336,
+   "totalAssetsUsd": 1034056.3311985446,
    "netApy": 0.01382298652314472,
    "ratedShare": 0.41359203814470685,
-   "psl": 0.0068,
+   "psl": 0.007250000000000001,
    "worstGrade": "A",
    "gradeMix": {
     "A": 0.41359203814470685
    },
-   "topShare": 0.4179883355917036,
+   "topShare": 0.41798833559170356,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": null,
      "key": "0x7421c2741e064e8c53fcb5de9faf7f0025dce75bc1caf26774dd878291c81dac",
-     "usd": 432084.0417199144,
+     "usd": 432223.484785743,
      "share": 0.41798833559170356,
      "grade": null,
      "psl": null
@@ -4677,15 +4686,15 @@
     {
      "marketId": "morpho-blue:1:0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75",
      "key": "0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75",
-     "usd": 427539.4891385313,
+     "usd": 427677.46557684406,
      "share": 0.41359203814470685,
      "grade": "A",
-     "psl": 0.0068
+     "psl": 0.00725
     },
     {
      "marketId": null,
      "key": "0x8b45b8c46b2a8d69fa6a6c1d18154089875a5e7d68977ad7b14099b6660e51c2",
-     "usd": 147355.174555136,
+     "usd": 147402.7293253235,
      "share": 0.14254806520499064,
      "grade": null,
      "psl": null
@@ -4693,16 +4702,16 @@
     {
      "marketId": null,
      "key": "0x7384bd82fb2f2a562555d4aab25583b4e40deed124b7c95dc16be34547434193",
-     "usd": 26743.895727717194,
-     "share": 0.02587144023641771,
+     "usd": 26752.5265736925,
+     "share": 0.025871440236417707,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x0cb56971212f588d1ea229118f35126b50f9aec4fa1c19bf7860bdcc0e02210e",
-     "usd": 0.1248966345968093,
-     "share": 1.208221812782571e-7,
+     "usd": 0.12493694150000001,
+     "share": 1.2082218127825712e-7,
      "grade": null,
      "psl": null
     }
@@ -4726,7 +4735,7 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 1030751.4025289328,
+   "totalAssetsUsd": 1030763.6339696519,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -4754,7 +4763,7 @@
    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
    "timelockSeconds": 345600,
    "fee": 0.15,
-   "totalAssetsUsd": 928898.6796386378,
+   "totalAssetsUsd": 930490.1105384721,
    "netApy": 0.0014708247673443499,
    "ratedShare": 0,
    "psl": null,
@@ -4766,7 +4775,7 @@
     {
      "marketId": null,
      "key": "0x4944a1169bc07b441473b830308ffe5bb535c10a9f824e33988b60738120c48e",
-     "usd": 470571.6112463418,
+     "usd": 471377.8156463885,
      "share": 0.5065908925927256,
      "grade": null,
      "psl": null
@@ -4774,8 +4783,8 @@
     {
      "marketId": null,
      "key": "0xe04a6c17bd59c9fcbc2bcf0035be0e78974f2741b15dc079635e2f0137d38f2c",
-     "usd": 458327.068392296,
-     "share": 0.4934091074072744,
+     "usd": 459112.29489208356,
+     "share": 0.49340910740727434,
      "grade": null,
      "psl": null
     }
@@ -4799,76 +4808,76 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 86400,
    "fee": 0.1,
-   "totalAssetsUsd": 820015.927404838,
-   "netApy": 0.009814591444529733,
+   "totalAssetsUsd": 820001.2647389675,
+   "netApy": 0.00981883782969204,
    "ratedShare": 0,
    "psl": null,
    "worstGrade": null,
    "gradeMix": {},
-   "topShare": 0.9922795499047349,
+   "topShare": 0.9922795475805423,
    "marketCount": 8,
    "holdings": [
     {
      "marketId": null,
      "key": "0x74812bbebc266a8054473a62722aeab79ed54fd9f7f23ddb88dfe6af35ef6eb5",
-     "usd": 1103.7594056572154,
-     "share": 0.9922795499047349,
+     "usd": 1104.214882245343,
+     "share": 0.9922795475805423,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x37997b3cf7cea3555abb101f94f39963e8256be71408165937d4fb7642039ac7",
-     "usd": 8.585505763001859,
-     "share": 0.007718368469207617,
+     "usd": 8.58905225659926,
+     "share": 0.007718371690475278,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xb1115c39bd889bbf0295e1482a50a3c3582bd08668fd73bedcbc26c3cb939225",
-     "usd": 0.001126393185307101,
-     "share": 0.0000010126273146155221,
+     "usd": 0.0011263723855844596,
+     "share": 0.0000010121909232940674,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x2910f6b4ff92dacd6987a6bf74a4c6d15ed1f3acbde6d04fc8cf41c43bb5dbbf",
-     "usd": 0.0009975502699301087,
-     "share": 8.967975518760864e-7,
+     "usd": 0.0009975318502671647,
+     "share": 8.964110781295874e-7,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x02e723fdfc0c26779c2c06bbf783e2f4d6aebd03cedc1806981b742f1a644105",
-     "usd": 0.00019154751733217702,
-     "share": 1.7220119104721806e-7,
+     "usd": 0.00019154398025890174,
+     "share": 1.7212698101532124e-7,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xa5a49fa08443783f5a5cdc99b604033378f65148ec5cb6b2e718e801c4e7fe08",
-     "usd": 2.7993664728733445e-17,
-     "share": 2.516630064019431e-20,
+     "usd": 2.799314780403106e-17,
+     "share": 2.515545523336596e-20,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x0976b2b8e796994ef3e2fcc6c2f808c420917d531bb9cfaa4537773ca6860e1c",
-     "usd": 2.999321220935726e-18,
-     "share": 2.696389354306533e-21,
+     "usd": 2.999265836146185e-18,
+     "share": 2.695227346432067e-21,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x44f51e6b7356132597872e40c8d4a5bb2f1fc2c99e7292ee3b3953d9074086b6",
-     "usd": 2.999321220935726e-18,
-     "share": 2.696389354306533e-21,
+     "usd": 2.999265836146185e-18,
+     "share": 2.695227346432067e-21,
      "grade": null,
      "psl": null
     }
@@ -4892,73 +4901,73 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 816100.6070194489,
+   "totalAssetsUsd": 816110.291300422,
    "netApy": 0.053040446881233,
-   "ratedShare": 0.9889112174337911,
-   "psl": 0.16556420098043334,
+   "ratedShare": 0.9889112174337912,
+   "psl": 0.16819930118799228,
    "worstGrade": "CC",
    "gradeMix": {
-    "AA": 0.021611944262900824,
+    "AA": 0.021611944262900827,
     "A": 0.031869274058481244,
     "CC": 0.8700274387076583,
-    "B": 0.061100675545708,
+    "B": 0.06110067554570801,
     "BBB": 0.004301884859042796
    },
-   "topShare": 0.49711118154038725,
+   "topShare": 0.4971111815403873,
    "marketCount": 11,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
      "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
-     "usd": 405692.7370018224,
-     "share": 0.49711118154038725,
+     "usd": 405697.55116617924,
+     "share": 0.4971111815403873,
      "grade": "CC",
-     "psl": 0.18395
+     "psl": 0.18785
     },
     {
      "marketId": "morpho-blue:8453:0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
      "key": "0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
-     "usd": 204026.0346439602,
-     "share": 0.2500010818443699,
+     "usd": 204028.45572468036,
+     "share": 0.25000108184437,
      "grade": "CC",
-     "psl": 0.18615
+     "psl": 0.18955
     },
     {
      "marketId": "morpho-blue:8453:0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
      "key": "0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
-     "usd": 93666.15742583407,
+     "usd": 93667.2689179447,
      "share": 0.11477280695832405,
      "grade": "CC",
-     "psl": 0.18315
+     "psl": 0.18615
     },
     {
      "marketId": "morpho-blue:8453:0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
      "key": "0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
-     "usd": 49864.29840099003,
-     "share": 0.061100675545708,
+     "usd": 49864.890117099654,
+     "share": 0.06110067554570801,
      "grade": "B",
-     "psl": 0.0515
+     "psl": 0.04185
     },
     {
      "marketId": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
      "key": "0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
-     "usd": 26008.53390379033,
+     "usd": 26008.842534794716,
      "share": 0.031869274058481244,
      "grade": "A",
-     "psl": 0.0067
+     "psl": 0.0073
     },
     {
      "marketId": "morpho-blue:8453:0x7dc02ff6c536b1d49d7fba770438d79f5bd1f1c78884629b7d1aaee19675782b",
      "key": "0x7dc02ff6c536b1d49d7fba770438d79f5bd1f1c78884629b7d1aaee19675782b",
-     "usd": 17637.52083141332,
-     "share": 0.021611944262900824,
+     "usd": 17637.730127553936,
+     "share": 0.021611944262900827,
      "grade": "AA",
-     "psl": 0.0022
+     "psl": 0.00295
     },
     {
      "marketId": null,
      "key": "0x9125d0fa03c3137166df68bcc72283477830de2a4a5536512374c573ad4583c3",
-     "usd": 6718.382705452747,
+     "usd": 6718.462429331452,
      "share": 0.008232297155305287,
      "grade": null,
      "psl": null
@@ -4966,23 +4975,23 @@
     {
      "marketId": "morpho-blue:8453:0x09276541cfecb6920a80679a1deced4dde3ae64bf5fc2c9c1f9c21e0c152e1a5",
      "key": "0x09276541cfecb6920a80679a1deced4dde3ae64bf5fc2c9c1f9c21e0c152e1a5",
-     "usd": 6644.991764752521,
+     "usd": 6645.070617735549,
      "share": 0.008142368364576933,
      "grade": "CC",
-     "psl": 0.15695
+     "psl": 0.16065
     },
     {
      "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
      "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
-     "usd": 3510.7708447108835,
+     "usd": 3510.8125053725716,
      "share": 0.004301884859042796,
      "grade": "BBB",
-     "psl": 0.00945
+     "psl": 0.00875
     },
     {
      "marketId": null,
      "key": "0x76629002c9fdb20fb2092053a4f22c5c65e04a81887218b9546f2a2d82b4c0a8",
-     "usd": 1437.323990738187,
+     "usd": 1437.3410467840422,
      "share": 0.0017612093146469002,
      "grade": null,
      "psl": null
@@ -4990,14 +4999,14 @@
     {
      "marketId": null,
      "key": "0x4440abd9eff38ebf76b8f64c074682acef8c89e77555075478a7582883206604",
-     "usd": 893.8554869881696,
+     "usd": 893.8660939496286,
      "share": 0.001095276096256688,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.15728599093141166,
+   "gradePsl": 0.15978933612859267,
    "factors": [
     {
      "key": "timelock",
@@ -5016,10 +5025,10 @@
    "curator": "0xb830B8B1A41c38603dBC6E4b562Ff599eDB415C4",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 792484.7767219831,
+   "totalAssetsUsd": 799464.3670017502,
    "netApy": 0.017080842426612227,
    "ratedShare": 1,
-   "psl": 0.19325044240365624,
+   "psl": 0.19644592793646276,
    "worstGrade": "C",
    "gradeMix": {
     "CCC": 0.34907576278957314,
@@ -5031,22 +5040,22 @@
     {
      "marketId": "morpho-blue:999:0x0e5172eeb1bbf076fccc101f4a47e6f2db42eb7c39e44bd015c64b5e63e3da3d",
      "key": "0x0e5172eeb1bbf076fccc101f4a47e6f2db42eb7c39e44bd015c64b5e63e3da3d",
-     "usd": 515847.54878863227,
+     "usd": 520390.733267531,
      "share": 0.6509242372104269,
      "grade": "C",
-     "psl": 0.24535
+     "psl": 0.25345
     },
     {
      "marketId": "morpho-blue:999:0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
      "key": "0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
-     "usd": 276637.2279333508,
+     "usd": 279073.6337342191,
      "share": 0.34907576278957314,
      "grade": "CCC",
-     "psl": 0.0961
+     "psl": 0.09015
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.2112957871133053,
+   "gradePsl": 0.21478966077519948,
    "factors": [
     {
      "key": "concentration",
@@ -5070,65 +5079,65 @@
    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
    "timelockSeconds": 345600,
    "fee": 0.15,
-   "totalAssetsUsd": 747674.9829746665,
-   "netApy": 0.01945870189632413,
-   "ratedShare": 0.9092982293989146,
-   "psl": 0.048495379922604324,
-   "worstGrade": "CCC",
+   "totalAssetsUsd": 747906.2922484404,
+   "netApy": 0.019448011727860693,
+   "ratedShare": 0.9093114260807125,
+   "psl": 0.015283409923058516,
+   "worstGrade": "BB",
    "gradeMix": {
-    "CCC": 0.5966578671845577,
-    "A": 0.312640362214357
+    "BB": 0.596666524507992,
+    "A": 0.3126449015727205
    },
-   "topShare": 0.5966578671845577,
+   "topShare": 0.596666524507992,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
      "key": "0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
-     "usd": 446106.1606889151,
-     "share": 0.5966578671845577,
-     "grade": "CCC",
-     "psl": 0.0694
+     "usd": 446250.6480535355,
+     "share": 0.596666524507992,
+     "grade": "BB",
+     "psl": 0.01965
     },
     {
      "marketId": "morpho-blue:8453:0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
      "key": "0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
-     "usd": 233753.37749581295,
-     "share": 0.312640362214357,
+     "usd": 233829.089125632,
+     "share": 0.3126449015727205,
      "grade": "A",
-     "psl": 0.0086
+     "psl": 0.00695
     },
     {
      "marketId": null,
      "key": "0x0103cbcd14c690f68a91ec7c84607153311e9954c94ac6eac06c9462db3fabb6",
-     "usd": 52821.28161116361,
-     "share": 0.07064738397560287,
+     "usd": 52838.423410227006,
+     "share": 0.07064845416847365,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x7fc498ddcb7707d6f85f6dc81f61edb6dc8d7f1b47a83b55808904790564929a",
-     "usd": 12425.596503587023,
-     "share": 0.016618981223834844,
+     "usd": 12429.621050647502,
+     "share": 0.016619222460717866,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x5a99a8103b9d467c1b8e829e5bb3e41bca6eca4c443abc09911a19b71c598a13",
-     "usd": 2568.5666751878503,
-     "share": 0.0034354054016474704,
+     "usd": 2558.5106083985,
+     "share": 0.0034208972900960847,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "B",
-   "gradePsl": 0.05052369791851667,
+   "grade": "BB",
+   "gradePsl": 0.015922763840803964,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.0966578671845577,
+     "mult": 1.096666524507992,
      "note": "60% in one market"
     },
     {
@@ -5148,7 +5157,7 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 741430.4858179105,
+   "totalAssetsUsd": 743687.523575995,
    "netApy": 5.8972320173886725e-9,
    "ratedShare": 0,
    "psl": null,
@@ -5160,7 +5169,7 @@
     {
      "marketId": null,
      "key": "0xa36e440fbc54d7ed744ae4895b2729642a8be5d488cdd477c59b54afbb90b5bf",
-     "usd": 662305.6364567651,
+     "usd": 664321.8050085964,
      "share": 0.8932808255464992,
      "grade": null,
      "psl": null
@@ -5168,8 +5177,8 @@
     {
      "marketId": null,
      "key": "0xce68c7aa336675e42bbc8eaa8b5ecc7ebd816bf8625b5316330c6ac2dabc4cf2",
-     "usd": 79124.84936114545,
-     "share": 0.1067191744535008,
+     "usd": 79365.71856739861,
+     "share": 0.10671917445350082,
      "grade": null,
      "psl": null
     }
@@ -5193,7 +5202,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0.15,
-   "totalAssetsUsd": 697591.4726726682,
+   "totalAssetsUsd": 697599.7506616414,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -5205,7 +5214,7 @@
     {
      "marketId": null,
      "key": "0x38c846197ac32a752a60c25d4536ebb0c3920c532e9a859c38c91efb7b8c2abb",
-     "usd": 315768.4268351418,
+     "usd": 315772.1739101245,
      "share": 1,
      "grade": null,
      "psl": null
@@ -5336,7 +5345,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 651951.5680696254,
+   "totalAssetsUsd": 651959.3044713776,
    "netApy": 3.153600000049726e-11,
    "ratedShare": 0,
    "psl": null,
@@ -5348,7 +5357,7 @@
     {
      "marketId": null,
      "key": "0x06a5954e8222a1f4719934d370ac558b657c6a5321d6cae615127b6596d10d32",
-     "usd": 0.00000499893468,
+     "usd": 0.000004998994,
      "share": 1,
      "grade": null,
      "psl": null
@@ -5373,7 +5382,7 @@
    "curator": "0x12393CCf9553Eb402fFEB43678565ea5727cEcF6",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 641292.3073783391,
+   "totalAssetsUsd": 641299.9172916723,
    "netApy": 1338.4307632917341,
    "ratedShare": 0,
    "psl": null,
@@ -5385,7 +5394,7 @@
     {
      "marketId": null,
      "key": "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc",
-     "usd": 550350.3501118274,
+     "usd": 550356.8808598483,
      "share": 0.8581895397462498,
      "grade": null,
      "psl": null
@@ -5393,16 +5402,16 @@
     {
      "marketId": null,
      "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
-     "usd": 90941.95720052575,
-     "share": 0.1418104601508549,
+     "usd": 90943.03636583724,
+     "share": 0.14181046015085488,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xeb17955ea422baeddbfb0b8d8c9086c5be7a9cfdefb292119a102e981a30062e",
-     "usd": 0.000065985937776,
-     "share": 1.0289525855339896e-10,
+     "usd": 0.0000659867208,
+     "share": 1.0289525855339897e-10,
      "grade": null,
      "psl": null
     }
@@ -5426,58 +5435,58 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 345600,
    "fee": 0,
-   "totalAssetsUsd": 614949.0826603094,
-   "netApy": 0.00012150168135544464,
-   "ratedShare": 0.0016866250452223072,
-   "psl": 0.11769123946517963,
+   "totalAssetsUsd": 614956.3814497226,
+   "netApy": 0.00012152092065295267,
+   "ratedShare": 0.001686358480851854,
+   "psl": 0.11679124263354668,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.0016864112913353264,
-    "BBB": 1.068769434904193e-7,
-    "B": 1.068769434904193e-7
+    "CC": 0.0016861447607478238,
+    "BBB": 1.0686005201519892e-7,
+    "B": 1.0686005201519892e-7
    },
-   "topShare": 0.9983133749547778,
+   "topShare": 0.9983136415191481,
    "marketCount": 5,
    "holdings": [
     {
      "marketId": null,
      "key": "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4",
-     "usd": 9.338783817328464,
-     "share": 0.9983133749547778,
+     "usd": 9.340373338696399,
+     "share": 0.9983136415191481,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
      "key": "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
-     "usd": 0.015774638276208,
-     "share": 0.0016863044143918357,
+     "usd": 0.015774825466399998,
+     "share": 0.0016860379006958086,
      "grade": "CC",
-     "psl": 0.1177
+     "psl": 0.1168
     },
     {
      "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
      "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
-     "usd": 9.99786936e-7,
-     "share": 1.068769434904193e-7,
+     "usd": 9.997987999999998e-7,
+     "share": 1.0686005201519892e-7,
      "grade": "BBB",
-     "psl": 0.0136
+     "psl": 0.014
     },
     {
      "marketId": "morpho-blue:1:0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
      "key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
-     "usd": 9.99786936e-7,
-     "share": 1.068769434904193e-7,
+     "usd": 9.997987999999998e-7,
+     "share": 1.0686005201519892e-7,
      "grade": "CC",
-     "psl": 0.14615
+     "psl": 0.1425
     },
     {
      "marketId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
      "key": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
-     "usd": 9.99786936e-7,
-     "share": 1.068769434904193e-7,
+     "usd": 9.997987999999998e-7,
+     "share": 1.0686005201519892e-7,
      "grade": "B",
-     "psl": 0.0551
+     "psl": 0.0557
     }
    ],
    "grade": null,
@@ -5499,7 +5508,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 0,
    "fee": 0,
-   "totalAssetsUsd": 608669.6561991521,
+   "totalAssetsUsd": 608676.8789948709,
    "netApy": 2979.9579868427436,
    "ratedShare": 0,
    "psl": null,
@@ -5511,7 +5520,7 @@
     {
      "marketId": null,
      "key": "0x9e90aec7d768403dacc9dd0d8320307fda3f980eed4df43e3e52168a1c667709",
-     "usd": 608669.6561991521,
+     "usd": 608676.8789948709,
      "share": 1,
      "grade": null,
      "psl": null
@@ -5536,13 +5545,13 @@
    "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 597023.1403022363,
+   "totalAssetsUsd": 597030.2248942443,
    "netApy": 0.05224425688108573,
-   "ratedShare": 0.36655320191664476,
-   "psl": 0.9785,
-   "worstGrade": "C",
+   "ratedShare": 0.3665532019166447,
+   "psl": 0.28615,
+   "worstGrade": "CC",
    "gradeMix": {
-    "C": 0.36655320191664476
+    "CC": 0.3665532019166447
    },
    "topShare": 0.6334467980833554,
    "marketCount": 2,
@@ -5550,7 +5559,7 @@
     {
      "marketId": null,
      "key": "0x9de73bf59b4b09f9b974081c30a2570174f212ea62de8da777c7770a4832ae72",
-     "usd": 378182.3966061213,
+     "usd": 378186.8843182445,
      "share": 0.6334467980833554,
      "grade": null,
      "psl": null
@@ -5558,10 +5567,10 @@
     {
      "marketId": "morpho-blue:1:0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618",
      "key": "0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618",
-     "usd": 218840.74369611492,
-     "share": 0.36655320191664476,
-     "grade": "C",
-     "psl": 0.9785
+     "usd": 218843.3405759997,
+     "share": 0.3665532019166447,
+     "grade": "CC",
+     "psl": 0.28615
     }
    ],
    "grade": null,
@@ -5583,54 +5592,54 @@
    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "timelockSeconds": 604800,
    "fee": 0.1,
-   "totalAssetsUsd": 526699.9305336941,
+   "totalAssetsUsd": 526706.1806333411,
    "netApy": 0.03861371771984459,
    "ratedShare": 0.9072246554296974,
-   "psl": 0.027334860246568483,
+   "psl": 0.02661614726180644,
    "worstGrade": "C",
    "gradeMix": {
     "CC": 5.282717694814665e-9,
-    "C": 0.0169768090437064,
-    "BBB": 0.8902478411032733
+    "C": 0.016976809043706395,
+    "BBB": 0.8902478411032734
    },
-   "topShare": 0.8902478411032733,
+   "topShare": 0.8902478411032734,
    "marketCount": 4,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
      "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
-     "usd": 468893.4760668651,
-     "share": 0.8902478411032733,
+     "usd": 468899.0402045825,
+     "share": 0.8902478411032734,
      "grade": "BBB",
-     "psl": 0.00945
+     "psl": 0.00875
     },
     {
      "marketId": null,
      "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
-     "usd": 48864.767540417946,
-     "share": 0.09277534457030268,
+     "usd": 48865.3473955663,
+     "share": 0.09277534457030269,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 8941.684144003948,
-     "share": 0.0169768090437064,
+     "usd": 8941.790250752158,
+     "share": 0.016976809043706395,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     },
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 0.0027824070428879998,
+     "usd": 0.0027824400603999994,
      "share": 5.282717694814665e-9,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     }
    ],
    "grade": "B",
-   "gradePsl": 0.03610211892241894,
+   "gradePsl": 0.03515288920575254,
    "factors": [
     {
      "key": "concentration",
@@ -5654,40 +5663,40 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 475399.18467416853,
-   "netApy": 0.05376907143966838,
-   "ratedShare": 0.8883445203398878,
-   "psl": 0.007,
+   "totalAssetsUsd": 475201.54419959296,
+   "netApy": 0.05391810171948022,
+   "ratedShare": 0.8887261560721977,
+   "psl": 0.00565,
    "worstGrade": "A",
    "gradeMix": {
-    "A": 0.8883445203398878
+    "A": 0.8887261560721977
    },
-   "topShare": 0.8883445203398878,
+   "topShare": 0.8887261560721977,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
      "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
-     "usd": 422318.26067934796,
-     "share": 0.8883445203398878,
+     "usd": 422324.0417360768,
+     "share": 0.8887261560721977,
      "grade": "A",
-     "psl": 0.007
+     "psl": 0.00565
     },
     {
      "marketId": null,
      "key": "0xca83d02be579485cc10945c9597a6141e772f1cf0e0aa28d09a327b6cbd8642c",
-     "usd": 53080.92399482059,
-     "share": 0.11165547966011229,
+     "usd": 52877.502463516124,
+     "share": 0.11127384392780224,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.009232491060260252,
+   "grade": "A",
+   "gradePsl": 0.00745398764271752,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.3883445203398876,
+     "mult": 1.3887261560721977,
      "note": "89% in one market"
     },
     {
@@ -5707,13 +5716,13 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0.2,
-   "totalAssetsUsd": 465361.21395196614,
+   "totalAssetsUsd": 466001.1541944867,
    "netApy": 0.012268482837693136,
    "ratedShare": 1,
-   "psl": 0.0023000000000000004,
-   "worstGrade": "AA",
+   "psl": 0.00535,
+   "worstGrade": "A",
    "gradeMix": {
-    "AA": 1
+    "A": 1
    },
    "topShare": 1,
    "marketCount": 1,
@@ -5721,14 +5730,14 @@
     {
      "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
      "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "usd": 465361.21395196614,
+     "usd": 466001.1541944867,
      "share": 1,
-     "grade": "AA",
-     "psl": 0.0023
+     "grade": "A",
+     "psl": 0.00535
     }
    ],
-   "grade": "AA",
-   "gradePsl": 0.0036052500000000004,
+   "grade": "BBB",
+   "gradePsl": 0.008386125,
    "factors": [
     {
      "key": "concentration",
@@ -5757,28 +5766,28 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 455525.79926752666,
-   "netApy": 0.06420239143866413,
+   "totalAssetsUsd": 455531.80298394524,
+   "netApy": 0.06419830633904777,
    "ratedShare": 0,
    "psl": null,
    "worstGrade": null,
    "gradeMix": {},
-   "topShare": 0.9999999975374371,
+   "topShare": 0.9999999975374403,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": null,
      "key": "0x1cfe584af3db05c7f39d60e458a87a8b2f6b5d8c6125631984ec489f1d13553b",
-     "usd": 455525.79814576573,
-     "share": 0.9999999975374371,
+     "usd": 455531.801862171,
+     "share": 0.9999999975374403,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xfacd2aaa4ba788e9161c4572a44ce7bbe0944768fac271859d9034f2422e606c",
-     "usd": 0.001121760942192,
-     "share": 2.462562919588225e-9,
+     "usd": 0.0011217742535999998,
+     "share": 2.4625596857384195e-9,
      "grade": null,
      "psl": null
     }
@@ -5802,7 +5811,7 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.2,
-   "totalAssetsUsd": 455314.90835736325,
+   "totalAssetsUsd": 455320.31136462226,
    "netApy": 0.041637201730603014,
    "ratedShare": 0,
    "psl": null,
@@ -5814,7 +5823,7 @@
     {
      "marketId": null,
      "key": "0x8e77af0efaf4a3d59f37126c77f6f0ee7b56bcb1363c0986b8f6087b93ba833e",
-     "usd": 430364.8136492247,
+     "usd": 430369.920585478,
      "share": 0.9452025526724991,
      "grade": null,
      "psl": null
@@ -5822,7 +5831,7 @@
     {
      "marketId": null,
      "key": "0x80aa1cba2c5907533b5f4e454786c9628ffe8e4ed1a9edcf139325c0fcf09d01",
-     "usd": 23861.070783380204,
+     "usd": 23861.353931452635,
      "share": 0.0524056435346333,
      "grade": null,
      "psl": null
@@ -5830,16 +5839,16 @@
     {
      "marketId": null,
      "key": "0xc7ae57c1998c67a4c21804df606db1309b68a518ba5acc8b1dc3ffcb1b26b071",
-     "usd": 656.8803316227526,
-     "share": 0.0014426945385833637,
+     "usd": 656.8881265118171,
+     "share": 0.0014426945385833635,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x173b66359f0741b1c7f1963075cd271c739b6dc73b658e108a54ce6febeb279b",
-     "usd": 432.14359313558504,
-     "share": 0.0009491092542843081,
+     "usd": 432.1487211797755,
+     "share": 0.000949109254284308,
      "grade": null,
      "psl": null
     }
@@ -5863,10 +5872,10 @@
    "curator": "0xC5fA35a7DA6798211d4AcD6b1D36F2f3E8c6dBdB",
    "timelockSeconds": 604800,
    "fee": 0.05,
-   "totalAssetsUsd": 440614.8406380622,
+   "totalAssetsUsd": 440620.0692065512,
    "netApy": 0.06879882340804509,
    "ratedShare": 0.9999999630617717,
-   "psl": 0.3131,
+   "psl": 0.31785,
    "worstGrade": "C",
    "gradeMix": {
     "C": 0.9999999630617717
@@ -5877,22 +5886,22 @@
     {
      "marketId": "morpho-blue:1:0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
      "key": "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
-     "usd": 440614.82436253066,
+     "usd": 440620.0529308265,
      "share": 0.9999999630617717,
      "grade": "C",
-     "psl": 0.3131
+     "psl": 0.31785
     },
     {
      "marketId": null,
      "key": "0x32e253d33f1594a67fc6ef51bf7a39cc4bf2d14904998dee769706fcde489ed9",
-     "usd": 0.016275531531144,
-     "share": 3.693822819852166e-8,
+     "usd": 0.016275724665199998,
+     "share": 3.693822819852167e-8,
      "grade": null,
      "psl": null
     }
    ],
    "grade": "C",
-   "gradePsl": 0.44616748901290865,
+   "gradePsl": 0.45293623884622497,
    "factors": [
     {
      "key": "concentration",
@@ -5916,7 +5925,7 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 433115.7213069279,
+   "totalAssetsUsd": 433120.86088690493,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -5935,63 +5944,6 @@
    ]
   },
   {
-   "id": "vault:1:0x3dfe70b05657949a5db340754ad664810ac63b21",
-   "address": "0x3Dfe70B05657949A5dB340754aD664810ac63b21",
-   "chainId": 1,
-   "name": "WETH ARM Vault",
-   "symbol": "WETH-ARM",
-   "asset": "WETH",
-   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
-   "timelockSeconds": 259200,
-   "fee": 0.05,
-   "totalAssetsUsd": 412334.41964842204,
-   "netApy": 0.014471575456760933,
-   "ratedShare": 1,
-   "psl": 0.01945869091889068,
-   "worstGrade": "B",
-   "gradeMix": {
-    "AA": 0.5690547928634827,
-    "B": 0.43094520713651735
-   },
-   "topShare": 0.43978480070813003,
-   "marketCount": 3,
-   "holdings": [
-    {
-     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
-     "usd": 181338.4105701837,
-     "share": 0.43978480070813003,
-     "grade": "AA",
-     "psl": 0.0031
-    },
-    {
-     "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
-     "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
-     "usd": 177693.54188490487,
-     "share": 0.43094520713651735,
-     "grade": "B",
-     "psl": 0.0413
-    },
-    {
-     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
-     "usd": 53302.4671933334,
-     "share": 0.12926999215535268,
-     "grade": "AA",
-     "psl": 0.0023
-    }
-   ],
-   "grade": "BB",
-   "gradePsl": 0.018485756372946145,
-   "factors": [
-    {
-     "key": "timelock",
-     "mult": 0.95,
-     "note": "timelock 3 days"
-    }
-   ]
-  },
-  {
    "id": "vault:1:0x786977528b0265c5c5bc9544ac56c863c03e34d1",
    "address": "0x786977528B0265C5C5Bc9544ac56C863c03e34D1",
    "chainId": 1,
@@ -6001,7 +5953,7 @@
    "curator": "0x4533f3b2012CCc8786CC19A489b373b6C4FCA751",
    "timelockSeconds": 0,
    "fee": 0.5,
-   "totalAssetsUsd": 371381.1418664454,
+   "totalAssetsUsd": 371374.28402599867,
    "netApy": 0.0002679283091475798,
    "ratedShare": 0,
    "psl": null,
@@ -6013,7 +5965,7 @@
     {
      "marketId": null,
      "key": "0x44f51e6b7356132597872e40c8d4a5bb2f1fc2c99e7292ee3b3953d9074086b6",
-     "usd": 24.8826151880628,
+     "usd": 24.882155711299927,
      "share": 1,
      "grade": null,
      "psl": null
@@ -6021,7 +5973,7 @@
     {
      "marketId": null,
      "key": "0x5ffdf15c5a4d7c6affb3f12634eeda1a20e60b92c0eb547f61754f656b55841e",
-     "usd": 9.997737403119089e-19,
+     "usd": 9.997552787153953e-19,
      "share": 4.017960864465488e-20,
      "grade": null,
      "psl": null
@@ -6099,7 +6051,7 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 343101.7796465617,
+   "totalAssetsUsd": 343105.8510735499,
    "netApy": 0,
    "ratedShare": 0,
    "psl": null,
@@ -6127,32 +6079,32 @@
    "curator": "0x0000000000000000000000000000000000000000",
    "timelockSeconds": 259200,
    "fee": 0,
-   "totalAssetsUsd": 342168.56726189866,
-   "netApy": 0.0782014414662193,
-   "ratedShare": 0.2581300272860717,
-   "psl": 0.9652,
+   "totalAssetsUsd": 342173.12268126826,
+   "netApy": 0.07819926665621482,
+   "ratedShare": 0.25812986239042446,
+   "psl": 0.9634999999999999,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 0.2581300272860717
+    "C": 0.25812986239042446
    },
-   "topShare": 0.7418699727139283,
+   "topShare": 0.7418701376095754,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": null,
      "key": "0x2e2548390b8894d2ffaaababebc2b5f2501920e03a4c611b63b46e19bfc6b75d",
-     "usd": 253844.58565814866,
-     "share": 0.7418699727139283,
+     "usd": 253848.02160985064,
+     "share": 0.7418701376095754,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
      "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
-     "usd": 88323.98160374995,
-     "share": 0.2581300272860717,
+     "usd": 88325.10107141761,
+     "share": 0.25812986239042446,
      "grade": "C",
-     "psl": 0.9652
+     "psl": 0.9635
     }
    ],
    "grade": null,
@@ -6174,40 +6126,40 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 341628.61332016235,
-   "netApy": 0.051813880019729294,
-   "ratedShare": 0.8807451422493797,
-   "psl": 0.007,
+   "totalAssetsUsd": 341428.6104472747,
+   "netApy": 0.051914864139958806,
+   "ratedShare": 0.8806737255775733,
+   "psl": 0.00565,
    "worstGrade": "A",
    "gradeMix": {
-    "A": 0.8807451422493797
+    "A": 0.8806737255775733
    },
-   "topShare": 0.8807451422493797,
+   "topShare": 0.8806737255775733,
    "marketCount": 2,
    "holdings": [
     {
      "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
      "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
-     "usd": 300887.7416351248,
-     "share": 0.8807451422493797,
+     "usd": 300687.2063813754,
+     "share": 0.8806737255775733,
      "grade": "A",
-     "psl": 0.007
+     "psl": 0.00565
     },
     {
      "marketId": null,
      "key": "0x77fe2f7c2dd6f4da6bc5f445b06052ff8df55cb70cfce9afc16ec3c69a5fd3a3",
-     "usd": 40740.87168503762,
-     "share": 0.11925485775062027,
+     "usd": 40741.40406589933,
+     "share": 0.11932627442242673,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.009181955195958375,
+   "grade": "A",
+   "gradePsl": 0.0074107662220376245,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.3807451422493797,
+     "mult": 1.3806737255775734,
      "note": "88% in one market"
     },
     {
@@ -6227,10 +6179,10 @@
    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 340657.0593646117,
+   "totalAssetsUsd": 341125.5130187846,
    "netApy": 0.016843353216396465,
    "ratedShare": 0.6752017402237726,
-   "psl": 0.30751220122537437,
+   "psl": 0.35217686922100583,
    "worstGrade": "C",
    "gradeMix": {
     "A": 0.2512533746599785,
@@ -6242,23 +6194,23 @@
     {
      "marketId": "morpho-blue:8453:0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
      "key": "0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
-     "usd": 144421.0035353955,
+     "usd": 144619.60369642446,
      "share": 0.42394836556379406,
      "grade": "C",
-     "psl": 0.4865
+     "psl": 0.55725
     },
     {
      "marketId": "morpho-blue:8453:0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
      "key": "0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
-     "usd": 85591.23576710331,
+     "usd": 85708.93632858605,
      "share": 0.2512533746599785,
      "grade": "A",
-     "psl": 0.0055
+     "psl": 0.00615
     },
     {
      "marketId": null,
      "key": "0x144bf18d6bf4c59602548a825034f73bf1d20177fc5f975fc69d5a5eba929b45",
-     "usd": 53691.38563274726,
+     "usd": 53765.219199690444,
      "share": 0.1576112520107219,
      "grade": null,
      "psl": null
@@ -6266,32 +6218,32 @@
     {
      "marketId": null,
      "key": "0x6aa81f51dfc955df598e18006deae56ce907ac02b0b5358705f1a28fcea23cc0",
-     "usd": 27111.501283103466,
-     "share": 0.07958590769752848,
+     "usd": 27148.78359238504,
+     "share": 0.07958590769752849,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x78d11c03944e0dc298398f0545dc8195ad201a18b0388cb8058b1bcb89440971",
-     "usd": 20893.623561853885,
-     "share": 0.061333305702880044,
+     "usd": 20922.355373032904,
+     "share": 0.061333305702880064,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x6600aae6c56d242fa6ba68bd527aff1a146e77813074413186828fd3f1cdca91",
-     "usd": 6945.440815161263,
-     "share": 0.020388366024516835,
+     "usd": 6954.991819728062,
+     "share": 0.020388366024516838,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x5dffffc7d75dc5abfa8dbe6fad9cbdadf6680cbe1428bafe661497520c84a94c",
-     "usd": 2002.8687692470078,
-     "share": 0.005879428340580195,
+     "usd": 2005.6230089376002,
+     "share": 0.005879428340580196,
      "grade": null,
      "psl": null
     }
@@ -6315,89 +6267,89 @@
    "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
    "timelockSeconds": 259200,
    "fee": 0.25,
-   "totalAssetsUsd": 300380.89268240397,
-   "netApy": 0.04019039611781027,
-   "ratedShare": 0.890085727013701,
-   "psl": 0.1792108215980313,
+   "totalAssetsUsd": 300384.7549038588,
+   "netApy": 0.04024673719839223,
+   "ratedShare": 0.8900857080262308,
+   "psl": 0.18252751299567882,
    "worstGrade": "CC",
    "gradeMix": {
-    "CC": 0.8567481569441047,
-    "B": 0.03333757006959619
+    "CC": 0.8567481402776345,
+    "B": 0.0333375677485962
    },
-   "topShare": 0.7424926291853731,
+   "topShare": 0.7424926148286164,
    "marketCount": 8,
    "holdings": [
     {
      "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
      "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
-     "usd": 222933.06934402717,
-     "share": 0.7424926291853731,
+     "usd": 222935.93154698904,
+     "share": 0.7424926148286164,
      "grade": "CC",
-     "psl": 0.18395
+     "psl": 0.18785
     },
     {
      "marketId": "morpho-blue:8453:0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
      "key": "0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
-     "usd": 28847.86726114527,
-     "share": 0.0960796389344301,
+     "usd": 28848.237658529884,
+     "share": 0.09607963715694043,
      "grade": "CC",
-     "psl": 0.18615
+     "psl": 0.18955
     },
     {
      "marketId": null,
      "key": "0x45f3b5688e7ba25071f78d1ce51d1b893faa3c86897b12204cdff3af6b3611f8",
-     "usd": 12983.27229055497,
-     "share": 0.0432416061323207,
+     "usd": 12983.44366244085,
+     "share": 0.043241620888617736,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
      "key": "0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
-     "usd": 10009.590032214506,
-     "share": 0.03333757006959619,
+     "usd": 10009.718040440917,
+     "share": 0.0333375677485962,
      "grade": "B",
-     "psl": 0.0515
+     "psl": 0.04185
     },
     {
      "marketId": null,
      "key": "0x9125d0fa03c3137166df68bcc72283477830de2a4a5536512374c573ad4583c3",
-     "usd": 10009.56314694401,
-     "share": 0.033337480526509394,
+     "usd": 10009.694319214588,
+     "share": 0.03333748874457364,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x67a66cbacb2fe48ec4326932d4528215ad11656a86135f2795f5b90e501eb538",
-     "usd": 10008.874314740633,
-     "share": 0.033335186327469034,
+     "usd": 10009.001813574763,
+     "share": 0.033335182340577973,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:8453:0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
      "key": "0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
-     "usd": 5404.1277155529015,
-     "share": 0.01799878774280161,
+     "usd": 5404.197053739083,
+     "share": 0.01799878724634432,
      "grade": "CC",
-     "psl": 0.18315
+     "psl": 0.18615
     },
     {
      "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
      "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
-     "usd": 53.1745180100556,
-     "share": 0.00017710108150004238,
+     "usd": 53.175190998529594,
+     "share": 0.00017710104573334575,
      "grade": "CC",
-     "psl": 0.1857
+     "psl": 0.17135
     }
    ],
    "grade": "CC",
-   "gradePsl": 0.21153471866051832,
+   "gradePsl": 0.21544963255515695,
    "factors": [
     {
      "key": "concentration",
-     "mult": 1.242492629185373,
+     "mult": 1.2424926148286164,
      "note": "74% in one market"
     },
     {
@@ -6417,10 +6369,10 @@
    "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
    "timelockSeconds": 259200,
    "fee": 0.1,
-   "totalAssetsUsd": 298427.9799984659,
+   "totalAssetsUsd": 298431.521302545,
    "netApy": 0.05333729261709446,
    "ratedShare": 0.9426792141016267,
-   "psl": 0.007,
+   "psl": 0.00565,
    "worstGrade": "A",
    "gradeMix": {
     "A": 0.9426792141016267
@@ -6431,15 +6383,15 @@
     {
      "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
      "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
-     "usd": 281321.8536508898,
+     "usd": 281325.191964636,
      "share": 0.9426792141016267,
      "grade": "A",
-     "psl": 0.007
+     "psl": 0.00565
     },
     {
      "marketId": null,
      "key": "0xca83d02be579485cc10945c9597a6141e772f1cf0e0aa28d09a327b6cbd8642c",
-     "usd": 10746.397579595792,
+     "usd": 10746.525102027113,
      "share": 0.03601002017187207,
      "grade": null,
      "psl": null
@@ -6447,30 +6399,30 @@
     {
      "marketId": null,
      "key": "0xe6be8ab6e38852172dc56fe7964b6e9ced1b1641bc5685ba1ef12c3aaaa9d361",
-     "usd": 3294.309979557266,
-     "share": 0.011038877720427557,
+     "usd": 3294.349071579966,
+     "share": 0.011038877720427559,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xf86f3edd6f16cd8211f4d206866dc4ecd41be6211063ac11f8508e1b7112ef40",
-     "usd": 1666.7733819147393,
-     "share": 0.005585177978027755,
+     "usd": 1666.7931607282953,
+     "share": 0.005585177978027756,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0x77fe2f7c2dd6f4da6bc5f445b06052ff8df55cb70cfce9afc16ec3c69a5fd3a3",
-     "usd": 1398.6454065082949,
+     "usd": 1398.6620035736346,
      "share": 0.004686710028045911,
      "grade": null,
      "psl": null
     }
    ],
-   "grade": "BBB",
-   "gradePsl": 0.009593816773775816,
+   "grade": "A",
+   "gradePsl": 0.00774358068169048,
    "factors": [
     {
      "key": "concentration",
@@ -6494,40 +6446,40 @@
    "curator": "0x3E7b25304a7002E6EaF65B10717d0594Ed2247ED",
    "timelockSeconds": 86400,
    "fee": 0,
-   "totalAssetsUsd": 283670.41106521443,
-   "netApy": 0.000973616938211438,
-   "ratedShare": 2.8973788398744456e-8,
-   "psl": 0.9550000000000001,
+   "totalAssetsUsd": 283673.7825011266,
+   "netApy": 0.0009737651754643222,
+   "ratedShare": 2.8969378439968845e-8,
+   "psl": 0.9559000000000001,
    "worstGrade": "C",
    "gradeMix": {
-    "C": 2.8973788398744456e-8
+    "C": 2.8969378439968845e-8
    },
-   "topShare": 0.9999969287784297,
+   "topShare": 0.9999969292458853,
    "marketCount": 3,
    "holdings": [
     {
      "marketId": null,
      "key": "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4",
-     "usd": 34.506494341489734,
-     "share": 0.9999969287784297,
+     "usd": 34.51215675667759,
+     "share": 0.9999969292458853,
      "grade": null,
      "psl": null
     },
     {
      "marketId": null,
      "key": "0xed05fcc2893b78b3fa468d21b6e4d2925e7f2c64eb1f16279757c43f87502a99",
-     "usd": 0.00010497762828,
-     "share": 0.000003042247781868168,
+     "usd": 0.00010497887399999999,
+     "share": 0.000003041784736196729,
      "grade": null,
      "psl": null
     },
     {
      "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
      "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
-     "usd": 9.99786936e-7,
-     "share": 2.8973788398744456e-8,
+     "usd": 9.997987999999998e-7,
+     "share": 2.8969378439968845e-8,
      "grade": "C",
-     "psl": 0.955
+     "psl": 0.9559
     }
    ],
    "grade": null,
