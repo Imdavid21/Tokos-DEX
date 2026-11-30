@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T20:56:02.434Z",
- "runtimeMs": 273925,
+ "generatedAt": "2026-11-30T21:07:01.133Z",
+ "runtimeMs": 354453,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -68,14 +68,14 @@
    "rated": 143,
    "considered": 143,
    "grades": {
-    "CC": 37,
-    "C": 42,
-    "A": 24,
-    "BBB": 14,
-    "AA": 5,
-    "B": 7,
-    "BB": 4,
-    "CCC": 10
+    "BBB": 46,
+    "CCC": 6,
+    "B": 11,
+    "A": 46,
+    "BB": 12,
+    "AA": 13,
+    "C": 3,
+    "CC": 6
    },
    "observedVol": 137,
    "observedDepth": 62
@@ -83,7 +83,7 @@
   "vaults": {
    "ok": true,
    "count": 101,
-   "totalUsd": 3276654584.8453755
+   "totalUsd": 3276667943.216004
   }
  },
  "marketCount": 1440,
