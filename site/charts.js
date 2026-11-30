@@ -21,13 +21,13 @@ function treemapLayout(items, W, H) {
 }
 
 function treemapSvg(rows, { limit = 140, W = 1000, H = 420 } = {}) {
-  const items = [...rows].filter((m) => (m.supplyUsd ?? 0) > 0).sort((a, b) => b.supplyUsd - a.supplyUsd).slice(0, limit).map((m) => ({ v: m.supplyUsd, m }));
+  const items = [...rows].filter((m) => (m.supplyUsd ?? 0) > 0 && m.collateralSymbol).sort((a, b) => b.supplyUsd - a.supplyUsd).slice(0, limit).map((m) => ({ v: m.supplyUsd, m }));
   if (!items.length) return "";
   const cells = treemapLayout(items, W, H).map((n) => {
     const m = n.m, c = gcls(m.grade), label = n.w > 64 && n.h > 30;
     const name = m.collateralSymbol ? `${m.collateralSymbol}/${m.loanSymbol}` : m.loanSymbol;
     return `<a href="#/market/${enc(m.id)}"><g><title>${esc(name)} | ${esc(m.protocolName)} on ${esc(m.chain)} | ${usd(m.supplyUsd)} | ${m.grade ?? "not rated"}</title>
-      <rect class="tm ${c}" x="${n.x.toFixed(1)}" y="${n.y.toFixed(1)}" width="${Math.max(0, n.w - 1.5).toFixed(1)}" height="${Math.max(0, n.h - 1.5).toFixed(1)}"/>
+      <rect class="tm ${c}" rx="${Math.min(6, n.w / 5, n.h / 5).toFixed(1)}" x="${n.x.toFixed(1)}" y="${n.y.toFixed(1)}" width="${Math.max(0, n.w - 1.5).toFixed(1)}" height="${Math.max(0, n.h - 1.5).toFixed(1)}"/>
       ${label ? `<text class="tm-t" x="${(n.x + 6).toFixed(1)}" y="${(n.y + 15).toFixed(1)}">${esc(name.length > Math.floor(n.w / 7) ? name.slice(0, Math.floor(n.w / 7)) : name)}</text>${n.h > 46 ? `<text class="tm-s" x="${(n.x + 6).toFixed(1)}" y="${(n.y + 29).toFixed(1)}">${usd(m.supplyUsd)}${m.grade ? ` | ${m.grade}` : ""}</text>` : ""}` : ""}</g></a>`;
   }).join("");
   return `<svg ${SVGNS} class="ch treemap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Markets sized by supply and colored by grade">${cells}</svg>`;
@@ -97,7 +97,7 @@ function renderHomeCharts() {
   const el = $("charts-home");
   if (!el) return;
   const rows = live();
-  el.innerHTML = `<h2 class="section-title">The market at a glance</h2><p class="d-sub">Every market sized by supply and colored by grade. Open any block.</p>${treemapSvg(rows)}${legendGrades()}
+  el.innerHTML = `<h2 class="section-title">Isolated markets by grade</h2><p class="d-sub">Every Morpho market sized by supply and colored by grade. Aave pools share collateral, so they are not graded and not shown here. Open any block.</p>${treemapSvg(rows)}${legendGrades()}
     <div class="two" style="margin-top:28px"><div>${riskMap(rows)}</div><div>${rateRisk(rows)}</div></div>
     <div style="margin-top:28px">${heatmap(rows)}</div>`;
 }
