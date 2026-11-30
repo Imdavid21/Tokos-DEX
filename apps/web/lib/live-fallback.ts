@@ -1,5 +1,5 @@
 import{resolveUnderlyingPath}from"./underlyings";
-import{chainLabel}from"./chains";
+import{chainLabel}from"./chains";import{lendingRows,toScreener,toDirectory,mergeDirectory,marketDetail as lendingDetail,isLendingId}from"./lending-live";
 type Envelope<T>={data:T;meta:{asOf:string;stale:boolean;requestId:string;nextCursor?:string|null;hasMore?:boolean}};
 
 type TokenObject={address?:string|undefined;symbol?:string|undefined;name?:string|undefined;decimals?:number|undefined;price?:{usd?:number|null}|undefined};
@@ -176,6 +176,14 @@ export async function liveFallback<T>(path:string):Promise<Envelope<T>|null>{
  if(typeof window!=="undefined")return null;
  const supported=path.startsWith("/analytics/overview")||path.startsWith("/analytics/markets")||path.startsWith("/markets/")||path.startsWith("/market-trends")||path.startsWith("/analytics/market-changes")||path.startsWith("/risk/markets")||path.startsWith("/methodologies")||path.startsWith("/analytics/entities/")||path.startsWith("/risk/entities")||path.startsWith("/dependencies/")||path.startsWith("/analytics/compare");
  if(!supported)return null;
+  const lend=await lendingRows();
+  if(lend){
+   const lm={asOf:lend.asOf,stale:false,requestId:"onchain-snapshot"};
+   const one=(prefix:string)=>{const id=requestedMarketId(path,prefix);return isLendingId(id)?lend.rows.find(r=>r.id===id):undefined};
+   if(path.startsWith("/analytics/markets/")||path.startsWith("/markets/")){const r=one(path.startsWith("/markets/")?"/markets/":"/analytics/markets/");if(r){const d=lendingDetail(r,lend.asOf);return{data:(path.startsWith("/markets/")?d.market:d) as T,meta:lm}}}
+   else if(path.startsWith("/analytics/markets")){let pend:unknown[]=[];try{const rows0=await markets();pend=screener(rows0,lend.asOf,await sampleHistory(rows0,30))}catch{}return{data:[...toScreener(lend.rows,lend.asOf),...pend] as T,meta:lm}}
+   else if(/^\/analytics\/entities\/(asset|protocol|chain)$/.test(path)){const kind=path.split("/")[3] as EntityKind;let pend:Array<Record<string,unknown>>|undefined;try{pend=entityDirectory(await markets(),kind).rows as unknown as Array<Record<string,unknown>>}catch{}return{data:{kind,rows:mergeDirectory(toDirectory(lend.rows,kind),pend)} as T,meta:lm}}
+  }
  try{
   const rows=await markets(),asOf=new Date().toISOString(),days=queryDays(path),meta={asOf,stale:false,requestId:"live-provider-mode:pendle"};
   if(path.startsWith("/analytics/overview")){const series=await sampleHistory(rows,days);return{data:overview(rows,asOf,series) as T,meta}}
