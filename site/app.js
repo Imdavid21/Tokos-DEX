@@ -95,12 +95,12 @@ function renderMetrics(meta, markets, protocols, chains) {
     {
       label: "Coverage",
       value: pct(1 - unpriced / Math.max(1, live.length), 1),
-      sub: unpriced ? `${unpriced} markets unpriced, shown blank` : "every market priced",
+      sub: unpriced ? `${unpriced} markets without a price, left blank` : "every market priced",
     },
     {
       label: "Flagged",
       value: (markets.degenerateCount ?? 0).toLocaleString(),
-      sub: "runaway interest, excluded from totals",
+      sub: "runaway interest rates, left out of totals",
     },
   ];
 
@@ -161,10 +161,10 @@ function renderChains(rows) {
 function renderApi(meta) {
   const base = location.origin + location.pathname.replace(/\/$/, "");
   const files = [
-    ["data/latest/markets.json", "Every tracked market, full detail", "every run"],
-    ["data/latest/protocols.json", "Per-protocol rollup", "every run"],
-    ["data/latest/chains.json", "Per-chain rollup", "every run"],
-    ["data/meta.json", "Run health, counts, every filter applied", "every run"],
+    ["data/latest/markets.json", "Every market we read, with all fields", "every run"],
+    ["data/latest/protocols.json", "Totals per protocol", "every run"],
+    ["data/latest/chains.json", "Totals per chain", "every run"],
+    ["data/meta.json", "Run status, counts and every filter applied", "every run"],
     [`data/history/${(meta.generatedAt ?? "").slice(0, 7)}.ndjson`, "One row per market per day", "daily"],
   ];
   $("api").innerHTML = `
@@ -220,7 +220,7 @@ function applyFilters() {
   const flagged = state.view.filter((m) => m.degenerate).length;
   $("result-note").innerHTML =
     `${state.view.length.toLocaleString()} markets` +
-    (flagged ? ` | <span class="hot">${flagged} flagged</span>, excluded from the totals above` : "");
+    (flagged ? `, <span class="hot">${flagged} flagged</span> and left out of the totals above` : "");
 
   renderMarkets();
 }
@@ -382,13 +382,13 @@ function entityView({ kind, title, sub, rows, crumb }) {
   const top = [...rows].sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0));
   const best = [...rows].filter((m) => m.supplyApy != null && (m.supplyUsd ?? 0) >= 1e6).sort((a, b) => b.supplyApy - a.supplyApy)[0];
   const parts = [
-    `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>${esc(crumb)}</span></div>`,
+    `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>${esc(crumb)}</span></div>`,
     `<h1 class="d-title">${esc(title)}</h1><p class="d-sub">${esc(sub)}</p>`,
     tiles([
       { label: "Supplied", value: usd(supply), sub: "loan side only" },
       { label: "Borrowed", value: usd(borrow), sub: supply ? `${pct(borrow / supply, 1)} utilisation` : "" },
       { label: "Markets", value: rows.length.toLocaleString(), sub: `${new Set(rows.map((m) => m.chain)).size} chains | ${new Set(rows.map((m) => m.protocol)).size} protocols` },
-      { label: "Best supply APY", value: best ? apy(best.supplyApy) : '<span class="na">—</span>', sub: best ? `${best.loanSymbol} on ${best.protocolName}, over $1M supplied` : "no market over $1M" },
+      { label: "Best supply APY", value: best ? apy(best.supplyApy) : '<span class="na">—</span>', sub: best ? `${best.loanSymbol} on ${best.protocolName}, markets above $1M` : "no market above $1M" },
     ]),
   ];
   if (kind !== "protocol") parts.push(breakdown("By protocol", rows, (m) => m.protocol, (k) => `#/protocol/${enc(k)}`, (m) => m.protocolName));
@@ -422,7 +422,7 @@ function sparkline(points, key, cls) {
 
 async function marketView(id) {
   const m = state.markets.find((x) => x.id === id);
-  if (!m) return `<div class="crumb"><a href="#/">Overview</a></div><p class="error">No market with that id in the current snapshot.</p>`;
+  if (!m) return `<div class="crumb"><a href="#/">Earn</a></div><p class="error">No market with this id in the latest snapshot. It may have dropped below $25K supplied.</p>`;
   const hist = (await loadHistory()).get(id) ?? [];
   const same = live().filter((x) => x.loanSymbol === m.loanSymbol && x.id !== m.id && x.supplyApy != null).sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0));
   const pair = m.collateralSymbol ? live().filter((x) => x.id !== m.id && x.loanSymbol === m.loanSymbol && x.collateralSymbol === m.collateralSymbol) : [];
@@ -446,7 +446,7 @@ async function marketView(id) {
     ? `<div class="legend"><span><i></i>supply APY</span><span><i class="b"></i>borrow APY</span></div><svg viewBox="0 0 600 120" preserveAspectRatio="none">${sparkline(hist, "sa", "")}${sparkline(hist, "ba", "b")}</svg><div class="note mono">${hist.length} daily points, ${hist[0].d} to ${hist.at(-1).d}</div>`
     : `<div class="note mono">${hist.length ? `History starts ${hist[0].d}. A chart appears once there are two or more daily snapshots.` : m.degenerate || (m.supplyUsd ?? 0) < 250000 ? "Markets under $250k supplied, and flagged markets, are not kept in history." : "No history recorded for this market yet."}</div>`;
   return [
-    `<div class="crumb"><a href="#/">Overview</a><span>/</span><a href="#/protocol/${enc(m.protocol)}">${esc(m.protocolName)}</a><span>/</span><span>${esc(m.chain)}</span></div>`,
+    `<div class="crumb"><a href="#/">Earn</a><span>/</span><a href="#/protocol/${enc(m.protocol)}">${esc(m.protocolName)}</a><span>/</span><span>${esc(m.chain)}</span></div>`,
     `<h1 class="d-title">${esc(m.collateralSymbol ? `${m.collateralSymbol} / ${m.loanSymbol}` : m.loanSymbol)}</h1>`,
     `<p class="d-sub">${esc(m.marketName)}. ${m.kind === "isolated" ? "An isolated market: one loan asset against one collateral asset." : "A pooled reserve: lenders share one pool, borrowers post from the protocol's collateral set."}</p>`,
     tiles([
@@ -483,7 +483,7 @@ async function routeDetail() {
     const rs = rows.filter((x) => x.loanSymbol === id);
     html = rs.length ? entityView({ kind, title: id, sub: `Where ${id} can be lent, and what each venue pays.`, rows: rs, crumb: id }) : "";
   }
-  detail.innerHTML = html || `<div class="crumb"><a href="#/">Overview</a></div><p class="error">Nothing found for that address.</p>`;
+  detail.innerHTML = html || `<div class="crumb"><a href="#/">Earn</a></div><p class="error">No protocol, chain, asset or market matches this link. It may have dropped below $25K supplied.</p>`;
   home.hidden = true; detail.hidden = false;
   fillAggHistory();
   document.title = `${id.length > 40 ? id.slice(0, 18) + "…" : id} | Lending`;
@@ -512,7 +512,7 @@ function renderAssetsHome() { $("assets").innerHTML = assetTable(assetRows().sli
 
 function directoryView(kind) {
   const crumb = `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Explore</span></div><div class="chips" style="margin-bottom:18px">${["protocols", "assets", "chains"].map((k) => `<a class="chip${k === kind ? " on" : ""}" href="#/${k}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</div>`;
-  if (kind === "assets") return `${crumb}<h1 class="d-title">Assets</h1><p class="d-sub">Every loan asset tracked, with where it is lent and the best rate on offer. Open one to compare venues.</p>${assetTable(assetRows())}`;
+  if (kind === "assets") return `${crumb}<h1 class="d-title">Assets</h1><p class="d-sub">Every loan asset we read, where it is lent, and the best supply rate. Open one to compare venues.</p>${assetTable(assetRows())}`;
   const list = kind === "protocols" ? state.protocols : state.chains;
   const rows = list.map((x) => ({ href: kind === "protocols" ? `#/protocol/${enc(x.protocol)}` : `#/chain/${x.chainId}`, name: kind === "protocols" ? x.protocolName : x.chain, ...x }));
   return `${crumb}<h1 class="d-title">${kind === "protocols" ? "Protocols" : "Chains"}</h1><p class="d-sub">Open one for its markets, breakdowns and parameters.</p><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="t-left sym"><a class="row-link" href="${r.href}">${esc(r.name)}</a></td><td>${r.markets.toLocaleString()}</td><td>${usd(r.supplyUsd)}</td><td>${usd(r.borrowUsd)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -554,14 +554,14 @@ function distribution(rows) {
 
 function ratingRollup(rows) {
   const rated = rows.filter((m) => m.grade && m.grade !== "NR");
-  if (!rated.length) return `<section class="section"><h2 class="section-title">Ratings</h2><p class="d-sub">No market here has a rating yet. Only isolated markets over $1M supplied are rated; pooled reserves are not.</p></section>`;
+  if (!rated.length) return `<section class="section"><h2 class="section-title">Ratings</h2><p class="d-sub">No market here has a grade yet. We grade isolated markets above $1M supplied. Pooled reserves are not graded.</p></section>`;
   const d = distribution(rows), supply = sum(rated, "supplyUsd"), wpsl = rated.reduce((a, m) => a + m.psl * (m.supplyUsd ?? 0), 0) / (supply || 1);
   const ig = rated.filter((m) => IG.includes(m.grade));
   return `<section class="section"><h2 class="section-title">Ratings</h2>${tiles([
     { label: "Rated markets", value: String(rated.length), sub: `of ${rows.length.toLocaleString()} here` },
     { label: "Rated supply", value: usd(supply), sub: `${pct(supply / (sum(rows, "supplyUsd") || 1), 0)} of supplied` },
     { label: "Investment grade", value: pct(sum(ig, "supplyUsd") / (supply || 1), 0), sub: "share of rated supply" },
-    { label: "Weighted loss probability", value: pslFmt(wpsl), sub: "supply weighted PSL" },
+    { label: "Weighted loss probability", value: pslFmt(wpsl), sub: "weighted by supply" },
   ])}<div class="bars" style="margin-top:18px">${d.html}</div></section>`;
 }
 
@@ -572,22 +572,22 @@ function extras(rows, kind) {
   const b = Array(10).fill(0);
   for (const m of live_) if (m.utilization != null) b[Math.min(9, Math.floor(m.utilization * 10))] += m.supplyUsd;
   const bm = Math.max(...b, 1);
-  out.push(`<div><h3 class="sub-title">Utilisation of supplied capital</h3><div class="bars">${b.map((v, i) => `<div class="bar-row"><span class="mono dim">${i * 10}-${i * 10 + 10}%</span><div class="track"><div class="fill ${i >= 9 ? "ds" : ""}" style="width:${(v / bm * 100).toFixed(1)}%"></div></div><span class="val mono">${usd(v)}</span></div>`).join("")}</div></div>`);
+  out.push(`<div><h3 class="sub-title">Utilization by supply</h3><div class="bars">${b.map((v, i) => `<div class="bar-row"><span class="mono dim">${i * 10}-${i * 10 + 10}%</span><div class="track"><div class="fill ${i >= 9 ? "ds" : ""}" style="width:${(v / bm * 100).toFixed(1)}%"></div></div><span class="val mono">${usd(v)}</span></div>`).join("")}</div></div>`);
   // rate dispersion, supply weighted quantiles
   const wq = (key, qs) => { const a = live_.filter((m) => m[key] != null).sort((x, y) => x[key] - y[key]); const t = sum(a, "supplyUsd"); return qs.map((q) => { let c = 0; for (const m of a) { c += m.supplyUsd; if (c >= q * t) return m[key]; } return null; }); };
   const s = wq("supplyApy", [0.1, 0.5, 0.9]), bo = wq("borrowApy", [0.1, 0.5, 0.9]);
-  out.push(`<div><h3 class="sub-title">Rate dispersion, weighted by supply</h3><dl class="kv"><div><dt>Supply APY, 10th / median / 90th</dt><dd class="mono">${s.map((v) => apy(v)).join(" | ")}</dd></div><div><dt>Borrow APY, 10th / median / 90th</dt><dd class="mono">${bo.map((v) => apy(v)).join(" | ")}</dd></div><div><dt>Median LLTV</dt><dd class="mono">${(() => { const l = live_.filter((m) => m.lltv).map((m) => m.lltv).sort((x, y) => x - y); return l.length ? pct(l[Math.floor(l.length / 2)], 0) : "—"; })()}</dd></div><div><dt>Fully utilised markets</dt><dd class="mono">${live_.filter((m) => (m.utilization ?? 0) >= 0.99).length} of ${live_.length}</dd></div></dl></div>`);
+  out.push(`<div><h3 class="sub-title">Rate dispersion, weighted by supply</h3><dl class="kv"><div><dt>Supply APY at the 10th, 50th and 90th percentile</dt><dd class="mono">${s.map((v) => apy(v)).join(" · ")}</dd></div><div><dt>Borrow APY at the 10th, 50th and 90th percentile</dt><dd class="mono">${bo.map((v) => apy(v)).join(" | ")}</dd></div><div><dt>Median LLTV</dt><dd class="mono">${(() => { const l = live_.filter((m) => m.lltv).map((m) => m.lltv).sort((x, y) => x - y); return l.length ? pct(l[Math.floor(l.length / 2)], 0) : "—"; })()}</dd></div><div><dt>Markets at full utilization</dt><dd class="mono">${live_.filter((m) => (m.utilization ?? 0) >= 0.99).length} of ${live_.length}</dd></div></dl></div>`);
   // collateral breakdown
   const cg = new Map();
   for (const m of live_) { if (!m.collateralSymbol) continue; const x = cg.get(m.collateralSymbol) ?? { n: 0, s: 0 }; x.n++; x.s += m.supplyUsd; cg.set(m.collateralSymbol, x); }
   const cl = [...cg.entries()].sort((a, c) => c[1].s - a[1].s).slice(0, 10);
-  if (cl.length) out.push(`<div><h3 class="sub-title">Collateral backing these loans</h3><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Collateral</th><th class="t-num">Markets</th><th class="t-num">Loans against it</th></tr></thead><tbody>${cl.map(([k, x]) => `<tr><td class="t-left sym"><a class="row-link" href="#/asset/${enc(k)}">${esc(k)}</a></td><td>${x.n}</td><td>${usd(x.s)}</td></tr>`).join("")}</tbody></table></div></div>`);
+  if (cl.length) out.push(`<div><h3 class="sub-title">Collateral behind these loans</h3><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Collateral</th><th class="t-num">Markets</th><th class="t-num">Loans against it</th></tr></thead><tbody>${cl.map(([k, x]) => `<tr><td class="t-left sym"><a class="row-link" href="#/asset/${enc(k)}">${esc(k)}</a></td><td>${x.n}</td><td>${usd(x.s)}</td></tr>`).join("")}</tbody></table></div></div>`);
   // highest rates, big enough to matter
   const hi = live_.filter((m) => m.supplyApy != null && m.supplyUsd >= 1e6).sort((a, c) => c.supplyApy - a.supplyApy).slice(0, 8);
   if (hi.length) out.push(`<div><h3 class="sub-title">Highest supply rates over $1M</h3>${mini(hi, { limit: 8 })}</div>`);
   const stress = live_.filter((m) => (m.utilization ?? 0) >= 0.95 && m.supplyUsd >= 1e6).sort((a, c) => c.supplyUsd - a.supplyUsd).slice(0, 6);
-  if (stress.length) out.push(`<div><h3 class="sub-title">Liquidity pressure, 95% utilised or more</h3>${mini(stress, { limit: 6 })}</div>`);
-  out.push(`<div id="agg-history"><h3 class="sub-title">Supply and borrow over time</h3><div class="spark-wrap" data-ids="${esc(rows.map((m) => m.id).join("|"))}"><div class="note mono">loading history</div></div></div>`);
+  if (stress.length) out.push(`<div><h3 class="sub-title">Withdrawals at risk, 95% utilization or more</h3>${mini(stress, { limit: 6 })}</div>`);
+  out.push(`<div id="agg-history"><h3 class="sub-title">Supply and borrow over time</h3><div class="spark-wrap" data-ids="${esc(rows.map((m) => m.id).join("|"))}"><div class="note mono">Loading daily history</div></div></div>`);
   return `<section class="section"><h2 class="section-title">Breakdown</h2><div class="two">${out.join("")}</div></section>`;
 }
 
@@ -608,14 +608,14 @@ function ratingPanel(m) {
   if (!r) return `<section class="section"><h2 class="section-title">Rating</h2><p class="notice">${m.kind === "pooled" ? "Not rated. This is a pooled reserve: lenders share one pool and borrowers post a changing mix of collateral, which the model does not yet represent. A grade on a guessed mix would be worse than none." : (m.supplyUsd ?? 0) < 1e6 ? "Not rated. Markets under $1M supplied are not rated." : "Not rated in the latest run."}</p></section>`;
   const acts = state.actions.filter((a) => a.entityId === m.id).slice(-5).reverse();
   return `<section class="section"><h2 class="section-title">Rating</h2>
-    <div class="rating-head"><span class="big ${gradeClass(r.grade)}">${r.grade}</span><span class="pill">outlook ${r.outlook}</span><span class="pill">coverage ${(r.coverage * 100).toFixed(0)}%</span>${r.stabilityHeld ? '<span class="pill">held by stability rule</span>' : ""}<span class="pill">${esc(r.methodologyVersion)}</span></div>
+    <div class="rating-head"><span class="big ${gradeClass(r.grade)}">${r.grade}</span><span class="pill">Outlook ${r.outlook}</span><span class="pill">Coverage ${(r.coverage * 100).toFixed(0)}%</span>${r.stabilityHeld ? '<span class="pill">Held by the stability rule</span>' : ""}<span class="pill">${esc(r.methodologyVersion)}</span></div>
     ${tiles([
       { label: "Loss probability (PSL)", value: pslFmt(r.psl), sub: `range ${pslFmt(r.pslLow)} to ${pslFmt(r.pslHigh)}` },
       { label: "Loss given default", value: pct(r.lgd, 0), sub: "share lost when it happens" },
       { label: "Expected loss", value: pslFmt(r.expectedLoss), sub: "PSL times loss given default" },
       { label: "Risk adjusted APY", value: r.riskAdjustedApy == null ? '<span class="na">—</span>' : apy(r.riskAdjustedApy), sub: "supply APY minus expected loss" },
     ])}
-    <p class="d-sub" style="margin-top:12px">PSL is the modelled annual probability of losing more than 1% of principal. ${r.observed.volatility ? "" : "Collateral volatility is an archetype prior, not observed. "}${r.observed.depth ? "" : "Exit depth is not observed. "}</p>
+    <p class="d-sub" style="margin-top:12px">PSL is the modeled chance of losing more than 1% of principal within a year. ${r.observed.volatility ? "" : "Collateral volatility is assumed from its asset class, not observed. "}${r.observed.depth ? "" : "Exit depth is assumed, not observed. "}</p>
     <div class="two"><div><h3 class="sub-title">What drives it</h3><div class="bars">${r.drivers.filter((d) => d.share > 0.005).map((d) => `<div class="bar-row drv"><span class="mono dim">${esc(d.label)}</span><div class="track"><div class="fill" style="width:${(d.share * 100).toFixed(0)}%"></div></div><span class="val mono">${(d.share * 100).toFixed(0)}%</span></div>`).join("") || '<div class="note mono">no single driver</div>'}</div></div>
     <div><h3 class="sub-title">Limitations</h3><ul class="prose" style="padding-left:18px;margin:0">${r.limitations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <h3 class="sub-title" style="margin-top:20px">Inputs</h3><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Input</th><th class="t-num">Value</th><th class="t-left">Unit</th><th class="t-left">Source</th><th class="t-left">Note</th></tr></thead><tbody>${r.inputs.map((i) => `<tr><td class="t-left">${esc(i.key.replaceAll("_", " "))}</td><td class="mono">${typeof i.value === "number" ? (Math.abs(i.value) >= 1000 ? Math.round(i.value).toLocaleString() : +i.value.toFixed(4)) : esc(i.value)}</td><td class="t-left dim">${esc(i.unit)}</td><td class="t-left src-${i.source}">${i.source}</td><td class="t-left dim">${esc(i.note ?? "")}</td></tr>`).join("")}</tbody></table></div>
@@ -627,9 +627,9 @@ function renderRatingsHome() {
   const el = $("ratings-home");
   if (!el) return;
   const d = distribution(live());
-  if (!d.g.size) { el.innerHTML = `<p class="d-sub">Ratings appear after the next ingest run.</p>`; return; }
+  if (!d.g.size) { el.innerHTML = `<p class="d-sub">Grades appear after the next data update.</p>`; return; }
   const rated = live().filter((m) => m.grade && m.grade !== "NR");
-  el.innerHTML = `<div class="two"><div><div class="bars">${d.html}</div></div><div><p class="d-sub">${rated.length} isolated markets over $1M are rated by the Indenture PSL engine: the modelled annual probability of losing more than 1% of principal, using observed volatility, exit depth, LLTV and utilisation where free sources provide them. Pooled reserves are not rated. <a class="row-link" href="#/methodology">How it works and what it cannot tell you</a>.</p></div></div>`;
+  el.innerHTML = `<div class="two"><div><div class="bars">${d.html}</div></div><div><p class="d-sub">${rated.length} isolated markets above $1M carry a grade. Each grade is the modeled chance of losing more than 1% of principal within a year. Inputs come from contract reads, price history and live exit quotes. Pooled reserves are not graded. <a class="row-link" href="#/methodology">Method and limits</a>.</p></div></div>`;
 }
 
 function ratingsView() {
@@ -637,12 +637,12 @@ function ratingsView() {
   const d = distribution(live());
   const scale = state.ratingsFile?.scale ?? [];
   const recent = state.actions.slice(-12).reverse().map((a) => ({ ...a, m: state.markets.find((x) => x.id === a.entityId) })).filter((a) => a.m);
-  return `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>Ratings</span></div>
-  <h1 class="d-title">Ratings</h1><p class="d-sub">Grades on the annual probability of losing more than 1% of principal. Investment grade is BBB or better.</p>
-  <p class="notice">Provisional. Grades are checked below against a replay of last year's price moves, not against realised losses, and protocol and borrower level risk use flat priors. Read grades as relative, not as default forecasts.</p>
-  <section class="section"><h2 class="section-title">Do the grades hold up</h2><div id="calib"></div></section>
+  return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Ratings</span></div>
+  <h1 class="d-title">Ratings</h1><p class="d-sub">Each grade is the modeled chance of losing more than 1% of principal within a year. BBB or better is investment grade.</p>
+  <p class="notice">Grades are provisional. We test them below against last year's price moves, not against realized losses. Read them as a ranking, not a default forecast.</p>
+  <section class="section"><h2 class="section-title">Calibration</h2><div id="calib"></div></section>
   <section class="section"><div class="two"><div><h3 class="sub-title">Distribution by supply</h3><div class="bars">${d.html}</div></div>
-  <div><h3 class="sub-title">Scale</h3>${scale.length ? `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-num">PSL up to</th><th class="t-left">Meaning</th></tr></thead><tbody>${scale.map((b) => `<tr><td class="t-left"><span class="grade ${gradeClass(b.grade)}">${b.grade}</span></td><td class="mono">${b.maxPsl == null || b.maxPsl >= 1 ? "above" : pct(b.maxPsl, 2)}</td><td class="t-left dim">${esc(b.label)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="note mono">scale loads with the next run</div>'}</div></div></section>
+  <div><h3 class="sub-title">Scale</h3>${scale.length ? `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-num">PSL up to</th><th class="t-left">Meaning</th></tr></thead><tbody>${scale.map((b) => `<tr><td class="t-left"><span class="grade ${gradeClass(b.grade)}">${b.grade}</span></td><td class="mono">${b.maxPsl == null || b.maxPsl >= 1 ? "above" : pct(b.maxPsl, 2)}</td><td class="t-left dim">${esc(b.label)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="note mono">The scale appears after the next data update.</div>'}</div></div></section>
   <section class="section"><div class="section-head"><h2 class="section-title">Rated markets</h2><select id="r-grade"><option value="">all grades</option>${GRADE_ORDER.filter((g) => d.g.has(g)).map((g) => `<option>${g}</option>`).join("")}</select></div><div id="r-table">${ratedTable(rows)}</div></section>
   ${recent.length ? `<section class="section"><h2 class="section-title">Recent rating actions</h2><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Date</th><th class="t-left">Market</th><th class="t-left">Action</th><th class="t-left">From</th><th class="t-left">To</th></tr></thead><tbody>${recent.map((a) => `<tr><td class="t-left mono">${a.observedAt.slice(0, 10)}</td><td class="t-left sym"><a class="row-link" href="#/market/${enc(a.m.id)}">${esc(a.m.collateralSymbol)} / ${esc(a.m.loanSymbol)}</a></td><td class="t-left">${a.action}</td><td class="t-left">${a.fromGrade ?? "—"}</td><td class="t-left">${a.toGrade}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
 }
@@ -660,15 +660,15 @@ function wireRatings() {
 
 function methodologyView() {
   const f = state.ratingsFile;
-  return `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>Methodology</span></div>
+  return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Methodology</span></div>
   <h1 class="d-title">Methodology</h1><p class="d-sub">${esc(f?.methodologyVersion ?? "indenture-psl-v1")}. How a grade is made and where it stops being reliable.</p>
   <div class="prose">
-  <p><b>What a grade means.</b> PSL is the modelled probability, over the next 365 days, that lenders in a market lose more than 1% of principal. Grades run from AAA to D by PSL band. Expected loss multiplies PSL by loss given default, and risk adjusted APY subtracts expected loss from the supply rate.</p>
-  <p><b>How it is computed.</b> A seeded Monte Carlo of the collateral to loan price ratio with jumps and stress regimes, a distribution of borrower positions by loan to value, and liquidation with price impact that grows with the square root of size. Results are deterministic for the same inputs. The model reports a confidence interval, the share of loss each channel explains, and a stability rule that stops a grade from flipping on small moves.</p>
-  <p><b>Observed inputs.</b> LLTV, utilisation, supply and available liquidity come from direct contract reads. Collateral to loan volatility comes from 90 days of daily prices. Exit depth comes from a live aggregator quote for selling the collateral. Each rating lists every input and whether it was observed, derived or a prior.</p>
+  <p><b>What a grade means.</b> PSL, the probability of significant loss, is the modeled chance that lenders lose more than 1% of principal within 365 days. Grades run from AAA to D by PSL band. Expected loss is PSL times loss given default. Risk adjusted APY is supply APY minus expected loss.</p>
+  <p><b>How it is computed.</b> We simulate the collateral to loan price ratio with jumps and stress regimes. Borrowers sit at assumed loan to value levels, and liquidations sell collateral at a price impact that grows with the square root of size. The same inputs always give the same grade. Each rating reports a range, the share of loss each channel explains, and a stability rule that stops small moves from flipping a grade.</p>
+  <p><b>Observed inputs.</b> LLTV, utilization, supply and available liquidity come from contract reads. Collateral to loan volatility comes from 90 days of daily prices. Exit depth comes from a live aggregator quote to sell the collateral. Each rating lists every input and marks it observed, derived or assumed.</p>
   <p><b>Coverage.</b> Each input carries a weight. A market needs at least ${((f?.floor ?? 0.5) * 100).toFixed(0)}% observed weight to receive a grade. Below that it stays unrated rather than showing a guess.</p>
-  <p><b>What is rated.</b> Isolated markets with a named collateral asset and at least $1M supplied. Pooled reserves are not rated because borrowers post a changing mix of collateral that this model does not represent.</p>
-  <p><b>Where it falls short.</b> The model has not been backtested against realised bad debt. Protocol level risk (smart contracts, governance, oracle design) is a flat prior, not an assessment. Borrower leverage uses a published prior because position data is not yet ingested. Volatility and depth are point in time. Treat grades as a consistent relative ranking, not a forecast of default.</p>
-  <p><b>Open data.</b> Every number on this site is a file in the repository. Ratings are in <a class="row-link" href="data/latest/ratings.json">data/latest/ratings.json</a> and rating actions in <a class="row-link" href="data/latest/actions.json">data/latest/actions.json</a>.</p>
+  <p><b>What is graded.</b> Isolated markets with one collateral asset and at least $1M supplied. Pooled reserves are not graded, because borrowers post a changing mix of collateral that this model does not represent.</p>
+  <p><b>Where it falls short.</b> No grade has been tested against realized bad debt yet. Protocol risk comes from a published scorecard of age, audits and governance, not from code review. Borrower positions are assumed because position data is not read yet. Volatility and depth are point in time. Read grades as a consistent ranking, not a forecast of default.</p>
+  <p><b>Open data.</b> Every number on this site is a file in a public repository. Ratings are in <a class="row-link" href="data/latest/ratings.json">data/latest/ratings.json</a> and rating actions in <a class="row-link" href="data/latest/actions.json">data/latest/actions.json</a>.</p>
   </div>`;
 }

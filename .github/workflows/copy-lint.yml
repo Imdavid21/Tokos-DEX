@@ -1,0 +1,14 @@
+name: copy lint
+on:
+  push:
+    paths: ["site/**", "docs/copy-guide.md", "scripts/copy-lint.mjs", "scripts/extract-copy.mjs"]
+  pull_request:
+    paths: ["site/**", "docs/copy-guide.md", "scripts/copy-lint.mjs", "scripts/extract-copy.mjs"]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/copy-lint.mjs

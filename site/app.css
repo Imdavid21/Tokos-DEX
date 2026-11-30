@@ -42,8 +42,8 @@ a:hover { border-bottom-color: var(--ember); color: var(--ember); }
 }
 .brand { font-family: var(--font-display); font-size: 18px; letter-spacing: -.01em; font-weight: 400; }
 .brand span {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .2em;
-  text-transform: uppercase; color: var(--muted); margin-left: 6px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0;
+  color: var(--muted); margin-left: 6px;
 }
 .topbar-meta { margin-left: auto; color: var(--muted); font-size: 11px; }
 .theme {
@@ -123,7 +123,7 @@ table.grid { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 .hot { color: var(--ember); }
 
 .tag {
-  display: inline-block; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  display: inline-block; font-size: 11px;
   padding: 1px 5px; border-radius: var(--r); border: 1px solid var(--border); color: var(--muted);
 }
 .tag.flag { color: var(--ember); border-color: var(--ember-soft); background: var(--ember-soft); }

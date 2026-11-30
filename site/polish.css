@@ -1,0 +1,102 @@
+/* Polish layer. Borrowed ideas: spotlight and border glow cards, odometer counters, rolling pill nav,
+   marquee ticker (React Bits); badges, tooltips, command menu, empty states, segmented tabs (Untitled UI);
+   ripple feedback, elevation, density toggle (MUI). All motion stops under prefers-reduced-motion. */
+
+html.fx { scroll-behavior: smooth; }
+
+/* aurora behind the hero */
+#view-home .hero { position: relative; overflow: hidden; isolation: isolate; }
+.aurora { position: absolute; inset: -20%; z-index: -1; pointer-events: none; filter: blur(70px); opacity: .9; }
+.aurora i { position: absolute; width: 46%; height: 70%; border-radius: 50%; }
+.aurora i:nth-child(1) { left: 4%; top: 10%; background: radial-gradient(circle, var(--ember-soft), transparent 65%); animation: drift1 18s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { right: 0; top: -10%; background: radial-gradient(circle, var(--blue-glow), transparent 65%); animation: drift2 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { left: 38%; bottom: -25%; background: radial-gradient(circle, var(--verdigris-soft), transparent 65%); animation: drift3 26s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(18%, 12%) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-14%, 22%) scale(1.2); } }
+@keyframes drift3 { to { transform: translate(-22%, -10%) scale(.9); } }
+
+/* shiny hero word */
+.shine { background: linear-gradient(100deg, var(--text) 35%, var(--verdigris) 50%, var(--text) 65%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ticker */
+.ticker { border-bottom: 1px solid var(--glass-line); overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ticker:empty { display: none; }
+.tick-track { display: inline-flex; gap: 8px; padding: 8px 0; animation: marquee 70s linear infinite; }
+.ticker:hover .tick-track { animation-play-state: paused; }
+.tick { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 3px 4px; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass); font-size: 12px; color: var(--text); border-bottom-width: 1px; }
+.tick:hover { border-color: var(--text); color: var(--text); }
+.tick .grade { min-width: 34px; font-size: 11px; padding: 1px 8px; }
+.tick b { font-weight: 500; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* spotlight and edge glow on cards */
+.metric, .verdict, .rating-head, .table-wrap, .notice { position: relative; }
+.metric::before, .verdict::before, .rating-head::before, .table-wrap::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.075), transparent 60%);
+}
+.metric:hover::before, .verdict:hover::before, .rating-head:hover::before, .table-wrap:hover::before { opacity: 1; }
+.metric::after, .verdict::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  padding: 1px; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--ember), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.metric:hover::after, .verdict:hover::after { opacity: .9; }
+.metric { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.metric:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -18px rgba(0,0,0,.9); }
+
+/* scroll reveal */
+html.fx .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+html.fx .rv.in { opacity: 1; transform: none; }
+
+/* rolling pill labels */
+.nav a, .pillbtn { overflow: hidden; }
+.roll { display: inline-block; position: relative; height: 1.5em; line-height: 1.5em; overflow: hidden; vertical-align: top; }
+.roll > span { display: block; transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+.roll > span + span { position: absolute; left: 0; top: 100%; }
+a:hover > .roll > span, button:hover > .roll > span { transform: translateY(-100%); }
+
+/* ripple */
+.rip { position: relative; overflow: hidden; }
+.rip-dot { position: absolute; border-radius: 50%; background: currentColor; opacity: .22; transform: scale(0); animation: rip .55s ease-out forwards; pointer-events: none; }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+
+/* tooltips */
+[data-tip] { cursor: help; text-decoration: underline dotted var(--muted-2); text-underline-offset: 3px; position: relative; }
+.tip { position: fixed; z-index: 80; max-width: 280px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--glass-line); background: var(--surface-2); color: var(--text-soft); font-size: 12px; line-height: 1.5; box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.tip.on { opacity: 1; transform: none; }
+
+/* toast */
+.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: grid; gap: 8px; }
+.toast { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--glass-line); background: var(--surface-2); box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); animation: toastin .3s cubic-bezier(.2,.8,.2,1); font-size: 12.5px; }
+.toast.out { opacity: 0; transform: translateY(6px); transition: all .25s; }
+@keyframes toastin { from { opacity: 0; transform: translateY(10px); } }
+
+/* skeleton */
+.sk { border-radius: var(--rc); min-height: 110px; background: linear-gradient(100deg, var(--fill) 30%, var(--fill-2) 50%, var(--fill) 70%); background-size: 250% 100%; animation: sk 1.4s linear infinite; }
+@keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* keyboard hint in the top bar */
+.kbd { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--muted); border-radius: 999px; padding: 4px 6px 4px 12px; font: inherit; font-size: 11.5px; cursor: pointer; }
+.kbd:hover { color: var(--text); border-color: var(--text); }
+.kbd kbd { font: inherit; border: 1px solid var(--glass-line); border-radius: 6px; padding: 0 6px; color: var(--text); }
+
+/* density toggle for the market table */
+table.dense td, table.dense th { padding-top: 3px; padding-bottom: 3px; }
+table.dense .grade { padding: 0 8px; }
+
+/* grade tilt */
+.v-grade, .rating-head .big { transition: transform .15s ease-out; transform-style: preserve-3d; will-change: transform; }
+
+/* empty state */
+.empty { display: grid; place-items: center; gap: 6px; text-align: center; padding: 36px 20px; border: 1px dashed var(--glass-line); border-radius: var(--rc); background: var(--glass); color: var(--muted); }
+.empty b { color: var(--text); font-family: var(--font-display); font-weight: 400; font-size: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .shine, .tick-track, .sk { animation: none; }
+  html.fx .rv { opacity: 1; transform: none; transition: none; }
+  .metric, .metric:hover { transform: none; }
+}
+.tick-track { width: max-content; }
+.tick { flex: none; }

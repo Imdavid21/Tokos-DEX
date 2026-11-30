@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lending markets | open data</title>
-<meta name="description" content="Live risk and rate data for every major onchain lending market, read from protocol contracts. Free, open, no key.">
+<title>Risk ratings for onchain lending · Indenture</title>
+<meta name="description" content="Open, reproducible risk grades for lending markets on Aave, Morpho and Spark. Read from contracts every 3 hours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body>
 
 <header class="topbar">
-  <div class="brand"><a href="#/"><b>Lending</b> <span>open data</span></a></div>
+  <div class="brand"><a href="#/"><b>Indenture</b> <span>lending risk</span></a></div>
   <nav class="nav" id="nav"><a href="#/">Earn</a><a href="#/ratings">Ratings</a><a href="#/vaults">Vaults</a><a href="#/stress">Stress</a><a href="#/protocols">Explore</a><a href="#/methodology">Method</a></nav>
   <div class="topbar-meta mono" id="topbar-meta">loading</div>
   <button class="theme" id="theme" type="button" title="Toggle theme">◐</button>
 </header>
+<div id="ticker" class="ticker" aria-label="Largest rated markets"></div>
 
 <main class="wrap">
 
@@ -25,14 +27,14 @@
   <section class="hero">
     <h1 class="page-title">Risk ratings for onchain lending</h1>
     <p class="lede">
-      How likely is a lender to lose money in each market? Open, reproducible grades on
-      <span id="lede-count">…</span> markets across <span id="lede-chains">…</span> chains, built from
-      contract reads and observed exit depth. Every input is shown, and a figure that cannot be sourced is blank.
+      Each grade measures one thing: the chance a lender loses more than 1% of principal within a year.
+      We read <span id="lede-count">…</span> markets across <span id="lede-chains">…</span> chains straight from their contracts,
+      show every input behind a grade, and leave a figure blank when we cannot source it.
     </p>
-    <div class="cta"><a class="pillbtn on" href="#/ratings">Ratings</a><a class="pillbtn" href="#/stress">Stress test</a><a class="pillbtn" href="#/vaults">Vaults</a><a class="pillbtn" href="#/methodology">Method</a></div>
+    <div class="cta"><a class="pillbtn on" href="#/ratings">Browse ratings</a><a class="pillbtn" href="#/stress">Run a stress test</a><a class="pillbtn" href="#/vaults">Check a vault</a><a class="pillbtn" href="#/methodology">Read the method</a></div>
   </section>
 
-  <section class="section" id="earn"></section>
+  <section class="section" id="earn"><div class="sk"></div></section>
 
   <section class="section" id="follow"></section>
 
@@ -45,7 +47,7 @@
 
   <section class="section"><h2 class="section-title">Market snapshot</h2><div class="metrics" id="metrics"></div></section>
 
-  <section class="section"><h2 class="section-title">Explore everything</h2><p class="d-sub">The full directory. Open any protocol, chain or asset, or filter every market below.</p></section>
+  <section class="section"><h2 class="section-title">Full directory</h2><p class="d-sub">Every protocol, chain, asset and market we read. Open any row for its breakdown.</p></section>
 
   <section class="section">
     <div class="section-head"><h2 class="section-title">Ratings</h2><a class="row-link" href="#/ratings">all ratings</a></div>
@@ -66,7 +68,7 @@
     <div class="section-head">
       <h2 class="section-title">Markets</h2>
       <div class="controls">
-        <input type="search" id="q" placeholder="filter by asset, protocol or chain" autocomplete="off" spellcheck="false">
+        <input type="search" id="q" placeholder="USDC, Morpho, Base" autocomplete="off" spellcheck="false">
         <select id="f-protocol"><option value="">all protocols</option></select>
         <select id="f-chain"><option value="">all chains</option></select>
         <select id="f-kind">
@@ -106,10 +108,10 @@
   </section>
 
   <section class="section">
-    <h2 class="section-title">Use the data</h2>
+    <h2 class="section-title">Raw data</h2>
     <p class="lede">
-      These files are the product. No key, no rate limit, no signup. Updated every three hours by a
-      scheduled job that commits to the repository.
+      Every number here is a JSON file in a public repository. No key and no rate limit.
+      A scheduled job rewrites the files every 3 hours.
     </p>
     <div class="table-wrap"><table class="grid" id="api"></table></div>
   </section>
@@ -129,5 +131,6 @@
 <script src="app.js"></script>
 <script src="charts.js"></script>
 <script src="journey.js"></script>
+<script src="polish.js"></script>
 </body>
 </html>

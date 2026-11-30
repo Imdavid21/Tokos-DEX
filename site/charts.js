@@ -48,7 +48,7 @@ const marketTitle = (m) => `${m.collateralSymbol ? m.collateralSymbol + "/" : ""
 function riskMap(rows) {
   const pts = rows.filter((m) => (m.supplyUsd ?? 0) >= 1e6 && m.utilization != null && m.lltv).map((m) => ({ x: m.utilization, y: m.lltv, s: m.supplyUsd, c: gcls(m.grade), href: `#/market/${enc(m.id)}`, t: marketTitle(m) }));
   const lo = Math.max(0, Math.floor(Math.min(...pts.map((p) => p.y)) * 20) / 20 - 0.05);
-  return `<h3 class="sub-title">Risk map</h3><p class="d-sub">Utilization against liquidation LTV, sized by supply. Top right is high leverage at high usage.</p>${scatter({ pts, xlab: "utilization", ylab: "liquidation LTV", xmin: 0, xmax: 1, ymin: lo, ymax: 1, xt: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, fmtPct0(v)]), yt: [0.5, 0.6, 0.7, 0.8, 0.9, 1].filter((v) => v >= lo).map((v) => [v, fmtPct0(v)]) })}${legendGrades()}`;
+  return `<h3 class="sub-title">Risk map</h3><p class="d-sub">Utilization against LLTV, sized by supply. Markets in the top right lend the most against thin collateral buffers.</p>${scatter({ pts, xlab: "utilization", ylab: "liquidation LTV", xmin: 0, xmax: 1, ymin: lo, ymax: 1, xt: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, fmtPct0(v)]), yt: [0.5, 0.6, 0.7, 0.8, 0.9, 1].filter((v) => v >= lo).map((v) => [v, fmtPct0(v)]) })}${legendGrades()}`;
 }
 
 const sq = (v) => Math.sqrt(v);
@@ -68,16 +68,16 @@ function rateRisk(rows) {
 
 function calibration(rows) {
   const pts = rows.filter((m) => m.grade && m.grade !== "NR").map((m) => ({ m, bt: state.rating.get(m.id)?.backtest })).filter((x) => x.bt);
-  if (pts.length < 8) return `<p class="d-sub">The one year stress replay appears after the next ingest run.</p>`;
+  if (pts.length < 8) return `<p class="d-sub">The one year stress replay appears after the next data update.</p>`;
   const rank = (a) => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = []; let i = 0; while (i < o.length) { let j = i; while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2; i = j + 1; } return r; };
   const xs = rank(pts.map((p) => p.m.psl)), ys = rank(pts.map((p) => p.bt.liquidatableShare7d)), n = xs.length;
   const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
   const rho = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / Math.sqrt(xs.reduce((a, x) => a + (x - mx) ** 2, 0) * ys.reduce((a, y) => a + (y - my) ** 2, 0) || 1);
-  const dots = pts.map((p) => ({ x: p.m.psl, y: p.bt.liquidatableShare7d, s: p.m.supplyUsd, c: gcls(p.m.grade), href: `#/market/${enc(p.m.id)}`, t: `${marketTitle(p.m)} | worst 7 day move ${pct(p.bt.worst7d, 1)} | ${pct(p.bt.liquidatableShare7d, 0)} of debt would have been liquidatable` }));
+  const dots = pts.map((p) => ({ x: p.m.psl, y: p.bt.liquidatableShare7d, s: p.m.supplyUsd, c: gcls(p.m.grade), href: `#/market/${enc(p.m.id)}`, t: `${marketTitle(p.m)} · worst 7 day move ${pct(p.bt.worst7d, 1)} · ${pct(p.bt.liquidatableShare7d, 0)} of debt liquidatable` }));
   const noInfo = rho < 0.3;
   return `<p class="d-sub">Each dot is a rated market. Horizontal is the model's loss probability, vertical is the share of borrower debt that its worst one year, seven day collateral move would have pushed past liquidation. If grades mean something, dots should climb to the right.</p>
     ${scatter({ pts: dots, xlab: "model PSL (square root scale)", ylab: "debt liquidatable in worst 7 days of last year", xmin: 0, xmax: 1, ymin: 0, ymax: 1, xf: sq, xt: pslTicks, yt: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, fmtPct0(v)]) })}
-    <p class="notice" style="margin-top:10px">Rank correlation ${rho.toFixed(2)} across ${n} markets. ${noInfo ? "That is weak: the grades do not yet line up with what the last year's price moves would have done to borrowers. Treat them as unproven." : "Grades and last year's stress broadly agree, but this is a price replay only, not a record of realised losses."}</p>`;
+    <p class="notice" style="margin-top:10px">Rank correlation ${rho.toFixed(2)} across ${n} markets. ${noInfo ? "That is weak. Grades do not yet line up with what last year's price moves would have done to borrowers, so treat them as unproven." : "Grades and last year's price moves broadly agree. This is a price replay, not a record of realized losses."}</p>`;
 }
 
 function heatmap(rows) {
@@ -89,7 +89,7 @@ function heatmap(rows) {
   const vals = [...cell.values()].map((c) => c.s), mx = Math.max(...vals, 1), cw = 78, ch = 34, L = 92, T = 30, W = L + colls.length * cw + 8, H = T + loans.length * ch + 8;
   const cells = loans.flatMap((l, r) => colls.map((c, i) => { const v = cell.get(`${l}|${c}`); if (!v) return `<rect class="hm0" x="${L + i * cw}" y="${T + r * ch}" width="${cw - 2}" height="${ch - 2}"/>`; const a = 0.12 + 0.8 * (Math.log10(v.s + 1) / Math.log10(mx + 1)), avg = v.w ? v.p / v.w : null; return `<g><title>${esc(c)} backing ${esc(l)} loans | ${usd(v.s)}${avg != null ? ` | weighted PSL ${pslFmt(avg)}` : ""}</title><rect x="${L + i * cw}" y="${T + r * ch}" width="${cw - 2}" height="${ch - 2}" style="fill:${avg != null && avg > 0.2 ? "var(--ember)" : "var(--verdigris)"};fill-opacity:${a.toFixed(2)}"/><text class="hm-t" x="${L + i * cw + cw / 2}" y="${T + r * ch + 21}" text-anchor="middle">${usd(v.s)}</text></g>`; })).join("");
   const heads = colls.map((c, i) => `<text x="${L + i * cw + cw / 2}" y="${T - 10}" text-anchor="middle">${esc(c.length > 9 ? c.slice(0, 8) + "…" : c)}</text>`).join("") + loans.map((l, r) => `<text x="${L - 8}" y="${T + r * ch + 21}" text-anchor="end">${esc(l.length > 11 ? l.slice(0, 10) + "…" : l)}</text>`).join("");
-  return `<h3 class="sub-title">Who backs whom</h3><p class="d-sub">Collateral across the top, loan asset down the side, supply in each cell. Ember cells carry a weighted PSL above 20%.</p><svg ${SVGNS} class="ch" viewBox="0 0 ${W} ${H}" role="img">${heads}${cells}</svg>`;
+  return `<h3 class="sub-title">Who backs whom</h3><p class="d-sub">Collateral across the top, loan asset down the side, supply in each cell. Orange cells carry a weighted PSL above 20%.</p><svg ${SVGNS} class="ch" viewBox="0 0 ${W} ${H}" role="img">${heads}${cells}</svg>`;
 }
 
 /* ---- home and entity hydration ---- */
@@ -97,7 +97,7 @@ function renderHomeCharts() {
   const el = $("charts-home");
   if (!el) return;
   const rows = live();
-  el.innerHTML = `<h2 class="section-title">Isolated markets by grade</h2><p class="d-sub">Every Morpho market sized by supply and colored by grade. Aave pools share collateral, so they are not graded and not shown here. Open any block.</p>${treemapSvg(rows)}${legendGrades()}
+  el.innerHTML = `<h2 class="section-title">Isolated markets by grade</h2><p class="d-sub">Every graded Morpho market, sized by supply and colored by grade. Aave and Spark pools share collateral, so they are not graded or shown here.</p>${treemapSvg(rows)}${legendGrades()}
     <div class="two" style="margin-top:28px"><div>${riskMap(rows)}</div><div>${rateRisk(rows)}</div></div>
     <div style="margin-top:28px">${heatmap(rows)}</div>`;
 }
@@ -124,8 +124,8 @@ function stressMarket(m, r, d, mult) {
   return { loss: Math.min(loss, m.supplyUsd), liquidated };
 }
 function stressView() {
-  return `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>Stress</span></div>
-  <h1 class="d-title">Stress simulator</h1><p class="d-sub">Drop every collateral asset against its loan asset at once and see where lenders lose money. Borrower leverage uses the published prior, exit cost uses each market's observed depth.</p>
+  return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Stress</span></div>
+  <h1 class="d-title">Stress simulator</h1><p class="d-sub">Drop every collateral asset against its loan asset at once and see where lenders lose money. Borrower positions use the published assumption. Exit cost uses each market's observed depth.</p>
   <div class="controls"><label class="mono">collateral drop <b id="s-d-v">30%</b><input id="s-d" type="range" min="5" max="70" value="30"></label>
   <label class="mono">exit cost multiplier <select id="s-m"><option value="1">1x calm</option><option value="3" selected>3x stressed</option><option value="6">6x severe</option></select></label></div>
   <div id="s-out"></div>`;
@@ -135,7 +135,7 @@ function wireStress() {
     const d = Number($("s-d").value) / 100, mult = Number($("s-m").value);
     $("s-d-v").textContent = `${Math.round(d * 100)}%`;
     const rows = live().map((m) => ({ m, r: state.rating.get(m.id) })).filter((x) => x.r?.depth);
-    if (!rows.length) { $("s-out").innerHTML = `<p class="notice">Depth data appears after the next ingest run.</p>`; return; }
+    if (!rows.length) { $("s-out").innerHTML = `<p class="notice">Exit depth appears after the next data update.</p>`; return; }
     const res = rows.map(({ m, r }) => ({ m, ...stressMarket(m, r, d, mult) })).filter((x) => x.loss != null);
     const total = res.reduce((a, x) => a + x.loss, 0), supply = sum(res.map((x) => x.m), "supplyUsd"), hit = res.filter((x) => x.loss > 1000);
     const byP = new Map(); for (const x of res) byP.set(x.m.protocolName, (byP.get(x.m.protocolName) ?? 0) + x.loss);
@@ -151,12 +151,12 @@ function wireStress() {
 /* ---- vaults ---- */
 function vaultsView() {
   const v = [...(state.vaults ?? [])].sort((a, b) => b.totalAssetsUsd - a.totalAssetsUsd);
-  const crumb = `<div class="crumb"><a href="#/">Overview</a><span>/</span><span>Vaults</span></div>`;
-  if (!v.length) return `${crumb}<h1 class="d-title">Vaults</h1><p class="notice">Vault data appears after the next ingest run.</p>`;
+  const crumb = `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Vaults</span></div>`;
+  if (!v.length) return `${crumb}<h1 class="d-title">Vaults</h1><p class="notice">Vault data appears after the next data update.</p>`;
   const tot = sum(v, "totalAssetsUsd");
   const mix = (x) => { const e = Object.entries(x.gradeMix ?? {}); return `<div class="mixbar">${e.map(([g, s]) => `<i class="${gradeClass(g)}" style="width:${(s * 100).toFixed(1)}%" title="${g} ${(s * 100).toFixed(0)}%"></i>`).join("")}${x.ratedShare < 1 ? `<i class="nr" style="width:${((1 - x.ratedShare) * 100).toFixed(1)}%" title="unrated ${((1 - x.ratedShare) * 100).toFixed(0)}%"></i>` : ""}</div>`; };
   const name = (id) => state.chains.find((c) => String(c.chainId) === String(id))?.chain ?? id;
-  return `${crumb}<h1 class="d-title">Vaults</h1><p class="d-sub">Morpho vaults rated by look-through: each vault's loss probability is the supply weighted PSL of the markets it holds. Curator quality is shown, not scored.</p>
+  return `${crumb}<h1 class="d-title">Vaults</h1><p class="d-sub">Each vault's PSL is the supply weighted PSL of the markets it holds. Curator settings are shown, not scored.</p>
   ${tiles([{ label: "Vaults tracked", value: v.length.toLocaleString(), sub: "above $250k" }, { label: "Deposits", value: usd(tot), sub: "across all vaults" }, { label: "Fully look-through rated", value: `${v.filter((x) => x.ratedShare > 0.95).length}`, sub: "over 95% in rated markets" }])}
   <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-left">Curator</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Worst held</th><th class="t-left">Mix</th><th class="t-num">Top market</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td class="t-left mono">${x.curator ? esc(x.curator.slice(0, 8)) + "…" : "?"}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null ? pct(x.netApy, 2) : "?"}</td><td>${pslFmt(x.psl)}</td><td class="t-left">${x.worstGrade ? gradeBadge(x.worstGrade, x) : "NR"}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "?"}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -221,7 +221,7 @@ function renderFeeEstimate() {
   if (!box || box.dataset.f) return;
   const rows = live().filter((m) => m.borrowUsd > 0 && m.borrowApy != null && m.borrowApy < 1);
   const paid = rows.reduce((a, m) => a + m.borrowUsd * m.borrowApy, 0), earned = rows.reduce((a, m) => a + (m.supplyUsd ?? 0) * (m.supplyApy ?? 0), 0);
-  box.insertAdjacentHTML("beforeend", `<div class="metric"><div class="metric-label">Borrower interest</div><div class="metric-value">${usd(paid)}</div><div class="metric-sub">per year at current rates</div></div><div class="metric"><div class="metric-label">Kept by protocols and curators</div><div class="metric-value">${usd(Math.max(0, paid - earned))}</div><div class="metric-sub">interest paid minus interest earned, an estimate</div></div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="metric"><div class="metric-label">Borrower interest</div><div class="metric-value">${usd(paid)}</div><div class="metric-sub">per year at current rates</div></div><div class="metric"><div class="metric-label">Kept by protocols and curators</div><div class="metric-value">${usd(Math.max(0, paid - earned))}</div><div class="metric-sub">interest paid minus interest earned, estimated</div></div>`);
   box.dataset.f = "1";
 }
 const _renderHomeCharts = renderHomeCharts;
