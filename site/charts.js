@@ -67,6 +67,15 @@ function rateRisk(rows) {
 }
 
 function calibration(rows) {
+  const k = state.ratingsFile?.calibration;
+  const head = k ? tiles([
+    { label: "Rank correlation with worst 7 day move", value: k.rhoWorst7d != null ? k.rhoWorst7d.toFixed(2) : "n/a", sub: `${k.backtested} markets, 1 is perfect, 0 is no skill` },
+    { label: "Realized bad debt, AUC", value: k.realized?.auc != null ? k.realized.auc.toFixed(2) : "n/a", sub: k.realized ? `${k.realized.withBadDebt} of ${k.realized.markets} markets lost lender money` : "after the onchain history backfill" },
+    { label: "Methodology", value: esc(state.ratingsFile?.methodologyVersion ?? ""), sub: "published with every run" },
+  ]) : "";
+  return head + calibrationChart(rows);
+}
+function calibrationChart(rows) {
   const pts = rows.filter((m) => m.grade && m.grade !== "NR").map((m) => ({ m, bt: state.rating.get(m.id)?.backtest })).filter((x) => x.bt);
   if (pts.length < 8) return `<p class="d-sub">The one year stress replay appears after the next data update.</p>`;
   const rank = (a) => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = []; let i = 0; while (i < o.length) { let j = i; while (j + 1 < o.length && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2; i = j + 1; } return r; };
@@ -114,12 +123,15 @@ function vaultsView() {
   const v = [...(state.vaults ?? [])].sort((a, b) => b.totalAssetsUsd - a.totalAssetsUsd);
   const crumb = `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Vaults</span></div>`;
   if (!v.length) return `${crumb}<h1 class="d-title">Vaults</h1><p class="notice">Vault data appears after the next data update.</p>`;
-  const tot = sum(v, "totalAssetsUsd");
-  const mix = (x) => { const e = Object.entries(x.gradeMix ?? {}); return `<div class="mixbar">${e.map(([g, s]) => `<i class="${gradeClass(g)}" style="width:${(s * 100).toFixed(1)}%" title="${g} ${(s * 100).toFixed(0)}%"></i>`).join("")}${x.ratedShare < 1 ? `<i class="nr" style="width:${((1 - x.ratedShare) * 100).toFixed(1)}%" title="unrated ${((1 - x.ratedShare) * 100).toFixed(0)}%"></i>` : ""}</div>`; };
+  const tot = sum(v, "totalAssetsUsd"), graded = v.filter((x) => x.grade);
+  const mix = (x) => { const e = Object.entries(x.gradeMix ?? {}); return `<div class="mixbar">${e.map(([g, s]) => `<i class="${gradeClass(g)}" style="width:${(s * 100).toFixed(1)}%" title="${g} ${(s * 100).toFixed(0)}%"></i>`).join("")}${x.ratedShare < 1 ? `<i class="nr" style="width:${((1 - x.ratedShare) * 100).toFixed(1)}%" title="not graded ${((1 - x.ratedShare) * 100).toFixed(0)}%"></i>` : ""}</div>`; };
   const name = (id) => state.chains.find((c) => String(c.chainId) === String(id))?.chain ?? id;
-  return `${crumb}<h1 class="d-title">Vaults</h1><p class="d-sub">Each vault's PSL is the supply weighted PSL of the markets it holds. Curator settings are shown, not scored.</p>
-  ${tiles([{ label: "Vaults tracked", value: v.length.toLocaleString(), sub: "above $250k" }, { label: "Deposits", value: usd(tot), sub: "across all vaults" }, { label: "Fully look-through rated", value: `${v.filter((x) => x.ratedShare > 0.95).length}`, sub: "over 95% in rated markets" }])}
-  <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-left">Curator</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Worst held</th><th class="t-left">Mix</th><th class="t-num">Top market</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td class="t-left mono">${x.curator ? esc(x.curator.slice(0, 8)) + "…" : "?"}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null ? pct(x.netApy, 2) : "?"}</td><td>${pslFmt(x.psl)}</td><td class="t-left">${x.worstGrade ? gradeBadge(x.worstGrade, x) : "NR"}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "?"}</td></tr>`).join("")}</tbody></table></div>`;
+  const days = (s) => (s == null ? "n/a" : s >= 86400 ? `${Math.round(s / 86400)}d` : s >= 3600 ? `${Math.round(s / 3600)}h` : `${s}s`);
+  const why = (x) => (x.factors ?? []).map((f) => esc(f.note)).join("; ") || "no adjustment";
+  const chip = (x) => (x.grade ? `<span class="grade ${gradeClass(x.grade)}" title="${why(x)}">${x.grade}</span>` : `<span class="grade nr" title="${why(x)}">NR</span>`);
+  return `${crumb}<h1 class="d-title">Vaults</h1><p class="d-sub">A vault's grade starts from the supply weighted PSL of the graded markets it holds, then moves for concentration, timelock and whether a curator is set. Vaults with less than 80% of deposits in graded markets are not graded. Hover a grade for its adjustments.</p>
+  ${tiles([{ label: "Vaults tracked", value: v.length.toLocaleString(), sub: "above $250K" }, { label: "Deposits", value: usd(tot), sub: "across all vaults" }, { label: "Graded", value: `${graded.length}`, sub: `${usd(sum(graded, "totalAssetsUsd"))} of deposits` }])}
+  <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Mix</th><th class="t-num">Top market</th><th class="t-num">Timelock</th><th class="t-left">Adjustments</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left">${chip(x)}</td><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null ? pct(x.netApy, 2) : "n/a"}</td><td>${pslFmt(x.gradePsl ?? x.psl)}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "n/a"}</td><td>${days(x.timelockSeconds)}</td><td class="t-left dim">${why(x)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 /* ---- screener filters, csv, global search, deltas, fee estimate ---- */
