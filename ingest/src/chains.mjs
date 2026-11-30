@@ -47,7 +47,10 @@ export function rpcClient(chainId) {
       cfg.rpcs.map((url) => http(url, { timeout: 30_000, retryCount: 2, retryDelay: 400 })),
       { rank: false },
     ),
-    batch: { multicall: { batchSize: 1024, wait: 16 } },
+    // batchSize is calldata bytes per multicall. The default is small, which on a
+    // chain with thousands of markets turns into thousands of round trips: Base
+    // took 132s at 1KB. Free RPCs accept far larger batches than this.
+    batch: { multicall: { batchSize: 80_000, wait: 24 } },
     chain: {
       id: chainId,
       name: cfg.name,

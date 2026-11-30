@@ -97,6 +97,38 @@ async function main() {
   }
   if (outliers.length) sources.sanity = { droppedValuations: outliers.length, thresholdUsd: IMPLAUSIBLE_USD };
 
+  // Coverage filter. Morpho Blue is permissionless, so its registry carries a long
+  // tail of spam markets created with worthless tokens. Morpho's own `listed` flag
+  // is too narrow to use alone: it cut the universe from 7,724 markets to 615 and
+  // dropped real markets with it.
+  //
+  // So the floor is economic rather than editorial. A market is carried if it holds
+  // a real amount of real money, or if the venue listed it. Everything excluded is
+  // counted, so the coverage claim stays checkable.
+  const MIN_MARKET_USD = 25_000;
+  const before = markets.length;
+  const dropped = { dust: 0, unpriced: 0 };
+  markets = markets.filter((m) => {
+    if (m.listed === true) return true;
+    if (m.supplyUsd == null) {
+      // A pooled reserve from a permissioned venue is still a real market even if
+      // the price lookup missed. An unpriced permissionless market is not.
+      if (m.kind === "pooled") return true;
+      dropped.unpriced += 1;
+      return false;
+    }
+    if (m.supplyUsd < MIN_MARKET_USD) {
+      dropped.dust += 1;
+      return false;
+    }
+    return true;
+  });
+  console.log(
+    `  coverage: kept ${markets.length} of ${before} markets ` +
+      `(dropped ${dropped.dust} below $${(MIN_MARKET_USD / 1000).toFixed(0)}k, ${dropped.unpriced} unpriced permissionless)`,
+  );
+  sources.coverage = { kept: markets.length, considered: before, minMarketUsd: MIN_MARKET_USD, dropped };
+
   // --- Write ------------------------------------------------------------------
   console.log("\nwrite:");
   const runtimeMs = Date.now() - started;
