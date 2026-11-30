@@ -67,9 +67,14 @@ async function ratioStats(m) {
   const ck = llamaKey(m.chainId);
   if (!ck || !m.collateral?.address || !m.loan?.address) return { vol: null, bt: null };
   const a = `${ck}:${m.collateral.address.toLowerCase()}`, b = `${ck}:${m.loan.address.toLowerCase()}`;
-  const start = Math.floor(Date.now() / 1000) - 370 * 86400;
-  const j = await getJson(`https://coins.llama.fi/chart/${a},${b}?start=${start}&span=365&period=1d`);
-  const pa = j?.coins?.[a]?.prices, pb = j?.coins?.[b]?.prices;
+  // The long window is for the backtest. If the API refuses it, fall back to shorter windows so volatility still arrives.
+  let pa, pb;
+  for (const span of [365, 180, 90]) {
+    const start = Math.floor(Date.now() / 1000) - (span + 5) * 86400;
+    const j = await getJson(`https://coins.llama.fi/chart/${a},${b}?start=${start}&span=${span}&period=1d`);
+    pa = j?.coins?.[a]?.prices; pb = j?.coins?.[b]?.prices;
+    if (pa?.length && pb?.length) break;
+  }
   if (!pa || !pb) return { vol: null, bt: null };
   const bm = new Map(pb.map((p) => [Math.round(p.timestamp / 86400), p.price]));
   const ratio = pa.map((p) => { const d = bm.get(Math.round(p.timestamp / 86400)); return d ? p.price / d : null; }).filter((x) => x && x > 0);
@@ -87,7 +92,7 @@ async function ratioStats(m) {
   const w1 = worst(1), w7 = worst(7), w30 = worst(30);
   // A drop of x pushes a borrower at (ltvOfLltv * lltv) to liquidation when 1 - ltvOfLltv <= x.
   const hit = (x) => BUCKETS.reduce((t, [o, sh]) => t + (1 - o <= x ? sh : 0), 0);
-  return { vol, bt: { days: ratio.length, worst1d: w1, worst7d: w7, worst30d: w30, maxDrawdown: dd, liquidatableShare1d: hit(w1), liquidatableShare7d: hit(w7), liquidatableShare30d: hit(w30) } };
+  return { vol, bt: ratio.length < 150 ? null : { days: ratio.length, worst1d: w1, worst7d: w7, worst30d: w30, maxDrawdown: dd, liquidatableShare1d: hit(w1), liquidatableShare7d: hit(w7), liquidatableShare30d: hit(w30) } };
 }
 
 /** Price impact (fraction) of selling `notionalUsd` of collateral into the loan asset. */

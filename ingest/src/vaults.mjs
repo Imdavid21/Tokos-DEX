@@ -12,12 +12,17 @@ const GRADE_ORDER = ["AAA", "AA", "A", "BBB", "BB", "B", "CCC", "CC", "C", "D"];
 
 const QUERY = `query($chains:[Int!],$skip:Int!){vaults(first:100,skip:$skip,orderBy:TotalAssetsUsd,orderDirection:Desc,where:{chainId_in:$chains,totalAssetsUsd_gte:250000}){items{address chain{id} name symbol asset{symbol} state{totalAssetsUsd apy netApy fee curator timelock allocation{supplyAssetsUsd market{uniqueKey}}}}}}`;
 
+const QUERY_MIN = `query($skip:Int!){vaults(first:100,skip:$skip,orderBy:TotalAssetsUsd,orderDirection:Desc){items{address chain{id} name symbol asset{symbol} state{totalAssetsUsd netApy allocation{supplyAssetsUsd market{uniqueKey}}}}}}`;
 async function gql(skip) {
-  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: QUERY, variables: { chains: CHAINS, skip } }), signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`morpho api ${r.status}`);
-  const j = await r.json();
-  if (j.errors) throw new Error(`morpho api: ${j.errors[0]?.message}`);
-  return j.data.vaults.items;
+  let last = "";
+  for (const [query, variables] of [[QUERY, { chains: CHAINS, skip }], [QUERY_MIN, { skip }]]) {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(30000) });
+    if (!r.ok) { last = `morpho api ${r.status}: ${(await r.text()).slice(0, 300)}`; continue; }
+    const j = await r.json();
+    if (j.errors) { last = `morpho api: ${j.errors[0]?.message}`; continue; }
+    return j.data.vaults.items;
+  }
+  throw new Error(last);
 }
 
 export async function buildVaults() {
