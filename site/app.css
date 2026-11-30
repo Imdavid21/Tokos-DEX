@@ -233,3 +233,13 @@ a.row-link:hover { border-color: var(--verdigris); color: var(--verdigris); }
 .mixbar { display: flex; width: 120px; height: 8px; border-radius: 2px; overflow: hidden; background: #2a2d33; }
 .mixbar i { display: block; height: 100%; }
 .mixbar i.ig { background: #5fae96; } .mixbar i.sp { background: #d6b45a; } .mixbar i.ds { background: #d9663d; } .mixbar i.nr { background: #4a4f58; }
+
+.btn { background: transparent; color: inherit; border: 1px solid var(--line, #2a2d33); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.btn:hover { border-color: var(--ember, #e0793a); }
+.controls input[type="range"] { vertical-align: middle; width: 110px; }
+.up { color: #5fae96; } .down { color: #d9663d; }
+.gs { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; }
+.gs-box { width: min(560px, 92vw); background: var(--bg, #0e0f12); border: 1px solid var(--line, #2a2d33); border-radius: 10px; overflow: hidden; }
+.gs-box input { width: 100%; box-sizing: border-box; padding: 14px 16px; background: transparent; color: inherit; border: 0; border-bottom: 1px solid var(--line, #2a2d33); font: inherit; outline: none; }
+.gs-hit { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; color: inherit; text-decoration: none; }
+.gs-hit.on, .gs-hit:hover { background: rgba(255,255,255,.06); }

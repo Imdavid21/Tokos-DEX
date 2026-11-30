@@ -160,3 +160,69 @@ function vaultsView() {
   ${tiles([{ label: "Vaults tracked", value: v.length.toLocaleString(), sub: "above $250k" }, { label: "Deposits", value: usd(tot), sub: "across all vaults" }, { label: "Fully look-through rated", value: `${v.filter((x) => x.ratedShare > 0.95).length}`, sub: "over 95% in rated markets" }])}
   <div class="table-wrap scroll" style="margin-top:20px"><table class="grid"><thead><tr><th class="t-left">Vault</th><th class="t-left">Chain</th><th class="t-left">Curator</th><th class="t-num">Deposits</th><th class="t-num">Net APY</th><th class="t-num">PSL</th><th class="t-left">Worst held</th><th class="t-left">Mix</th><th class="t-num">Top market</th></tr></thead><tbody>${v.slice(0, 300).map((x) => `<tr><td class="t-left sym">${esc(x.name)}<div class="dim mono">${esc(x.asset ?? "")}</div></td><td class="t-left">${esc(name(x.chainId))}</td><td class="t-left mono">${x.curator ? esc(x.curator.slice(0, 8)) + "…" : "?"}</td><td>${usd(x.totalAssetsUsd)}</td><td>${x.netApy != null ? pct(x.netApy, 2) : "?"}</td><td>${pslFmt(x.psl)}</td><td class="t-left">${x.worstGrade ? gradeBadge(x.worstGrade, x) : "NR"}</td><td class="t-left">${mix(x)}</td><td>${x.topShare != null ? pct(x.topShare, 0) : "?"}</td></tr>`).join("")}</tbody></table></div>`;
 }
+
+/* ---- screener filters, csv, global search, deltas, fee estimate ---- */
+function initScreener() {
+  const g = $("f-grade");
+  if (!g || g.dataset.ready) return;
+  g.dataset.ready = "1";
+  const cnt = new Map(); for (const m of live()) if (m.grade && m.grade !== "NR") cnt.set(m.grade, (cnt.get(m.grade) ?? 0) + 1);
+  g.insertAdjacentHTML("beforeend", GRADE_ORDER.filter((x) => cnt.has(x)).map((x) => `<option value="${x}">${x} (${cnt.get(x)})</option>`).join("") + `<option value="NR">not rated</option>`);
+  $("csv").addEventListener("click", () => downloadCsv(state.view ?? live(), "lending-markets.csv"));
+}
+function downloadCsv(rows, name) {
+  const cols = ["id", "protocolName", "chain", "marketName", "loanSymbol", "collateralSymbol", "grade", "psl", "supplyUsd", "borrowUsd", "utilization", "supplyApy", "borrowApy", "lltv"];
+  const q = (v) => (v == null ? "" : `"${String(v).replaceAll('"', '""')}"`);
+  const csv = [cols.join(","), ...rows.map((m) => cols.map((c) => q(m[c])).join(","))].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function openSearch() {
+  if ($("gs")) { $("gs-q").focus(); return; }
+  document.body.insertAdjacentHTML("beforeend", `<div id="gs" class="gs"><div class="gs-box"><input id="gs-q" type="search" placeholder="search markets, protocols, chains, assets" autocomplete="off" spellcheck="false"><div id="gs-r"></div></div></div>`);
+  const close = () => $("gs")?.remove();
+  $("gs").addEventListener("click", (e) => { if (e.target.id === "gs") close(); });
+  const input = $("gs-q"); input.focus();
+  const run = () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { $("gs-r").innerHTML = ""; return; }
+    const hits = [];
+    for (const p of state.protocols) if (p.protocolName.toLowerCase().includes(q)) hits.push([`#/protocol/${enc(p.protocol)}`, p.protocolName, "protocol"]);
+    for (const c of state.chains) if (c.chain.toLowerCase().includes(q)) hits.push([`#/chain/${c.chainId}`, c.chain, "chain"]);
+    const syms = new Set(); for (const m of live()) if (m.loanSymbol && m.loanSymbol.toLowerCase() === q) syms.add(m.loanSymbol);
+    for (const s of syms) hits.push([`#/asset/${enc(s)}`, s, "asset"]);
+    const ms = live().filter((m) => m.search.includes(q)).sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0)).slice(0, 8);
+    for (const m of ms) hits.push([`#/market/${enc(m.id)}`, `${m.collateralSymbol ? m.collateralSymbol + "/" : ""}${m.loanSymbol} | ${m.protocolName} ${m.chain}`, `market ${usd(m.supplyUsd)}${m.grade ? " " + m.grade : ""}`]);
+    $("gs-r").innerHTML = hits.slice(0, 12).map((h, i) => `<a class="gs-hit${i ? "" : " on"}" href="${h[0]}"><span>${esc(h[1])}</span><span class="mono dim">${esc(h[2])}</span></a>`).join("") || `<p class="d-sub" style="padding:12px">No match.</p>`;
+  };
+  input.addEventListener("input", run);
+  input.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); if (e.key === "Enter") { const a = document.querySelector("#gs-r .gs-hit"); if (a) { location.hash = a.getAttribute("href"); close(); } } });
+  $("gs-r").addEventListener("click", () => setTimeout(close, 0));
+}
+document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); } });
+
+async function renderDeltas() {
+  const box = $("metrics");
+  if (!box || box.dataset.d) return;
+  const ids = new Set(live().map((m) => m.id));
+  const hist = await loadHistory(), byDay = new Map();
+  for (const [id, arr] of hist) { if (!ids.has(id)) continue; for (const r of arr) { const d = byDay.get(r.d) ?? { s: 0, b: 0 }; d.s += r.s ?? 0; d.b += r.b ?? 0; byDay.set(r.d, d); } }
+  const days = [...byDay.keys()].sort();
+  const first = byDay.get(days[0]), last = byDay.get(days[days.length - 1]);
+  const cards = box.querySelectorAll(".metric");
+  const tag = (el, a, b) => { if (!el || !a || days.length < 2) return; const ch = b / a - 1; el.insertAdjacentHTML("beforeend", `<div class="metric-sub mono ${ch >= 0 ? "up" : "down"}">${ch >= 0 ? "▲" : "▼"} ${(Math.abs(ch) * 100).toFixed(1)}% since ${days[0]}</div>`); };
+  tag(cards[0], first?.s, last?.s); tag(cards[1], first?.b, last?.b);
+  box.dataset.d = "1";
+}
+function renderFeeEstimate() {
+  const box = $("metrics");
+  if (!box || box.dataset.f) return;
+  const rows = live().filter((m) => m.borrowUsd > 0 && m.borrowApy != null && m.borrowApy < 1);
+  const paid = rows.reduce((a, m) => a + m.borrowUsd * m.borrowApy, 0), earned = rows.reduce((a, m) => a + (m.supplyUsd ?? 0) * (m.supplyApy ?? 0), 0);
+  box.insertAdjacentHTML("beforeend", `<div class="metric"><div class="metric-label">Borrower interest</div><div class="metric-value">${usd(paid)}</div><div class="metric-sub">per year at current rates</div></div><div class="metric"><div class="metric-label">Kept by protocols and curators</div><div class="metric-value">${usd(Math.max(0, paid - earned))}</div><div class="metric-sub">interest paid minus interest earned, an estimate</div></div>`);
+  box.dataset.f = "1";
+}
+const _renderHomeCharts = renderHomeCharts;
+window.renderHomeCharts = function () { _renderHomeCharts(); initScreener(); renderFeeEstimate(); renderDeltas().catch(() => {}); };

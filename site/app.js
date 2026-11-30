@@ -199,9 +199,14 @@ function applyFilters() {
   const fc = $("f-chain").value;
   const fk = $("f-kind").value;
   const showFlagged = $("f-zombie").checked;
+  const fg = $("f-grade").value, fmin = Number($("f-min").value), fapy = Number($("f-apy").value) / 100;
+  $("f-apy-v").textContent = `${$("f-apy").value}%`;
 
   state.view = state.markets.filter((m) => {
     if (!showFlagged && m.degenerate) return false;
+    if (fg && (fg === "NR" ? m.grade : m.grade !== fg)) return false;
+    if (fmin && (m.supplyUsd ?? 0) < fmin) return false;
+    if (fapy && (m.supplyApy ?? 0) < fapy) return false;
     if (fp && m.protocol !== fp) return false;
     if (fc && m.chain !== fc) return false;
     if (fk && m.kind !== fk) return false;
@@ -293,7 +298,8 @@ $("q").addEventListener("input", () => {
   clearTimeout(debounce);
   debounce = setTimeout(applyFilters, 120);
 });
-["f-protocol", "f-chain", "f-kind", "f-zombie"].forEach((id) => $(id).addEventListener("change", applyFilters));
+["f-protocol", "f-chain", "f-kind", "f-zombie", "f-grade", "f-min"].forEach((id) => $(id).addEventListener("change", applyFilters));
+$("f-apy").addEventListener("input", applyFilters);
 $("more").addEventListener("click", () => {
   state.shown += PAGE * 4;
   renderMarkets();

@@ -54,6 +54,17 @@ export function discoverAaveMarkets() {
       pool: m.POOL ?? null,
     });
   }
+  // Spark Lend is an Aave v3 fork that the address book does not carry, so it is listed here by hand.
+  // If an address is wrong the read fails for this market only and the run continues.
+  out.push({
+    protocol: "spark",
+    protocolName: "Spark Lend",
+    marketKey: "SparkEthereum",
+    marketName: "Spark Lend Ethereum",
+    chainId: 1,
+    dataProvider: "0xFc21d6d146E6086B8359705C8b28512a983db0cb",
+    pool: "0xC13e21B648A5Ee794902342038FF3aDAB66BE987",
+  });
   return out;
 }
 
