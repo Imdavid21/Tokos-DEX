@@ -40,13 +40,13 @@ export interface ArchetypeParams {
 }
 
 export const ARCHETYPES: Record<Archetype, ArchetypeParams> = {
-  "stable-fiat": { family: "stable", structuralShock: 0.3, volFloor: 0.01, volPrior: 0.015, jumpIntensity: 0.15, jumpMean: -0.03, jumpSd: 0.03, stressRegimeIntensity: 0.1, structuralPd: 0.0005, label: "Fiat-backed stablecoin" },
-  "stable-synthetic": { family: "stable", structuralShock: 0.4, volFloor: 0.03, volPrior: 0.05, jumpIntensity: 0.35, jumpMean: -0.06, jumpSd: 0.06, stressRegimeIntensity: 0.25, structuralPd: 0.004, label: "Synthetic or yield-bearing stablecoin" },
+  "stable-fiat": { family: "stable", structuralShock: 0.3, volFloor: 0.01, volPrior: 0.015, jumpIntensity: 0.05, jumpMean: -0.03, jumpSd: 0.03, stressRegimeIntensity: 0.05, structuralPd: 0.0005, label: "Fiat-backed stablecoin" },
+  "stable-synthetic": { family: "stable", structuralShock: 0.4, volFloor: 0.03, volPrior: 0.05, jumpIntensity: 0.12, jumpMean: -0.06, jumpSd: 0.06, stressRegimeIntensity: 0.12, structuralPd: 0.004, label: "Synthetic or yield-bearing stablecoin" },
   major: { family: "eth", structuralShock: 0.5, volFloor: 0.005, volPrior: 0.01, jumpIntensity: 0.05, jumpMean: -0.02, jumpSd: 0.02, stressRegimeIntensity: 0.05, structuralPd: 0.0002, label: "Major (ETH, BTC)" },
-  lst: { family: "eth", structuralShock: 0.25, volFloor: 0.03, volPrior: 0.05, jumpIntensity: 0.6, jumpMean: -0.04, jumpSd: 0.04, stressRegimeIntensity: 0.3, structuralPd: 0.002, label: "Liquid staking token vs underlying" },
-  lrt: { family: "eth", structuralShock: 0.35, volFloor: 0.05, volPrior: 0.08, jumpIntensity: 0.9, jumpMean: -0.06, jumpSd: 0.06, stressRegimeIntensity: 0.35, structuralPd: 0.006, label: "Liquid restaking token vs underlying" },
-  "wrapped-btc": { family: "btc", structuralShock: 0.4, volFloor: 0.02, volPrior: 0.03, jumpIntensity: 0.4, jumpMean: -0.04, jumpSd: 0.05, stressRegimeIntensity: 0.25, structuralPd: 0.003, label: "Wrapped BTC vs BTC" },
-  "principal-token": { family: "pt", structuralShock: 0.3, volFloor: 0.04, volPrior: 0.07, jumpIntensity: 0.8, jumpMean: -0.05, jumpSd: 0.05, stressRegimeIntensity: 0.3, structuralPd: 0.003, label: "Pendle principal token vs underlying" },
+  lst: { family: "eth", structuralShock: 0.25, volFloor: 0.03, volPrior: 0.05, jumpIntensity: 0.2, jumpMean: -0.04, jumpSd: 0.04, stressRegimeIntensity: 0.12, structuralPd: 0.002, label: "Liquid staking token vs underlying" },
+  lrt: { family: "eth", structuralShock: 0.35, volFloor: 0.05, volPrior: 0.08, jumpIntensity: 0.35, jumpMean: -0.06, jumpSd: 0.06, stressRegimeIntensity: 0.15, structuralPd: 0.006, label: "Liquid restaking token vs underlying" },
+  "wrapped-btc": { family: "btc", structuralShock: 0.4, volFloor: 0.02, volPrior: 0.03, jumpIntensity: 0.15, jumpMean: -0.04, jumpSd: 0.05, stressRegimeIntensity: 0.1, structuralPd: 0.003, label: "Wrapped BTC vs BTC" },
+  "principal-token": { family: "pt", structuralShock: 0.3, volFloor: 0.04, volPrior: 0.07, jumpIntensity: 0.3, jumpMean: -0.05, jumpSd: 0.05, stressRegimeIntensity: 0.12, structuralPd: 0.003, label: "Pendle principal token vs underlying" },
   alt: { family: "alt", structuralShock: 0.9, volFloor: 0.5, volPrior: 0.8, jumpIntensity: 1.5, jumpMean: -0.12, jumpSd: 0.1, stressRegimeIntensity: 0.3, structuralPd: 0.01, label: "Long-tail asset" },
   unknown: { family: "alt", structuralShock: 1.0, volFloor: 0.6, volPrior: 0.9, jumpIntensity: 1.5, jumpMean: -0.12, jumpSd: 0.1, stressRegimeIntensity: 0.3, structuralPd: 0.02, label: "Unclassified asset" },
 };
@@ -121,3 +121,12 @@ export function familyPairJumps(a: Family, b: Family): FamilyJumps {
   const x = FAMILY_JUMPS[a], y = FAMILY_JUMPS[b];
   return { jumpIntensity: Math.max(x.jumpIntensity, y.jumpIntensity), jumpMean: Math.min(x.jumpMean, y.jumpMean), jumpSd: Math.max(x.jumpSd, y.jumpSd), stressIntensity: Math.max(x.stressIntensity, y.stressIntensity) };
 }
+
+/**
+ * v2 calibration. Jump and stress-regime frequencies above are set from how often each asset class has gapped,
+ * then scaled once so that the mean PSL across graded markets (about 2.6%) sits between two observed anchors:
+ * realized Morpho bad debt (no graded market above $1M has lost lender money) and a replay of the last year's
+ * worst moves against today's borrower positions (6 to 9 of 110 markets would have lost more than 1%).
+ * Recalibrate when either anchor moves; the run publishes both with every snapshot.
+ */
+export const CALIBRATION = { jumpScale: 2, stressScale: 2 } as const;

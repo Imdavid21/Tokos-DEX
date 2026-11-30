@@ -1,4 +1,4 @@
-import { ARCHETYPES, classifyAsset, familyPairJumps, familyPairVol, type Archetype } from "./archetypes.js";
+import { ARCHETYPES, CALIBRATION, classifyAsset, familyPairJumps, familyPairVol, type Archetype } from "./archetypes.js";
 import { fnv1a, stableStringify } from "./rng.js";
 import { bandFor, gradeForPsl, gradeRank, notchDelta, type Grade, type Outlook, METHODOLOGY_VERSION } from "./scale.js";
 import { DEFAULT_BUCKETS, simulate, type MarketInputs, type SimulationResult } from "./simulate.js";
@@ -136,10 +136,10 @@ export function buildInputs(f: MarketFacts): { inputs: MarketInputs; records: In
   // Ratio volatility = volatility of each leg versus its family anchor, plus the anchors' own relative volatility.
   const anchorVol = familyPairVol(ca.family, la.family);
   const fj = familyPairJumps(ca.family, la.family);
-  const jumpIntensity = ca.jumpIntensity + la.jumpIntensity + fj.jumpIntensity;
+  const jumpIntensity = (ca.jumpIntensity + la.jumpIntensity + fj.jumpIntensity) * CALIBRATION.jumpScale;
   const jumpMean = Math.min(ca.jumpMean, la.jumpMean, fj.jumpMean);
   const jumpSd = Math.max(ca.jumpSd, la.jumpSd, fj.jumpSd);
-  const stressBase = ca.stressRegimeIntensity + la.stressRegimeIntensity + fj.stressIntensity;
+  const stressBase = (ca.stressRegimeIntensity + la.stressRegimeIntensity + fj.stressIntensity) * CALIBRATION.stressScale;
   const combinedPriorVol = Math.sqrt(ca.volPrior ** 2 + la.volPrior ** 2 + anchorVol ** 2);
   const combinedFloor = Math.sqrt(ca.volFloor ** 2 + la.volFloor ** 2 + anchorVol ** 2);
   let vol: number;

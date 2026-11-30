@@ -89,6 +89,8 @@ export const STRESS_IMPACT_MULTIPLIER = 3;
 export const EXECUTION_DELAY_DAYS = 0.1;
 /** Share of realized liquidation slippage that feeds back into the ratio for remaining positions (cascade). */
 export const CASCADE_FEEDBACK = 0.5;
+/** How many times a day liquidators can sell a bonus-sized clip before the book is exhausted. */
+export const LIQUIDATION_REFILLS_PER_DAY = 6;
 export const DEFAULT_BUCKETS: ReadonlyArray<{ ltvOfLltv: number; debtShare: number }> = [
   { ltvOfLltv: 0.6, debtShare: 0.35 },
   { ltvOfLltv: 0.8, debtShare: 0.35 },
@@ -152,6 +154,7 @@ export function simulate(m: MarketInputs, o: SimulationOptions): SimulationResul
     let loss = 0;
     let firstChannel: keyof typeof channelCount | null = null;
     const alive = new Uint8Array(nb).fill(1);
+    const remaining = new Float64Array(nb).fill(1);
     const collStructDay = rng.next() < pCollStruct ? Math.floor(rng.next() * horizon) : -1;
     const loanStructDay = rng.next() < pLoanStruct ? Math.floor(rng.next() * horizon) : -1;
     const protocolDay = rng.next() < pProtocol ? Math.floor(rng.next() * horizon) : -1;
@@ -175,27 +178,36 @@ export function simulate(m: MarketInputs, o: SimulationOptions): SimulationResul
       const gapped = jumps > 0 || structuralToday;
       ratio *= Math.exp(logMove);
 
-      // Liquidation pass: any bucket whose LTV crosses LLTV is liquidated at today's ratio with oracle lag haircut.
+      // Liquidation pass (v2). Lenders lose only when collateral is worth less than the debt it backs when it is
+      // seized; slippage is the liquidator's cost, not the lender's. Liquidators act while the bonus pays for the
+      // slippage, so a day can absorb only so much collateral: depth * (bonus / impact)^2, refilled a few times a
+      // day as arbitrage restores the book. Collateral beyond that waits for the next day, at whatever price comes.
+      const impactNow = m.priceImpact * (stressed ? STRESS_IMPACT_MULTIPLIER : 1);
+      const bonus = Math.max(0.005, m.liquidationBonus);
+      let capacity = impactNow > 0 && m.depthNotionalUsd > 0 ? m.depthNotionalUsd * Math.min(1e6, (bonus / impactNow) ** 2) * LIQUIDATION_REFILLS_PER_DAY : Infinity;
+      const lagCut = oracleHaircut * (stressed ? 2 : 1);
+      let soldToday = 0;
       for (let b = 0; b < nb; b++) {
-        if (!alive[b]) continue;
-        const collateralValue = collateral0[b]! * ratio;
-        const ltvNow = debt[b]! / collateralValue;
-        if (ltvNow < m.lltv) continue;
-        alive[b] = 0;
-        // Continuous liquidation: on a diffusion-only day the position is seized at the threshold crossing,
-        // so only oracle and execution lag separate trigger from fill. A jump or structural gap fills at the post-gap price.
-        const triggerValue = gapped ? collateralValue : Math.max(collateralValue, debt[b]! / m.lltv);
-        const sizeUsd = triggerValue;
-        const slip = slippageFor(sizeUsd, m.priceImpact * (stressed ? STRESS_IMPACT_MULTIPLIER : 1), m.depthNotionalUsd);
-        const recovery = triggerValue * (1 - slip - GAS_HAIRCUT - oracleHaircut * (stressed ? 2 : 1));
-        ratio *= 1 - slip * CASCADE_FEEDBACK;
-        // Liquidators only act while profitable; beyond that the position sits until recovery < debt.
-        const badDebt = Math.max(0, debt[b]! - Math.max(0, recovery));
+        if (!alive[b] || remaining[b]! <= 0) continue;
+        const debtLeft = debt[b]! * remaining[b]!;
+        const collLeft = collateral0[b]! * remaining[b]! * ratio;
+        if (debtLeft / collLeft < m.lltv) continue;
+        // On a calm day the trigger fires at the threshold; after a gap it fires at the post-gap price.
+        const fillValue = (gapped ? collLeft : Math.max(collLeft, debtLeft / m.lltv)) * (1 - lagCut);
+        const chunk = Math.min(fillValue, capacity);
+        if (chunk <= 0) continue;
+        const frac = chunk / fillValue;
+        const badDebt = Math.max(0, debtLeft * frac - chunk);
         if (badDebt > 0) {
           loss += badDebt / m.supplyUsd;
           if (!firstChannel) firstChannel = structuralToday ? "collateralStructural" : "market";
         }
+        remaining[b] = remaining[b]! * (1 - frac);
+        if (remaining[b]! < 1e-6) alive[b] = 0;
+        capacity -= chunk;
+        soldToday += chunk;
       }
+      if (soldToday > 0) ratio *= 1 - slippageFor(soldToday, impactNow, m.depthNotionalUsd) * CASCADE_FEEDBACK;
       if (d === loanStructDay) {
         loss += m.loanStructuralLgd;
         if (!firstChannel) firstChannel = "loanStructural";
