@@ -186,3 +186,26 @@ a.row-link:hover { border-color: var(--verdigris); color: var(--verdigris); }
 .nav a { color: var(--muted); border-bottom: 1px solid transparent; padding: 2px 0; }
 .nav a:hover, .nav a.on { color: var(--text); border-color: var(--verdigris); }
 @media (max-width: 760px) { .nav { margin-left: 12px; gap: 12px; } .table-wrap.scroll { max-height: none; } }
+
+/* Grades: investment grade in verdigris, speculative neutral, deep speculative in ember. Indenture only has these two signals. */
+.grade { display: inline-block; min-width: 38px; text-align: center; padding: 1px 7px; border: 1px solid var(--border); border-radius: var(--r); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.grade.ig { color: var(--verdigris); border-color: var(--verdigris); }
+.grade.sp { color: var(--text); }
+.grade.ds { color: var(--ember); border-color: var(--ember); }
+.grade.nr { color: var(--muted-2); border-style: dashed; font-weight: 400; }
+.bars { display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 56px 1fr 150px; gap: 12px; align-items: center; font-size: 12px; }
+.bar-row .track { height: 10px; background: var(--fill); border-radius: 2px; overflow: hidden; }
+.bar-row .fill { height: 100%; background: var(--verdigris); }
+.bar-row .fill.sp { background: var(--muted); } .bar-row .fill.ds { background: var(--ember); }
+.bar-row .val { color: var(--muted); text-align: right; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+.rating-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.rating-head .big { font-family: var(--font-display); font-size: 56px; font-weight: 300; line-height: 1; letter-spacing: -.02em; }
+.pill { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; font-size: 12px; color: var(--muted); }
+.src-observed { color: var(--verdigris); } .src-prior { color: var(--muted); } .src-derived { color: var(--text); }
+.prose { max-width: 760px; color: var(--muted); }
+.prose p { margin: 0 0 14px; } .prose b { color: var(--text); font-weight: 500; }
+.notice { border: 1px solid var(--border); border-left: 3px solid var(--ember); padding: 10px 14px; border-radius: var(--r); color: var(--muted); max-width: 760px; }
+@media (max-width: 760px) { .bar-row { grid-template-columns: 48px 1fr 110px; } }
+.sub-title { font-family: var(--font-display); font-weight: 300; font-size: 20px; margin: 0 0 10px; letter-spacing: -.01em; }

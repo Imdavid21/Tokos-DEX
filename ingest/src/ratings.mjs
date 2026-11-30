@@ -123,7 +123,7 @@ export async function rateMarkets(markets) {
   }
   const cutoff = Date.now() - 365 * 86400000;
   const kept = actions.filter((a) => Date.parse(a.observedAt) >= cutoff).slice(-5000);
-  await writeJson("latest/ratings.json", { generatedAt: now, methodologyVersion: engine.METHODOLOGY_VERSION, floor: engine.COVERAGE_FLOOR, count: ratings.length, ratings });
+  await writeJson("latest/ratings.json", { generatedAt: now, methodologyVersion: engine.METHODOLOGY_VERSION, floor: engine.COVERAGE_FLOOR, scale: engine.BANDS, lossThreshold: engine.LOSS_THRESHOLD, horizonDays: engine.HORIZON_DAYS, count: ratings.length, ratings });
   await writeJson("latest/actions.json", { generatedAt: now, actions: kept });
   const g = {};
   for (const r of ratings) g[r.grade] = (g[r.grade] ?? 0) + 1;
