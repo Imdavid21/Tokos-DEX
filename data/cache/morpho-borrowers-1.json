@@ -1,5 +1,5 @@
 {
- "lastBlock": 26530576,
+ "lastBlock": 26530604,
  "pairs": {
   "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": [
    "0x04a8a22e5ef364c5237df13317c4f083f32c2cc4",
@@ -601,7 +601,7 @@
   }
  },
  "caughtUp": true,
- "head": 26530576,
+ "head": 26530604,
  "sources": [
   "unknown",
   "blockscout"

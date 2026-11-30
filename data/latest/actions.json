@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T20:46:27.516Z",
+ "generatedAt": "2026-11-30T20:52:02.638Z",
  "actions": [
   {
    "id": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836@2026-11-30T14:18:25.287Z",
@@ -3014,6 +3014,61 @@
    "toPsl": 0.45475,
    "notches": 1,
    "observedAt": "2026-11-30T20:46:27.516Z"
+  },
+  {
+   "id": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e@2026-11-30T20:52:02.638Z",
+   "entityId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+   "action": "upgrade",
+   "fromGrade": "B",
+   "toGrade": "BBB",
+   "fromPsl": 0.04785,
+   "toPsl": 0.01115,
+   "notches": 2,
+   "observedAt": "2026-11-30T20:52:02.638Z"
+  },
+  {
+   "id": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d@2026-11-30T20:52:02.638Z",
+   "entityId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+   "action": "upgrade",
+   "fromGrade": "BB",
+   "toGrade": "A",
+   "fromPsl": 0.02765,
+   "toPsl": 0.0068,
+   "notches": 2,
+   "observedAt": "2026-11-30T20:52:02.638Z"
+  },
+  {
+   "id": "morpho-blue:8453:0x6b18063dad27c7493f47350f7c066f430e004feb78d00e9b1d46d6b5098fee92@2026-11-30T20:52:02.638Z",
+   "entityId": "morpho-blue:8453:0x6b18063dad27c7493f47350f7c066f430e004feb78d00e9b1d46d6b5098fee92",
+   "action": "downgrade",
+   "fromGrade": "BB",
+   "toGrade": "CC",
+   "fromPsl": 0.0177,
+   "toPsl": 0.13,
+   "notches": 3,
+   "observedAt": "2026-11-30T20:52:02.638Z"
+  },
+  {
+   "id": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327@2026-11-30T20:52:02.638Z",
+   "entityId": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
+   "action": "upgrade",
+   "fromGrade": "CC",
+   "toGrade": "A",
+   "fromPsl": 0.2129,
+   "toPsl": 0.00765,
+   "notches": 5,
+   "observedAt": "2026-11-30T20:52:02.638Z"
+  },
+  {
+   "id": "morpho-blue:1:0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0@2026-11-30T20:52:02.638Z",
+   "entityId": "morpho-blue:1:0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
+   "action": "downgrade",
+   "fromGrade": "BBB",
+   "toGrade": "BB",
+   "fromPsl": 0.01385,
+   "toPsl": 0.0183,
+   "notches": 1,
+   "observedAt": "2026-11-30T20:52:02.638Z"
   }
  ]
 }

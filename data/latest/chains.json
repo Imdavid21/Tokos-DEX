@@ -1,110 +1,110 @@
 {
- "generatedAt": "2026-11-30T20:49:51.869Z",
+ "generatedAt": "2026-11-30T20:56:02.434Z",
  "chains": [
   {
    "chainId": 1,
    "chain": "Ethereum",
    "markets": 381,
-   "supplyUsd": 30272300000,
-   "borrowUsd": 13291800000
+   "supplyUsd": 30312800000,
+   "borrowUsd": 13296700000
   },
   {
    "chainId": 8453,
    "chain": "Base",
    "markets": 85,
-   "supplyUsd": 2792820000,
-   "borrowUsd": 2081640000
+   "supplyUsd": 2793400000,
+   "borrowUsd": 2081990000
   },
   {
    "chainId": 9745,
    "chain": "Plasma",
    "markets": 16,
-   "supplyUsd": 887566000,
-   "borrowUsd": 406383000
+   "supplyUsd": 887502000,
+   "borrowUsd": 406323000
   },
   {
    "chainId": 42161,
    "chain": "Arbitrum",
    "markets": 37,
-   "supplyUsd": 880552000,
-   "borrowUsd": 425167000
+   "supplyUsd": 880676000,
+   "borrowUsd": 425170000
   },
   {
    "chainId": 43114,
    "chain": "Avalanche",
    "markets": 14,
-   "supplyUsd": 321735000,
-   "borrowUsd": 114033000
+   "supplyUsd": 321730000,
+   "borrowUsd": 114029000
   },
   {
    "chainId": 56,
    "chain": "BNB Chain",
    "markets": 8,
-   "supplyUsd": 228382000,
-   "borrowUsd": 65475800
+   "supplyUsd": 228394000,
+   "borrowUsd": 65473800
   },
   {
    "chainId": 137,
    "chain": "Polygon",
    "markets": 21,
-   "supplyUsd": 156411000,
-   "borrowUsd": 53269900
+   "supplyUsd": 156425000,
+   "borrowUsd": 53266000
   },
   {
    "chainId": 10,
    "chain": "Optimism",
    "markets": 16,
-   "supplyUsd": 60656000,
-   "borrowUsd": 26144700
+   "supplyUsd": 60667900,
+   "borrowUsd": 26141900
   },
   {
    "chainId": 100,
    "chain": "Gnosis",
    "markets": 9,
-   "supplyUsd": 49332400,
-   "borrowUsd": 13290800
+   "supplyUsd": 49333100,
+   "borrowUsd": 13291300
   },
   {
    "chainId": 999,
    "chain": "HyperEVM",
    "markets": 25,
-   "supplyUsd": 44391800,
-   "borrowUsd": 37648500
+   "supplyUsd": 44402900,
+   "borrowUsd": 37658000
   },
   {
    "chainId": 59144,
    "chain": "Linea",
    "markets": 8,
-   "supplyUsd": 9108790,
-   "borrowUsd": 4045580
+   "supplyUsd": 9118640,
+   "borrowUsd": 4045610
   },
   {
    "chainId": 747474,
    "chain": "Katana",
    "markets": 17,
-   "supplyUsd": 7844650,
-   "borrowUsd": 6502030
+   "supplyUsd": 7885610,
+   "borrowUsd": 6501690
   },
   {
    "chainId": 146,
    "chain": "Sonic",
    "markets": 4,
-   "supplyUsd": 3776050,
-   "borrowUsd": 1123730
+   "supplyUsd": 3776040,
+   "borrowUsd": 1123720
   },
   {
    "chainId": 534352,
    "chain": "Scroll",
    "markets": 4,
-   "supplyUsd": 1350670,
-   "borrowUsd": 220778
+   "supplyUsd": 1351800,
+   "borrowUsd": 220848
   },
   {
    "chainId": 130,
    "chain": "Unichain",
    "markets": 2,
-   "supplyUsd": 502515,
-   "borrowUsd": 440540
+   "supplyUsd": 502514,
+   "borrowUsd": 440539
   }
  ]
 }
