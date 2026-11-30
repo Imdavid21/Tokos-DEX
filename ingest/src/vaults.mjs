@@ -60,3 +60,18 @@ export async function buildVaults() {
   await writeJson("latest/vaults.json", file);
   return { count: out.length, totalUsd: out.reduce((s, v) => s + v.totalAssetsUsd, 0) };
 }
+
+/** Logs the shape of the Morpho API types we depend on, so renamed fields are caught by reading the run log. */
+export async function probeMorphoSchema() {
+  const t = (n) => `${n}: __type(name:"${n}"){fields{name args{name} type{name ofType{name ofType{name}}}}}`;
+  const query = `{${["Query", "MarketPosition", "MarketPositionState", "Market", "MarketState", "VaultState"].map((n) => t(n)).join(" ")}}`;
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query }), signal: AbortSignal.timeout(30000) });
+  const j = await r.json();
+  const out = {};
+  for (const [k, v] of Object.entries(j.data ?? {})) {
+    const fields = (v?.fields ?? []).map((f) => `${f.name}${f.args?.length ? `(${f.args.map((a) => a.name).join(",")})` : ""}:${f.type?.name ?? f.type?.ofType?.name ?? f.type?.ofType?.ofType?.name ?? "?"}`);
+    out[k] = k === "Query" ? fields.filter((f) => /position|market|vault/i.test(f)) : fields;
+    console.log(`  schema ${k}: ${out[k].join(" ")}`.slice(0, 3000));
+  }
+  return { ok: true, ...out };
+}

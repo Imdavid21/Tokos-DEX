@@ -15,7 +15,8 @@ import { ingestAave } from "./aave.mjs";
 import { ingestMorpho } from "./morpho.mjs";
 import { fetchPrices, toUsd } from "./prices.mjs";
 import { rateMarkets } from "./ratings.mjs";
-import { buildVaults } from "./vaults.mjs";
+import { buildVaults, probeMorphoSchema } from "./vaults.mjs";
+import { ingestCompound, ingestEuler, ingestFluid } from "./others.mjs";
 import { appendDailyHistory, storeSize, writeLatest } from "./write.mjs";
 
 const started = Date.now();
@@ -45,6 +46,19 @@ async function main() {
     console.error(`morpho: hard failure: ${e}`);
     sources["morpho-blue"] = { ok: false, markets: 0, error: String(e).slice(0, 300) };
   }
+
+  // --- Compound v3, Euler v2, Fluid -----------------------------------------
+  for (const [key, fn] of [["compound-v3", ingestCompound], ["euler-v2", ingestEuler], ["fluid", ingestFluid]]) {
+    try {
+      const { rows, failures } = await fn();
+      markets.push(...rows);
+      sources[key] = { ok: rows.length > 0, markets: rows.length, failures: failures.length, detail: failures };
+    } catch (e) {
+      console.error(`${key}: hard failure: ${e}`);
+      sources[key] = { ok: false, markets: 0, error: String(e).slice(0, 300) };
+    }
+  }
+  try { sources.morphoSchema = await probeMorphoSchema(); } catch (e) { sources.morphoSchema = { ok: false, error: String(e.message).slice(0, 200) }; }
 
   if (!markets.length) {
     console.error("\nNo markets ingested from any source. Refusing to overwrite the store with nothing.");
