@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T13:14:31.508Z",
+ "generatedAt": "2026-11-30T13:18:49.795Z",
  "count": 235,
  "markets": [
   {
@@ -14,18 +14,18 @@
     "symbol": "USDC",
     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.04499999999999993,
    "reserveFactor": 0.1,
-   "supplyRaw": "4174904458361584",
-   "borrowRaw": "3312996002319263",
+   "supplyRaw": "4174905473924379",
+   "borrowRaw": "3312997160725535",
    "utilization": 0.79355,
-   "supplyApy": 0.03090959553794076,
-   "borrowApy": 0.04354507231048905,
+   "supplyApy": 0.030909601723398353,
+   "borrowApy": 0.04354507648466935,
    "caps": {
     "borrowCap": 3700000000,
     "supplyCap": 5000000000
@@ -36,10 +36,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 4174355776.5530295,
-   "borrowUsd": 3312560595.7952533,
-   "availableUsd": 861795180.7577763
+   "blockNumber": 26528343,
+   "supplyUsd": 4174398488.4332843,
+   "borrowUsd": 3312594842.277126,
+   "availableUsd": 861803646.1561584
   },
   {
    "id": "aave-v3:1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2:AaveV3Ethereum",
@@ -53,18 +53,18 @@
     "symbol": "WETH",
     "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
     "decimals": 18,
-    "priceUsd": 1655.8965149682228
+    "priceUsd": 1657.4754623037566
    },
    "collateral": null,
    "ltv": 0.81,
    "lltv": 0.84,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "2219998008364805934425989",
-   "borrowRaw": "1790511082317441766743191",
-   "utilization": 0.806537,
-   "supplyApy": 0.013013547682579915,
-   "borrowApy": 0.01903899865009029,
+   "supplyRaw": "2220043672499325194321122",
+   "borrowRaw": "1790238352139462683741489",
+   "utilization": 0.806397,
+   "supplyApy": 0.013009012431079109,
+   "borrowApy": 0.01903566639801294,
    "caps": {
     "borrowCap": 2050000,
     "supplyCap": 2500000
@@ -75,10 +75,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 3676086965.286343,
-   "borrowUsd": 2964901061.220701,
-   "availableUsd": 711185904.0656419
+   "blockNumber": 26528343,
+   "supplyUsd": 3679667912.4098096,
+   "borrowUsd": 2967276140.3455043,
+   "availableUsd": 712391772.0643053
   },
   {
    "id": "aave-v3:1:0xdac17f958d2ee523a2206206994597c13d831ec7:AaveV3Ethereum",
@@ -99,11 +99,11 @@
    "lltv": 0.78,
    "liquidationBonus": 0.04499999999999993,
    "reserveFactor": 0.1,
-   "supplyRaw": "2888239630434884",
-   "borrowRaw": "2351034887929089",
-   "utilization": 0.814002,
-   "supplyApy": 0.030467687789596954,
-   "borrowApy": 0.04181816568226966,
+   "supplyRaw": "2888239253114191",
+   "borrowRaw": "2351023627574588",
+   "utilization": 0.813998,
+   "supplyApy": 0.0304674332641095,
+   "borrowApy": 0.041818014618646586,
    "caps": {
     "borrowCap": 2800000000,
     "supplyCap": 3480000000
@@ -114,10 +114,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2884744860.4820576,
-   "borrowUsd": 2348190135.714695,
-   "availableUsd": 536554724.7673626
+   "blockNumber": 26528343,
+   "supplyUsd": 2884744483.617923,
+   "borrowUsd": 2348178888.9852223,
+   "availableUsd": 536565594.63270044
   },
   {
    "id": "aave-v3:1:0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee:AaveV3Ethereum",
@@ -138,8 +138,8 @@
    "lltv": 0.81,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.45,
-   "supplyRaw": "1344228209969219231641943",
-   "borrowRaw": "48379839743175665499",
+   "supplyRaw": "1344228209971347297637077",
+   "borrowRaw": "48379843612391329011",
    "utilization": 0.000035,
    "supplyApy": 1.9800001960200129e-7,
    "borrowApy": 0.010058648511030284,
@@ -153,10 +153,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2469250770.667221,
-   "borrowUsd": 88870.29289339275,
-   "availableUsd": 2469161900.3743277
+   "blockNumber": 26528343,
+   "supplyUsd": 2469250770.670895,
+   "borrowUsd": 88870.30024110574,
+   "availableUsd": 2469161900.370654
   },
   {
    "id": "aave-v3:1:0x2260fac5e5542a773aa44fbcfedf7c193bc2c599:AaveV3Ethereum",
@@ -170,15 +170,15 @@
     "symbol": "WBTC",
     "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
     "decimals": 8,
-    "priceUsd": 59601.4873832
+    "priceUsd": 59620.10389679999
    },
    "collateral": null,
    "ltv": 0.81,
    "lltv": 0.85,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.5,
-   "supplyRaw": "3693753487154",
-   "borrowRaw": "78885748701",
+   "supplyRaw": "3693753488152",
+   "borrowRaw": "78885750698",
    "utilization": 0.021356,
    "supplyApy": 0.000033822571970290374,
    "borrowApy": 0.0031724124831406094,
@@ -192,10 +192,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2201532018.5804167,
-   "borrowUsd": 47017079.55857336,
-   "availableUsd": 2154514939.0218434
+   "blockNumber": 26528343,
+   "supplyUsd": 2202219667.2968936,
+   "borrowUsd": 47031766.46749052,
+   "availableUsd": 2155187900.829403
   },
   {
    "id": "aave-v3:1:0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0:AaveV3Ethereum",
@@ -216,8 +216,8 @@
    "lltv": 0.82,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.35,
-   "supplyRaw": "987880233961314361274701",
-   "borrowRaw": "4060250136233127812334",
+   "supplyRaw": "987880233962397835512761",
+   "borrowRaw": "4060250137900011256476",
    "utilization": 0.00411,
    "supplyApy": 1.3700000938450042e-7,
    "borrowApy": 0.000051376319717912576,
@@ -231,9 +231,9 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2046004481.7847629,
-   "borrowUsd": 8409207.604158979,
+   "blockNumber": 26528343,
+   "supplyUsd": 2046004481.786834,
+   "borrowUsd": 8409207.606230086,
    "availableUsd": 2037595274.180604
   },
   {
@@ -248,15 +248,15 @@
     "symbol": "cbBTC",
     "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
     "decimals": 8,
-    "priceUsd": 59544.384337608164
+    "priceUsd": 59564.482293359375
    },
    "collateral": null,
    "ltv": 0.81,
    "lltv": 0.85,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "2993504476036",
-   "borrowRaw": "8370351462",
+   "supplyRaw": "2993504476125",
+   "borrowRaw": "8370351639",
    "utilization": 0.002796,
    "supplyApy": 0.0000036900068080583737,
    "borrowApy": 0.002643295361117851,
@@ -270,10 +270,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 1782463810.3529434,
-   "borrowUsd": 4984074.208024366,
-   "availableUsd": 1777479736.1449192
+   "blockNumber": 26528343,
+   "supplyUsd": 1783065443.6175048,
+   "borrowUsd": 4985756.596673923,
+   "availableUsd": 1778079687.0208309
   },
   {
    "id": "aave-v3:1:0x4c9edd5852cd905f086c759e8383e09bff1e68b3:AaveV3Ethereum",
@@ -287,15 +287,15 @@
     "symbol": "USDe",
     "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
     "decimals": 18,
-    "priceUsd": 0.999769307
+    "priceUsd": 0.9998386140000001
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.75,
    "liquidationBonus": 0.08499999999999996,
    "reserveFactor": 0.25,
-   "supplyRaw": "979306605505957065041345919",
-   "borrowRaw": "9043515274970309835367434",
+   "supplyRaw": "979306609301284679313901499",
+   "borrowRaw": "9043520335412769009625856",
    "utilization": 0.009234,
    "supplyApy": 0.0004851116286056387,
    "borrowApy": 0.07253569251441798,
@@ -309,10 +309,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 979080686.327213,
-   "borrowUsd": 9041428.999300672,
-   "availableUsd": 970039257.3279123
+   "blockNumber": 26528343,
+   "supplyUsd": 979148562.9248353,
+   "borrowUsd": 9042060.837839149,
+   "availableUsd": 970106502.0869962
   },
   {
    "id": "aave-v3:1:0xa1290d69c65a6fe4df752f95823fae25cb99e5a7:AaveV3Ethereum",
@@ -333,11 +333,11 @@
    "lltv": 0.75,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.15,
-   "supplyRaw": "253715154910329754049610",
-   "borrowRaw": "1075342271689735742",
+   "supplyRaw": "253442154910329758865648",
+   "borrowRaw": "1075342271695401670",
    "utilization": 0.000004,
    "supplyApy": 0,
-   "borrowApy": 6.590002171405477e-7,
+   "borrowApy": 6.600002178000479e-7,
    "caps": {
     "borrowCap": 1,
     "supplyCap": 1
@@ -348,10 +348,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 455631144.9866345,
+   "blockNumber": 26528343,
+   "supplyUsd": 455140881.39703745,
    "borrowUsd": 1931.139300236204,
-   "availableUsd": 455629213.84733427
+   "availableUsd": 455138950.2577372
   },
   {
    "id": "aave-v3:9745:0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb:AaveV3Plasma",
@@ -365,18 +365,18 @@
     "symbol": "USDT0",
     "address": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
     "decimals": 6,
-    "priceUsd": 0.998839180865486
+    "priceUsd": 0.998870898996821
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.04499999999999993,
    "reserveFactor": 0.05,
-   "supplyRaw": "413213381459560",
-   "borrowRaw": "373361283425781",
-   "utilization": 0.903555,
-   "supplyApy": 0.039541213545074984,
-   "borrowApy": 0.04621376080683236,
+   "supplyRaw": "413214209506723",
+   "borrowRaw": "373361418212510",
+   "utilization": 0.903554,
+   "supplyApy": 0.039541080483808166,
+   "borrowApy": 0.04621368234080324,
    "caps": {
     "borrowCap": 450000000,
     "supplyCap": 500000000
@@ -387,10 +387,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
-   "supplyUsd": 412733715.4597245,
-   "borrowUsd": 372927878.5038936,
-   "availableUsd": 39805836.95583087
+   "blockNumber": 39069084,
+   "supplyUsd": 412747648.92824113,
+   "borrowUsd": 372939855.4606579,
+   "availableUsd": 39807793.46758324
   },
   {
    "id": "aave-v3:9745:0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34:AaveV3Plasma",
@@ -404,15 +404,15 @@
     "symbol": "USDe",
     "address": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
     "decimals": 18,
-    "priceUsd": 0.999769307
+    "priceUsd": 0.9998386140000001
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.75,
    "liquidationBonus": 0.08499999999999996,
    "reserveFactor": 0.25,
-   "supplyRaw": "306193723771668378900417575",
-   "borrowRaw": "27870727994044332951764356",
+   "supplyRaw": "306193735508114685149700383",
+   "borrowRaw": "27870743643459802911348494",
    "utilization": 0.091023,
    "supplyApy": 0.004808280860412545,
    "borrowApy": 0.07279533227309075,
@@ -426,10 +426,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
-   "supplyUsd": 306123087.02294993,
-   "borrowUsd": 27864298.41219087,
-   "availableUsd": 278258788.6107591
+   "blockNumber": 39069084,
+   "supplyUsd": 306144320.1259153,
+   "borrowUsd": 27866245.695625357,
+   "availableUsd": 278278074.4302899
   },
   {
    "id": "aave-v3:1:0x9d39a5de30e57443bff2a8307a4256c8797a3497:AaveV3Ethereum",
@@ -443,7 +443,7 @@
     "symbol": "sUSDe",
     "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
     "decimals": 18,
-    "priceUsd": 1.2605165459866234
+    "priceUsd": 1.2605169657105915
    },
    "collateral": null,
    "ltv": 0,
@@ -465,10 +465,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 283351749.71608406,
+   "blockNumber": 26528343,
+   "supplyUsd": 283351844.0659132,
    "borrowUsd": 0,
-   "availableUsd": 283351749.71608406
+   "availableUsd": 283351844.0659132
   },
   {
    "id": "aave-v3:1:0xf1c9acdc66974dfb6decb12aa385b9cd01190e38:AaveV3Ethereum",
@@ -489,8 +489,8 @@
    "lltv": 0.75,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.15,
-   "supplyRaw": "122048025206367603295494",
-   "borrowRaw": "7449336738956310",
+   "supplyRaw": "122048025206367603295974",
+   "borrowRaw": "7449336738956875",
    "utilization": 0,
    "supplyApy": 0,
    "borrowApy": 9.0000000405e-9,
@@ -504,7 +504,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 218664124.56165475,
    "borrowUsd": 13.345804334896288,
    "availableUsd": 218664111.2158504
@@ -528,11 +528,11 @@
    "lltv": 0.82,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.5,
-   "supplyRaw": "357203754429",
-   "borrowRaw": "12244498359",
+   "supplyRaw": "357207923486",
+   "borrowRaw": "12244499016",
    "utilization": 0.034278,
-   "supplyApy": 0.00011507862103655488,
-   "borrowApy": 0.0067365239869583435,
+   "supplyApy": 0.00011507662080639962,
+   "borrowApy": 0.0067365038522280655,
    "caps": {
     "borrowCap": 250,
     "supplyCap": 4000
@@ -543,10 +543,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 212963555.59033802,
-   "borrowUsd": 7300124.543113843,
-   "availableUsd": 205663431.04722416
+   "blockNumber": 528853830,
+   "supplyUsd": 212966041.13269955,
+   "borrowUsd": 7300124.960451251,
+   "availableUsd": 205665916.1722483
   },
   {
    "id": "aave-v3:8453:0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf:AaveV3Base",
@@ -560,18 +560,18 @@
     "symbol": "cbBTC",
     "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
     "decimals": 8,
-    "priceUsd": 59544.384337608164
+    "priceUsd": 59564.482293359375
    },
    "collateral": null,
    "ltv": 0.81,
    "lltv": 0.84,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.5,
-   "supplyRaw": "353555329775",
-   "borrowRaw": "9379687029",
-   "utilization": 0.026529,
-   "supplyApy": 0.00008392252129778107,
-   "borrowApy": 0.006346530418248915,
+   "supplyRaw": "353560459108",
+   "borrowRaw": "9372774622",
+   "utilization": 0.026509,
+   "supplyApy": 0.00008384551483871168,
+   "borrowApy": 0.006345528097603774,
    "caps": {
     "borrowCap": 150,
     "supplyCap": 4000
@@ -582,10 +582,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 210522344.3626657,
-   "borrowUsd": 5585076.876944669,
-   "availableUsd": 204937267.48572105
+   "blockNumber": 64271724,
+   "supplyUsd": 210596457.0569396,
+   "borrowUsd": 5582844.667013485,
+   "availableUsd": 205013612.3899261
   },
   {
    "id": "aave-v3:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913:AaveV3Base",
@@ -599,18 +599,18 @@
     "symbol": "USDC",
     "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "182394822146137",
-   "borrowRaw": "167370999598214",
-   "utilization": 0.91763,
-   "supplyApy": 0.042046655207370075,
-   "borrowApy": 0.051135537401279206,
+   "supplyRaw": "182389243953402",
+   "borrowRaw": "167370925885272",
+   "utilization": 0.917657,
+   "supplyApy": 0.04204923948627949,
+   "borrowApy": 0.051137115156904944,
    "caps": {
     "borrowCap": 195000000,
     "supplyCap": 230000000
@@ -621,10 +621,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 182370851.12551025,
-   "borrowUsd": 167349003.06543702,
-   "availableUsd": 15021848.060073227
+   "blockNumber": 64271724,
+   "supplyUsd": 182367095.26021755,
+   "borrowUsd": 167350600.9625678,
+   "availableUsd": 15016494.297649741
   },
   {
    "id": "aave-v3:8453:0x4200000000000000000000000000000000000006:AaveV3Base",
@@ -638,18 +638,18 @@
     "symbol": "WETH",
     "address": "0x4200000000000000000000000000000000000006",
     "decimals": 18,
-    "priceUsd": 1655.8965149682228
+    "priceUsd": 1657.4754623037566
    },
    "collateral": null,
    "ltv": 0.81,
    "lltv": 0.84,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "101711187144714834263995",
-   "borrowRaw": "78986642085069244747591",
-   "utilization": 0.776577,
-   "supplyApy": 0.012897727348068232,
-   "borrowApy": 0.01960409725062049,
+   "supplyRaw": "101711057181389056687753",
+   "borrowRaw": "78986653467048766578824",
+   "utilization": 0.776578,
+   "supplyApy": 0.012897763812387072,
+   "borrowApy": 0.019604124779931488,
    "caps": {
     "borrowCap": 90000,
     "supplyCap": 125000
@@ -660,10 +660,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 168423200.3250303,
-   "borrowUsd": 130793705.35759386,
-   "availableUsd": 37629494.96743643
+   "blockNumber": 64271724,
+   "supplyUsd": 168583581.5224818,
+   "borrowUsd": 130918439.97104244,
+   "availableUsd": 37665141.55143936
   },
   {
    "id": "aave-v3:42161:0x82af49447d8a07e3bd95bd0d56f35241523fbab1:AaveV3Arbitrum",
@@ -684,11 +684,11 @@
    "lltv": 0.84,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "100105979629261479563084",
-   "borrowRaw": "56790327119840542998062",
-   "utilization": 0.567302,
-   "supplyApy": 0.009362509638125608,
-   "borrowApy": 0.019513599168195145,
+   "supplyRaw": "100107267570759404384646",
+   "borrowRaw": "56790335889786493939894",
+   "utilization": 0.567294,
+   "supplyApy": 0.009362218941764693,
+   "borrowApy": 0.0195132402994714,
    "caps": {
     "borrowCap": 65000,
     "supplyCap": 126000
@@ -699,10 +699,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 165785322.04936716,
-   "borrowUsd": 94050352.49247852,
-   "availableUsd": 71734969.55688864
+   "blockNumber": 528853830,
+   "supplyUsd": 165787455.00600228,
+   "borrowUsd": 94050367.01645881,
+   "availableUsd": 71737087.98954347
   },
   {
    "id": "aave-v3:1:0x8292bb45bf1ee4d140127049757c2e0ff06317ed:AaveV3EthereumHorizon",
@@ -723,8 +723,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "161448600344815388253175316",
-   "borrowRaw": "103026662605401027038574320",
+   "supplyRaw": "161448626612429641173398243",
+   "borrowRaw": "103026691791947003426189449",
    "utilization": 0.638139,
    "supplyApy": 0.02056941445642863,
    "borrowApy": 0.03608777380661929,
@@ -738,10 +738,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 161438669.3185106,
-   "borrowUsd": 103020325.22933082,
-   "availableUsd": 58418344.08917977
+   "blockNumber": 26528343,
+   "supplyUsd": 161438695.5845088,
+   "borrowUsd": 103020354.41408151,
+   "availableUsd": 58418341.17042729
   },
   {
    "id": "aave-v3:42161:0xaf88d065e77c8cc2239327c5edb3a432268e5831:AaveV3Arbitrum",
@@ -755,18 +755,18 @@
     "symbol": "USDC",
     "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "158612782370581",
-   "borrowRaw": "147275025152156",
-   "utilization": 0.928519,
-   "supplyApy": 0.04760111082176157,
-   "borrowApy": 0.057225303594027575,
+   "supplyRaw": "158613240551941",
+   "borrowRaw": "147277213937276",
+   "utilization": 0.92853,
+   "supplyApy": 0.04761381096700983,
+   "borrowApy": 0.05723993886520302,
    "caps": {
     "borrowCap": 180000000,
     "supplyCap": 200000000
@@ -777,10 +777,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 158591936.87599328,
-   "borrowUsd": 147255669.7087054,
-   "availableUsd": 11336267.167287886
+   "blockNumber": 528853830,
+   "supplyUsd": 158593979.13101602,
+   "borrowUsd": 147259329.1226134,
+   "availableUsd": 11334650.008402616
   },
   {
    "id": "aave-v3:1:0x8236a87084f8b84306f72007f36f2618a5634494:AaveV3Ethereum",
@@ -816,7 +816,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 135414261.4201655,
    "borrowUsd": 1014.355510518982,
    "availableUsd": 135413247.06465498
@@ -841,7 +841,7 @@
    "liquidationBonus": -1,
    "reserveFactor": 1,
    "supplyRaw": "135169776793777508112251205",
-   "borrowRaw": "95082827916947692943222711",
+   "borrowRaw": "95082862107696755592969184",
    "utilization": 0.703432,
    "supplyApy": 0,
    "borrowApy": 0.04602785990871694,
@@ -855,10 +855,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 135057544.00404924,
-   "borrowUsd": 95003879.71354349,
-   "availableUsd": 40053664.29050575
+   "borrowUsd": 95003913.87590356,
+   "availableUsd": 40053630.12814568
   },
   {
    "id": "aave-v3:9745:0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2:AaveV3Plasma",
@@ -894,7 +894,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 123892622.07314649,
    "borrowUsd": 0,
    "availableUsd": 123892622.07314649
@@ -911,15 +911,15 @@
     "symbol": "DAI",
     "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
     "decimals": 18,
-    "priceUsd": 1.0000190201260912
+    "priceUsd": 1.0000085851322869
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.25,
-   "supplyRaw": "123384392803439375269982227",
-   "borrowRaw": "105291375321688208725941761",
+   "supplyRaw": "123384422069352497347060250",
+   "borrowRaw": "105291414343445579933943110",
    "utilization": 0.85336,
    "supplyApy": 0.03012805834119938,
    "borrowApy": 0.04747117339132513,
@@ -933,10 +933,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 123386739.59014782,
-   "borrowUsd": 105293377.97692293,
-   "availableUsd": 18093361.613224894
+   "blockNumber": 26528343,
+   "supplyUsd": 123385481.3409376,
+   "borrowUsd": 105292318.28416581,
+   "availableUsd": 18093163.056771785
   },
   {
    "id": "aave-v3:8453:0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22:AaveV3Base",
@@ -957,8 +957,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.15,
-   "supplyRaw": "58519371394486095094181",
-   "borrowRaw": "29302607888294474914",
+   "supplyRaw": "58519371394501597934782",
+   "borrowRaw": "29302607906533110908",
    "utilization": 0.0005,
    "supplyApy": 3.300000054450001e-8,
    "borrowApy": 0.00007789403358270293,
@@ -972,7 +972,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 111168664.64346787,
    "borrowUsd": 55665.869491829995,
    "availableUsd": 111112998.77397604
@@ -1011,7 +1011,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 103741525.04568747,
    "borrowUsd": 0,
    "availableUsd": 103741525.04568747
@@ -1035,8 +1035,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.05,
-   "supplyRaw": "48138839496595478715283",
-   "borrowRaw": "14066844573059997871482",
+   "supplyRaw": "48138839687288732865775",
+   "borrowRaw": "14066844773789776901480",
    "utilization": 0.292214,
    "supplyApy": 0.0004958528944230951,
    "borrowApy": 0.0017873474046270809,
@@ -1050,10 +1050,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 99700629.66217996,
-   "borrowUsd": 29133923.37604347,
-   "availableUsd": 70566706.2861365
+   "blockNumber": 26528343,
+   "supplyUsd": 99700630.05776116,
+   "borrowUsd": 29133923.79026463,
+   "availableUsd": 70566706.26749653
   },
   {
    "id": "aave-v3:43114:0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7:AaveV3Avalanche",
@@ -1074,8 +1074,8 @@
    "lltv": 0.73,
    "liquidationBonus": 0.09000000000000008,
    "reserveFactor": 0.2,
-   "supplyRaw": "14932513835458311305839854",
-   "borrowRaw": "5070030548444615382230899",
+   "supplyRaw": "14932514836793031474378859",
+   "borrowRaw": "5070031800118802999554854",
    "utilization": 0.339529,
    "supplyApy": 0.008427064476372249,
    "borrowApy": 0.03137709529987877,
@@ -1089,10 +1089,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 95655218.14601576,
-   "borrowUsd": 32477778.588543992,
-   "availableUsd": 63177439.55747177
+   "blockNumber": 101807215,
+   "supplyUsd": 95655224.56040245,
+   "borrowUsd": 32477786.606560975,
+   "availableUsd": 63177437.95384148
   },
   {
    "id": "aave-v3:1:0x5a0f93d040de44e78f251b03c43be9cf317dcf64:AaveV3EthereumHorizon",
@@ -1128,7 +1128,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 77242660.14148414,
    "borrowUsd": 0,
    "availableUsd": 77242660.14148414
@@ -1145,7 +1145,7 @@
     "symbol": "AAVE",
     "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
     "decimals": 18,
-    "priceUsd": 92.8428704
+    "priceUsd": 92.8454352
    },
    "collateral": null,
    "ltv": 0.69,
@@ -1167,10 +1167,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 73831732.77422908,
+   "blockNumber": 26528343,
+   "supplyUsd": 73833772.38833627,
    "borrowUsd": 0,
-   "availableUsd": 73831732.77422908
+   "availableUsd": 73833772.38833627
   },
   {
    "id": "aave-v3:43114:0x152b9d0fdc40c096757f570a51e494bd4b943e50:AaveV3Avalanche",
@@ -1191,8 +1191,8 @@
    "lltv": 0.75,
    "liquidationBonus": 0.06499999999999995,
    "reserveFactor": 0.5,
-   "supplyRaw": "117781599228",
-   "borrowRaw": "2685889345",
+   "supplyRaw": "117781599240",
+   "borrowRaw": "2685889369",
    "utilization": 0.022803,
    "supplyApy": 0.000013000084500366168,
    "borrowApy": 0.0011408542797078306,
@@ -1206,7 +1206,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
+   "blockNumber": 101807215,
    "supplyUsd": 70204161.17428656,
    "borrowUsd": 1600934.3275540418,
    "availableUsd": 68603226.84673251
@@ -1223,18 +1223,18 @@
     "symbol": "BTCB",
     "address": "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
     "decimals": 18,
-    "priceUsd": 59409.55046527282
+    "priceUsd": 59538.271161828365
    },
    "collateral": null,
    "ltv": 0.7,
    "lltv": 0.75,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "1149954840872245862745",
-   "borrowRaw": "17931642134128565692",
+   "supplyRaw": "1149954424841636217670",
+   "borrowRaw": "17931643202365014742",
    "utilization": 0.015593,
    "supplyApy": 0.00009263629047618945,
-   "borrowApy": 0.007453268358836945,
+   "borrowApy": 0.0074532693662902145,
    "caps": {
     "borrowCap": 34,
     "supplyCap": 1500
@@ -1245,10 +1245,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 68318300.09976473,
-   "borrowUsd": 1065310.7903242055,
-   "availableUsd": 67252989.30944052
+   "blockNumber": 136620965,
+   "supplyUsd": 68466298.31985615,
+   "borrowUsd": 1067619.0233111016,
+   "availableUsd": 67398679.29654504
   },
   {
    "id": "aave-v3:56:0x55d398326f99059ff775485246999027b3197955:AaveV3BNB",
@@ -1262,18 +1262,18 @@
     "symbol": "USDT",
     "address": "0x55d398326f99059fF775485246999027B3197955",
     "decimals": 18,
-    "priceUsd": 0.9990481662929322
+    "priceUsd": 0.9990376005755442
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "68225287073534612304394446",
-   "borrowRaw": "46940966457973544869173757",
+   "supplyRaw": "68225370483084535675670507",
+   "borrowRaw": "46940979413053839275939233",
    "utilization": 0.688028,
-   "supplyApy": 0.021530698297802284,
-   "borrowApy": 0.0349999495775622,
+   "supplyApy": 0.02153065743657517,
+   "borrowApy": 0.03499991749256426,
    "caps": {
     "borrowCap": 60300000,
     "supplyCap": 90000000
@@ -1284,10 +1284,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 68160347.94562304,
-   "borrowUsd": 46896286.46385597,
-   "availableUsd": 21264061.481767073
+   "blockNumber": 136620965,
+   "supplyUsd": 68159710.42579779,
+   "borrowUsd": 46895803.441482484,
+   "availableUsd": 21263906.984315306
   },
   {
    "id": "aave-v3:1:0x514910771af9ca656af840dff83e8264ecf986ca:AaveV3Ethereum",
@@ -1301,15 +1301,15 @@
     "symbol": "LINK",
     "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
     "decimals": 18,
-    "priceUsd": 9.07155542
+    "priceUsd": 9.05728
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.71,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.2,
-   "supplyRaw": "7493091546896689912135661",
-   "borrowRaw": "249323424133813891556556",
+   "supplyRaw": "7493091555146324572942372",
+   "borrowRaw": "249323434445857977671371",
    "utilization": 0.033273,
    "supplyApy": 0.00013778649168677155,
    "borrowApy": 0.00518934022484787,
@@ -1323,10 +1323,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 67973995.23480059,
-   "borrowUsd": 2261751.2595266746,
-   "availableUsd": 65712243.975273915
+   "blockNumber": 26528343,
+   "supplyUsd": 67867028.28059277,
+   "borrowUsd": 2258192.1563300095,
+   "availableUsd": 65608836.12426276
   },
   {
    "id": "aave-v3:56:0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c:AaveV3BNB",
@@ -1340,18 +1340,18 @@
     "symbol": "WBNB",
     "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
     "decimals": 18,
-    "priceUsd": 551.2326566692954
+    "priceUsd": 551.4408616745105
    },
    "collateral": null,
    "ltv": 0.7,
    "lltv": 0.75,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "119338282273715603459029",
-   "borrowRaw": "1620984905077743888928",
+   "supplyRaw": "119338281679811621725638",
+   "borrowRaw": "1620984932555264826736",
    "utilization": 0.013583,
    "supplyApy": 0.000022960263582817282,
-   "borrowApy": 0.0021151608032643487,
+   "borrowApy": 0.00211516180537951,
    "caps": {
     "borrowCap": 6000,
     "supplyCap": 160000
@@ -1362,10 +1362,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 65783158.37969606,
-   "borrowUsd": 893539.8156039753,
-   "availableUsd": 64889618.564092085
+   "blockNumber": 136620965,
+   "supplyUsd": 65808004.879823215,
+   "borrowUsd": 893877.3276634779,
+   "availableUsd": 64914127.552159734
   },
   {
    "id": "aave-v3:1:0x18084fba666a33d37592fa2633fd49a74dd93a88:AaveV3Ethereum",
@@ -1387,7 +1387,7 @@
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 1,
    "supplyRaw": "1100520800807992037184",
-   "borrowRaw": "429470483794963368",
+   "borrowRaw": "429470492441530206",
    "utilization": 0.00039,
    "supplyApy": 0,
    "borrowApy": 0.002522688637657735,
@@ -1401,7 +1401,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 65415921.997904055,
    "borrowUsd": 25528.073636081986,
    "availableUsd": 65390393.92426797
@@ -1425,8 +1425,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.45,
-   "supplyRaw": "34060172134353449457992",
-   "borrowRaw": "1823957647153280476",
+   "supplyRaw": "34060172134433711806579",
+   "borrowRaw": "1823957793085444057",
    "utilization": 0.000053,
    "supplyApy": 2.9400004321800427e-7,
    "borrowApy": 0.010062787739853156,
@@ -1440,7 +1440,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 62629343.13156441,
    "borrowUsd": 3353.8652817372995,
    "availableUsd": 62625989.26628267
@@ -1464,8 +1464,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "60143864682469742291740979",
-   "borrowRaw": "10374729113589002512769417",
+   "supplyRaw": "60143867107311591934133198",
+   "borrowRaw": "10374731807939663004354318",
    "utilization": 0.172498,
    "supplyApy": 0.005058188660878152,
    "borrowApy": 0.03303389314397261,
@@ -1479,10 +1479,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 60093926.64248377,
-   "borrowUsd": 10366114.874380302,
-   "availableUsd": 49727811.768103465
+   "blockNumber": 26528343,
+   "supplyUsd": 60093929.0653124,
+   "borrowUsd": 10366117.566493157,
+   "availableUsd": 49727811.49881925
   },
   {
    "id": "aave-v3:1:0xae78736cd615f374d3085123a210448e74fc6393:AaveV3Ethereum",
@@ -1504,7 +1504,7 @@
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 1,
    "supplyRaw": "30254098397644558142661",
-   "borrowRaw": "40399408782512865352",
+   "borrowRaw": "40399408849570040196",
    "utilization": 0.001335,
    "supplyApy": 0,
    "borrowApy": 0.00020774057508530637,
@@ -1518,7 +1518,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 58801966.43082286,
    "borrowUsd": 78520.4239725973,
    "availableUsd": 58723446.00685026
@@ -1535,18 +1535,18 @@
     "symbol": "USDC",
     "address": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.795,
    "liquidationBonus": 0.040000000000000036,
    "reserveFactor": 0.1,
-   "supplyRaw": "58425534306258",
-   "borrowRaw": "53861816926874",
-   "utilization": 0.921888,
-   "supplyApy": 0.05892400505406249,
-   "borrowApy": 0.07144170348731418,
+   "supplyRaw": "58425548561986",
+   "borrowRaw": "53861805303115",
+   "utilization": 0.921887,
+   "supplyApy": 0.05892361748794757,
+   "borrowApy": 0.07144126419630582,
    "caps": {
     "borrowCap": 70000000,
     "supplyCap": 90000000
@@ -1557,10 +1557,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 58417855.80052245,
-   "borrowUsd": 53854738.20221856,
-   "availableUsd": 4563117.598303884
+   "blockNumber": 101807215,
+   "supplyUsd": 58418453.5737006,
+   "borrowUsd": 53855264.519381486,
+   "availableUsd": 4563189.0543191135
   },
   {
    "id": "aave-v3:9745:0xc4374775489cb9c56003bf2c9b12495fc64f0771:AaveV3Plasma",
@@ -1596,7 +1596,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 57578984.86146496,
    "borrowUsd": 0,
    "availableUsd": 57578984.86146496
@@ -1613,15 +1613,15 @@
     "symbol": "WBTC",
     "address": "0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6",
     "decimals": 8,
-    "priceUsd": 59550.58201312664
+    "priceUsd": 59641.79030936086
    },
    "collateral": null,
    "ltv": 0.73,
    "lltv": 0.78,
    "liquidationBonus": 0.08499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "95218193292",
-   "borrowRaw": "2881459463",
+   "supplyRaw": "95218193367",
+   "borrowRaw": "2881459613",
    "utilization": 0.030261,
    "supplyApy": 0.0000985548562107752,
    "borrowApy": 0.006534509352244527,
@@ -1635,10 +1635,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 56702988.232983366,
-   "borrowUsd": 1715925.8431719467,
-   "availableUsd": 54987062.38981142
+   "blockNumber": 98226158,
+   "supplyUsd": 56789835.18434789,
+   "borrowUsd": 1718554.0924809484,
+   "availableUsd": 55071281.09186694
   },
   {
    "id": "aave-v3:1:0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f:AaveV3EthereumLido",
@@ -1659,8 +1659,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "52539805816271105524026941",
-   "borrowRaw": "29969810357260304796486085",
+   "supplyRaw": "52539813952693501590805260",
+   "borrowRaw": "29969819397858174061707278",
    "utilization": 0.570421,
    "supplyApy": 0.01956892559432595,
    "borrowApy": 0.03847178087601548,
@@ -1674,10 +1674,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 52496181.50084795,
-   "borrowUsd": 29944926.130151015,
-   "availableUsd": 22551255.370696936
+   "blockNumber": 26528343,
+   "supplyUsd": 52496189.630514205,
+   "borrowUsd": 29944935.16324252,
+   "availableUsd": 22551254.467271686
   },
   {
    "id": "aave-v3:43114:0x2b2c81e08f1af8835a78bb2a90ae924ace0ea4be:AaveV3Avalanche",
@@ -1713,7 +1713,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
+   "blockNumber": 101807215,
    "supplyUsd": 51821727.153605334,
    "borrowUsd": 0,
    "availableUsd": 51821727.153605334
@@ -1730,7 +1730,7 @@
     "symbol": "XAUt",
     "address": "0x68749665FF8D2d112Fa859AA293F07A622782F38",
     "decimals": 6,
-    "priceUsd": 3630.0104166
+    "priceUsd": 3633.1264854
    },
    "collateral": null,
    "ltv": 0,
@@ -1752,10 +1752,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 50999868.10913719,
+   "blockNumber": 26528343,
+   "supplyUsd": 51043647.349299215,
    "borrowUsd": 0,
-   "availableUsd": 50999868.10913719
+   "availableUsd": 51043647.349299215
   },
   {
    "id": "aave-v3:42161:0x5979d7b546e38e414f7e9822514be443a4800529:AaveV3Arbitrum",
@@ -1776,8 +1776,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07200000000000006,
    "reserveFactor": 0.05,
-   "supplyRaw": "24297051543357744354600",
-   "borrowRaw": "65476365250827386748",
+   "supplyRaw": "24297051543366216368060",
+   "borrowRaw": "65476365259745295660",
    "utilization": 0.002694,
    "supplyApy": 4.3000000924500014e-8,
    "borrowApy": 0.000017044145249793213,
@@ -1791,7 +1791,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 50275180.38087647,
    "borrowUsd": 135482.943485276,
    "availableUsd": 50139697.43739119
@@ -1830,7 +1830,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 49680593.03951517,
    "borrowUsd": 0,
    "availableUsd": 49680593.03951517
@@ -1847,15 +1847,15 @@
     "symbol": "EURC",
     "address": "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
     "decimals": 6,
-    "priceUsd": 1.0889404209876785
+    "priceUsd": 1.089179372940362
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "39482713747361",
-   "borrowRaw": "26109446979484",
+   "supplyRaw": "39482721335618",
+   "borrowRaw": "26109455410915",
    "utilization": 0.661288,
    "supplyApy": 0.024343033324003355,
    "borrowApy": 0.04123960369240539,
@@ -1869,10 +1869,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 42994322.929787286,
-   "borrowUsd": 28431632.18559478,
-   "availableUsd": 14562690.744192507
+   "blockNumber": 26528343,
+   "supplyUsd": 43003765.666307464,
+   "borrowUsd": 28437880.27227474,
+   "availableUsd": 14565885.394032724
   },
   {
    "id": "aave-v3:42161:0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9:AaveV3Arbitrum",
@@ -1886,18 +1886,18 @@
     "symbol": "USD₮0",
     "address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
     "decimals": 6,
-    "priceUsd": 0.998839180865486
+    "priceUsd": 0.998870898996821
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "42906632382785",
-   "borrowRaw": "38865992683480",
-   "utilization": 0.905827,
-   "supplyApy": 0.04277568627813723,
-   "borrowApy": 0.052722130855082566,
+   "supplyRaw": "42900946761413",
+   "borrowRaw": "38866008659973",
+   "utilization": 0.905947,
+   "supplyApy": 0.04288398207065924,
+   "borrowApy": 0.05284903362901236,
    "caps": {
     "borrowCap": 52400000,
     "supplyCap": 100000000
@@ -1908,10 +1908,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 42856825.542917505,
-   "borrowUsd": 38820876.29549114,
-   "availableUsd": 4035949.2474263683
+   "blockNumber": 528853830,
+   "supplyUsd": 42852507.25938736,
+   "borrowUsd": 38822125.01060546,
+   "availableUsd": 4030382.248781897
   },
   {
    "id": "aave-v3:1:0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8:AaveV3EthereumLido",
@@ -1947,7 +1947,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 31721553.72241173,
    "borrowUsd": 0,
    "availableUsd": 31721553.72241173
@@ -1964,15 +1964,15 @@
     "symbol": "WETH",
     "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
     "decimals": 18,
-    "priceUsd": 1655.8965149682228
+    "priceUsd": 1657.4754623037566
    },
    "collateral": null,
    "ltv": 0.84,
    "lltv": 0.85,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "18753415519370767836225",
-   "borrowRaw": "15762916577448637323762",
+   "supplyRaw": "18753417612638768813020",
+   "borrowRaw": "15762919040137784757819",
    "utilization": 0.840535,
    "supplyApy": 0.014066557930944638,
    "borrowApy": 0.019743834390351805,
@@ -1986,10 +1986,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 31053715.401663084,
-   "borrowUsd": 26101758.62558913,
-   "availableUsd": 4951956.776073955
+   "blockNumber": 26528343,
+   "supplyUsd": 31083329.526225112,
+   "borrowUsd": 26126651.523080688,
+   "availableUsd": 4956678.003144424
   },
   {
    "id": "aave-v3:137:0xc2132d05d31c914a87c6611c10748aeb04b58e8f:AaveV3Polygon",
@@ -2003,18 +2003,18 @@
     "symbol": "USDT0",
     "address": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
     "decimals": 6,
-    "priceUsd": 0.998839180865486
+    "priceUsd": 0.998870898996821
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.25,
-   "supplyRaw": "29651206765237",
-   "borrowRaw": "22452907201338",
+   "supplyRaw": "29651216954657",
+   "borrowRaw": "22452920788166",
    "utilization": 0.757234,
-   "supplyApy": 0.04394250906630524,
-   "borrowApy": 0.0786681794673786,
+   "supplyApy": 0.04394251846178786,
+   "borrowApy": 0.07866818809672406,
    "caps": {
     "borrowCap": 30000000,
     "supplyCap": 45000000
@@ -2025,10 +2025,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 29616787.07706248,
-   "borrowUsd": 22426843.437033217,
-   "availableUsd": 7189943.640029263
+   "blockNumber": 98226158,
+   "supplyUsd": 29617737.735848017,
+   "borrowUsd": 22427569.172779784,
+   "availableUsd": 7190168.563068233
   },
   {
    "id": "aave-v3:42161:0x4186bfc76e2e237523cbc30fd220fe055156b41f:AaveV3Arbitrum",
@@ -2064,7 +2064,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 29568964.404409792,
    "borrowUsd": 0,
    "availableUsd": 29568964.404409792
@@ -2081,15 +2081,15 @@
     "symbol": "USDC",
     "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.2,
-   "supplyRaw": "24978991523381",
-   "borrowRaw": "15832692662898",
+   "supplyRaw": "24978997938367",
+   "borrowRaw": "15832700681848",
    "utilization": 0.63384,
    "supplyApy": 0.032660645900316476,
    "borrowApy": 0.06543418550473212,
@@ -2103,10 +2103,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 24975708.689394828,
-   "borrowUsd": 15830611.87026401,
-   "availableUsd": 9145096.819130817
+   "blockNumber": 98226158,
+   "supplyUsd": 24975964.578781754,
+   "borrowUsd": 15830778.015674917,
+   "availableUsd": 9145186.563106837
   },
   {
    "id": "aave-v3:43114:0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7:AaveV3Avalanche",
@@ -2127,8 +2127,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "24351027338208",
-   "borrowRaw": "20686521921774",
+   "supplyRaw": "24351033993273",
+   "borrowRaw": "20686529316486",
    "utilization": 0.849513,
    "supplyApy": 0.034792785058340644,
    "borrowApy": 0.04574987310852414,
@@ -2142,10 +2142,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 24321562.595128767,
-   "borrowUsd": 20661491.230248652,
-   "availableUsd": 3660071.364880115
+   "blockNumber": 101807215,
+   "supplyUsd": 24321569.24214114,
+   "borrowUsd": 20661498.616013054,
+   "availableUsd": 3660070.626128085
   },
   {
    "id": "aave-v3:100:0x6c76971f98945ae98dd7d4dfca8711ebea946ea6:AaveV3Gnosis",
@@ -2166,8 +2166,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.05,
-   "supplyRaw": "11096179778537144684398",
-   "borrowRaw": "1850327802191264793",
+   "supplyRaw": "11096179778537513378736",
+   "borrowRaw": "1850327802579364141",
    "utilization": 0.000166,
    "supplyApy": 4.000000008000001e-9,
    "borrowApy": 0.000025939336418769284,
@@ -2181,7 +2181,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
+   "blockNumber": 49547384,
    "supplyUsd": 22960087.930434685,
    "borrowUsd": 3828.675406313106,
    "availableUsd": 22956259.25502837
@@ -2205,11 +2205,11 @@
    "lltv": 0.83,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "13484561495767238872594",
-   "borrowRaw": "3231723199130579918847",
+   "supplyRaw": "13484569029294343357804",
+   "borrowRaw": "3231723643045198003264",
    "utilization": 0.23966,
-   "supplyApy": 0.0035079013349608354,
-   "borrowApy": 0.01733841517618722,
+   "supplyApy": 0.003507900331452934,
+   "borrowApy": 0.01733841212417198,
    "caps": {
     "borrowCap": 6000,
     "supplyCap": 20000
@@ -2220,10 +2220,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 22348113.09491484,
-   "borrowUsd": 5355970.646097155,
-   "availableUsd": 16992142.448817685
+   "blockNumber": 98226158,
+   "supplyUsd": 22348125.58109647,
+   "borrowUsd": 5355971.381943272,
+   "availableUsd": 16992154.1991532
   },
   {
    "id": "aave-v3:8453:0xedfa23602d0ec14714057867a78d01e94176bea0:AaveV3Base",
@@ -2259,7 +2259,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 20283765.024676964,
    "borrowUsd": 0,
    "availableUsd": 20283765.024676964
@@ -2283,8 +2283,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.45,
-   "supplyRaw": "10959856490947377707144",
-   "borrowRaw": "2613969165510849246",
+   "supplyRaw": "10959856491062900367745",
+   "borrowRaw": "2613969375552101944",
    "utilization": 0.000238,
    "supplyApy": 0.0000013190008698808824,
    "borrowApy": 0.010106377940018849,
@@ -2298,10 +2298,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 20132469.980643205,
+   "blockNumber": 64271724,
+   "supplyUsd": 20132469.982480135,
    "borrowUsd": 4801.673495528767,
-   "availableUsd": 20127668.307147678
+   "availableUsd": 20127668.308984607
   },
   {
    "id": "aave-v3:8453:0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452:AaveV3Base",
@@ -2322,8 +2322,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.05,
-   "supplyRaw": "8532085332313327057516",
-   "borrowRaw": "89545767727548861311",
+   "supplyRaw": "8532085332356925669029",
+   "borrowRaw": "89545767773442136687",
    "utilization": 0.010495,
    "supplyApy": 6.390002041605435e-7,
    "borrowApy": 0.00006413905682135704,
@@ -2337,7 +2337,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 17667090.674333476,
    "borrowUsd": 185419.28772774,
    "availableUsd": 17481671.386605736
@@ -2361,8 +2361,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07200000000000006,
    "reserveFactor": 0.05,
-   "supplyRaw": "8445352303302335619460",
-   "borrowRaw": "29836894299935340710",
+   "supplyRaw": "8445352303948610976694",
+   "borrowRaw": "29836894980225240709",
    "utilization": 0.003532,
    "supplyApy": 0.000009576045850034352,
    "borrowApy": 0.0028573675148118416,
@@ -2376,7 +2376,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
+   "blockNumber": 160222971,
    "supplyUsd": 17475026.12248854,
    "borrowUsd": 61738.15885439227,
    "availableUsd": 17413287.96363415
@@ -2400,8 +2400,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.05,
-   "supplyRaw": "15934043813766870556599421",
-   "borrowRaw": "14371034788126010065140155",
+   "supplyRaw": "15934048920508671434501544",
+   "borrowRaw": "14371040163821045618067412",
    "utilization": 0.901907,
    "supplyApy": 0.0409236364642186,
    "borrowApy": 0.04792445774876524,
@@ -2415,10 +2415,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 39068832,
-   "supplyUsd": 15920813.621105466,
-   "borrowUsd": 14359102.37716991,
-   "availableUsd": 1561711.2439355552
+   "blockNumber": 39069084,
+   "supplyUsd": 15920818.723607285,
+   "borrowUsd": 14359107.74840142,
+   "availableUsd": 1561710.9752058648
   },
   {
    "id": "aave-v3:43114:0x49d5c2bdffac6ce2bfdb6640f4f80f226bc10bab:AaveV3Avalanche",
@@ -2439,8 +2439,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "9304265606910005763692",
-   "borrowRaw": "1370017632750009652759",
+   "supplyRaw": "9304265644971063740352",
+   "borrowRaw": "1370017677527732778881",
    "utilization": 0.147246,
    "supplyApy": 0.0005120540549413567,
    "borrowApy": 0.004098551181888347,
@@ -2454,10 +2454,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 15419405.788840236,
-   "borrowUsd": 2270448.7060269755,
-   "availableUsd": 13148957.082813261
+   "blockNumber": 101807215,
+   "supplyUsd": 15419405.851815373,
+   "borrowUsd": 2270448.780602798,
+   "availableUsd": 13148957.071212575
   },
   {
    "id": "aave-v3:10:0x4200000000000000000000000000000000000006:AaveV3Optimism",
@@ -2478,8 +2478,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.15,
-   "supplyRaw": "8848418201000783305136",
-   "borrowRaw": "5841835597129368200838",
+   "supplyRaw": "8848418841368637212318",
+   "borrowRaw": "5841836350503611074068",
    "utilization": 0.660212,
    "supplyApy": 0.009097834990032515,
    "borrowApy": 0.016269591578412394,
@@ -2493,10 +2493,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 14663957.007267179,
-   "borrowUsd": 9681326.548088523,
-   "availableUsd": 4982630.459178656
+   "blockNumber": 160222971,
+   "supplyUsd": 14663958.0679011,
+   "borrowUsd": 9681327.79599062,
+   "availableUsd": 4982630.271910479
   },
   {
    "id": "aave-v3:56:0x2170ed0880ac9a755fd29b2688956bd959f933f8:AaveV3BNB",
@@ -2517,11 +2517,11 @@
    "lltv": 0.83,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.15,
-   "supplyRaw": "7972694925567356768740",
-   "borrowRaw": "3736833335207012937903",
-   "utilization": 0.468703,
-   "supplyApy": 0.00585238568545964,
-   "borrowApy": 0.014754774676994153,
+   "supplyRaw": "7972695298808876729993",
+   "borrowRaw": "3736868511657927278272",
+   "utilization": 0.468708,
+   "supplyApy": 0.005852498340933146,
+   "borrowApy": 0.01475491775742747,
    "caps": {
     "borrowCap": 5380,
     "supplyCap": 12500
@@ -2532,10 +2532,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 13203564.868362537,
-   "borrowUsd": 6188562.56323291,
-   "availableUsd": 7015002.305129627
+   "blockNumber": 136620965,
+   "supplyUsd": 13203565.486087125,
+   "borrowUsd": 6188620.81813946,
+   "availableUsd": 7014944.667947665
   },
   {
    "id": "aave-v3:100:0xcb444e90d8198415266c6a2724b7900fb12fc56e:AaveV3Gnosis",
@@ -2556,8 +2556,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "11837498790299271480248316",
-   "borrowRaw": "9852422180462314760500338",
+   "supplyRaw": "11837502105629355913471952",
+   "borrowRaw": "9852425864175371093905245",
    "utilization": 0.832306,
    "supplyApy": 0.0352432683672117,
    "borrowApy": 0.047324768103212456,
@@ -2571,10 +2571,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 12920167.768876953,
-   "borrowUsd": 10753534.150786445,
-   "availableUsd": 2166633.6180905085
+   "blockNumber": 49547384,
+   "supplyUsd": 12920171.387430212,
+   "borrowUsd": 10753538.171415363,
+   "availableUsd": 2166633.216014849
   },
   {
    "id": "aave-v3:56:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d:AaveV3BNB",
@@ -2588,18 +2588,18 @@
     "symbol": "USDC",
     "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
     "decimals": 18,
-    "priceUsd": 0.9995502789348626
+    "priceUsd": 0.9995612516506218
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "12121467171751743486297846",
-   "borrowRaw": "10084857013355930650740989",
-   "utilization": 0.831983,
-   "supplyApy": 0.03163886004646014,
-   "borrowApy": 0.04247641923901648,
+   "supplyRaw": "12121527813512853750406298",
+   "borrowRaw": "10084860378981597971774031",
+   "utilization": 0.831979,
+   "supplyApy": 0.03163855777631843,
+   "borrowApy": 0.042476214913658335,
    "caps": {
     "borrowCap": 18900000,
     "supplyCap": 21000000
@@ -2610,10 +2610,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 12116015.892623492,
-   "borrowUsd": 10080321.640717195,
-   "availableUsd": 2035694.2519062962
+   "blockNumber": 136620965,
+   "supplyUsd": 12116209.513191879,
+   "borrowUsd": 10080435.663136013,
+   "availableUsd": 2035773.850055866
   },
   {
    "id": "aave-v3:8453:0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42:AaveV3Base",
@@ -2627,18 +2627,18 @@
     "symbol": "EURC",
     "address": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
     "decimals": 6,
-    "priceUsd": 1.0889404209876785
+    "priceUsd": 1.089179372940362
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "10329470745025",
-   "borrowRaw": "6228186063568",
-   "utilization": 0.602953,
-   "supplyApy": 0.02577513185970482,
-   "borrowApy": 0.048013265773964336,
+   "supplyRaw": "10329041845628",
+   "borrowRaw": "6228188397578",
+   "utilization": 0.602978,
+   "supplyApy": 0.025777316763062608,
+   "borrowApy": 0.04801532302602424,
    "caps": {
     "borrowCap": 12000000,
     "supplyCap": 25000000
@@ -2649,10 +2649,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 11248178.221667433,
-   "borrowUsd": 6782123.55405133,
-   "availableUsd": 4466054.667616103
+   "blockNumber": 64271724,
+   "supplyUsd": 11250179.320495866,
+   "borrowUsd": 6783614.333428444,
+   "availableUsd": 4466564.987067422
   },
   {
    "id": "aave-v3:1:0xc139190f447e929f090edeb554d95abb8b18ac1c:AaveV3Ethereum",
@@ -2673,8 +2673,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.2,
-   "supplyRaw": "11250211593748376141644761",
-   "borrowRaw": "8275005130874835780161165",
+   "supplyRaw": "11250213636468784136469649",
+   "borrowRaw": "8275007684307810518349585",
    "utilization": 0.735542,
    "supplyApy": 0.022982565190783198,
    "borrowApy": 0.03937081656036499,
@@ -2688,10 +2688,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 11239821.899071408,
-   "borrowUsd": 8267363.072229984,
-   "availableUsd": 2972458.826841424
+   "blockNumber": 26528343,
+   "supplyUsd": 11239823.939904936,
+   "borrowUsd": 8267365.623304861,
+   "availableUsd": 2972458.316600075
   },
   {
    "id": "aave-v3:1:0x015c477a4e2881c4b3bb8999f59ee4a04e812344:AaveV3EthereumHorizon",
@@ -2727,7 +2727,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 10031100.923456231,
    "borrowUsd": 0,
    "availableUsd": 10031100.923456231
@@ -2744,15 +2744,15 @@
     "symbol": "USDC",
     "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "9900296241705",
-   "borrowRaw": "8761601099080",
+   "supplyRaw": "9900298844199",
+   "borrowRaw": "8761603990749",
    "utilization": 0.884983,
    "supplyApy": 0.0334434234802652,
    "borrowApy": 0.04216679656534427,
@@ -2766,10 +2766,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 9898995.10715179,
-   "borrowUsd": 8760449.616169475,
-   "availableUsd": 1138545.4909823146
+   "blockNumber": 160222971,
+   "supplyUsd": 9899096.587548435,
+   "borrowUsd": 8760540.013102137,
+   "availableUsd": 1138556.5744462982
   },
   {
    "id": "aave-v3:10:0x68f180fcce6836688e9084f035309e29bf0a2095:AaveV3Optimism",
@@ -2783,15 +2783,15 @@
     "symbol": "WBTC",
     "address": "0x68f180fcCe6836688e9084f035309E29Bf0A2095",
     "decimals": 8,
-    "priceUsd": 59601.4873832
+    "priceUsd": 59620.10389679999
    },
    "collateral": null,
    "ltv": 0.73,
    "lltv": 0.78,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "16318661184",
-   "borrowRaw": "1072110873",
+   "supplyRaw": "16318661219",
+   "borrowRaw": "1072110944",
    "utilization": 0.065698,
    "supplyApy": 0.0002721870361709718,
    "borrowApy": 0.008319317784256106,
@@ -2805,10 +2805,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 9726164.736623667,
-   "borrowUsd": 638993.9831959245,
-   "availableUsd": 9087170.753427742
+   "blockNumber": 160222971,
+   "supplyUsd": 9729202.762006788,
+   "borrowUsd": 639193.6324689175,
+   "availableUsd": 9090009.12953787
   },
   {
    "id": "aave-v3:1:0xc96de26018a54d51c097160568752c4e3bd6c364:AaveV3Ethereum",
@@ -2830,7 +2830,7 @@
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 1,
    "supplyRaw": "15382783527",
-   "borrowRaw": "100176366",
+   "borrowRaw": "100176371",
    "utilization": 0.006512,
    "supplyApy": 0,
    "borrowApy": 0.005594437746236786,
@@ -2844,7 +2844,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 9168965.436692387,
    "borrowUsd": 59710.456971310006,
    "availableUsd": 9109254.979721077
@@ -2868,8 +2868,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07200000000000006,
    "reserveFactor": 0.05,
-   "supplyRaw": "3864866942607290663042",
-   "borrowRaw": "5732228472920116315",
+   "supplyRaw": "3864866942722532173655",
+   "borrowRaw": "5732228594227486080",
    "utilization": 0.001483,
    "supplyApy": 0.000003731006960189156,
    "borrowApy": 0.0026518248839117616,
@@ -2883,7 +2883,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
+   "blockNumber": 98226158,
    "supplyUsd": 8004548.337937439,
    "borrowUsd": 11872.050654953298,
    "availableUsd": 7992676.2872824855
@@ -2907,8 +2907,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.15,
-   "supplyRaw": "3698241442112121452020",
-   "borrowRaw": "15756362330892728743",
+   "supplyRaw": "3698241442183048849183",
+   "borrowRaw": "15756362414336823838",
    "utilization": 0.00426,
    "supplyApy": 0.000002400002880002304,
    "borrowApy": 0.0006629626626659758,
@@ -2922,7 +2922,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 7025512.2849529805,
    "borrowUsd": 29932.20332778,
    "availableUsd": 6995580.081625201
@@ -2961,7 +2961,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 6993035.272468989,
    "borrowUsd": 0,
    "availableUsd": 6993035.272468989
@@ -2985,8 +2985,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.1,
-   "supplyRaw": "6819055150687",
-   "borrowRaw": "5797868416392",
+   "supplyRaw": "6819057222053",
+   "borrowRaw": "5797870717955",
    "utilization": 0.850245,
    "supplyApy": 0.03874554149978104,
    "borrowApy": 0.05093219703272458,
@@ -3000,10 +3000,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 6815911.511710091,
-   "borrowUsd": 5795195.552669096,
-   "availableUsd": 1020715.9590409948
+   "blockNumber": 26528343,
+   "supplyUsd": 6815913.582121175,
+   "borrowUsd": 5795197.853171056,
+   "availableUsd": 1020715.7289501186
   },
   {
    "id": "aave-v3:1:0x4e72025984424e52838cf8953e2863eff036b67a:AaveV3EthereumHorizon",
@@ -3039,7 +3039,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 6496864.456429979,
    "borrowUsd": 0,
    "availableUsd": 6496864.456429979
@@ -3078,7 +3078,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 6457116.589560078,
    "borrowUsd": 0,
    "availableUsd": 6457116.589560078
@@ -3095,15 +3095,15 @@
     "symbol": "GNO",
     "address": "0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb",
     "decimals": 18,
-    "priceUsd": 88.6032191
+    "priceUsd": 88.64
    },
    "collateral": null,
    "ltv": 0.48,
    "lltv": 0.53,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "63576399149423702035811",
-   "borrowRaw": "3220810647179564803703",
+   "supplyRaw": "63576399347331274624265",
+   "borrowRaw": "3220810894564711557111",
    "utilization": 0.05066,
    "supplyApy": 0.0003850491123854793,
    "borrowApy": 0.009544191051630247,
@@ -3117,10 +3117,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 5633073.6233879,
-   "borrowUsd": 285374.1914357538,
-   "availableUsd": 5347699.431952147
+   "blockNumber": 49547384,
+   "supplyUsd": 5635412.03811808,
+   "borrowUsd": 285492.67764416,
+   "availableUsd": 5349919.360473921
   },
   {
    "id": "aave-v3:100:0xaf204776c7245bf4147c2612bf6e5972ee483701:AaveV3Gnosis",
@@ -3134,7 +3134,7 @@
     "symbol": "sDAI",
     "address": "0xaf204776c7245bF4147c2612BF6e5972Ee483701",
     "decimals": 18,
-    "priceUsd": 1.269482444334486
+    "priceUsd": 1.269482751489405
    },
    "collateral": null,
    "ltv": 0,
@@ -3156,10 +3156,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 5083438.423204895,
+   "blockNumber": 49547384,
+   "supplyUsd": 5083439.653157403,
    "borrowUsd": 0,
-   "availableUsd": 5083438.423204895
+   "availableUsd": 5083439.653157403
   },
   {
    "id": "aave-v3:1:0xdc035d45d973e3ec169d2276ddab16f1e407384f:AaveV3Ethereum",
@@ -3173,15 +3173,15 @@
     "symbol": "USDS",
     "address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
     "decimals": 18,
-    "priceUsd": 0.9997387399999998
+    "priceUsd": 1.0001206234394096
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.25,
-   "supplyRaw": "4716834113569760264188856",
-   "borrowRaw": "724768184673490796251522",
+   "supplyRaw": "4716834357904193911404218",
+   "borrowRaw": "724768510461956154349668",
    "utilization": 0.153655,
    "supplyApy": 0.0065035266838343415,
    "borrowApy": 0.05786485925025103,
@@ -3195,10 +3195,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 4715601.793488488,
-   "borrowUsd": 724578.8317370722,
-   "availableUsd": 3991022.9617514154
+   "blockNumber": 26528343,
+   "supplyUsd": 4717403.318687376,
+   "borrowUsd": 724855.9345315075,
+   "availableUsd": 3992547.384155868
   },
   {
    "id": "aave-v3:137:0x8f3cf7ad23cd3cadbd9735aff958023239c6a063:AaveV3Polygon",
@@ -3219,8 +3219,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.25,
-   "supplyRaw": "3887538932528155215367515",
-   "borrowRaw": "2291412681496529491071204",
+   "supplyRaw": "3887539741936340991641446",
+   "borrowRaw": "2291413760743526815812275",
    "utilization": 0.589425,
    "supplyApy": 0.02639803925015396,
    "borrowApy": 0.06071352026765243,
@@ -3234,10 +3234,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 3887995.837300703,
-   "borrowUsd": 2291681.9925970794,
-   "availableUsd": 1596313.8447036236
+   "blockNumber": 98226158,
+   "supplyUsd": 3887996.6468038335,
+   "borrowUsd": 2291683.0719709243,
+   "availableUsd": 1596313.5748329093
   },
   {
    "id": "aave-v3:1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48:AaveV3EthereumLido",
@@ -3251,15 +3251,15 @@
     "symbol": "USDC",
     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "3795060566730",
-   "borrowRaw": "3052380664179",
+   "supplyRaw": "3795061622206",
+   "borrowRaw": "3052381836967",
    "utilization": 0.804303,
    "supplyApy": 0.035417699811427984,
    "borrowApy": 0.04925716720826105,
@@ -3273,10 +3273,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 3794561.8054490904,
-   "borrowUsd": 3051979.508713067,
-   "availableUsd": 742582.2967360234
+   "blockNumber": 26528343,
+   "supplyUsd": 3794600.7635848206,
+   "borrowUsd": 3052011.1667052926,
+   "availableUsd": 742589.5968795279
   },
   {
    "id": "aave-v3:59144:0xe5d7c2a44ffddf6b295a15c148167daaaf5cf34f:AaveV3Linea",
@@ -3297,8 +3297,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.15,
-   "supplyRaw": "2250699916436290919858",
-   "borrowRaw": "1664570204201397953226",
+   "supplyRaw": "2250700169872020045595",
+   "borrowRaw": "1664570502385256226494",
    "utilization": 0.739578,
    "supplyApy": 0.01299691312369184,
    "borrowApy": 0.020755073938798496,
@@ -3312,10 +3312,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
-   "supplyUsd": 3729951.0550658535,
-   "borrowUsd": 2758593.157845474,
-   "availableUsd": 971357.8972203797
+   "blockNumber": 32750307,
+   "supplyUsd": 3729951.4743477004,
+   "borrowUsd": 2758593.651703143,
+   "availableUsd": 971357.8226445573
   },
   {
    "id": "aave-v3:1:0x657e8c867d8b37dcc18fa4caead9c45eb088c642:AaveV3Ethereum",
@@ -3351,7 +3351,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 3444716.0492606563,
    "borrowUsd": 0,
    "availableUsd": 3444716.0492606563
@@ -3375,8 +3375,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "3372558085871",
-   "borrowRaw": "2985701113613",
+   "supplyRaw": "3372559036706",
+   "borrowRaw": "2985702170108",
    "utilization": 0.885292,
    "supplyApy": 0.035911674573925426,
    "borrowApy": 0.045277095055618895,
@@ -3390,10 +3390,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 3369614.152159535,
-   "borrowUsd": 2983094.8705366994,
-   "availableUsd": 386519.28162283543
+   "blockNumber": 160222971,
+   "supplyUsd": 3369615.1021645432,
+   "borrowUsd": 2983095.9261094755,
+   "availableUsd": 386519.1760550677
   },
   {
    "id": "aave-v3:137:0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270:AaveV3Polygon",
@@ -3414,8 +3414,8 @@
    "lltv": 0.73,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.2,
-   "supplyRaw": "43990596827131012852384534",
-   "borrowRaw": "16264445924789238304525652",
+   "supplyRaw": "43990599390334136838623298",
+   "borrowRaw": "16264449128816294880009116",
    "utilization": 0.369725,
    "supplyApy": 0.007318357236217112,
    "borrowApy": 0.024958999189923486,
@@ -3429,10 +3429,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 3312902.499785779,
-   "borrowUsd": 1224864.5721631197,
-   "availableUsd": 2088037.9276226594
+   "blockNumber": 98226158,
+   "supplyUsd": 3312902.692818887,
+   "borrowUsd": 1224864.8134562555,
+   "availableUsd": 2088037.8793626316
   },
   {
    "id": "aave-v3:137:0x2791bca1f2de4661ed88a30c99a7a9449aa84174:AaveV3Polygon",
@@ -3453,8 +3453,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.85,
-   "supplyRaw": "3185257037839",
-   "borrowRaw": "2487832277589",
+   "supplyRaw": "3185257296522",
+   "borrowRaw": "2487834002612",
    "utilization": 0.781046,
    "supplyApy": 0.010215248021532472,
    "borrowApy": 0.09064801525652563,
@@ -3468,10 +3468,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 3183824.560651207,
-   "borrowUsd": 2486713.4470072393,
-   "availableUsd": 697111.1136439675
+   "blockNumber": 98226158,
+   "supplyUsd": 3183824.8192178714,
+   "borrowUsd": 2486715.1712544602,
+   "availableUsd": 697109.6479634112
   },
   {
    "id": "aave-v3:43114:0xd586e7f844cea2f87f50152665bcbc2c279d8d70:AaveV3Avalanche",
@@ -3492,8 +3492,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.25,
-   "supplyRaw": "3075396199871983541476820",
-   "borrowRaw": "1848735281149702666269581",
+   "supplyRaw": "3075396570330648715692999",
+   "borrowRaw": "1848735775118324733554002",
    "utilization": 0.601137,
    "supplyApy": 0.015189146130426658,
    "borrowApy": 0.034002564234010074,
@@ -3507,10 +3507,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 3075757.6530232546,
-   "borrowUsd": 1848952.5641108125,
-   "availableUsd": 1226805.088912442
+   "blockNumber": 101807215,
+   "supplyUsd": 3075758.023525795,
+   "borrowUsd": 1848953.0581378692,
+   "availableUsd": 1226804.9653879257
   },
   {
    "id": "aave-v3:42161:0xda10009cbd5d07dd0cecc66161fc93d7c9000da1:AaveV3Arbitrum",
@@ -3531,8 +3531,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.5,
-   "supplyRaw": "3006805426880365500607511",
-   "borrowRaw": "2006609968155147714501010",
+   "supplyRaw": "3006805724085890649544740",
+   "borrowRaw": "2006610562628224816401936",
    "utilization": 0.667356,
    "supplyApy": 0.012446497877579623,
    "borrowApy": 0.03777032458361658,
@@ -3546,10 +3546,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 3007708.5823946036,
-   "borrowUsd": 2007212.6945044326,
-   "availableUsd": 1000495.887890171
+   "blockNumber": 528853830,
+   "supplyUsd": 3007708.8796888753,
+   "borrowUsd": 2007213.2891559948,
+   "availableUsd": 1000495.5905328805
   },
   {
    "id": "aave-v3:1:0x72dfb2e44f59c5ad2bafe84314e5b99a7cd5075e:AaveV3Ethereum",
@@ -3585,7 +3585,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 2914717.4329025196,
    "borrowUsd": 559.2257812235633,
    "availableUsd": 2914158.207121296
@@ -3602,15 +3602,15 @@
     "symbol": "USDC",
     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "2852191098436",
-   "borrowRaw": "2395604404092",
+   "supplyRaw": "2852192160534",
+   "borrowRaw": "2395605584431",
    "utilization": 0.839917,
    "supplyApy": 0.047709988424658165,
    "borrowApy": 0.06359976027870344,
@@ -3624,10 +3624,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2851816.252643517,
-   "borrowUsd": 2395289.5646579172,
-   "availableUsd": 456526.6879856
+   "blockNumber": 26528343,
+   "supplyUsd": 2851845.8005859163,
+   "borrowUsd": 2395314.6707130065,
+   "availableUsd": 456531.12987290975
   },
   {
    "id": "aave-v3:1:0x8292bb45bf1ee4d140127049757c2e0ff06317ed:AaveV3Ethereum",
@@ -3648,8 +3648,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.2,
-   "supplyRaw": "2602147690974882184008758",
-   "borrowRaw": "1652353553475229273437995",
+   "supplyRaw": "2602148164635626313032486",
+   "borrowRaw": "1652354145571127598582846",
    "utilization": 0.634996,
    "supplyApy": 0.023040884020151985,
    "borrowApy": 0.04586368930621737,
@@ -3663,10 +3663,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2601987.627665233,
-   "borrowUsd": 1652251.9139032187,
-   "availableUsd": 949735.7137620142
+   "blockNumber": 26528343,
+   "supplyUsd": 2601988.101297097,
+   "borrowUsd": 1652252.5059627977,
+   "availableUsd": 949735.5953342991
   },
   {
    "id": "aave-v3:42161:0xf97f4df75117a78c1a5a0dbb814af92458539fb4:AaveV3Arbitrum",
@@ -3680,15 +3680,15 @@
     "symbol": "LINK",
     "address": "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4",
     "decimals": 18,
-    "priceUsd": 9.07155542
+    "priceUsd": 9.05728
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.75,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "283610272567003673106909",
-   "borrowRaw": "6486391515757755489697",
+   "supplyRaw": "283610272714523747576462",
+   "borrowRaw": "6486391700158508006840",
    "utilization": 0.02287,
    "supplyApy": 0.00006509511859529282,
    "borrowApy": 0.003564005015944449,
@@ -3702,10 +3702,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 2572786.305272846,
-   "borrowUsd": 58841.66010414026,
-   "availableUsd": 2513944.645168706
+   "blockNumber": 528853830,
+   "supplyUsd": 2568737.6508470583,
+   "borrowUsd": 58749.065816576,
+   "availableUsd": 2509988.585030482
   },
   {
    "id": "aave-v3:43114:0x50b7545627a5162f82a992c33b87adc75187b218:AaveV3Avalanche",
@@ -3726,8 +3726,8 @@
    "lltv": 0.67,
    "liquidationBonus": 0.0625,
    "reserveFactor": 0.5,
-   "supplyRaw": "3968238858",
-   "borrowRaw": "174431535",
+   "supplyRaw": "3968238865",
+   "borrowRaw": "174431547",
    "utilization": 0.043956,
    "supplyApy": 0.00019576415930260465,
    "borrowApy": 0.00894676316267471,
@@ -3741,7 +3741,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
+   "blockNumber": 101807215,
    "supplyUsd": 2363109.3010707125,
    "borrowUsd": 103874.97346422699,
    "availableUsd": 2259234.3276064857
@@ -3758,15 +3758,15 @@
     "symbol": "ARB",
     "address": "0x912CE59144191C1204E64559FE8253a0e49E6548",
     "decimals": 18,
-    "priceUsd": 0.1076176049
+    "priceUsd": 0.10748439879999999
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.63,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "20550456164916526889333544",
-   "borrowRaw": "1589257103880251517805309",
+   "supplyRaw": "20550456287150020782299137",
+   "borrowRaw": "1589257256672590047946958",
    "utilization": 0.077334,
    "supplyApy": 0.0007446230942309207,
    "borrowApy": 0.012103992527082483,
@@ -3780,10 +3780,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 2211590.8720706995,
-   "borrowUsd": 171032.0430898761,
-   "availableUsd": 2040558.8289808233
+   "blockNumber": 528853830,
+   "supplyUsd": 2208853.4390899977,
+   "borrowUsd": 170820.3607719272,
+   "availableUsd": 2038033.0783180704
   },
   {
    "id": "aave-v3:1:0xe343167631d89b6ffc58b88d6b7fb0228795491d:AaveV3Ethereum",
@@ -3797,15 +3797,15 @@
     "symbol": "USDG",
     "address": "0xe343167631d89B6Ffc58B88d6b7fB0228795491D",
     "decimals": 6,
-    "priceUsd": 0.9999
+    "priceUsd": 1
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.2,
-   "supplyRaw": "2174596404726",
-   "borrowRaw": "1645841723403",
+   "supplyRaw": "2174596902395",
+   "borrowRaw": "1645842345506",
    "utilization": 0.756849,
    "supplyApy": 0.02905387794484438,
    "borrowApy": 0.048438659973057296,
@@ -3819,10 +3819,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 2174378.9450855274,
-   "borrowUsd": 1645677.1392306597,
-   "availableUsd": 528701.8058548677
+   "blockNumber": 26528343,
+   "supplyUsd": 2174596.902395,
+   "borrowUsd": 1645842.345506,
+   "availableUsd": 528754.5568890001
   },
   {
    "id": "aave-v3:100:0x2a22f9c3b484c3629090feed35f17ff8f88f76f0:AaveV3Gnosis",
@@ -3843,8 +3843,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "1858327079519",
-   "borrowRaw": "1303213620239",
+   "supplyRaw": "1858327412064",
+   "borrowRaw": "1303213989735",
    "utilization": 0.701283,
    "supplyApy": 0.022377403531815745,
    "borrowApy": 0.03568598126080698,
@@ -3858,10 +3858,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 1857480.962864707,
-   "borrowUsd": 1302620.2528171192,
-   "availableUsd": 554860.7100475878
+   "blockNumber": 49547384,
+   "supplyUsd": 1857481.2952582957,
+   "borrowUsd": 1302620.6221448837,
+   "availableUsd": 554860.673113412
   },
   {
    "id": "aave-v3:1:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984:AaveV3Ethereum",
@@ -3875,7 +3875,7 @@
     "symbol": "UNI",
     "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
     "decimals": 18,
-    "priceUsd": 4.65747
+    "priceUsd": 4.6491347
    },
    "collateral": null,
    "ltv": 0,
@@ -3883,7 +3883,7 @@
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 1,
    "supplyRaw": "394641582994868444922730",
-   "borrowRaw": "4916156705527940209369",
+   "borrowRaw": "4916156781652404403844",
    "utilization": 0.012457,
    "supplyApy": 0,
    "borrowApy": 0.0019396587089764421,
@@ -3897,10 +3897,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 1838031.3335470653,
-   "borrowUsd": 22896.852368836353,
-   "availableUsd": 1815134.481178229
+   "blockNumber": 26528343,
+   "supplyUsd": 1834741.8775603354,
+   "borrowUsd": 22855.8750811874,
+   "availableUsd": 1811886.002479148
   },
   {
    "id": "aave-v3:1:0x5f98805a4e8be255a32880fdec7f6728c6568ba0:AaveV3Ethereum",
@@ -3922,7 +3922,7 @@
    "liquidationBonus": 0.04499999999999993,
    "reserveFactor": 1,
    "supplyRaw": "1804642870261823429950861",
-   "borrowRaw": "472490506757625197664410",
+   "borrowRaw": "472490757262592179059606",
    "utilization": 0.261819,
    "supplyApy": 0,
    "borrowApy": 0.0685987480914502,
@@ -3936,10 +3936,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 1816153.2539372242,
-   "borrowUsd": 475504.1484618322,
-   "availableUsd": 1340649.105475392
+   "borrowUsd": 475504.4005646047,
+   "availableUsd": 1340648.8533726195
   },
   {
    "id": "aave-v3:56:0x26c5e01524d2e6280a48f2c50ff6de7e52e9611c:AaveV3BNB",
@@ -3960,8 +3960,8 @@
    "lltv": 0.75,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "873778010939184407073",
-   "borrowRaw": "268310939780930634",
+   "supplyRaw": "873778010939235816689",
+   "borrowRaw": "268310939883749953",
    "utilization": 0.000307,
    "supplyApy": 7.0000000245e-9,
    "borrowApy": 0.000047767140813541964,
@@ -3975,7 +3975,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
+   "blockNumber": 136620965,
    "supplyUsd": 1809686.7040013568,
    "borrowUsd": 555.6983970683858,
    "availableUsd": 1809131.0056042885
@@ -3992,14 +3992,14 @@
     "symbol": "AAVE",
     "address": "0xD6DF932A45C0f255f85145f286eA0b292B21C90B",
     "decimals": 18,
-    "priceUsd": 92.8428704
+    "priceUsd": 92.8454352
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.7,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0,
-   "supplyRaw": "19477738995295435587882",
+   "supplyRaw": "19487415242139121712596",
    "borrowRaw": "0",
    "utilization": 0,
    "supplyApy": 0,
@@ -4014,10 +4014,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 1808369.1971978112,
+   "blockNumber": 98226158,
+   "supplyUsd": 1809317.5490666032,
    "borrowUsd": 0,
-   "availableUsd": 1808369.1971978112
+   "availableUsd": 1809317.5490666032
   },
   {
    "id": "aave-v3:9745:0x9895d81bb462a195b4922ed7de0e3acd007c32cb:AaveV3Plasma",
@@ -4038,8 +4038,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.05499999999999994,
    "reserveFactor": 0.5,
-   "supplyRaw": "1027681684007429821819",
-   "borrowRaw": "173208853203774491856",
+   "supplyRaw": "1027681687176962839693",
+   "borrowRaw": "173208859542858563564",
    "utilization": 0.168543,
    "supplyApy": 0.0003860344921441544,
    "borrowApy": 0.0045904720834402425,
@@ -4053,10 +4053,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
-   "supplyUsd": 1703115.7082549306,
-   "borrowUsd": 287048.72622125974,
-   "availableUsd": 1416066.9820336709
+   "blockNumber": 39069084,
+   "supplyUsd": 1703115.7132266522,
+   "borrowUsd": 287048.73616470274,
+   "availableUsd": 1416066.9770619494
   },
   {
    "id": "aave-v3:146:0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38:AaveV3Sonic",
@@ -4070,15 +4070,15 @@
     "symbol": "wS",
     "address": "0x039e2fB66102314Ce7b64Ce5Ce3E5183bc94aD38",
     "decimals": 18,
-    "priceUsd": 0.027142146830117016
+    "priceUsd": 0.02702631233357915
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.7,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.99,
-   "supplyRaw": "57768290071719419673810811",
-   "borrowRaw": "7320347384752040359110467",
+   "supplyRaw": "57768290105063986210955000",
+   "borrowRaw": "7320350719404558906659256",
    "utilization": 0.126719,
    "supplyApy": 0.00007138654789835404,
    "borrowApy": 0.057952988353097375,
@@ -4092,10 +4092,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 83328408,
-   "supplyUsd": 1567955.411251388,
-   "borrowUsd": 198689.94356440188,
-   "availableUsd": 1369265.467686986
+   "blockNumber": 83328529,
+   "supplyUsd": 1561263.8513562426,
+   "borrowUsd": 197842.08493395333,
+   "availableUsd": 1363421.7664222892
   },
   {
    "id": "aave-v3:1:0xb0f70c0bd6fd87dbeb7c10dc692a2a6106817072:AaveV3Ethereum",
@@ -4131,7 +4131,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 1513898.8007601006,
    "borrowUsd": 0,
    "availableUsd": 1513898.8007601006
@@ -4155,8 +4155,8 @@
    "lltv": 0.74,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "683761813022732973867",
-   "borrowRaw": "12872773071679309375",
+   "supplyRaw": "683761813173352068992",
+   "borrowRaw": "12872773372920577529",
    "utilization": 0.018826,
    "supplyApy": 0.000027566379945669185,
    "borrowApy": 0.002932813306637679,
@@ -4170,7 +4170,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 1328961.7375836743,
    "borrowUsd": 25019.564486266812,
    "availableUsd": 1303942.1730974074
@@ -4209,7 +4209,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
+   "blockNumber": 32750307,
    "supplyUsd": 1306180.9542393966,
    "borrowUsd": 0,
    "availableUsd": 1306180.9542393966
@@ -4226,15 +4226,15 @@
     "symbol": "LINK",
     "address": "0x53E0bca35eC356BD5ddDFebbD1Fc0fD03FaBad39",
     "decimals": 18,
-    "priceUsd": 9.07155542
+    "priceUsd": 9.05728
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.71,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.2,
-   "supplyRaw": "140344985004593723880557",
-   "borrowRaw": "6257875723421273958570",
+   "supplyRaw": "140344985282069718382124",
+   "borrowRaw": "6257876070267016795710",
    "utilization": 0.044589,
    "supplyApy": 0.0002474496106052769,
    "borrowApy": 0.006960212467462207,
@@ -4248,10 +4248,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 1273147.3093828547,
-   "borrowUsd": 56768.666432667065,
-   "availableUsd": 1216378.6429501877
+   "blockNumber": 98226158,
+   "supplyUsd": 1271143.828294953,
+   "borrowUsd": 56679.3357712896,
+   "availableUsd": 1214464.4925236634
   },
   {
    "id": "aave-v3:1:0x2255718832bc9fd3be1caf75084f4803da14ff01:AaveV3EthereumHorizon",
@@ -4287,7 +4287,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 1250000,
    "borrowUsd": 0,
    "availableUsd": 1250000
@@ -4311,11 +4311,11 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "1246294377213612556379142",
-   "borrowRaw": "1133830337396945814589616",
+   "supplyRaw": "1246295141823196939123226",
+   "borrowRaw": "1133831136970740899408150",
    "utilization": 0.909761,
-   "supplyApy": 0.07980010819375231,
-   "borrowApy": 0.09830590578127943,
+   "supplyApy": 0.07980030147798899,
+   "borrowApy": 0.09830614081876841,
    "caps": {
     "borrowCap": 45000000,
     "supplyCap": 60000000
@@ -4326,10 +4326,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 1245259.5667835204,
-   "borrowUsd": 1132888.9069604222,
-   "availableUsd": 112370.65982309822
+   "blockNumber": 64271724,
+   "supplyUsd": 1245260.3307586573,
+   "borrowUsd": 1132889.7058705282,
+   "availableUsd": 112370.62488812907
   },
   {
    "id": "aave-v3:8453:0xecac9c5f704e954931349da37f60e39f515c11c1:AaveV3Base",
@@ -4365,7 +4365,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 1130825.1163457108,
    "borrowUsd": 0,
    "availableUsd": 1130825.1163457108
@@ -4389,8 +4389,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "1091622584065",
-   "borrowRaw": "1015727111272",
+   "supplyRaw": "1091623184519",
+   "borrowRaw": "1015727778565",
    "utilization": 0.930474,
    "supplyApy": 0.0651126753331379,
    "borrowApy": 0.07824840791564987,
@@ -4404,10 +4404,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
-   "supplyUsd": 1091125.556357252,
-   "borrowUsd": 1015264.6396035107,
-   "availableUsd": 75860.91675374121
+   "blockNumber": 32750307,
+   "supplyUsd": 1091126.1565378585,
+   "borrowUsd": 1015265.3065926849,
+   "availableUsd": 75860.8499451736
   },
   {
    "id": "aave-v3:10:0x7f5c764cbc14f9669b88837ca1490cca17c31607:AaveV3Optimism",
@@ -4428,8 +4428,8 @@
    "lltv": 0.785,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.75,
-   "supplyRaw": "1057172745385",
-   "borrowRaw": "283669858852",
+   "supplyRaw": "1057172762296",
+   "borrowRaw": "283669926471",
    "utilization": 0.268328,
    "supplyApy": 0.002003867063463744,
    "borrowApy": 0.03027981974359315,
@@ -4443,10 +4443,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 1056691.4030657748,
-   "borrowUsd": 283540.70086117,
-   "availableUsd": 773150.7022046049
+   "blockNumber": 160222971,
+   "supplyUsd": 1056691.4199690751,
+   "borrowUsd": 283540.7684493824,
+   "availableUsd": 773150.6515196927
   },
   {
    "id": "aave-v3:43114:0xc891eb4cbdeff6e073e859e987815ed1505c2acd:AaveV3Avalanche",
@@ -4460,15 +4460,15 @@
     "symbol": "EURC",
     "address": "0xC891EB4cbdEFf6e073e859e987815Ed1505c2ACD",
     "decimals": 6,
-    "priceUsd": 1.0889404209876785
+    "priceUsd": 1.089179372940362
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "959241865340",
-   "borrowRaw": "730117058596",
+   "supplyRaw": "959242109820",
+   "borrowRaw": "730117330252",
    "utilization": 0.761139,
    "supplyApy": 0.032409882322236426,
    "borrowApy": 0.0476630667358418,
@@ -4482,10 +4482,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 1044557.2406723456,
-   "borrowUsd": 795053.9771578137,
-   "availableUsd": 249503.2635145319
+   "blockNumber": 101807215,
+   "supplyUsd": 1044786.7196717375,
+   "borrowUsd": 795228.7359367646,
+   "availableUsd": 249557.9837349729
   },
   {
    "id": "aave-v3:42161:0xba5ddd1f9d7f570dc94a51479a000e3bce967196:AaveV3Arbitrum",
@@ -4499,7 +4499,7 @@
     "symbol": "AAVE",
     "address": "0xba5DdD1f9d7F570dc94a51479a000E3BCE967196",
     "decimals": 18,
-    "priceUsd": 92.8428704
+    "priceUsd": 92.8454352
    },
    "collateral": null,
    "ltv": 0,
@@ -4521,10 +4521,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 1042561.2373679903,
+   "blockNumber": 528853830,
+   "supplyUsd": 1042590.0382985311,
    "borrowUsd": 0,
-   "availableUsd": 1042561.2373679903
+   "availableUsd": 1042590.0382985311
   },
   {
    "id": "aave-v3:59144:0xd2671165570f41bbb3b0097893300b6eb6101e6c:AaveV3Linea",
@@ -4560,7 +4560,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
+   "blockNumber": 32750307,
    "supplyUsd": 1008952.9967422234,
    "borrowUsd": 0,
    "availableUsd": 1008952.9967422234
@@ -4577,16 +4577,16 @@
     "symbol": "USDC",
     "address": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.99,
-   "supplyRaw": "998683640515",
-   "borrowRaw": "902972000919",
-   "utilization": 0.904162,
+   "supplyRaw": "998683656200",
+   "borrowRaw": "902973570728",
+   "utilization": 0.904163,
    "supplyApy": 0.0019441834786920941,
    "borrowApy": 0.23986189696606186,
    "caps": {
@@ -4599,10 +4599,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 83328408,
-   "supplyUsd": 998552.3897159657,
-   "borrowUsd": 902853.3289073457,
-   "availableUsd": 95699.06080862007
+   "blockNumber": 83328529,
+   "supplyUsd": 998562.3796520521,
+   "borrowUsd": 902863.9168682755,
+   "availableUsd": 95698.46278377657
   },
   {
    "id": "aave-v3:42161:0xff970a61a04b1ca14834a43f5de4533ebddb5cc8:AaveV3Arbitrum",
@@ -4623,9 +4623,9 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.75,
-   "supplyRaw": "985743738532",
-   "borrowRaw": "937715407173",
-   "utilization": 0.951277,
+   "supplyRaw": "985744313162",
+   "borrowRaw": "937717705625",
+   "utilization": 0.951278,
    "supplyApy": 0.07567851799517494,
    "borrowApy": 0.3589872116404904,
    "caps": {
@@ -4638,10 +4638,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 985294.9186212162,
-   "borrowUsd": 937288.4550870403,
-   "availableUsd": 48006.463534175884
+   "blockNumber": 528853830,
+   "supplyUsd": 985295.492989581,
+   "borrowUsd": 937290.7524925299,
+   "availableUsd": 48004.74049705104
   },
   {
    "id": "aave-v3:100:0x6a023ccd1ff6f2045c3309768ead9e68f978f6e1:AaveV3Gnosis",
@@ -4655,15 +4655,15 @@
     "symbol": "WETH",
     "address": "0x6A023CCd1ff6F2045C3309768eAd9E68F978f6e1",
     "decimals": 18,
-    "priceUsd": 1655.8965149682228
+    "priceUsd": 1657.4754623037566
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.83,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.5,
-   "supplyRaw": "558781470522485153555",
-   "borrowRaw": "296789047195486406161",
+   "supplyRaw": "558781488225033177851",
+   "borrowRaw": "296789082601478742749",
    "utilization": 0.531136,
    "supplyApy": 0.003925673348740849,
    "borrowApy": 0.014862878201937216,
@@ -4677,10 +4677,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 925284.2888018206,
-   "borrowUsd": 491451.94860804005,
-   "availableUsd": 433832.34019378055
+   "blockNumber": 49547384,
+   "supplyUsd": 926166.605149581,
+   "borrowUsd": 491920.6208946575,
+   "availableUsd": 434245.9842549235
   },
   {
    "id": "aave-v3:146:0xe5da20f15420ad15de0fa650600afc998bbe3955:AaveV3Sonic",
@@ -4694,7 +4694,7 @@
     "symbol": "stS",
     "address": "0xE5DA20F15420aD15DE0fa650600aFc998bbE3955",
     "decimals": 18,
-    "priceUsd": 0.02953927659685707
+    "priceUsd": 0.029467545883450314
    },
    "collateral": null,
    "ltv": 0,
@@ -4716,10 +4716,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 83328408,
-   "supplyUsd": 910947.9976296588,
+   "blockNumber": 83328529,
+   "supplyUsd": 908735.9275563726,
    "borrowUsd": 0,
-   "availableUsd": 910947.9976296588
+   "availableUsd": 908735.9275563726
   },
   {
    "id": "aave-v3:534352:0x5300000000000000000000000000000000000004:AaveV3Scroll",
@@ -4740,8 +4740,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.99,
-   "supplyRaw": "547560295385632674193",
-   "borrowRaw": "20661556966246770884",
+   "supplyRaw": "547560295469954482303",
+   "borrowRaw": "20661565394572965756",
    "utilization": 0.037733,
    "supplyApy": 0.000019271185686913286,
    "borrowApy": 0.05237409003731309,
@@ -4755,10 +4755,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 36109179,
+   "blockNumber": 36109305,
    "supplyUsd": 904235.9831931592,
-   "borrowUsd": 34120.30158972816,
-   "availableUsd": 870115.681603431
+   "borrowUsd": 34120.31645224453,
+   "availableUsd": 870115.6667409147
   },
   {
    "id": "aave-v3:8453:0x63706e401c06ac8513145b7687a14804d17f814b:AaveV3Base",
@@ -4772,7 +4772,7 @@
     "symbol": "AAVE",
     "address": "0x63706e401c06ac8513145b7687A14804d17f814b",
     "decimals": 18,
-    "priceUsd": 92.8428704
+    "priceUsd": 92.8454352
    },
    "collateral": null,
    "ltv": 0,
@@ -4794,10 +4794,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 845901.0995864004,
+   "blockNumber": 64271724,
+   "supplyUsd": 845924.4677473683,
    "borrowUsd": 0,
-   "availableUsd": 845901.0995864004
+   "availableUsd": 845924.4677473683
   },
   {
    "id": "aave-v3:100:0xe91d153e0b41518a2ce8dd3d7944fa863463a97d:AaveV3Gnosis",
@@ -4818,11 +4818,11 @@
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.25,
-   "supplyRaw": "720868093350502576980605",
-   "borrowRaw": "474659960420001009117408",
+   "supplyRaw": "720868198656060615102600",
+   "borrowRaw": "474660100824284462220893",
    "utilization": 0.658456,
-   "supplyApy": 0.01823017023623202,
-   "borrowApy": 0.03725906329065738,
+   "supplyApy": 0.018230173290922535,
+   "borrowApy": 0.03725906640243458,
    "caps": {
     "borrowCap": 500000,
     "supplyCap": 1000000
@@ -4833,10 +4833,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 720958.6279469709,
-   "borrowUsd": 474719.57347349933,
-   "availableUsd": 246239.05447347154
+   "blockNumber": 49547384,
+   "supplyUsd": 720958.7332661963,
+   "borrowUsd": 474719.7138951328,
+   "availableUsd": 246239.0193710635
   },
   {
    "id": "aave-v3:59144:0x2416092f143378750bb29b79ed961ab195cceea5:AaveV3Linea",
@@ -4872,7 +4872,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
+   "blockNumber": 32750307,
    "supplyUsd": 681281.629172493,
    "borrowUsd": 0,
    "availableUsd": 681281.629172493
@@ -4889,15 +4889,15 @@
     "symbol": "WBTC",
     "address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
     "decimals": 8,
-    "priceUsd": 59601.4873832
+    "priceUsd": 59620.10389679999
    },
    "collateral": null,
    "ltv": 0.73,
    "lltv": 0.78,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.2,
-   "supplyRaw": "1085925789",
-   "borrowRaw": "19725737",
+   "supplyRaw": "1085925790",
+   "borrowRaw": "19725739",
    "utilization": 0.018164,
    "supplyApy": 0.00011371146465853151,
    "borrowApy": 0.007856048073456223,
@@ -4911,10 +4911,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
-   "supplyUsd": 647227.8690764263,
-   "borrowUsd": 11756.810596747882,
-   "availableUsd": 635471.0584796784
+   "blockNumber": 32750307,
+   "supplyUsd": 647430.0305820525,
+   "borrowUsd": 11760.482834371076,
+   "availableUsd": 635669.5477476815
   },
   {
    "id": "aave-v3:43114:0x5947bb275c521040051d82396192181b413227a3:AaveV3Avalanche",
@@ -4928,15 +4928,15 @@
     "symbol": "LINK.e",
     "address": "0x5947BB275c521040051D82396192181b413227A3",
     "decimals": 18,
-    "priceUsd": 9.07155542
+    "priceUsd": 9.05728
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.71,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "67518923295727428656438",
-   "borrowRaw": "1427657126367892682149",
+   "supplyRaw": "67518923314487243504797",
+   "borrowRaw": "1427657163889856908455",
    "utilization": 0.021144,
    "supplyApy": 0.00003477060448345595,
    "borrowApy": 0.003294443790721867,
@@ -4950,10 +4950,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 612501.6545693214,
-   "borrowUsd": 12951.070739266923,
-   "availableUsd": 599550.5838300545
+   "blockNumber": 101807215,
+   "supplyUsd": 611537.7937534259,
+   "borrowUsd": 12930.690669296642,
+   "availableUsd": 598607.1030841293
   },
   {
    "id": "aave-v3:43114:0xfc421ad3c883bf9e7c4f42de845c4e4405799e73:AaveV3Avalanche",
@@ -4974,8 +4974,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "609557178733488788584644",
-   "borrowRaw": "551441479832874727636933",
+   "supplyRaw": "609557563802111382757743",
+   "borrowRaw": "551441907709818712392797",
    "utilization": 0.904659,
    "supplyApy": 0.08226699758406476,
    "borrowApy": 0.10197207266462249,
@@ -4989,10 +4989,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 609051.0574365791,
-   "borrowUsd": 550983.6125696491,
-   "availableUsd": 58067.44486693002
+   "blockNumber": 101807215,
+   "supplyUsd": 609051.4421858526,
+   "borrowUsd": 550984.0400913787,
+   "availableUsd": 58067.40209447383
   },
   {
    "id": "aave-v3:1:0xd533a949740bb3306d119cc777fa900ba034cd52:AaveV3Ethereum",
@@ -5006,7 +5006,7 @@
     "symbol": "CRV",
     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
     "decimals": 18,
-    "priceUsd": 0.1704
+    "priceUsd": 0.17021
    },
    "collateral": null,
    "ltv": 0,
@@ -5014,7 +5014,7 @@
    "liquidationBonus": 0.08299999999999996,
    "reserveFactor": 1,
    "supplyRaw": "3533028862152325855278523",
-   "borrowRaw": "843794363577713770307770",
+   "borrowRaw": "843794923680318393977263",
    "utilization": 0.23883,
    "supplyApy": 0,
    "borrowApy": 0.08661634787297408,
@@ -5028,10 +5028,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 602028.1181107007,
-   "borrowUsd": 143782.55955352078,
-   "availableUsd": 458245.55855718
+   "blockNumber": 26528343,
+   "supplyUsd": 601356.8426268919,
+   "borrowUsd": 143622.3339595728,
+   "availableUsd": 457734.5086673191
   },
   {
    "id": "aave-v3:1:0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8:AaveV3Ethereum",
@@ -5067,7 +5067,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 598238.8718225413,
    "borrowUsd": 0,
    "availableUsd": 598238.8718225413
@@ -5091,8 +5091,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.5,
-   "supplyRaw": "535652183342156431752322",
-   "borrowRaw": "455031371503757399752022",
+   "supplyRaw": "535652269148706385502410",
+   "borrowRaw": "455031543114220070768496",
    "utilization": 0.84949,
    "supplyApy": 0.02024911411345509,
    "borrowApy": 0.04832782699342595,
@@ -5106,10 +5106,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 535715.1388630444,
-   "borrowUsd": 455084.85161187546,
-   "availableUsd": 80630.28725116898
+   "blockNumber": 160222971,
+   "supplyUsd": 535715.2246791293,
+   "borrowUsd": 455085.0232430451,
+   "availableUsd": 80630.20143608423
   },
   {
    "id": "aave-v3:42161:0x7dff72693f6a4149b17e7c6314655f6a9f7c8b33:AaveV3Arbitrum",
@@ -5130,8 +5130,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "498842589797144486245176",
-   "borrowRaw": "450459902975678973825706",
+   "supplyRaw": "498842774437038379311704",
+   "borrowRaw": "450460108135529686419795",
    "utilization": 0.90301,
    "supplyApy": 0.047409857271015675,
    "borrowApy": 0.05865127300642037,
@@ -5145,10 +5145,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 498428.3959082777,
-   "borrowUsd": 450085.88170507876,
-   "availableUsd": 48342.51420319895
+   "blockNumber": 528853830,
+   "supplyUsd": 498428.5803949693,
+   "borrowUsd": 450086.08669473237,
+   "availableUsd": 48342.493700236955
   },
   {
    "id": "aave-v3:42161:0x6c84a8f1c29108f47a79964b5fe888d4f4d0de40:AaveV3Arbitrum",
@@ -5184,7 +5184,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 497545.5849058665,
    "borrowUsd": 0,
    "availableUsd": 497545.5849058665
@@ -5223,7 +5223,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 481678.70982285263,
    "borrowUsd": 0,
    "availableUsd": 481678.70982285263
@@ -5247,8 +5247,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.05,
-   "supplyRaw": "229798819468432977499",
-   "borrowRaw": "1900338321189789419",
+   "supplyRaw": "229798819488683046597",
+   "borrowRaw": "1900338342506213163",
    "utilization": 0.008269,
    "supplyApy": 0.000010105051055684473,
    "borrowApy": 0.0012871716953054178,
@@ -5262,7 +5262,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
+   "blockNumber": 32750307,
    "supplyUsd": 475937.6667530399,
    "borrowUsd": 3935.8010528423924,
    "availableUsd": 472001.8657001975
@@ -5286,9 +5286,9 @@
    "lltv": 0.75,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.5,
-   "supplyRaw": "431451264696277170682630",
-   "borrowRaw": "416138116294639145459985",
-   "utilization": 0.964507,
+   "supplyRaw": "431451760785113219235996",
+   "borrowRaw": "416139108820818035586251",
+   "utilization": 0.964509,
    "supplyApy": 0.1541279832892711,
    "borrowApy": 0.346214617664879,
    "caps": {
@@ -5301,10 +5301,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 428796.1886855809,
-   "borrowUsd": 413577.27473435894,
-   "availableUsd": 15218.91395122197
+   "blockNumber": 136620965,
+   "supplyUsd": 428796.68172173545,
+   "borrowUsd": 413578.26115252665,
+   "availableUsd": 15218.4205692088
   },
   {
    "id": "aave-v3:137:0xfa68fb4628dff1028cfec22b4162fccd0d45efb6:AaveV3Polygon",
@@ -5325,8 +5325,8 @@
    "lltv": 0.6,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.5,
-   "supplyRaw": "4808450151187940355157369",
-   "borrowRaw": "54944682366206186756712",
+   "supplyRaw": "4808450151959725240580788",
+   "borrowRaw": "54944683909792256133257",
    "utilization": 0.011426,
    "supplyApy": 0.000020086201725048616,
    "borrowApy": 0.003521882304433441,
@@ -5340,10 +5340,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 428021.82191343093,
-   "borrowUsd": 4890.873839036184,
-   "availableUsd": 423130.9480743947
+   "blockNumber": 98226158,
+   "supplyUsd": 428021.82198215014,
+   "borrowUsd": 4890.873976385568,
+   "availableUsd": 423130.94800576457
   },
   {
    "id": "aave-v3:1:0xd33526068d116ce69f19a9ee46f0bd304f21a51f:AaveV3Ethereum",
@@ -5357,7 +5357,7 @@
     "symbol": "RPL",
     "address": "0xD33526068D116cE69F19A9ee46F0bd304F21A51f",
     "decimals": 18,
-    "priceUsd": 1.2584123999999999
+    "priceUsd": 1.2589
    },
    "collateral": null,
    "ltv": 0,
@@ -5365,7 +5365,7 @@
    "liquidationBonus": -1,
    "reserveFactor": 1,
    "supplyRaw": "335656661955564057725667",
-   "borrowRaw": "52916436141492498939910",
+   "borrowRaw": "52916464408327020050578",
    "utilization": 0.15765,
    "supplyApy": 0,
    "borrowApy": 0.06913363544430319,
@@ -5379,10 +5379,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 422394.50554678024,
-   "borrowUsd": 66590.69940364255,
-   "availableUsd": 355803.8061431377
+   "blockNumber": 26528343,
+   "supplyUsd": 422558.1717351495,
+   "borrowUsd": 66616.53704323119,
+   "availableUsd": 355941.6346919183
   },
   {
    "id": "aave-v3:56:0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82:AaveV3BNB",
@@ -5396,15 +5396,15 @@
     "symbol": "Cake",
     "address": "0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82",
     "decimals": 18,
-    "priceUsd": 1.534014703
+    "priceUsd": 1.5330658999999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.61,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.5,
-   "supplyRaw": "268603786821135173408093",
-   "borrowRaw": "9089426682522923890509",
+   "supplyRaw": "268603787013058879498197",
+   "borrowRaw": "9089427066371263258883",
    "utilization": 0.033839,
    "supplyApy": 0.00008906796631579911,
    "borrowApy": 0.005277797763161554,
@@ -5418,10 +5418,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 136620405,
-   "supplyUsd": 412042.1582648916,
-   "borrowUsd": 13943.314172028504,
-   "availableUsd": 398098.8440928631
+   "blockNumber": 136620965,
+   "supplyUsd": 411787.3064804931,
+   "borrowUsd": 13934.690685421647,
+   "availableUsd": 397852.61579507147
   },
   {
    "id": "aave-v3:10:0x350a791bfc2c21f9ed5d10980dad2e2638ffa7f6:AaveV3Optimism",
@@ -5435,15 +5435,15 @@
     "symbol": "LINK",
     "address": "0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6",
     "decimals": 18,
-    "priceUsd": 9.07155542
+    "priceUsd": 9.05728
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.71,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "38346942372180712920766",
-   "borrowRaw": "1201355977432519630273",
+   "supplyRaw": "38346942409605741078009",
+   "borrowRaw": "1201356024214899139845",
    "utilization": 0.031328,
    "supplyApy": 0.00012214145866062693,
    "borrowApy": 0.004885120482728755,
@@ -5457,10 +5457,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 347866.41291514423,
-   "borrowUsd": 10898.167324503744,
-   "availableUsd": 336968.24559064046
+   "blockNumber": 160222971,
+   "supplyUsd": 347318.99454218755,
+   "borrowUsd": 10881.01788905472,
+   "availableUsd": 336437.9766531328
   },
   {
    "id": "aave-v3:59144:0xa219439258ca9da29e9cc4ce5596924745e12b93:AaveV3Linea",
@@ -5481,8 +5481,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.1,
-   "supplyRaw": "334779164353",
-   "borrowRaw": "318344812474",
+   "supplyRaw": "334779403358",
+   "borrowRaw": "318345078111",
    "utilization": 0.950909,
    "supplyApy": 0.08531857781449378,
    "borrowApy": 0.10041711677998685,
@@ -5496,10 +5496,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 32750276,
-   "supplyUsd": 334486.9328649898,
-   "borrowUsd": 318066.9266670102,
-   "availableUsd": 16420.006197979616
+   "blockNumber": 32750307,
+   "supplyUsd": 334487.17166136036,
+   "borrowUsd": 318067.1920721335,
+   "availableUsd": 16419.97958922689
   },
   {
    "id": "aave-v3:10:0x9bcef72be871e61ed4fbbc7630889bee758eb81d:AaveV3Optimism",
@@ -5520,8 +5520,8 @@
    "lltv": 0.74,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "168381290250498371578",
-   "borrowRaw": "518383182091331244",
+   "supplyRaw": "168381290251490250838",
+   "borrowRaw": "518383184075090824",
    "utilization": 0.003078,
    "supplyApy": 7.370002715845667e-7,
    "borrowApy": 0.00047901369043374786,
@@ -5535,7 +5535,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
+   "blockNumber": 160222971,
    "supplyUsd": 327266.4361777989,
    "borrowUsd": 1007.53092570532,
    "availableUsd": 326258.90525209357
@@ -5559,8 +5559,8 @@
    "lltv": 0.83,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.99,
-   "supplyRaw": "196443300551395966989",
-   "borrowRaw": "15202759538707397110",
+   "supplyRaw": "196443300615751763530",
+   "borrowRaw": "15202765976735453320",
    "utilization": 0.07739,
    "supplyApy": 0.000040515820743696605,
    "borrowApy": 0.05376736769874711,
@@ -5574,10 +5574,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 83328408,
+   "blockNumber": 83328529,
    "supplyUsd": 325553.79279430246,
-   "borrowUsd": 25194.627932781197,
-   "availableUsd": 300359.1648615213
+   "borrowUsd": 25194.6378762242,
+   "availableUsd": 300359.1549180783
   },
   {
    "id": "aave-v3:10:0x4200000000000000000000000000000000000042:AaveV3Optimism",
@@ -5591,15 +5591,15 @@
     "symbol": "OP",
     "address": "0x4200000000000000000000000000000000000042",
     "decimals": 18,
-    "priceUsd": 0.06902342077
+    "priceUsd": 0.06894801589999999
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.63,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "3636962870096131061131690",
-   "borrowRaw": "259776538025635292025266",
+   "supplyRaw": "3636962888547203700485944",
+   "borrowRaw": "259776561089718083191764",
    "utilization": 0.071426,
    "supplyApy": 0.000635077576424109,
    "borrowApy": 0.011172675307738158,
@@ -5613,10 +5613,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 251035.61850750304,
-   "borrowUsd": 17930.66529027348,
-   "availableUsd": 233104.95321722957
+   "blockNumber": 160222971,
+   "supplyUsd": 250761.37506724845,
+   "borrowUsd": 17911.07846441169,
+   "availableUsd": 232850.29660283675
   },
   {
    "id": "aave-v3:9745:0x6100e367285b01f48d07953803a2d8dca5d19873:AaveV3Plasma",
@@ -5652,7 +5652,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 242887.58384351086,
    "borrowUsd": 0,
    "availableUsd": 242887.58384351086
@@ -5676,9 +5676,9 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.99,
-   "supplyRaw": "241093073238",
-   "borrowRaw": "170195520655",
-   "utilization": 0.705932,
+   "supplyRaw": "241093074345",
+   "borrowRaw": "170195631361",
+   "utilization": 0.705933,
    "supplyApy": 0.0005749061952551867,
    "borrowApy": 0.0848057514035536,
    "caps": {
@@ -5691,10 +5691,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 36109179,
-   "supplyUsd": 240983.30092356217,
-   "borrowUsd": 170118.02877205895,
-   "availableUsd": 70865.27215150322
+   "blockNumber": 36109305,
+   "supplyUsd": 240983.30203005814,
+   "borrowUsd": 170118.1394276533,
+   "availableUsd": 70865.16260240483
   },
   {
    "id": "aave-v3:1:0x5a98fcbea516cf06857215779fd812ca3bef1b32:AaveV3Ethereum",
@@ -5708,15 +5708,15 @@
     "symbol": "LDO",
     "address": "0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32",
     "decimals": 18,
-    "priceUsd": 0.23213988087499998
+    "priceUsd": 0.232053588
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.5,
    "liquidationBonus": 0.09000000000000008,
    "reserveFactor": 0.2,
-   "supplyRaw": "713321565541613786472063",
-   "borrowRaw": "25345851925670340698441",
+   "supplyRaw": "713321566437139908088867",
+   "borrowRaw": "25345853045103666409702",
    "utilization": 0.035532,
    "supplyApy": 0.0001571203421081715,
    "borrowApy": 0.005542402597209771,
@@ -5730,10 +5730,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 165590.38325025624,
-   "borrowUsd": 5883.783046544889,
-   "availableUsd": 159706.60020371136
+   "blockNumber": 26528343,
+   "supplyUsd": 165528.8288894862,
+   "borrowUsd": 5881.596140012975,
+   "availableUsd": 159647.23274947322
   },
   {
    "id": "aave-v3:1:0xf939e0a03fb07f59a73314e73794be0e57ac1b4e:AaveV3Ethereum",
@@ -5755,7 +5755,7 @@
    "liquidationBonus": -1,
    "reserveFactor": 1,
    "supplyRaw": "163676032791139381920045",
-   "borrowRaw": "76023847815269710312148",
+   "borrowRaw": "76023867211751019374762",
    "utilization": 0.464477,
    "supplyApy": 0,
    "borrowApy": 0.03244372837019306,
@@ -5769,10 +5769,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 163232.1779878419,
-   "borrowUsd": 75817.68720961476,
-   "availableUsd": 87414.49077822713
+   "borrowUsd": 75817.7065530169,
+   "availableUsd": 87414.47143482498
   },
   {
    "id": "aave-v3:534352:0x01f0a31698c4d065659b9bdc21b3610292a1c506:AaveV3Scroll",
@@ -5793,8 +5793,8 @@
    "lltv": 0.75,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.99,
-   "supplyRaw": "86194925641535566781",
-   "borrowRaw": "3144582915847487657",
+   "supplyRaw": "86194925656235770986",
+   "borrowRaw": "3144584386112001135",
    "utilization": 0.036482,
    "supplyApy": 0.000021342227742102154,
    "borrowApy": 0.060256772503620125,
@@ -5808,10 +5808,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 36109179,
+   "blockNumber": 36109305,
    "supplyUsd": 158333.8925678116,
-   "borrowUsd": 5776.3715039913795,
-   "availableUsd": 152557.52106382023
+   "borrowUsd": 5776.3751778478745,
+   "availableUsd": 152557.51738996373
   },
   {
    "id": "aave-v3:8453:0x236aa50979d5f3de3bd1eeb40e81137f22ab794b:AaveV3Base",
@@ -5832,8 +5832,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "2651284005023338611",
-   "borrowRaw": "368505424022064832",
+   "supplyRaw": "2651284030573581782",
+   "borrowRaw": "368505475124817241",
    "utilization": 0.138991,
    "supplyApy": 0.0012067235056028962,
    "borrowApy": 0.017505733288183837,
@@ -5847,7 +5847,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 157594.64731451788,
    "borrowUsd": 21904.260542679098,
    "availableUsd": 135690.38677183876
@@ -5864,15 +5864,15 @@
     "symbol": "USDbC",
     "address": "0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA",
     "decimals": 6,
-    "priceUsd": 0.9995446890573688
+    "priceUsd": 0.9995698638053644
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.75,
-   "supplyRaw": "134671461069",
-   "borrowRaw": "106595318970",
+   "supplyRaw": "134671479800",
+   "borrowRaw": "106595393892",
    "utilization": 0.791521,
    "supplyApy": 0.017558055795721547,
    "borrowApy": 0.09194211535382357,
@@ -5886,10 +5886,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
-   "supplyUsd": 134610.14367911516,
-   "borrowUsd": 106546.78495483969,
-   "availableUsd": 28063.358724275473
+   "blockNumber": 64271724,
+   "supplyUsd": 134613.55272215288,
+   "borrowUsd": 106549.5433549056,
+   "availableUsd": 28064.009367247272
   },
   {
    "id": "aave-v3:100:0xddafbb505ad214d7b80b1f830fccc89b60fb7a83:AaveV3Gnosis",
@@ -5910,8 +5910,8 @@
    "lltv": 0.78,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.99,
-   "supplyRaw": "134246351761",
-   "borrowRaw": "12774451411",
+   "supplyRaw": "134246351772",
+   "borrowRaw": "12774452510",
    "utilization": 0.095156,
    "supplyApy": 0.00001018505186728859,
    "borrowApy": 0.01069507477136701,
@@ -5925,10 +5925,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 134185.2279280349,
-   "borrowUsd": 12768.635063486461,
-   "availableUsd": 121416.59286454844
+   "blockNumber": 49547384,
+   "supplyUsd": 134185.2279390299,
+   "borrowUsd": 12768.636161986075,
+   "availableUsd": 121416.59177704382
   },
   {
    "id": "aave-v3:43114:0x00000000efe302beaa2b3e6e1b18d08d69a9012a:AaveV3Avalanche",
@@ -5942,15 +5942,15 @@
     "symbol": "AUSD",
     "address": "0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a",
     "decimals": 6,
-    "priceUsd": 0.9989010013404751
+    "priceUsd": 0.9988694403126447
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.72,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.1,
-   "supplyRaw": "125832679985",
-   "borrowRaw": "113766585791",
+   "supplyRaw": "125832737814",
+   "borrowRaw": "113766650047",
    "utilization": 0.90411,
    "supplyApy": 0.059198057216499095,
    "borrowApy": 0.07323911502219001,
@@ -5964,10 +5964,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 125694.39003837206,
-   "borrowUsd": 113641.55646571697,
-   "availableUsd": 12052.833572655087
+   "blockNumber": 101807215,
+   "supplyUsd": 125690.47639327793,
+   "borrowUsd": 113638.03005869141,
+   "availableUsd": 12052.446334586522
   },
   {
    "id": "aave-v3:43114:0x63a72806098bd3d9520cc43356dd78afe5d386d9:AaveV3Avalanche",
@@ -5981,7 +5981,7 @@
     "symbol": "AAVE.e",
     "address": "0x63a72806098Bd3D9520cC43356dD78afe5D386D9",
     "decimals": 18,
-    "priceUsd": 92.8428704
+    "priceUsd": 92.8454352
    },
    "collateral": null,
    "ltv": 0,
@@ -6003,10 +6003,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 117224.4080847542,
+   "blockNumber": 101807215,
+   "supplyUsd": 117227.6464288571,
    "borrowUsd": 0,
-   "availableUsd": 117224.4080847542
+   "availableUsd": 117227.6464288571
   },
   {
    "id": "aave-v3:1:0xa35b1b31ce002fbf2058d22f30f95d405200a15b:AaveV3Ethereum",
@@ -6027,8 +6027,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "62887448796724837457",
-   "borrowRaw": "156430182409055032",
+   "supplyRaw": "62887448796966671597",
+   "borrowRaw": "156430182892728317",
    "utilization": 0.002487,
    "supplyApy": 4.810001156805186e-7,
    "borrowApy": 0.000387008868616271,
@@ -6042,7 +6042,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 115172.72621379624,
    "borrowUsd": 286.4875286658817,
    "availableUsd": 114886.23868513036
@@ -6081,7 +6081,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 108950.4493927526,
    "borrowUsd": 0,
    "availableUsd": 108950.4493927526
@@ -6120,7 +6120,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 92257.92778121028,
    "borrowUsd": 0,
    "availableUsd": 92257.92778121028
@@ -6137,7 +6137,7 @@
     "symbol": "AAVE",
     "address": "0x76FB31fb4af56892A25e32cFC43De717950c9278",
     "decimals": 18,
-    "priceUsd": 92.8428704
+    "priceUsd": 92.8454352
    },
    "collateral": null,
    "ltv": 0,
@@ -6159,10 +6159,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 79991.8064985243,
+   "blockNumber": 160222971,
+   "supplyUsd": 79994.01628571015,
    "borrowUsd": 0,
-   "availableUsd": 79991.8064985243
+   "availableUsd": 79994.01628571015
   },
   {
    "id": "aave-v3:534352:0xf610a9dfb7c89644979b4a0f27063e9e7d7cda32:AaveV3Scroll",
@@ -6183,8 +6183,8 @@
    "lltv": 0.79,
    "liquidationBonus": 0.07000000000000006,
    "reserveFactor": 0.99,
-   "supplyRaw": "33792004628593632339",
-   "borrowRaw": "5651904404106196267",
+   "supplyRaw": "33792004651802796253",
+   "borrowRaw": "5651906725233435854",
    "utilization": 0.167255,
    "supplyApy": 0.00008595469389303102,
    "borrowApy": 0.05273730279576119,
@@ -6198,10 +6198,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 36109179,
+   "blockNumber": 36109305,
    "supplyUsd": 69986.8154616991,
-   "borrowUsd": 11705.691152712901,
-   "availableUsd": 58281.1243089862
+   "borrowUsd": 11705.6952949245,
+   "availableUsd": 58281.12016677459
   },
   {
    "id": "aave-v3:9745:0xf7fb83435f455bd970f2d9f943f4eece1941b3e9:AaveV3Plasma",
@@ -6237,7 +6237,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 69433.5851328979,
    "borrowUsd": 0,
    "availableUsd": 69433.5851328979
@@ -6261,8 +6261,8 @@
    "lltv": 0.7,
    "liquidationBonus": 0.08499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "58196973338122316556",
-   "borrowRaw": "1329384385423651917",
+   "supplyRaw": "58196973356991962605",
+   "borrowRaw": "1329384423166770712",
    "utilization": 0.022842,
    "supplyApy": 0.000040576823217022245,
    "borrowApy": 0.0035593033295946586,
@@ -6276,7 +6276,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 65417.427524227154,
    "borrowUsd": 1494.3196697166222,
    "availableUsd": 63923.107854510534
@@ -6301,8 +6301,8 @@
    "liquidationBonus": -1,
    "reserveFactor": 1,
    "supplyRaw": "63608999234684321002502",
-   "borrowRaw": "65160685608375529408521",
-   "utilization": 1.024394,
+   "borrowRaw": "65161266176951891671937",
+   "utilization": 1.024403,
    "supplyApy": 0,
    "borrowApy": 2.049553550439215,
    "caps": {
@@ -6315,10 +6315,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 64014.710523756796,
-   "borrowUsd": 65576.29387283382,
-   "availableUsd": -1561.5833490770237
+   "borrowUsd": 65576.87814381602,
+   "availableUsd": -1562.1676200592265
   },
   {
    "id": "aave-v3:8453:0x660975730059246a68521a3e2fbd4740173100f5:AaveV3Base",
@@ -6354,7 +6354,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 56443.995747420406,
    "borrowUsd": 0,
    "availableUsd": 56443.995747420406
@@ -6371,15 +6371,15 @@
     "symbol": "USDS",
     "address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
     "decimals": 18,
-    "priceUsd": 0.9997387399999998
+    "priceUsd": 1.0001206234394096
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.5,
-   "supplyRaw": "53834131270109990150007",
-   "borrowRaw": "2528458474654264336256",
+   "supplyRaw": "53834131726272415418586",
+   "borrowRaw": "2528459394095806316274",
    "utilization": 0.046967,
    "supplyApy": 0.0010610064695434809,
    "borrowApy": 0.04655790036123618,
@@ -6393,10 +6393,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 53820.06656486439,
-   "borrowUsd": 2527.7978889390824,
-   "availableUsd": 51292.26867592531
+   "blockNumber": 26528343,
+   "supplyUsd": 53840.62538412642,
+   "borrowUsd": 2528.7643854685116,
+   "availableUsd": 51311.86099865791
   },
   {
    "id": "aave-v3:1:0x83f20f44975d03b1b09e64809b757c47f942beea:AaveV3Ethereum",
@@ -6410,7 +6410,7 @@
     "symbol": "sDAI",
     "address": "0x83F20F44975D03b1b09e64809B757c47f942BEeA",
     "decimals": 18,
-    "priceUsd": 1.1839895397188311
+    "priceUsd": 1.1839816829116607
    },
    "collateral": null,
    "ltv": 0,
@@ -6432,10 +6432,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 50699.01494394697,
+   "blockNumber": 26528343,
+   "supplyUsd": 50698.67851159619,
    "borrowUsd": 0,
-   "availableUsd": 50699.01494394697
+   "availableUsd": 50698.67851159619
   },
   {
    "id": "aave-v3:9745:0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193:AaveV3Plasma",
@@ -6471,7 +6471,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 47943.714711261026,
    "borrowUsd": 0,
    "availableUsd": 47943.714711261026
@@ -6488,7 +6488,7 @@
     "symbol": "sUSDe",
     "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
     "decimals": 18,
-    "priceUsd": 1.2605165459866234
+    "priceUsd": 1.2605169657105915
    },
    "collateral": null,
    "ltv": 0,
@@ -6510,10 +6510,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 46356.4768622135,
+   "blockNumber": 26528343,
+   "supplyUsd": 46356.49229788904,
    "borrowUsd": 0,
-   "availableUsd": 46356.4768622135
+   "availableUsd": 46356.49229788904
   },
   {
    "id": "aave-v3:1:0xc18360217d8f7ab5e7c516566761ea12ce7f9d72:AaveV3Ethereum",
@@ -6527,15 +6527,15 @@
     "symbol": "ENS",
     "address": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
     "decimals": 18,
-    "priceUsd": 3.33379412
+    "priceUsd": 3.32979916
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.49,
    "liquidationBonus": 0.08000000000000007,
    "reserveFactor": 0.5,
-   "supplyRaw": "12836928514477444709393",
-   "borrowRaw": "1179221227512873442445",
+   "supplyRaw": "12836928601016926500590",
+   "borrowRaw": "1179221400614094973981",
    "utilization": 0.091861,
    "supplyApy": 0.0008440039710716747,
    "borrowApy": 0.018539839727775835,
@@ -6549,10 +6549,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 42795.676798833534,
-   "borrowUsd": 3931.280792751785,
-   "availableUsd": 38864.39600608175
+   "blockNumber": 26528343,
+   "supplyUsd": 42744.39407258977,
+   "borrowUsd": 3926.5704271740237,
+   "availableUsd": 38817.823645415745
   },
   {
    "id": "aave-v3:1:0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f:AaveV3Ethereum",
@@ -6566,16 +6566,16 @@
     "symbol": "SNX",
     "address": "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F",
     "decimals": 18,
-    "priceUsd": 0.1420551445
+    "priceUsd": 0.14180554
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.65,
    "liquidationBonus": 0.08499999999999996,
    "reserveFactor": 0.99,
-   "supplyRaw": "242906362454221202767421",
-   "borrowRaw": "57323184099484364306541",
-   "utilization": 0.235988,
+   "supplyRaw": "242906363076518890767043",
+   "borrowRaw": "57323247148602939606971",
+   "utilization": 0.235989,
    "supplyApy": 0.00032066240119977705,
    "borrowApy": 0.14756600271005607,
    "caps": {
@@ -6588,10 +6588,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 34506.09841837234,
-   "borrowUsd": 8143.053200383548,
-   "availableUsd": 26363.045217988794
+   "blockNumber": 26528343,
+   "supplyUsd": 34445.467985428244,
+   "borrowUsd": 8128.7540163756,
+   "availableUsd": 26316.713969052646
   },
   {
    "id": "aave-v3:137:0x385eeac5cb85a38a9a07a70c73e0a3271cfb54a7:AaveV3Polygon",
@@ -6612,8 +6612,8 @@
    "lltv": 0.45,
    "liquidationBonus": 0.1499999999999999,
    "reserveFactor": 0.35,
-   "supplyRaw": "699799093204674469768981",
-   "borrowRaw": "7205486111196673079176",
+   "supplyRaw": "699799100745626214252921",
+   "borrowRaw": "7205497718995748025249",
    "utilization": 0.010296,
    "supplyApy": 0.0013494386740932629,
    "borrowApy": 0.2233595797442138,
@@ -6627,10 +6627,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 31642.286436574643,
-   "borrowUsd": 325.80501697300434,
-   "availableUsd": 31316.481419601638
+   "blockNumber": 98226158,
+   "supplyUsd": 31642.286777550333,
+   "borrowUsd": 325.80554179794655,
+   "availableUsd": 31316.481235752388
   },
   {
    "id": "aave-v3:1:0x853d955acef822db058eb8505911ed77f175b99e:AaveV3Ethereum",
@@ -6652,8 +6652,8 @@
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 1,
    "supplyRaw": "30198749244212145463117",
-   "borrowRaw": "31277746689724995871237",
-   "utilization": 1.035729,
+   "borrowRaw": "31278022132335244615893",
+   "utilization": 1.035738,
    "supplyApy": 0,
    "borrowApy": 2.0103337168481623,
    "caps": {
@@ -6666,10 +6666,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 30048.882183029204,
-   "borrowUsd": 31122.52489712394,
-   "availableUsd": -1073.642714094738
+   "borrowUsd": 31122.798973185443,
+   "availableUsd": -1073.9167901562396
   },
   {
    "id": "aave-v3:100:0xfc421ad3c883bf9e7c4f42de845c4e4405799e73:AaveV3Gnosis",
@@ -6690,8 +6690,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "29465932135053712515236",
-   "borrowRaw": "21081348229169252494548",
+   "supplyRaw": "29465937618509888693204",
+   "borrowRaw": "21081354325468382985318",
    "utilization": 0.715448,
    "supplyApy": 0.02328894012021928,
    "borrowApy": 0.036410214077221656,
@@ -6705,10 +6705,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 49547334,
-   "supplyUsd": 29441.4662829147,
-   "borrowUsd": 21063.84417906306,
-   "availableUsd": 8377.622103851638
+   "blockNumber": 49547384,
+   "supplyUsd": 29441.47176136211,
+   "borrowUsd": 21063.850270001494,
+   "availableUsd": 8377.621491360616
   },
   {
    "id": "aave-v3:1:0x111111111117dc0aa78b770fa6a738034120c302:AaveV3Ethereum",
@@ -6722,15 +6722,15 @@
     "symbol": "1INCH",
     "address": "0x111111111117dC0aa78b770fA6A738034120C302",
     "decimals": 18,
-    "priceUsd": 0.054466285899999994
+    "priceUsd": 0.054440665
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.67,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.5,
-   "supplyRaw": "480132099439415021711906",
-   "borrowRaw": "56582720582192336341757",
+   "supplyRaw": "480132104767553344139921",
+   "borrowRaw": "56582731238801820836371",
    "utilization": 0.117848,
    "supplyApy": 0.0013897067487152802,
    "borrowApy": 0.023848949005785793,
@@ -6744,10 +6744,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 26151.0121978118,
-   "borrowUsd": 3081.850636219026,
-   "availableUsd": 23069.161561592773
+   "blockNumber": 26528343,
+   "supplyUsd": 26138.71107136515,
+   "borrowUsd": 3080.4015161129932,
+   "availableUsd": 23058.309555252155
   },
   {
    "id": "aave-v3:42161:0x17fc002b466eec40dae837fc4be5c67993ddbd6f:AaveV3Arbitrum",
@@ -6769,7 +6769,7 @@
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 1,
    "supplyRaw": "23970653139764218174221",
-   "borrowRaw": "13520240857819577449917",
+   "borrowRaw": "13520249980519506941096",
    "utilization": 0.564033,
    "supplyApy": 0,
    "borrowApy": 0.08810684746223382,
@@ -6783,10 +6783,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": 23851.694194493182,
-   "borrowUsd": 13453.14407943202,
-   "availableUsd": 10398.550115061162
+   "borrowUsd": 13453.15315715739,
+   "availableUsd": 10398.541037335792
   },
   {
    "id": "aave-v3:10:0xc40f949f8a4e094d1b49a23ea9241d289b7b2819:AaveV3Optimism",
@@ -6807,9 +6807,9 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.5,
-   "supplyRaw": "23463250276038920402993",
-   "borrowRaw": "13990171171675920530517",
-   "utilization": 0.596258,
+   "supplyRaw": "23463263744151488883875",
+   "borrowRaw": "13990198112600609664129",
+   "utilization": 0.596259,
    "supplyApy": 0.07447969848088008,
    "borrowApy": 0.2725055526389815,
    "caps": {
@@ -6822,10 +6822,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 160222845,
-   "supplyUsd": 23612.90371570188,
-   "borrowUsd": 14079.403362326017,
-   "availableUsd": 9533.500353375863
+   "blockNumber": 160222971,
+   "supplyUsd": 23612.917269603557,
+   "borrowUsd": 14079.43047516126,
+   "availableUsd": 9533.486794442297
   },
   {
    "id": "aave-v3:1:0xaca92e438df0b2401ff60da7e4337b687a2435da:AaveV3Ethereum",
@@ -6847,8 +6847,8 @@
    "liquidationBonus": -1,
    "reserveFactor": 1,
    "supplyRaw": "21610998431",
-   "borrowRaw": "21640695096",
-   "utilization": 1.001374,
+   "borrowRaw": "21640806613",
+   "utilization": 1.001379,
    "supplyApy": 0,
    "borrowApy": 0.9057488910706091,
    "caps": {
@@ -6861,10 +6861,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 21590.78743291235,
-   "borrowUsd": 21620.45632505209,
-   "availableUsd": -29.66889213973991
+   "borrowUsd": 21620.567737759367,
+   "availableUsd": -29.78030484701594
   },
   {
    "id": "aave-v3:1:0xbf5495efe5db9ce00f80364c8b423567e58d2110:AaveV3EthereumLido",
@@ -6900,7 +6900,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 19940.540782172426,
    "borrowUsd": 0,
    "availableUsd": 19940.540782172426
@@ -6924,8 +6924,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.2,
-   "supplyRaw": "17972340489",
-   "borrowRaw": "7657685053",
+   "supplyRaw": "17972341769",
+   "borrowRaw": "7657686654",
    "utilization": 0.426081,
    "supplyApy": 0.008201831229205219,
    "borrowApy": 0.024254897519578014,
@@ -6939,10 +6939,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 32750276,
-   "supplyUsd": 17955.53242988077,
-   "borrowUsd": 7650.523446910575,
-   "availableUsd": 10305.008982970197
+   "blockNumber": 32750307,
+   "supplyUsd": 17955.533708683695,
+   "borrowUsd": 7650.525046413291,
+   "availableUsd": 10305.008662270404
   },
   {
    "id": "aave-v3:43114:0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34:AaveV3Avalanche",
@@ -6956,15 +6956,15 @@
     "symbol": "USDe",
     "address": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
     "decimals": 18,
-    "priceUsd": 0.999769307
+    "priceUsd": 0.9998386140000001
    },
    "collateral": null,
    "ltv": 0.7,
    "lltv": 0.73,
    "liquidationBonus": 0.08499999999999996,
    "reserveFactor": 0.25,
-   "supplyRaw": "16969088450279633056479",
-   "borrowRaw": "1791531140322937871959",
+   "supplyRaw": "16969089204956970530398",
+   "borrowRaw": "1791532147155988239452",
    "utilization": 0.105576,
    "supplyApy": 0.0055813379528219555,
    "borrowApy": 0.07286189377870736,
@@ -6978,10 +6978,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 16965.173800078202,
-   "borrowUsd": 1791.11784630672,
-   "availableUsd": 15174.055953771483
+   "blockNumber": 101807215,
+   "supplyUsd": 16966.350630569723,
+   "borrowUsd": 1791.2430187929242,
+   "availableUsd": 15175.107611776799
   },
   {
    "id": "aave-v3:1:0xba100000625a3754423978a60c9317c58a424e3d:AaveV3Ethereum",
@@ -7002,8 +7002,8 @@
    "lltv": 0.59,
    "liquidationBonus": 0.08299999999999996,
    "reserveFactor": 0.2,
-   "supplyRaw": "147158021320573724287023",
-   "borrowRaw": "27612665199846188044931",
+   "supplyRaw": "147158066961460772725856",
+   "borrowRaw": "27612722981631087225437",
    "utilization": 0.187639,
    "supplyApy": 0.03965173408569868,
    "borrowApy": 0.29935967834092025,
@@ -7017,10 +7017,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 16693.135219935124,
-   "borrowUsd": 3132.2924147462554,
-   "availableUsd": 13560.84280518887
+   "blockNumber": 26528343,
+   "supplyUsd": 16693.14039730417,
+   "borrowUsd": 3132.2989693515065,
+   "availableUsd": 13560.841427952664
   },
   {
    "id": "aave-v3:1:0x59bc9fae5d62b19d4f8d07d758047acb9ee19d34:AaveV3Ethereum",
@@ -7056,7 +7056,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 14749.780319471884,
    "borrowUsd": 0,
    "availableUsd": 14749.780319471884
@@ -7095,7 +7095,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
+   "blockNumber": 98226158,
    "supplyUsd": 13976.72158800882,
    "borrowUsd": 0,
    "availableUsd": 13976.72158800882
@@ -7119,8 +7119,8 @@
    "lltv": 0.0005,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.5,
-   "supplyRaw": "378865085089761682363",
-   "borrowRaw": "28731825550526720360",
+   "supplyRaw": "378865109792598720310",
+   "borrowRaw": "28731875311575732867",
    "utilization": 0.075836,
    "supplyApy": 0.00819476275094505,
    "borrowApy": 0.24201675902605013,
@@ -7134,10 +7134,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 13910.665134002675,
-   "borrowUsd": 1054.9370002352325,
-   "availableUsd": 12855.728133767443
+   "blockNumber": 98226158,
+   "supplyUsd": 13910.666015202807,
+   "borrowUsd": 1054.9388360688424,
+   "availableUsd": 12855.727179133964
   },
   {
    "id": "aave-v3:42161:0x3f56e0c36d275367b8c502090edf38289b3dea0d:AaveV3Arbitrum",
@@ -7158,8 +7158,8 @@
    "lltv": 0.01,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.95,
-   "supplyRaw": "13015107563857230264086",
-   "borrowRaw": "13283447495160906426",
+   "supplyRaw": "13015107564891529663792",
+   "borrowRaw": "13283468745456218140",
    "utilization": 0.00102,
    "supplyApy": 0.000009945049451676432,
    "borrowApy": 0.22164547744462682,
@@ -7173,10 +7173,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
-   "supplyUsd": 12980.287057816928,
-   "borrowUsd": 13.247908581829146,
-   "availableUsd": 12967.0391492351
+   "blockNumber": 528853830,
+   "supplyUsd": 12980.287058814254,
+   "borrowUsd": 13.247929525645928,
+   "availableUsd": 12967.039129288609
   },
   {
    "id": "aave-v3:137:0x0b3f868e0be5597d5db7feb59e1cadbb0fdda50a:AaveV3Polygon",
@@ -7190,15 +7190,15 @@
     "symbol": "SUSHI",
     "address": "0x0b3F868E0BE5597D5DB7fEB59E1CADBb0fdDa50a",
     "decimals": 18,
-    "priceUsd": 0.145608146
+    "priceUsd": 0.14551641799999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.45,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.5,
-   "supplyRaw": "84496996879838692163022",
-   "borrowRaw": "38226129452647581092024",
+   "supplyRaw": "84497008086361403173977",
+   "borrowRaw": "38226151963718904668779",
    "utilization": 0.452396,
    "supplyApy": 0.016744513829867254,
    "borrowApy": 0.07647911414092737,
@@ -7212,10 +7212,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 12303.451058118975,
-   "borrowUsd": 5566.035838261716,
-   "availableUsd": 6737.415219857259
+   "blockNumber": 98226158,
+   "supplyUsd": 12295.701948391754,
+   "borrowUsd": 5562.532707579428,
+   "availableUsd": 6733.169240812326
   },
   {
    "id": "aave-v3:8453:0x2416092f143378750bb29b79ed961ab195cceea5:AaveV3Base",
@@ -7251,7 +7251,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 64270463,
+   "blockNumber": 64271724,
    "supplyUsd": 10462.568388798085,
    "borrowUsd": 0,
    "availableUsd": 10462.568388798085
@@ -7275,8 +7275,8 @@
    "lltv": 0.01,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.95,
-   "supplyRaw": "9227752040345540488075",
-   "borrowRaw": "11053971118911438878",
+   "supplyRaw": "9227752041220962648024",
+   "borrowRaw": "11053988806036268179",
    "utilization": 0.001197,
    "supplyApy": 0.000011872070472470882,
    "borrowApy": 0.22169248115859963,
@@ -7290,10 +7290,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 9203.064192728543,
-   "borrowUsd": 11.024397302461516,
-   "availableUsd": 9192.039795426082
+   "blockNumber": 98226158,
+   "supplyUsd": 9203.064193725868,
+   "borrowUsd": 11.024414256979863,
+   "availableUsd": 9192.039779468889
   },
   {
    "id": "aave-v3:1:0xa1290d69c65a6fe4df752f95823fae25cb99e5a7:AaveV3EthereumLido",
@@ -7329,7 +7329,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 9050.993178078197,
    "borrowUsd": 0,
    "availableUsd": 9050.993178078197
@@ -7346,15 +7346,15 @@
     "symbol": "USDC",
     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     "decimals": 6,
-    "priceUsd": 0.9998685762
+    "priceUsd": 0.9998785635999998
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.1,
-   "supplyRaw": "8702509160",
-   "borrowRaw": "2391856444",
+   "supplyRaw": "8702509449",
+   "borrowRaw": "2391856766",
    "utilization": 0.274846,
    "supplyApy": 0.0041652777558440785,
    "borrowApy": 0.016953134601306846,
@@ -7368,10 +7368,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 8701.365443176657,
-   "borrowUsd": 2391.542097137075,
-   "availableUsd": 6309.823346039582
+   "blockNumber": 26528343,
+   "supplyUsd": 8701.452647581546,
+   "borrowUsd": 2391.566307525021,
+   "availableUsd": 6309.886340056524
   },
   {
    "id": "aave-v3:137:0x172370d5cd63279efa6d502dab29171933a610af:AaveV3Polygon",
@@ -7385,15 +7385,15 @@
     "symbol": "CRV",
     "address": "0x172370d5Cd63279eFa6d502DAB29171933a610AF",
     "decimals": 18,
-    "priceUsd": 0.1704
+    "priceUsd": 0.17021
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.5,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.5,
-   "supplyRaw": "44459577652947032015147",
-   "borrowRaw": "2062744926533467299499",
+   "supplyRaw": "44459577984815590142514",
+   "borrowRaw": "2062745590842803166704",
    "utilization": 0.046395,
    "supplyApy": 0.0009345834512014178,
    "borrowApy": 0.041125554635162986,
@@ -7407,10 +7407,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 7575.9120319008,
-   "borrowUsd": 351.4917353904,
-   "availableUsd": 7224.4202965104
+   "blockNumber": 98226158,
+   "supplyUsd": 7567.46476865664,
+   "borrowUsd": 351.0999268739,
+   "availableUsd": 7216.364841782741
   },
   {
    "id": "aave-v3:43114:0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2:AaveV3Avalanche",
@@ -7446,7 +7446,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
+   "blockNumber": 101807215,
    "supplyUsd": 7528.857291050034,
    "borrowUsd": 0,
    "availableUsd": 7528.857291050034
@@ -7485,7 +7485,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 7219.497237266644,
    "borrowUsd": 0,
    "availableUsd": 7219.497237266644
@@ -7509,8 +7509,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.5,
-   "supplyRaw": "6558866529964969316228",
-   "borrowRaw": "1654932894331812430790",
+   "supplyRaw": "6558866652961893657955",
+   "borrowRaw": "1654933140729201440019",
    "utilization": 0.252319,
    "supplyApy": 0.0023498185061576753,
    "borrowApy": 0.01880675759733074,
@@ -7524,10 +7524,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 7146.1024072059845,
-   "borrowUsd": 1803.1042231592523,
-   "availableUsd": 5342.998184046732
+   "blockNumber": 98226158,
+   "supplyUsd": 7146.10254121856,
+   "borrowUsd": 1803.1044911844035,
+   "availableUsd": 5342.998050034156
   },
   {
    "id": "aave-v3:1:0x90d2af7d622ca3141efa4d8f1f24d86e5974cc8f:AaveV3Ethereum",
@@ -7563,7 +7563,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 7062.40287172481,
    "borrowUsd": 0,
    "availableUsd": 7062.40287172481
@@ -7587,8 +7587,8 @@
    "lltv": 0.77,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.2,
-   "supplyRaw": "7062982315544113015521",
-   "borrowRaw": "35396342287927638408",
+   "supplyRaw": "7062982360749855917263",
+   "borrowRaw": "35396398943882982124",
    "utilization": 0.005011,
    "supplyApy": 0.0008012848573239851,
    "borrowApy": 0.22177596714504033,
@@ -7602,10 +7602,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
-   "supplyUsd": 7027.930916258774,
-   "borrowUsd": 35.2206808922569,
-   "availableUsd": 6992.710235366518
+   "blockNumber": 101807215,
+   "supplyUsd": 7027.930961035452,
+   "borrowUsd": 35.2207366143462,
+   "availableUsd": 6992.7102244211055
   },
   {
    "id": "aave-v3:534352:0xd29687c813d741e2f938f4ac377128810e217b1b:AaveV3Scroll",
@@ -7619,15 +7619,15 @@
     "symbol": "SCR",
     "address": "0xd29687c813D741E2F938F4aC377128810E217b1b",
     "decimals": 18,
-    "priceUsd": 0.0165141659
+    "priceUsd": 0.0165441281
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.99,
-   "supplyRaw": "397643234961514193735721",
-   "borrowRaw": "1158947193708799429068",
+   "supplyRaw": "397643234980069357846788",
+   "borrowRaw": "1158949050105714151677",
    "utilization": 0.002914,
    "supplyApy": 0.0000058390170469936795,
    "borrowApy": 0.22195637446296562,
@@ -7641,10 +7641,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 36109179,
-   "supplyUsd": 6566.746351158633,
-   "borrowUsd": 19.139046214541317,
-   "availableUsd": 6547.607304944092
+   "blockNumber": 36109305,
+   "supplyUsd": 6578.660617607521,
+   "borrowUsd": 19.173801544573305,
+   "availableUsd": 6559.486816062948
   },
   {
    "id": "aave-v3:1:0xdefa4e8a7bcba345f687a2f1456f5edd9ce97202:AaveV3Ethereum",
@@ -7658,15 +7658,15 @@
     "symbol": "KNC",
     "address": "0xdeFA4e8a7bcBA345F687a2f1456F5Edd9CE97202",
     "decimals": 18,
-    "priceUsd": 0.0928228956
+    "priceUsd": 0.0928428704
    },
    "collateral": null,
    "ltv": 0,
    "lltv": 0.37,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "58474416286687009610590",
-   "borrowRaw": "11242659977303101138567",
+   "supplyRaw": "58474432812711124241870",
+   "borrowRaw": "11242681306678305484599",
    "utilization": 0.192266,
    "supplyApy": 0.036175820142146,
    "borrowApy": 0.2679733405611952,
@@ -7680,10 +7680,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 5427.764638186318,
-   "borrowUsd": 1043.5762533113693,
-   "availableUsd": 4384.1883848749485
+   "blockNumber": 26528343,
+   "supplyUsd": 5428.934187278023,
+   "borrowUsd": 1043.8028034414608,
+   "availableUsd": 4385.131383836562
   },
   {
    "id": "aave-v3:1:0x62c6e813b9589c3631ba0cdb013acdb8544038b7:AaveV3Ethereum",
@@ -7719,7 +7719,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 3614.0900190725683,
    "borrowUsd": 0,
    "availableUsd": 3614.0900190725683
@@ -7743,8 +7743,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.5,
-   "supplyRaw": "3257191939402985069170",
-   "borrowRaw": "2736513749432192177486",
+   "supplyRaw": "3257192510492871957247",
+   "borrowRaw": "2736514897064535643338",
    "utilization": 0.840145,
    "supplyApy": 0.022227114876960774,
    "borrowApy": 0.05388368685267866,
@@ -7758,10 +7758,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 3548.792047338975,
-   "borrowUsd": 2981.5001423792255,
-   "availableUsd": 567.2919049597494
+   "blockNumber": 98226158,
+   "supplyUsd": 3548.79266945775,
+   "borrowUsd": 2981.501393153925,
+   "availableUsd": 567.2912763038248
   },
   {
    "id": "aave-v3:1:0x853d955acef822db058eb8505911ed77f175b99e:AaveV3EthereumEtherFi",
@@ -7782,8 +7782,8 @@
    "lltv": 0,
    "liquidationBonus": -1,
    "reserveFactor": 0.2,
-   "supplyRaw": "1864974893283392128093",
-   "borrowRaw": "262647088409491558536",
+   "supplyRaw": "1864975232592567694873",
+   "borrowRaw": "262647525743587055215",
    "utilization": 0.140831,
    "supplyApy": 0.023100902474087113,
    "borrowApy": 0.23167637133658459,
@@ -7797,10 +7797,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 1855.7195988903022,
-   "borrowUsd": 261.3436516611947,
-   "availableUsd": 1594.3759472291076
+   "blockNumber": 26528343,
+   "supplyUsd": 1855.71993620795,
+   "borrowUsd": 261.3440864924987,
+   "availableUsd": 1594.3758497154513
   },
   {
    "id": "aave-v3:137:0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3:AaveV3Polygon",
@@ -7821,8 +7821,8 @@
    "lltv": 0.42,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "12740755769649052381678",
-   "borrowRaw": "4752022184461344339762",
+   "supplyRaw": "12740765511574275136672",
+   "borrowRaw": "4752034468299910321201",
    "utilization": 0.372978,
    "supplyApy": 0.10061629269473336,
    "borrowApy": 0.3819426504765126,
@@ -7836,10 +7836,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 1445.2705802125383,
-   "borrowUsd": 539.0541961225891,
-   "availableUsd": 906.2163840899492
+   "blockNumber": 98226158,
+   "supplyUsd": 1445.2716853138563,
+   "borrowUsd": 539.0555895802559,
+   "availableUsd": 906.2160957336005
   },
   {
    "id": "aave-v3:1:0xe6a934089bbee34f832060ce98848359883749b3:AaveV3Ethereum",
@@ -7875,7 +7875,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 904.473503054041,
    "borrowUsd": 0,
    "availableUsd": 904.473503054041
@@ -7914,7 +7914,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 538.4411251166285,
    "borrowUsd": 0,
    "availableUsd": 538.4411251166285
@@ -7953,7 +7953,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 453.53555543825047,
    "borrowUsd": 0,
    "availableUsd": 453.53555543825047
@@ -7992,7 +7992,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 330.191847408039,
    "borrowUsd": 0,
    "availableUsd": 330.191847408039
@@ -8031,7 +8031,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 213.00613631386753,
    "borrowUsd": 0,
    "availableUsd": 213.00613631386753
@@ -8070,7 +8070,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 157.37974555742593,
    "borrowUsd": 0,
    "availableUsd": 157.37974555742593
@@ -8109,7 +8109,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 149.43091966338497,
    "borrowUsd": 0,
    "availableUsd": 149.43091966338497
@@ -8148,7 +8148,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 121.25324694048466,
    "borrowUsd": 0,
    "availableUsd": 121.25324694048466
@@ -8187,7 +8187,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 114.51261958547796,
    "borrowUsd": 0,
    "availableUsd": 114.51261958547796
@@ -8226,7 +8226,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 111.54936713101745,
    "borrowUsd": 0.00008396127532799999,
    "availableUsd": 111.54928316974213
@@ -8265,7 +8265,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": 99.96685904921563,
    "borrowUsd": 0,
    "availableUsd": 99.96685904921563
@@ -8304,7 +8304,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
+   "blockNumber": 101807215,
    "supplyUsd": 92.64642031736575,
    "borrowUsd": 0,
    "availableUsd": 92.64642031736575
@@ -8328,8 +8328,8 @@
    "lltv": 0.42,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "466574590542200379960",
-   "borrowRaw": "5680856078799669221",
+   "supplyRaw": "466574597694192257715",
+   "borrowRaw": "5680865265373916430",
    "utilization": 0.012175,
    "supplyApy": 0.0019206160247862204,
    "borrowApy": 0.22430137477001777,
@@ -8343,10 +8343,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 88.12931092907102,
-   "borrowUsd": 1.073032984430804,
-   "availableUsd": 87.05627794464021
+   "blockNumber": 26528343,
+   "supplyUsd": 88.12931225127157,
+   "borrowUsd": 1.0730346844029313,
+   "availableUsd": 87.05627756686864
   },
   {
    "id": "aave-v3:1:0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6:AaveV3Ethereum",
@@ -8367,8 +8367,8 @@
    "lltv": 0.37,
    "liquidationBonus": 0.10000000000000009,
    "reserveFactor": 0.2,
-   "supplyRaw": "478198178029857702179",
-   "borrowRaw": "10374087284571421266",
+   "supplyRaw": "478198191461876874776",
+   "borrowRaw": "10374104142822419029",
    "utilization": 0.021694,
    "supplyApy": 0.003521546124659179,
    "borrowApy": 0.22551518160515474,
@@ -8382,10 +8382,10 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
-   "supplyUsd": 44.95311555270112,
-   "borrowUsd": 0.9752181273780899,
-   "availableUsd": 43.97789742532303
+   "blockNumber": 26528343,
+   "supplyUsd": 44.95311677476873,
+   "borrowUsd": 0.9752197254664968,
+   "availableUsd": 43.977897049302236
   },
   {
    "id": "aave-v3:137:0xe111178a87a3bff0c8d18decba5798827539ae99:AaveV3Polygon",
@@ -8406,9 +8406,9 @@
    "lltv": 0.7,
    "liquidationBonus": 0.07499999999999996,
    "reserveFactor": 0.99,
-   "supplyRaw": "13404610",
-   "borrowRaw": "12197190",
-   "utilization": 0.909925,
+   "supplyRaw": "13404611",
+   "borrowRaw": "12197226",
+   "utilization": 0.909927,
    "supplyApy": 0.0033290861393391376,
    "borrowApy": 0.44483805266019266,
    "caps": {
@@ -8421,10 +8421,10 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 98225990,
-   "supplyUsd": 14.455042942018078,
-   "borrowUsd": 13.153005214023645,
-   "availableUsd": 1.302037727994433
+   "blockNumber": 98226158,
+   "supplyUsd": 14.455044020381635,
+   "borrowUsd": 13.153044035111757,
+   "availableUsd": 1.3019999852698785
   },
   {
    "id": "aave-v3:1:0x17418038ecf73ba4026c4f428547bf099706f27b:AaveV3EthereumHorizon",
@@ -8460,7 +8460,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": 0,
    "borrowUsd": 0,
    "availableUsd": 0
@@ -8499,7 +8499,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 528852944,
+   "blockNumber": 528853830,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8523,9 +8523,9 @@
    "lltv": 0.01,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.95,
-   "supplyRaw": "21102033876867544026320",
-   "borrowRaw": "4626043637651768377429",
-   "utilization": 0.219222,
+   "supplyRaw": "21102034314951456107627",
+   "borrowRaw": "4626052613609275321013",
+   "utilization": 0.219223,
    "supplyApy": 0.002602036435799286,
    "borrowApy": 0.2748342778428175,
    "caps": {
@@ -8538,7 +8538,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 101806941,
+   "blockNumber": 101807215,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8577,7 +8577,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8616,7 +8616,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8655,7 +8655,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8694,7 +8694,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8733,7 +8733,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8772,7 +8772,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8811,7 +8811,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8850,7 +8850,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 26528322,
+   "blockNumber": 26528343,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8889,7 +8889,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
+   "blockNumber": 160222971,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8913,9 +8913,9 @@
    "lltv": 0.01,
    "liquidationBonus": 0.050000000000000044,
    "reserveFactor": 0.95,
-   "supplyRaw": "8656511104632181126925",
-   "borrowRaw": "2763871837510303171534",
-   "utilization": 0.319282,
+   "supplyRaw": "8656511359986885055947",
+   "borrowRaw": "2763877092630466634391",
+   "utilization": 0.319283,
    "supplyApy": 0.003700196888202556,
    "borrowApy": 0.26863671607638867,
    "caps": {
@@ -8928,7 +8928,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 160222845,
+   "blockNumber": 160222971,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8967,7 +8967,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -8991,8 +8991,8 @@
    "lltv": 0.81,
    "liquidationBonus": 0.06000000000000005,
    "reserveFactor": 0.5,
-   "supplyRaw": "44605387276244322",
-   "borrowRaw": "307356451657831",
+   "supplyRaw": "44605387276296032",
+   "borrowRaw": "307356451761252",
    "utilization": 0.00689,
    "supplyApy": 1.4500001051250049e-7,
    "borrowApy": 0.00004210888655427563,
@@ -9006,7 +9006,7 @@
     "borrowingEnabled": true,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -9045,7 +9045,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -9084,7 +9084,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": true
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -9123,7 +9123,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null
@@ -9162,7 +9162,7 @@
     "borrowingEnabled": false,
     "collateralEnabled": false
    },
-   "blockNumber": 39068832,
+   "blockNumber": 39069084,
    "supplyUsd": null,
    "borrowUsd": null,
    "availableUsd": null

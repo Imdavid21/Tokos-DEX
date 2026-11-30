@@ -1,10 +1,16 @@
 {
- "generatedAt": "2026-11-30T13:14:31.508Z",
- "runtimeMs": 3807,
+ "generatedAt": "2026-11-30T13:18:49.795Z",
+ "runtimeMs": 9801,
  "sources": {
   "aave-v3": {
    "ok": true,
    "markets": 235,
+   "failures": 0,
+   "detail": []
+  },
+  "morpho-blue": {
+   "ok": false,
+   "markets": 0,
    "failures": 0,
    "detail": []
   },
