@@ -141,7 +141,8 @@ export async function positionsFor(m) {
     const [mk, price] = await c.multicall({ contracts: [{ address: blue, abi: BLUE, functionName: "market", args: [m.marketId] }, { address: m.oracle, abi: ORACLE, functionName: "price" }], allowFailure: false });
     const [, , tba, tbs] = mk;
     if (tbs === 0n || price === 0n) return null;
-    const res = await c.multicall({ contracts: [...users].map((u) => ({ address: blue, abi: BLUE, functionName: "position", args: [m.marketId, u] })), allowFailure: true });
+    const list = [...users], res = [];
+    for (let i = 0; i < list.length; i += 150) res.push(...(await c.multicall({ contracts: list.slice(i, i + 150).map((u) => ({ address: blue, abi: BLUE, functionName: "position", args: [m.marketId, u] })), allowFailure: true })));
     const lltv = m.lltv, dec = m.loan?.decimals ?? 18, px = m.loan?.priceUsd ?? null;
     const bins = EDGES.map(() => ({ debt: 0n, wsum: 0 }));
     let total = 0n, n = 0;

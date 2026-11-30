@@ -158,7 +158,7 @@ export async function rateMarkets(markets) {
       stabilityHeld: out.stabilityHeld, topDriver: out.drivers[0]?.label ?? null,
       drivers: out.drivers.map((x) => ({ key: x.key, label: x.label, share: x.share, detail: x.detail })),
       inputs: out.inputs, limitations: out.limitations, methodologyVersion: out.methodologyVersion, seed: out.seed, paths: out.paths,
-      observed: { volatility: vol != null, depth: d != null, positions: !!pos?.buckets }, rawVol: vol, rawVolLong: volLong, history: liq, positions: pos ? { borrowers: pos.borrowers, debtUsd: pos.debtUsd, source: pos.source } : null, depth: d ? { priceImpact: d.priceImpact, notionalUsd: d.depthNotionalUsd } : null, backtest: bt, computedAt: now,
+      observed: { volatility: vol != null, depth: d != null, positions: !!pos?.buckets }, rawVol: vol, rawVolLong: volLong, history: liq, positions: pos ? { borrowers: pos.borrowers, debtUsd: pos.debtUsd, coverage: pos.coverage ?? null, source: pos.source, buckets: pos.buckets } : null, replay: replay(bt, pos?.buckets, m), depth: d ? { priceImpact: d.priceImpact, notionalUsd: d.depthNotionalUsd } : null, backtest: bt, computedAt: now,
     };
     ratings.push(row);
     if (p && p.grade !== row.grade && p.grade !== "NR" && row.grade !== "NR") {
@@ -258,6 +258,10 @@ function calibrate(ratings) {
   const rho = (a, b) => { if (a.length < 8) return null; const x = rank(a), y = rank(b), n = x.length, mx = x.reduce((s, v) => s + v, 0) / n, my = y.reduce((s, v) => s + v, 0) / n; let s = 0, sx = 0, sy = 0; for (let i = 0; i < n; i++) { s += (x[i] - mx) * (y[i] - my); sx += (x[i] - mx) ** 2; sy += (y[i] - my) ** 2; } return sx && sy ? Math.round((s / Math.sqrt(sx * sy)) * 100) / 100 : null; };
   const bt = g.filter((r) => r.backtest);
   const out = { graded: g.length, backtested: bt.length, rhoWorst7d: rho(bt.map((r) => r.psl), bt.map((r) => r.backtest.worst7d)), rhoLiquidatable7d: rho(bt.map((r) => r.psl), bt.map((r) => r.backtest.liquidatableShare7d)) };
+  const rp = g.filter((r) => r.replay);
+  out.rhoUnderwater1d = rho(rp.map((r) => r.psl), rp.map((r) => r.replay.underwater1d));
+  out.rhoUnderwater7d = rho(rp.map((r) => r.psl), rp.map((r) => r.replay.underwater7d));
+  out.meanPsl = g.length ? Math.round((g.reduce((a, r) => a + r.psl, 0) / g.length) * 1000) / 1000 : null;
   const h = g.filter((r) => r.history && r.history.badDebtUsd != null);
   if (h.length >= 8) {
     const bad = h.filter((r) => r.history.badDebtUsd > 1000), good = h.filter((r) => !(r.history.badDebtUsd > 1000));
@@ -266,4 +270,17 @@ function calibrate(ratings) {
     out.realized = { markets: h.length, withBadDebt: bad.length, badDebtUsd: Math.round(bad.reduce((a, r) => a + r.history.badDebtUsd, 0)), auc: pairs ? Math.round((wins / pairs) * 100) / 100 : null };
   }
   return out;
+}
+
+/**
+ * Stress replay against real positions: the share of debt that last year's worst one day and seven day collateral
+ * moves would have pushed underwater, net of the liquidation bonus, with today's borrowers. Underwater means the
+ * collateral, after paying the liquidator, no longer covers the debt. Uses observed positions when available.
+ */
+function replay(bt, buckets, m) {
+  if (!bt || !m.lltv) return null;
+  const b = buckets?.length ? buckets : [{ ltvOfLltv: 0.6, debtShare: 0.35 }, { ltvOfLltv: 0.8, debtShare: 0.35 }, { ltvOfLltv: 0.9, debtShare: 0.2 }, { ltvOfLltv: 0.96, debtShare: 0.1 }];
+  const bonus = m.liquidationBonus ?? 0.05;
+  const under = (d) => b.reduce((a, x) => a + (d > 1 - Math.min(1, x.ltvOfLltv * m.lltv) * (1 + bonus) ? x.debtShare : 0), 0);
+  return { underwater1d: Math.round(under(bt.worst1d) * 1000) / 1000, underwater7d: Math.round(under(bt.worst7d) * 1000) / 1000, positions: buckets?.length ? "observed" : "assumed" };
 }
