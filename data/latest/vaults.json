@@ -1,0 +1,5484 @@
+{
+ "generatedAt": "2026-11-30T19:50:33.063Z",
+ "count": 102,
+ "note": "Look-through of Indenture market ratings. Share of a vault in unrated markets is shown as ratedShare below 1.",
+ "vaults": [
+  {
+   "id": "vault:1:0x55555815a5595991c3a0ff119b59aef6c8b55555",
+   "address": "0x55555815a5595991C3A0Ff119B59AEF6C8B55555",
+   "chainId": 1,
+   "name": "Adpend USDC",
+   "symbol": "adpUSDC",
+   "asset": "USDC",
+   "curator": "0xf630D85a72628d73d7c7ffDf8fb4974c2b68a997",
+   "timelockSeconds": 1209600,
+   "fee": 0.5,
+   "totalAssetsUsd": 1528191584.464122,
+   "netApy": 53.59815003132197,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9999999999999326,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129",
+     "usd": 1528191584.4640193,
+     "share": 0.9999999999999326,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
+     "usd": 0.00010297517432199999,
+     "share": 6.738368105731285e-14,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x94643e86aa5e38ddac6c7791c1297f4e40cd96c1",
+   "address": "0x94643e86aa5E38DDAc6c7791C1297f4E40cD96c1",
+   "chainId": 1,
+   "name": "1337 USDC",
+   "symbol": "1337USDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 0,
+   "fee": 0,
+   "totalAssetsUsd": 815018186.5035374,
+   "netApy": 2979.9579868427436,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129",
+     "usd": 815018186.5035374,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xee8f4ec5672f09119b96ab6fb59c27e1b7e44b61",
+   "address": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
+   "chainId": 8453,
+   "name": "Gauntlet USDC Prime",
+   "symbol": "gtUSDCp",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 604800,
+   "fee": 0,
+   "totalAssetsUsd": 394599033.3859707,
+   "netApy": 0.04260428678823242,
+   "ratedShare": 0.9994164833727769,
+   "psl": 0.1679932194843575,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CC": 0.9403757309942307,
+    "C": 0.0015154038149753212,
+    "BBB": 0.057525348563570826
+   },
+   "topShare": 0.9296740871584891,
+   "marketCount": 6,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 366848502.2150888,
+     "share": 0.9296740871584891,
+     "grade": "CC",
+     "psl": 0.17655
+    },
+    {
+     "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "usd": 22699447.313248876,
+     "share": 0.057525348563570826,
+     "grade": "BBB",
+     "psl": 0.008
+    },
+    {
+     "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "usd": 4222858.382963483,
+     "share": 0.010701643835741617,
+     "grade": "CC",
+     "psl": 0.1723
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 597976.8904540364,
+     "share": 0.0015154038149753212,
+     "grade": "C",
+     "psl": 0.96155
+    },
+    {
+     "marketId": null,
+     "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
+     "usd": 203481.24843282084,
+     "share": 0.0005156658477502478,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xdba352d93a64b17c71104cbddc6aef85cd432322a1446b5b65163cbbc615cd0c",
+     "usd": 26773.852436679943,
+     "share": 0.00006785077947297321,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xbeef010f9cb27031ad51e3333f9af9c6b1228183",
+   "address": "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183",
+   "chainId": 8453,
+   "name": "Steakhouse USDC",
+   "symbol": "steakUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.25,
+   "totalAssetsUsd": 100322380.15695475,
+   "netApy": 0.031782060184649935,
+   "ratedShare": 0.9999999930523682,
+   "psl": 0.17513214396778617,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CC": 0.9842236247210049,
+    "C": 0.0014400175355840266,
+    "BBB": 0.014336350795779185
+   },
+   "topShare": 0.9531935397403026,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 95626644.65698001,
+     "share": 0.9531935397403026,
+     "grade": "CC",
+     "psl": 0.17655
+    },
+    {
+     "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "usd": 3113011.9817366274,
+     "share": 0.03103008498070229,
+     "grade": "CC",
+     "psl": 0.1723
+    },
+    {
+     "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "usd": 1438256.8345976204,
+     "share": 0.014336350795779185,
+     "grade": "BBB",
+     "psl": 0.008
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 144465.98663754185,
+     "share": 0.0014400175355840266,
+     "grade": "C",
+     "psl": 0.96155
+    },
+    {
+     "marketId": null,
+     "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
+     "usd": 0.6970029636625539,
+     "share": 6.947631850162346e-9,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef047a543e45807105e51a8bbefcc5950fcfba",
+   "address": "0xbEef047a543E45807105E51A8BBEFCc5950fcfBa",
+   "chainId": 1,
+   "name": "Steakhouse USDT",
+   "symbol": "steakUSDT",
+   "asset": "USDT",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 70295742.61548099,
+   "netApy": 0.028612861267444337,
+   "ratedShare": 1,
+   "psl": 0.12021660041360244,
+   "worstGrade": "C",
+   "gradeMix": {
+    "B": 0.058337029857929094,
+    "A": 0.022548666438730103,
+    "BBB": 0.8009972072209433,
+    "C": 0.11811709648239758
+   },
+   "topShare": 0.4125029554308693,
+   "marketCount": 9,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 28997201.583093613,
+     "share": 0.4125029554308693,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 25078063.407286122,
+     "share": 0.356750814120616,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+     "key": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+     "usd": 8303129.012814555,
+     "share": 0.11811709648239758,
+     "grade": "C",
+     "psl": 0.9194
+    },
+    {
+     "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "usd": 3076325.9346321397,
+     "share": 0.043762620895261034,
+     "grade": "B",
+     "psl": 0.04355
+    },
+    {
+     "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "usd": 1339951.0573924936,
+     "share": 0.019061624609644577,
+     "grade": "A",
+     "psl": 0.0064
+    },
+    {
+     "marketId": "morpho-blue:1:0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
+     "key": "0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
+     "usd": 1189244.2733708846,
+     "share": 0.0169177282879857,
+     "grade": "BBB",
+     "psl": 0.0095
+    },
+    {
+     "marketId": "morpho-blue:1:0xa6a4c1f15490a1ff39d9de3a366b408dd5647a436d8b179726d3e0562aff1292",
+     "key": "0xa6a4c1f15490a1ff39d9de3a366b408dd5647a436d8b179726d3e0562aff1292",
+     "usd": 1042184.2507718968,
+     "share": 0.014825709381472273,
+     "grade": "BBB",
+     "psl": 0.0102
+    },
+    {
+     "marketId": "morpho-blue:1:0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+     "key": "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+     "usd": 1024518.9012124734,
+     "share": 0.014574408962668062,
+     "grade": "B",
+     "psl": 0.0495
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 245124.1949068118,
+     "share": 0.0034870418290855205,
+     "grade": "A",
+     "psl": 0.006
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+   "address": "0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB",
+   "chainId": 1,
+   "name": "Steakhouse USDC",
+   "symbol": "steakUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 56535764.23308788,
+   "netApy": 0.033507207616490765,
+   "ratedShare": 0.9999973252709178,
+   "psl": 0.4605498676249353,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.43074658681570477,
+    "BBB": 0.3148084176863626,
+    "CC": 0.24063997376070587,
+    "A": 0.013802347008144606
+   },
+   "topShare": 0.43074658681570477,
+   "marketCount": 10,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 24352587.476420004,
+     "share": 0.43074658681570477,
+     "grade": "C",
+     "psl": 0.95245
+    },
+    {
+     "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "usd": 14555148.664243195,
+     "share": 0.25745028587983093,
+     "grade": "BBB",
+     "psl": 0.00915
+    },
+    {
+     "marketId": "morpho-blue:1:0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+     "key": "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+     "usd": 13051094.957319818,
+     "share": 0.23084670622850786,
+     "grade": "CC",
+     "psl": 0.19675
+    },
+    {
+     "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "usd": 2159026.9594143387,
+     "share": 0.03818869327587078,
+     "grade": "BBB",
+     "psl": 0.0091
+    },
+    {
+     "marketId": "morpho-blue:1:0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+     "key": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+     "usd": 1083756.6166232927,
+     "share": 0.01916939889863588,
+     "grade": "BBB",
+     "psl": 0.0087
+    },
+    {
+     "marketId": "morpho-blue:1:0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+     "key": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+     "usd": 558265.5177188914,
+     "share": 0.009874555076628173,
+     "grade": "A",
+     "psl": 0.0066
+    },
+    {
+     "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "usd": 553669.8642719012,
+     "share": 0.009793267532198013,
+     "grade": "CC",
+     "psl": 0.19465
+    },
+    {
+     "marketId": "morpho-blue:1:0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+     "key": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+     "usd": 222060.7185968378,
+     "share": 0.003927791931516432,
+     "grade": "A",
+     "psl": 0.006
+    },
+    {
+     "marketId": null,
+     "key": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+     "usd": 151.21785277891897,
+     "share": 0.000002674729082204886,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+     "key": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+     "usd": 2.2406268204826576,
+     "share": 3.963202498236184e-8,
+     "grade": "BBB",
+     "psl": 0.0096
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xa0804346780b4c2e3be118ac957d1db82f9d7484",
+   "address": "0xA0804346780b4c2e3bE118ac957D1DB82F9d7484",
+   "chainId": 1,
+   "name": "Smokehouse USDT",
+   "symbol": "bbqUSDT",
+   "asset": "USDT",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 19745781.832853317,
+   "netApy": 0.04885727650173847,
+   "ratedShare": 0.9909214971150493,
+   "psl": 0.3593798948688658,
+   "worstGrade": "C",
+   "gradeMix": {
+    "BBB": 0.39157805082443914,
+    "AA": 0.0005884063657380899,
+    "C": 0.5528875484798619,
+    "B": 0.025681350232602984,
+    "A": 0.020186141212407336
+   },
+   "topShare": 0.3027060556987758,
+   "marketCount": 16,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+     "key": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+     "usd": 5977167.7353115715,
+     "share": 0.3027060556987758,
+     "grade": "C",
+     "psl": 0.9194
+    },
+    {
+     "marketId": "morpho-blue:1:0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
+     "key": "0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
+     "usd": 4940029.175072894,
+     "share": 0.25018149278108615,
+     "grade": "C",
+     "psl": 0.2879
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 3934181.189771184,
+     "share": 0.19924160122266907,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": "morpho-blue:1:0x9105a5447f3eecdf768f04da12d580a878106e2e6b234312db2ee0f304539e35",
+     "key": "0x9105a5447f3eecdf768f04da12d580a878106e2e6b234312db2ee0f304539e35",
+     "usd": 2568357.4651696268,
+     "share": 0.13007119631476716,
+     "grade": "BBB",
+     "psl": 0.01415
+    },
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 948944.4303589397,
+     "share": 0.04805808341202637,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "usd": 507098.3388660753,
+     "share": 0.025681350232602984,
+     "grade": "B",
+     "psl": 0.04355
+    },
+    {
+     "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "usd": 350283.2971959802,
+     "share": 0.017739651950026806,
+     "grade": "A",
+     "psl": 0.0064
+    },
+    {
+     "marketId": "morpho-blue:1:0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
+     "key": "0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
+     "usd": 280531.67681357224,
+     "share": 0.014207169874976517,
+     "grade": "BBB",
+     "psl": 0.0095
+    },
+    {
+     "marketId": null,
+     "key": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
+     "usd": 68136.81744577351,
+     "share": 0.0034507024347046364,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xc2c53d2b868e163da71de14a5113cc2743fc9b5ad7488334720ed2846566a8f6",
+     "usd": 56003.55839906978,
+     "share": 0.002836228966426148,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x3758a9e2abbd67b5621f23ec482608f2f98b3c792874661ce49df7843aadcfd2",
+     "usd": 51900.10388913302,
+     "share": 0.0026284147332561363,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 48307.84323138416,
+     "share": 0.002446489262380529,
+     "grade": "A",
+     "psl": 0.006
+    },
+    {
+     "marketId": "morpho-blue:1:0x19cc9b90c4ecde78f4644f4d5ebc938fbadf30f6e4cae95485192f038b23e1f3",
+     "key": "0x19cc9b90c4ecde78f4644f4d5ebc938fbadf30f6e4cae95485192f038b23e1f3",
+     "usd": 11618.54372692642,
+     "share": 0.0005884063657380899,
+     "grade": "AA",
+     "psl": 0.00315
+    },
+    {
+     "marketId": null,
+     "key": "0xdc5333039bcf15f1237133f74d5806675d83d9cf19cfd4cfdd9be674842651bf",
+     "usd": 3221.3555159009647,
+     "share": 0.00016314145183865178,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x0367161b7cb23dfd03747dd3815d1c445b0437b648a6d50346249c6e7b92ff1b",
+     "usd": 0.270258289465836,
+     "share": 1.3686887242731324e-8,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xdb1966b0052cc35716936b66a42982563f5c1db86a181f0b0dc6feb36dffbc28",
+     "usd": 0.031826997964437,
+     "share": 1.6118378210521288e-9,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0x3014ed70b39be395e1a5eb8ab4c4b8a5378e6522",
+   "address": "0x3014ED70B39be395e1a5Eb8ab4c4b8a5378E6522",
+   "chainId": 42161,
+   "name": "Not Gauntlet",
+   "symbol": "AUSD",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 0,
+   "fee": 0,
+   "totalAssetsUsd": 18071850.99914631,
+   "netApy": 2979.9579867487373,
+   "ratedShare": 5.532133781134137e-14,
+   "psl": 0.00645,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 5.532133781134137e-14
+   },
+   "topShare": 0.9999999999999447,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x9e90aec7d768403dacc9dd0d8320307fda3f980eed4df43e3e52168a1c667709",
+     "usd": 18071850.999145307,
+     "share": 0.9999999999999447,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "usd": 9.997589739999998e-7,
+     "share": 5.532133781134137e-14,
+     "grade": "A",
+     "psl": 0.00645
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x6859b34a9379122d25a9fa46f0882d434fee36c3",
+   "address": "0x6859B34a9379122d25A9FA46f0882d434fee36c3",
+   "chainId": 1,
+   "name": "Metronome msUSD Vault",
+   "symbol": "gtmsUSDc",
+   "asset": "msUSD",
+   "curator": "0xCE3187216B39ED222319D877956aC6b2eF1961E9",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 17118137.952406663,
+   "netApy": 0.00001671128678399737,
+   "ratedShare": 0.08416327944498325,
+   "psl": 0.0404,
+   "worstGrade": "B",
+   "gradeMix": {
+    "B": 0.08416327944498325
+   },
+   "topShare": 0.9123535476853344,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xe2ef7a07bb2d2b16f5c6a47aa41afe13f44951376cc53ff2c51f31ddf84f6974",
+     "usd": 15617793.890645185,
+     "share": 0.9123535476853344,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x64d2f82e674b764d618b630297813cd34bdc42a0fa66f92efa2ac8b1efe4bbd5",
+     "key": "0x64d2f82e674b764d618b630297813cd34bdc42a0fa66f92efa2ac8b1efe4bbd5",
+     "usd": 1440718.6280661754,
+     "share": 0.08416327944498325,
+     "grade": "B",
+     "psl": 0.0404
+    },
+    {
+     "marketId": null,
+     "key": "0xc9098061d437a9dd53b0070cb33df6fca1a0a5ead288588c88699b0420c1c078",
+     "usd": 59233.871327834815,
+     "share": 0.003460298748177049,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x4113921db628b3057d75792bb909c042e10587724e72ceda838b10184824681e",
+     "usd": 391.56236746817706,
+     "share": 0.000022874121505319845,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xdd0f28e19c1780eb6396170735d45153d261490d",
+   "address": "0xdd0f28e19C1780eb6396170735D45153D261490d",
+   "chainId": 1,
+   "name": "Gauntlet USDC Prime",
+   "symbol": "gtUSDC",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 15999677.855357343,
+   "netApy": 0.033441637976306185,
+   "ratedShare": 1,
+   "psl": 0.5877052826146254,
+   "worstGrade": "C",
+   "gradeMix": {
+    "BBB": 0.38158454679520026,
+    "A": 0.005067784296754715,
+    "CC": 8.941774357756574e-11,
+    "C": 0.6133476688186273
+   },
+   "topShare": 0.6133476688186273,
+   "marketCount": 7,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 9813365.114432441,
+     "share": 0.6133476688186273,
+     "grade": "C",
+     "psl": 0.95245
+    },
+    {
+     "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "usd": 6105229.820940303,
+     "share": 0.3815845466473579,
+     "grade": "BBB",
+     "psl": 0.00915
+    },
+    {
+     "marketId": "morpho-blue:1:0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+     "key": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+     "usd": 70679.87220808779,
+     "share": 0.004417580956757907,
+     "grade": "A",
+     "psl": 0.006
+    },
+    {
+     "marketId": "morpho-blue:1:0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+     "key": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+     "usd": 10403.043980426299,
+     "share": 0.0006502033399968073,
+     "grade": "A",
+     "psl": 0.0066
+    },
+    {
+     "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "usd": 0.0014306550917939998,
+     "share": 8.941774357756574e-11,
+     "grade": "CC",
+     "psl": 0.19465
+    },
+    {
+     "marketId": "morpho-blue:1:0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+     "key": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+     "usd": 0.0013846661789899998,
+     "share": 8.654337865473694e-11,
+     "grade": "BBB",
+     "psl": 0.0087
+    },
+    {
+     "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "usd": 0.000980763553494,
+     "share": 6.129895628902306e-11,
+     "grade": "BBB",
+     "psl": 0.0091
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xbeefe94c8ad530842bfe7d8b397938ffc1cb83b2",
+   "address": "0xBEEFE94c8aD530842bfE7d8B397938fFc1cb83b2",
+   "chainId": 8453,
+   "name": "Steakhouse Prime USDC",
+   "symbol": "steakUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 11562026.478764035,
+   "netApy": 0.04044512790823281,
+   "ratedShare": 0.9840090273461805,
+   "psl": 0.1902972867221375,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CC": 0.9661125993067999,
+    "C": 0.017896428039380425
+   },
+   "topShare": 0.8434674758211397,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 9752193.289420279,
+     "share": 0.8434674758211397,
+     "grade": "CC",
+     "psl": 0.17655
+    },
+    {
+     "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "usd": 1418026.1652324891,
+     "share": 0.12264512348566031,
+     "grade": "CC",
+     "psl": 0.1723
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 206918.97486661156,
+     "share": 0.017896428039380425,
+     "grade": "C",
+     "psl": 0.96155
+    },
+    {
+     "marketId": null,
+     "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
+     "usd": 184888.04924465338,
+     "share": 0.015990972653819567,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeefb9f61cc44895d8aec381373555a64191a9c4",
+   "address": "0xBEefb9f61CC44895d8AEc381373555a64191A9c4",
+   "chainId": 1,
+   "name": "Vault Bridge USDC",
+   "symbol": "vbshUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 10848801.686433567,
+   "netApy": 0.03283739239821022,
+   "ratedShare": 1,
+   "psl": 0.00914924508290521,
+   "worstGrade": "BBB",
+   "gradeMix": {
+    "BBB": 1
+   },
+   "topShare": 0.9849016581042213,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "usd": 10685002.769412292,
+     "share": 0.9849016581042213,
+     "grade": "BBB",
+     "psl": 0.00915
+    },
+    {
+     "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "usd": 163798.9170212742,
+     "share": 0.015098341895778668,
+     "grade": "BBB",
+     "psl": 0.0091
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x974c8fbf4fd795f66b85b73ebc988a51f1a040a9",
+   "address": "0x974c8FBf4fd795F66B85B73ebC988A51F1A040a9",
+   "chainId": 1,
+   "name": "Hakutora USDC",
+   "symbol": "hUSDC",
+   "asset": "USDC",
+   "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
+   "timelockSeconds": 259200,
+   "fee": 0.15,
+   "totalAssetsUsd": 10410552.750059273,
+   "netApy": 0.030202973737279162,
+   "ratedShare": 1,
+   "psl": 0.95245,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 10410552.750059273,
+     "share": 1,
+     "grade": "C",
+     "psl": 0.95245
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x31a5684983eee865d943a696aac155363ba024f9",
+   "address": "0x31A5684983EeE865d943A696AAC155363bA024f9",
+   "chainId": 1,
+   "name": "Vault Bridge WETH",
+   "symbol": "vbgtWETH",
+   "asset": "WETH",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 10175903.230070177,
+   "netApy": 0.012426423931715627,
+   "ratedShare": 0.9000515751312117,
+   "psl": 0.014401347955929273,
+   "worstGrade": "B",
+   "gradeMix": {
+    "A": 0.7234665646025906,
+    "B": 0.17658501052862116
+   },
+   "topShare": 0.7234665646025906,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 7361925.751587276,
+     "share": 0.7234665646025906,
+     "grade": "A",
+     "psl": 0.0088
+    },
+    {
+     "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "usd": 1796911.9790201723,
+     "share": 0.17658501052862116,
+     "grade": "B",
+     "psl": 0.03735
+    },
+    {
+     "marketId": null,
+     "key": "0x58e212060645d18eab6d9b2af3d56fbc906a92ff5667385f616f662c70372284",
+     "usd": 1017065.4994627294,
+     "share": 0.09994842486878831,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeefff209270748ddd194831b3fa287a5386f5bc",
+   "address": "0xBEeFFF209270748ddd194831b3fa287a5386f5bC",
+   "chainId": 1,
+   "name": "Smokehouse USDC",
+   "symbol": "bbqUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 10028619.350141132,
+   "netApy": 0.06315253772995312,
+   "ratedShare": 0.9999881779085327,
+   "psl": 0.6717191562907916,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.6503715956493509,
+    "BBB": 0.09961662937791411,
+    "CC": 0.24999995288126783
+   },
+   "topShare": 0.330000281773187,
+   "marketCount": 9,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
+     "key": "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
+     "usd": 3309447.2113426086,
+     "share": 0.330000281773187,
+     "grade": "C",
+     "psl": 0.98185
+    },
+    {
+     "marketId": "morpho-blue:1:0x2a0b893471c785a1f0fda00df7fca578b703eef7ae7186d2429c2824b5212467",
+     "key": "0x2a0b893471c785a1f0fda00df7fca578b703eef7ae7186d2429c2824b5212467",
+     "usd": 3209156.6972626904,
+     "share": 0.31999985094832906,
+     "grade": "C",
+     "psl": 0.96805
+    },
+    {
+     "marketId": "morpho-blue:1:0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+     "key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+     "usd": 2507154.3649994535,
+     "share": 0.24999995288126783,
+     "grade": "CC",
+     "psl": 0.14545
+    },
+    {
+     "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "usd": 725733.7462074852,
+     "share": 0.07236626706718828,
+     "grade": "BBB",
+     "psl": 0.013
+    },
+    {
+     "marketId": "morpho-blue:1:0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+     "key": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+     "usd": 273283.51076770166,
+     "share": 0.027250362310725834,
+     "grade": "BBB",
+     "psl": 0.0096
+    },
+    {
+     "marketId": "morpho-blue:1:0x74078d0416c5876d8c5a7a7425fc322377b4c7f80dc4d66e492dd7012b1d60b7",
+     "key": "0x74078d0416c5876d8c5a7a7425fc322377b4c7f80dc4d66e492dd7012b1d60b7",
+     "usd": 3725.260305943794,
+     "share": 0.0003714629278347641,
+     "grade": "C",
+     "psl": 0.9684
+    },
+    {
+     "marketId": null,
+     "key": "0xeffa583f87a425f68b8ba0c62408b2afe5c30dac436c680fbd2ee3836f037e1d",
+     "usd": 117.29530196680692,
+     "share": 0.000011696056842077294,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x22fe4c688161863c73571a2b8db65cc11a4a6bceee4f0dea4aa83e4b784f1bd9",
+     "usd": 1.0984581791902017,
+     "share": 1.0953234347006533e-7,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x1a9ccaca2dba9469cd9cba3d077466761b05f465c412d2bf2c71614c4963dd84",
+     "usd": 0.16549510176108997,
+     "share": 1.650228171824679e-8,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:480:0xb1e80387ebe53ff75a89736097d34dc8d9e9045b",
+   "address": "0xb1E80387EbE53Ff75a89736097D34dC8D9E9045B",
+   "chainId": 480,
+   "name": "Re7 USDC",
+   "symbol": "Re7USDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 8456167.050287489,
+   "netApy": 0.06594283983799143,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.5649167327776016,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69",
+     "usd": 4631495.612324736,
+     "share": 0.5649167327776016,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5fadb14df6523eb13a939f8024dbc54b10bdb4e521741e9995e2951337134b53",
+     "usd": 2606099.09191527,
+     "share": 0.3178733410395,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xba0ae12a5cdbf9a458566be68055f30c859771612950b5e43428a51becc6f6e9",
+     "usd": 944087.8257500915,
+     "share": 0.11515308544363508,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x64e6d549f61bef88b55e80dbff9258c23386675af8fa7734393d0848b5ffe610",
+     "usd": 16863.102659944903,
+     "share": 0.002056840739263433,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:480:0x348831b46876d3df2db98bdec5e3b4083329ab9f",
+   "address": "0x348831b46876d3dF2Db98BdEc5E3B4083329Ab9f",
+   "chainId": 480,
+   "name": "Re7 WLD",
+   "symbol": "Re7WLD",
+   "asset": "WLD",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 7247434.412057609,
+   "netApy": 0.0149525713204549,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9995776833229688,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x655106914fc7605be5142315b123c51e6001086571bc6589c4687c3739403e4d",
+     "usd": 7244372.780684854,
+     "share": 0.9995776833229688,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x14f297e80b8d7410ad506f80f2d747ff9eb0d9d44ab8c298a444219fcaf3c2f2",
+     "usd": 1759.7895509137336,
+     "share": 0.00024281555017824805,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x296a8139fbd0e764a517d26956bb868a6c07b30c8627df5ad9a720963622bf37",
+     "usd": 1300.922478734328,
+     "share": 0.00017950112685298638,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x4ff4186188f8406917293a9e01a1ca16d3cf9e59",
+   "address": "0x4Ff4186188f8406917293A9e01A1ca16d3cf9E59",
+   "chainId": 1,
+   "name": "SwissBorg Morpho USDC",
+   "symbol": "sbMorphoUSDC",
+   "asset": "USDC",
+   "curator": "0xC684c6587712e5E7BDf9fD64415F23Bd2b05fAec",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 7088882.240310651,
+   "netApy": 0.03155910446171442,
+   "ratedShare": 0.9500050222239104,
+   "psl": 0.40632110601260707,
+   "worstGrade": "C",
+   "gradeMix": {
+    "BBB": 0.5500028538448792,
+    "C": 0.4000021683790311
+   },
+   "topShare": 0.4000021683790311,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 2835568.267507864,
+     "share": 0.4000021683790311,
+     "grade": "C",
+     "psl": 0.95245
+    },
+    {
+     "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "usd": 2835567.776257297,
+     "share": 0.4000020990802967,
+     "grade": "BBB",
+     "psl": 0.00915
+    },
+    {
+     "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "usd": 1063337.6864838423,
+     "share": 0.15000075476458252,
+     "grade": "BBB",
+     "psl": 0.0091
+    },
+    {
+     "marketId": null,
+     "key": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
+     "usd": 354408.51006164786,
+     "share": 0.04999497777608968,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x0b6c8ef0de1be5ed1b59e6e7a67fb9442fb9e49c",
+   "address": "0x0B6C8ef0DE1Be5ed1B59E6e7a67fB9442FB9E49C",
+   "chainId": 1,
+   "name": "Duplicated Key",
+   "symbol": "DPK.Eth",
+   "asset": "USDC",
+   "curator": "0x27DE5155c2407Bc0161e571b2086d0B700446D73",
+   "timelockSeconds": 0,
+   "fee": 0,
+   "totalAssetsUsd": 6851611.232759751,
+   "netApy": 2979.9579868427436,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
+     "usd": 6851611.232759751,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xa8875aaebc4f830524e35d57f9772ffacbdd6c45",
+   "address": "0xA8875aaeBc4f830524e35d57F9772FfAcbdD6C45",
+   "chainId": 1,
+   "name": "Gauntlet USDC RWA",
+   "symbol": "gtusdcrwa",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 6442643.019619428,
+   "netApy": 0.040097475458557914,
+   "ratedShare": 0.8030999310747202,
+   "psl": 0.07853804172349016,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CCC": 0.33867782040545447,
+    "BBB": 0.017341320014905116,
+    "B": 0.44708079014909974,
+    "C": 5.052608392908899e-10
+   },
+   "topShare": 0.44708079014909974,
+   "marketCount": 7,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+     "key": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+     "usd": 2880381.9318595887,
+     "share": 0.44708079014909974,
+     "grade": "B",
+     "psl": 0.05255
+    },
+    {
+     "marketId": "morpho-blue:1:0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d",
+     "key": "0x755f954513d31d5f24aaf3d0cdc5e913a28383f8ea8ff85be9ffffa7371fb64d",
+     "usd": 2181980.295534785,
+     "share": 0.33867782040545447,
+     "grade": "CCC",
+     "psl": 0.1162
+    },
+    {
+     "marketId": null,
+     "key": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
+     "usd": 1268191.1237427446,
+     "share": 0.19684330171344094,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "usd": 111723.93434499779,
+     "share": 0.017341320014905116,
+     "grade": "BBB",
+     "psl": 0.013
+    },
+    {
+     "marketId": null,
+     "key": "0x526d6d2e334afcb8ffc183eba1bdb1ed58e5a71fa9bd1a75a95eb71c6808081f",
+     "usd": 364.59257652407365,
+     "share": 0.0000565905289822603,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xd3c7b3668b91b90f7571817009503826025159111743b95f542730b42c94d3ea",
+     "usd": 1.138304572857946,
+     "share": 1.7668285661516647e-7,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 0.003255215219344,
+     "share": 5.052608392908899e-10,
+     "grade": "C",
+     "psl": 0.95245
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x79fd640000f8563a866322483524a4b48f1ed702",
+   "address": "0x79FD640000F8563A866322483524a4b48f1Ed702",
+   "chainId": 1,
+   "name": "Gauntlet USDT Frontier",
+   "symbol": "gtusdtf",
+   "asset": "USDT",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 6281483.511907071,
+   "netApy": 0.028616410546451275,
+   "ratedShare": 0.868740181730545,
+   "psl": 0.011835578810033961,
+   "worstGrade": "BBB",
+   "gradeMix": {
+    "BBB": 0.8687373887843031,
+    "A": 0.0000027929462418741675
+   },
+   "topShare": 0.6315713280540963,
+   "marketCount": 9,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 3967204.8837650586,
+     "share": 0.6315713280540963,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 1489754.7000607445,
+     "share": 0.23716606073020668,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": null,
+     "key": "0xc2c53d2b868e163da71de14a5113cc2743fc9b5ad7488334720ed2846566a8f6",
+     "usd": 435926.2975831322,
+     "share": 0.06939862164038127,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x3758a9e2abbd67b5621f23ec482608f2f98b3c792874661ce49df7843aadcfd2",
+     "usd": 270482.73657295475,
+     "share": 0.04306032739881149,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
+     "usd": 117606.39902799182,
+     "share": 0.01872271077446262,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x29ae8cad946d861464d5e829877245a863a18157c0cde2c3524434dafa34e476",
+     "usd": 490.93912091702157,
+     "share": 0.00007815655648644239,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 17.543845767975405,
+     "share": 0.0000027929462418741675,
+     "grade": "A",
+     "psl": 0.006
+    },
+    {
+     "marketId": null,
+     "key": "0xdf6ca97d41975a6996e9db491cb38152b65d7c00807dfe15d95d8d76e5d122e0",
+     "usd": 0.011662807275924,
+     "share": 1.8566963128719805e-9,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xdbf4bc065d4e76f4505a523f2bba5e5ccdca94c16d67c3a6ff1dadbcbb26d4aa",
+     "usd": 0.000267697186532,
+     "share": 4.2616873231388385e-11,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef050ecd6a16c4e7bffbb52ebba7846c4b8cd4",
+   "address": "0xBEEf050ecd6a16c4e7bfFbB52Ebba7846C4b8cD4",
+   "chainId": 1,
+   "name": "Steakhouse ETH",
+   "symbol": "steakETH",
+   "asset": "WETH",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 5592167.335789635,
+   "netApy": 0.014489605944016914,
+   "ratedShare": 0.9942312342393296,
+   "psl": 0.00735223434587628,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.9942312342393296
+   },
+   "topShare": 0.6397394814172165,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "usd": 3577530.2313963575,
+     "share": 0.6397394814172165,
+     "grade": "A",
+     "psl": 0.00655
+    },
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 1982377.2009386339,
+     "share": 0.35449175282211315,
+     "grade": "A",
+     "psl": 0.0088
+    },
+    {
+     "marketId": null,
+     "key": "0x12dbf4937132ff2c6445212519295ce9afbee3c765ba626af5b197fe6c3941a0",
+     "usd": 32259.901269946582,
+     "share": 0.0057687653699996745,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x62aad0b7cfadc9d66eafe559ecd2a084f74062f396c193973b124db9fee481c4",
+     "usd": 0.0021846967445394135,
+     "share": 3.906708460881431e-10,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xa71d08a159258553a5ac190d60fa919425ff02ea",
+   "address": "0xa71D08A159258553a5Ac190d60Fa919425Ff02EA",
+   "chainId": 1,
+   "name": "Hakutora USDT",
+   "symbol": "hUSDT",
+   "asset": "USDT",
+   "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
+   "timelockSeconds": 259200,
+   "fee": 0.15,
+   "totalAssetsUsd": 5166934.018321889,
+   "netApy": 0.02544207148608219,
+   "ratedShare": 1,
+   "psl": 0.012446887064801172,
+   "worstGrade": "BBB",
+   "gradeMix": {
+    "BBB": 1
+   },
+   "topShare": 0.9453168088575612,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 4884389.577777623,
+     "share": 0.9453168088575612,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 282544.44054426573,
+     "share": 0.0546831911424389,
+     "grade": "BBB",
+     "psl": 0.0098
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x43cd00de63485618a5ceebe0de364cd6cbeb26e7",
+   "address": "0x43Cd00De63485618A5CEEBE0de364cD6cBeB26E7",
+   "chainId": 8453,
+   "name": "Metronome msETH Vault",
+   "symbol": "gtmsETHc",
+   "asset": "msETH",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 4974097.995687389,
+   "netApy": 0.00007930924689204728,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.998300307008687,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xe2d052f9e8dd9452fbc3b9d313f2f3faf500c602cba2a01574b2c21e430d2dbe",
+     "usd": 4965643.556186016,
+     "share": 0.998300307008687,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5fda67e2274d50fb63955db09382daf24270ae32f2924d31039fec3c50cbfbe4",
+     "usd": 8363.271370556753,
+     "share": 0.0016813644157810767,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xffd35206a772174c04f599e4034a2f132fc3f7a462ca732affcea92136716573",
+     "usd": 91.16813081670252,
+     "share": 0.000018328575531834418,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x2371e134e3455e0593363cbf89d3b6cf53740618",
+   "address": "0x2371e134e3455e0593363cBF89d3b6cf53740618",
+   "chainId": 1,
+   "name": "Gauntlet WETH Prime",
+   "symbol": "gtWETH",
+   "asset": "WETH",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 4931435.109876882,
+   "netApy": 0.013999714828537551,
+   "ratedShare": 1,
+   "psl": 0.012308052657907563,
+   "worstGrade": "B",
+   "gradeMix": {
+    "B": 0.140568418566202,
+    "A": 0.8594315814337979
+   },
+   "topShare": 0.6349090515860177,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 3131012.7885699207,
+     "share": 0.6349090515860177,
+     "grade": "A",
+     "psl": 0.0088
+    },
+    {
+     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "usd": 1107218.286649724,
+     "share": 0.2245225298477803,
+     "grade": "A",
+     "psl": 0.00655
+    },
+    {
+     "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "usd": 693204.0346572379,
+     "share": 0.140568418566202,
+     "grade": "B",
+     "psl": 0.03735
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x1265a81d42d513df40d0031f8f2e1346954d665a",
+   "address": "0x1265a81d42d513Df40d0031f8f2e1346954d665a",
+   "chainId": 1,
+   "name": "MEV Capital Elixir USDC",
+   "symbol": "MC.eUSDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 86400,
+   "fee": 0.1,
+   "totalAssetsUsd": 4130474.7212611157,
+   "netApy": 1338.430764305501,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xbd1ad3b968f5f0552dbd8cf1989a62881407c5cccf9e49fb3657c8731caf0c1f",
+     "usd": 4130474.7212611157,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x812b2c6ab3f4471c0e43d4bb61098a9211017427",
+   "address": "0x812B2C6Ab3f4471c0E43D4BB61098a9211017427",
+   "chainId": 1,
+   "name": "Vault Bridge WBTC",
+   "symbol": "vbgtWBTC",
+   "asset": "WBTC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 3943472.650058265,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9999798697257734,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xa36e440fbc54d7ed744ae4895b2729642a8be5d488cdd477c59b54afbb90b5bf",
+     "usd": 3943393.266872414,
+     "share": 0.9999798697257734,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xab04bdfbeef6de62e3020d44710d6461eccfb901b9659f866844805fca115f2f",
+     "usd": 79.38318585079784,
+     "share": 0.00002013027422660709,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x1401d1271c47648ac70cbcdfa3776d4a87ce006b",
+   "address": "0x1401d1271C47648AC70cBcdfA3776D4A87CE006B",
+   "chainId": 8453,
+   "name": "Pangolins USDC",
+   "symbol": "pUSDC",
+   "asset": "USDC",
+   "curator": "0x9855475778aa3B492C14E4E12ca0d44c253C9884",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 3847152.6833327757,
+   "netApy": 0.038253620851702086,
+   "ratedShare": 1,
+   "psl": 0.17655,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 3847152.6833327757,
+     "share": 1,
+     "grade": "CC",
+     "psl": 0.17655
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0xc3415c9231dad88f8146107372143f6dae042967",
+   "address": "0xC3415c9231Dad88F8146107372143f6dAE042967",
+   "chainId": 42161,
+   "name": "frobUSDC",
+   "symbol": "frobUSDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 86400,
+   "fee": 0,
+   "totalAssetsUsd": 3825026.040763652,
+   "netApy": 2979.8349811426315,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9999948697399949,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xc7670063349ac19dfa324ead7bd7da2985ae931e1b09fb0e31b62c6486b730bd",
+     "usd": 3825006.4173855367,
+     "share": 0.9999948697399949,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe6be8ab6e38852172dc56fe7964b6e9ced1b1641bc5685ba1ef12c3aaaa9d361",
+     "usd": 19.60372785276619,
+     "share": 0.000005125122716511593,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x7717f1e04510390518811b3133ea47c298094ddd1d806ed8f8867d88c727bad7",
+     "usd": 0.019649262874996,
+     "share": 5.137027216440361e-9,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x551dbcdcceaf9322986e0cddde993d49840522a9532dc441359acd98af8badff",
+     "usd": 9.997589739999998e-7,
+     "share": 2.6137311572404393e-13,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x5b8b9fa8e4145ee06025f642cadb1b47e5f39f04",
+   "address": "0x5B8b9FA8e4145eE06025F642cAdB1B47e5F39F04",
+   "chainId": 1,
+   "name": "OUSD Vault V1",
+   "symbol": "OUSD-V1",
+   "asset": "USDC",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 3692763.1599362367,
+   "netApy": 0.05967324495652379,
+   "ratedShare": 1,
+   "psl": 0.1185,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+     "key": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+     "usd": 3692763.1599362367,
+     "share": 1,
+     "grade": "CC",
+     "psl": 0.1185
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x8eb67a509616cd6a7c1b3c8c21d48ff57df3d458",
+   "address": "0x8eB67A509616cd6A7c1B3c8C21D48FF57df3d458",
+   "chainId": 1,
+   "name": "Gauntlet USDC Core",
+   "symbol": "gtUSDCcore",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 3553178.971183809,
+   "netApy": 0.04045235810649087,
+   "ratedShare": 0.7340677915859447,
+   "psl": 0.6464876099222974,
+   "worstGrade": "C",
+   "gradeMix": {
+    "BBB": 0.2383023237546953,
+    "B": 0.000027408473730312732,
+    "C": 0.49573805935751913
+   },
+   "topShare": 0.49573805935751913,
+   "marketCount": 8,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 1761446.0477246076,
+     "share": 0.49573805935751913,
+     "grade": "C",
+     "psl": 0.95245
+    },
+    {
+     "marketId": null,
+     "key": "0x61765602144e91e5ac9f9e98b8584eae308f9951596fd7f5e0f59f21cd2bf664",
+     "usd": 779056.9593502337,
+     "share": 0.21925632389146898,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
+     "key": "0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
+     "usd": 499991.6322115717,
+     "share": 0.1407167036241324,
+     "grade": "BBB",
+     "psl": 0.0107
+    },
+    {
+     "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "usd": 346739.17333784734,
+     "share": 0.09758562013056288,
+     "grade": "BBB",
+     "psl": 0.00915
+    },
+    {
+     "marketId": null,
+     "key": "0xe4cfbee9af4ad713b41bf79f009ca02b17c001a0c0e7bd2e6a89b1111b3d3f08",
+     "usd": 137584.2732912623,
+     "share": 0.03872145884208684,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x729badf297ee9f2f6b3f717b96fd355fc6ec00422284ce1968e76647b258cf44",
+     "usd": 28080.657628716493,
+     "share": 0.007902967414940232,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+     "usd": 182.84042707881582,
+     "share": 0.00005145826555927721,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+     "key": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+     "usd": 97.38721249079103,
+     "share": 0.000027408473730312732,
+     "grade": "B",
+     "psl": 0.05255
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x7bfa7c4f149e7415b73bdedfe609237e29cbf34a",
+   "address": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+   "chainId": 8453,
+   "name": "Spark USDC Vault",
+   "symbol": "sparkUSDC",
+   "asset": "USDC",
+   "curator": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
+   "timelockSeconds": 864000,
+   "fee": 0.1,
+   "totalAssetsUsd": 3553160.9701305763,
+   "netApy": 0.03825240008603885,
+   "ratedShare": 1,
+   "psl": 0.17655000000000004,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 3553160.9701305763,
+     "share": 1,
+     "grade": "CC",
+     "psl": 0.17655
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x8cb3649114051ca5119141a34c200d65dc0faa73",
+   "address": "0x8CB3649114051cA5119141a34C200D65dc0Faa73",
+   "chainId": 1,
+   "name": "Gauntlet USDT Prime",
+   "symbol": "gtUSDT",
+   "asset": "USDT",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 3541317.436193401,
+   "netApy": 0.028478662768396418,
+   "ratedShare": 1,
+   "psl": 0.4602373406662359,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.49448932582367133,
+    "BBB": 0.4589426354296114,
+    "A": 0.04656803874671728
+   },
+   "topShare": 0.49448932582367133,
+   "marketCount": 6,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+     "key": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+     "usd": 1751143.671550887,
+     "share": 0.49448932582367133,
+     "grade": "C",
+     "psl": 0.9194
+    },
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 1025068.345607446,
+     "share": 0.2894596048156877,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 574360.638499139,
+     "share": 0.16218840836717685,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": "morpho-blue:1:0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "key": "0x3c5a244b778095e1e1b2e44b7c2ecc9bf4fda9cd85cc22740e09205a7a4bf510",
+     "usd": 163873.9106049422,
+     "share": 0.04627484363025417,
+     "grade": "A",
+     "psl": 0.0064
+    },
+    {
+     "marketId": "morpho-blue:1:0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
+     "key": "0x6a57d77b9a173c5ed10d432e7009dd1ee9a97fac62a7bc970b4bd715e2fff5c8",
+     "usd": 25832.572952849026,
+     "share": 0.0072946222467468865,
+     "grade": "BBB",
+     "psl": 0.0095
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 1038.2969781375361,
+     "share": 0.00029319511646310153,
+     "grade": "A",
+     "psl": 0.006
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x214b47c50057efaa7adc1b1c2608c3751cd77d78",
+   "address": "0x214B47C50057eFaa7adc1B1C2608C3751Cd77D78",
+   "chainId": 1,
+   "name": "Apostro Resolv USDC",
+   "symbol": "aprUSDC",
+   "asset": "USDC",
+   "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 3206713.3305245796,
+   "netApy": 1338.4307386234054,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.8845265921175475,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x8e7cc042d739a365c43d0a52d5f24160fa7ae9b7e7c9a479bd02a56041d4cf77",
+     "usd": 2836423.2141468166,
+     "share": 0.8845265921175475,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc",
+     "usd": 274686.77844416624,
+     "share": 0.08565991098407004,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
+     "usd": 95452.25191403479,
+     "share": 0.029766381361697822,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x1def309fa6c5b6ee7044b67154f15872af6c7e240f1e103f6a46cd82fb351688",
+     "usd": 151.08601956181244,
+     "share": 0.00004711553668475149,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x0963232eb842baf53e8e517691f81745c1f228a0",
+   "address": "0x0963232eB842BAF53E8e517691f81745C1F228a0",
+   "chainId": 1,
+   "name": "Yearn USDT",
+   "symbol": "ymv-USDT",
+   "asset": "USDT",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 3157273.3682074277,
+   "netApy": 0.02847993665101905,
+   "ratedShare": 1,
+   "psl": 0.011557297559638333,
+   "worstGrade": "B",
+   "gradeMix": {
+    "BBB": 0.9843624215200661,
+    "A": 0.005339584149160587,
+    "B": 0.010297994330773278
+   },
+   "topShare": 0.5107252395505519,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 1612499.1973043163,
+     "share": 0.5107252395505519,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 1495402.0608251623,
+     "share": 0.47363718196951426,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "usd": 32513.583246501537,
+     "share": 0.010297994330773278,
+     "grade": "B",
+     "psl": 0.04355
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 16858.526831447238,
+     "share": 0.005339584149160587,
+     "grade": "A",
+     "psl": 0.006
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xf9bddd4a9b3a45f980e11fdde96e16364ddbec49",
+   "address": "0xF9bdDd4A9b3A45f980e11fDDE96e16364dDBEc49",
+   "chainId": 1,
+   "name": "Yearn OG USDC",
+   "symbol": "ymvOG-USDC",
+   "asset": "USDC",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 3154279.695376714,
+   "netApy": 0.06807432683322236,
+   "ratedShare": 0.9478702132123841,
+   "psl": 0.1424245112798903,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.9478702132123841
+   },
+   "topShare": 0.3297838887771011,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xf8c5aa31ea6b2a068a9eddb46dd110cae57bf0f12be9583a3f9a818effecba89",
+     "key": "0xf8c5aa31ea6b2a068a9eddb46dd110cae57bf0f12be9583a3f9a818effecba89",
+     "usd": 1040230.6242313233,
+     "share": 0.3297838887771011,
+     "grade": "CC",
+     "psl": 0.0958
+    },
+    {
+     "marketId": "morpho-blue:1:0xe3df58f9d3011b7481ff36b939fa5f8da642f34ea5792d25d3958dbf1efa26d7",
+     "key": "0xe3df58f9d3011b7481ff36b939fa5f8da642f34ea5792d25d3958dbf1efa26d7",
+     "usd": 978132.4997382466,
+     "share": 0.3100969458011391,
+     "grade": "CC",
+     "psl": 0.2135
+    },
+    {
+     "marketId": "morpho-blue:1:0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+     "key": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+     "usd": 719064.8330864533,
+     "share": 0.2279648295428131,
+     "grade": "CC",
+     "psl": 0.1185
+    },
+    {
+     "marketId": "morpho-blue:1:0x0c93c623fd2a78a2ffa36b019f74c400c3f3d81fcb22851c88e0c96e510f9689",
+     "key": "0x0c93c623fd2a78a2ffa36b019f74c400c3f3d81fcb22851c88e0c96e510f9689",
+     "usd": 252419.81033030155,
+     "share": 0.08002454909133072,
+     "grade": "CC",
+     "psl": 0.1273
+    },
+    {
+     "marketId": null,
+     "key": "0x973e9dd45799efe8775417bcc420a3ab84a583587b2108985746e2fe201d0c83",
+     "usd": 164431.92798839015,
+     "share": 0.05212978678761598,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x9b5e92fd227876b4c07a8c02367e2cb23c639dfa",
+   "address": "0x9B5E92fd227876b4C07a8c02367E2CB23c639DfA",
+   "chainId": 1,
+   "name": "Clearstar Yield USDC",
+   "symbol": "CSYUSDC",
+   "asset": "USDC",
+   "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 3103506.9270212604,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x5ec557cc91d5e27844ff87b2378e87498debb3f9ae6016e03a91da33673775f4",
+     "usd": 0.0000029992769219999997,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xe89371eaaac6d46d4c3ed23453241987916224fc",
+   "address": "0xE89371eAaAC6D46d4C3ED23453241987916224FC",
+   "chainId": 1,
+   "name": "Yearn OG WETH",
+   "symbol": "ymvOG-WETH",
+   "asset": "WETH",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 3022474.794047902,
+   "netApy": 0.013121625044576066,
+   "ratedShare": 1,
+   "psl": 0.024426200598296036,
+   "worstGrade": "B",
+   "gradeMix": {
+    "B": 0.566735757552741,
+    "A": 0.4332642424472589
+   },
+   "topShare": 0.566735757552741,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "usd": 1712944.5420888024,
+     "share": 0.566735757552741,
+     "grade": "B",
+     "psl": 0.03735
+    },
+    {
+     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "usd": 744341.8851330214,
+     "share": 0.24626901325987524,
+     "grade": "A",
+     "psl": 0.00655
+    },
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 565188.3668260778,
+     "share": 0.1869952291873837,
+     "grade": "A",
+     "psl": 0.0088
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x9a8bc3b04b7f3d87cfc09ba407dced575f2d61d8",
+   "address": "0x9a8bC3B04b7f3D87cfC09ba407dCED575f2d61D8",
+   "chainId": 1,
+   "name": "MEV Capital wETH",
+   "symbol": "MCwETH",
+   "asset": "WETH",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 3017369.6525007426,
+   "netApy": 0.01368110218642344,
+   "ratedShare": 0.9999994223275904,
+   "psl": 0.008324759505704857,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.9999994223275904
+   },
+   "topShare": 0.7887815468778918,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 2380045.5020019426,
+     "share": 0.7887815468778918,
+     "grade": "A",
+     "psl": 0.0088
+    },
+    {
+     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "usd": 637322.4074476021,
+     "share": 0.21121787544969858,
+     "grade": "A",
+     "psl": 0.00655
+    },
+    {
+     "marketId": null,
+     "key": "0x58e212060645d18eab6d9b2af3d56fbc906a92ff5667385f616f662c70372284",
+     "usd": 0.9304748810394509,
+     "share": 3.083728505946528e-7,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x138eec0e4a1937eb92ebc70043ed539661dd7ed5a89fb92a720b341650288a40",
+     "usd": 0.8125763166736784,
+     "share": 2.69299558971911e-7,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef47b9f76c9672b967a7b88d0afff245be13ad",
+   "address": "0xBEeF47b9F76C9672B967A7b88d0afFf245Be13ad",
+   "chainId": 1,
+   "name": "Safe x Steakhouse USDT",
+   "symbol": "safe-steakUSDT",
+   "asset": "USDT",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.1,
+   "totalAssetsUsd": 2951254.2640794246,
+   "netApy": 0.02800628878119457,
+   "ratedShare": 1,
+   "psl": 0.014756233335574763,
+   "worstGrade": "B",
+   "gradeMix": {
+    "BBB": 0.8749983840588882,
+    "B": 0.12500161594111184
+   },
+   "topShare": 0.8749983840588882,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 2582342.7120163995,
+     "share": 0.8749983840588882,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": "morpho-blue:1:0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+     "key": "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+     "usd": 365771.40895134787,
+     "share": 0.1239376130356704,
+     "grade": "B",
+     "psl": 0.0495
+    },
+    {
+     "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "usd": 3140.143111676942,
+     "share": 0.0010640029054414387,
+     "grade": "B",
+     "psl": 0.04355
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xa0e430870c4604ccfc7b38ca7845b1ff653d0ff1",
+   "address": "0xa0E430870c4604CcfC7B38Ca7845B1FF653D0ff1",
+   "chainId": 8453,
+   "name": "Moonwell Flagship ETH",
+   "symbol": "mwETH",
+   "asset": "WETH",
+   "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+   "timelockSeconds": 345600,
+   "fee": 0.15,
+   "totalAssetsUsd": 2876251.295031293,
+   "netApy": 0.014224473828382838,
+   "ratedShare": 0.5269425999788693,
+   "psl": 0.14942248943728484,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.22530172345856156,
+    "A": 0.3016408765203078
+   },
+   "topShare": 0.3016408765203078,
+   "marketCount": 7,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
+     "key": "0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
+     "usd": 867594.9617259096,
+     "share": 0.3016408765203078,
+     "grade": "A",
+     "psl": 0.00435
+    },
+    {
+     "marketId": null,
+     "key": "0xfd0895ba253889c243bf59bc4b96fd1e06d68631241383947b04d1c293a0cfea",
+     "usd": 790749.6407569755,
+     "share": 0.2749236974262266,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
+     "key": "0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
+     "usd": 648024.3738704699,
+     "share": 0.22530172345856156,
+     "grade": "C",
+     "psl": 0.34365
+    },
+    {
+     "marketId": null,
+     "key": "0xe920c120b2e1c79e9f97c5219ab092f96e06ed0b58882737fe863b029395f36f",
+     "usd": 472279.55417909054,
+     "share": 0.16419968414962582,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xdc69cf2caae7b7d1783fb5a9576dc875888afad17ab3d1a3fc102f741441c165",
+     "usd": 71166.96073888653,
+     "share": 0.02474295652185434,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x3b3769cfca57be2eaed03fcc5299c25691b77781a1e124e7a8d520eb9a7eabb5",
+     "usd": 26391.288461076012,
+     "share": 0.009175585077238143,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5dffffc7d75dc5abfa8dbe6fad9cbdadf6680cbe1428bafe661497520c84a94c",
+     "usd": 44.51529888458002,
+     "share": 0.000015476846185686186,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x78b18e07dc43017fceaabad0751d6464c0f56b25",
+   "address": "0x78B18E07dc43017fcEaabaD0751d6464c0F56b25",
+   "chainId": 1,
+   "name": "Metronome msETH Vault",
+   "symbol": "gtmsETHc",
+   "asset": "msETH",
+   "curator": "0xCE3187216B39ED222319D877956aC6b2eF1961E9",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 2815614.221472978,
+   "netApy": 0.17852255955466625,
+   "ratedShare": 0.600311423379852,
+   "psl": 0.9411,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.600311423379852
+   },
+   "topShare": 0.600311423379852,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xd2630c0ebf33ba83c82e8cd400a8e6345370238ca695ce58773b2d3e43de1b0a",
+     "key": "0xd2630c0ebf33ba83c82e8cd400a8e6345370238ca695ce58773b2d3e43de1b0a",
+     "usd": 1690245.3809809973,
+     "share": 0.600311423379852,
+     "grade": "C",
+     "psl": 0.9411
+    },
+    {
+     "marketId": null,
+     "key": "0x2adbada2c9997b34fd547f82f193ee582d17ce4d9347be55f04b561d1f742b81",
+     "usd": 624067.3623607451,
+     "share": 0.22164519471501554,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x0d55c325847ed87d53506c2aca7de046cb59d8c22928fd55fb2790c4811d20db",
+     "usd": 501215.8406342483,
+     "share": 0.17801296669542999,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x58b332ca359ff83620416be363c874947c2d1ae7b5913d367ed761d1ad422b19",
+     "usd": 85.63749698747581,
+     "share": 0.00003041520970251204,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x2bb005127069a0f0325fb7370967e8a2b64fb77e",
+   "address": "0x2bB005127069A0F0325Fb7370967E8A2b64FB77E",
+   "chainId": 1,
+   "name": "Yearn WBTC",
+   "symbol": "ymv-WBTC",
+   "asset": "WBTC",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 2761476.8195762737,
+   "netApy": 0.00021025340672581964,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.8399904859555983,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xa36e440fbc54d7ed744ae4895b2729642a8be5d488cdd477c59b54afbb90b5bf",
+     "usd": 2319614.255630994,
+     "share": 0.8399904859555983,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xf6a056627a51e511ec7f48332421432ea6971fc148d8f3c451e14ea108026549",
+     "usd": 441862.470906297,
+     "share": 0.1600094803526532,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x39d6cc9211d023cc16708a2378d821d394d8cfaa3640e3a4d4638d292e10035d",
+     "usd": 0.09303898250847999,
+     "share": 3.369174850533638e-8,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x500331c9ff24d9d11aee6b07734aa72343ea74a5",
+   "address": "0x500331c9fF24D9d11aee6B07734Aa72343EA74a5",
+   "chainId": 1,
+   "name": "Gauntlet DAI Core",
+   "symbol": "gtDAIcore",
+   "asset": "DAI",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 2617441.640068941,
+   "netApy": 0.048036579340126395,
+   "ratedShare": 0.675650576107622,
+   "psl": 0.00655,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.675650576107622
+   },
+   "topShare": 0.675650576107622,
+   "marketCount": 8,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x39d11026eae1c6ec02aa4c0910778664089cdd97c3fd23f68f7cd05e2e95af48",
+     "key": "0x39d11026eae1c6ec02aa4c0910778664089cdd97c3fd23f68f7cd05e2e95af48",
+     "usd": 1768475.9520406586,
+     "share": 0.675650576107622,
+     "grade": "A",
+     "psl": 0.00655
+    },
+    {
+     "marketId": null,
+     "key": "0x1247f1c237eceae0602eab1470a5061a6dd8f734ba88c7cdc5d6109fb0026b28",
+     "usd": 784922.1104138712,
+     "share": 0.2998814179456537,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x57f4e42c0707d3ae0ae39c9343dcba78ff79fa663da040eca45717a9b0b0557f",
+     "usd": 34920.122189055786,
+     "share": 0.01334131835242601,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe475337d11be1db07f7c5a156e511f05d1844308e66e17d2ba5da0839d3b34d9",
+     "usd": 28553.760231591656,
+     "share": 0.010909034147878683,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xc581c5f70bd1afa283eed57d1418c6432cbff1d862f94eaf58fdd4e46afbb67f",
+     "usd": 495.1992638828628,
+     "share": 0.00018919209364676412,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x760b14c9003f08ac4bf0cfb02596ee4d6f0548a4fde5826bfd56befb9ed62ae9",
+     "usd": 58.0858862277103,
+     "share": 0.000022191855336335364,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xb81eaed0df42ff6646c8daf4fe38afab93b13b6a89c9750d08e705223a45e2ef",
+     "usd": 14.011210941737053,
+     "share": 0.0000053530175142197306,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xa458018cf1a6e77ebbcc40ba5776ac7990e523b7cc5d0c1e740a4bbc13190d8f",
+     "usd": 2.3988327109733327,
+     "share": 9.164799223222224e-7,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:480:0x0db7e405278c2674f462ac9d9eb8b8346d1c1571",
+   "address": "0x0Db7E405278c2674F462aC9D9eb8b8346D1c1571",
+   "chainId": 480,
+   "name": "Re7 WETH",
+   "symbol": "Re7WETH",
+   "asset": "WETH",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 2494947.2098555644,
+   "netApy": 0.03527604076743014,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.6514076718763969,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x19c682c3a37025075074cefea866fbe54656abc0fb6a7355b62a53f45b959abf",
+     "usd": 1625226.7971551728,
+     "share": 0.6514076718763969,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x2ae67b7981d566c5b86cadca5d5a9d66dd77e4f04297d2856f27da94ae635f9b",
+     "usd": 815671.6761725493,
+     "share": 0.3269296251582468,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe920c120b2e1c79e9f97c5219ab092f96e06ed0b58882737fe863b029395f36f",
+     "usd": 54047.26852033521,
+     "share": 0.02166270296535639,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:999:0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27",
+   "address": "0x8A862fD6c12f9ad34C9c2ff45AB2b6712e8CEa27",
+   "chainId": 999,
+   "name": "Felix USDC",
+   "symbol": "feUSDC",
+   "asset": "USDC",
+   "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 2472935.7375407154,
+   "netApy": 0.03829558159848461,
+   "ratedShare": 0.9929220519436645,
+   "psl": 0.15347870989129422,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.9929220519436645
+   },
+   "topShare": 0.42576921732650724,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:999:0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
+     "key": "0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
+     "usd": 1052899.9134710338,
+     "share": 0.42576921732650724,
+     "grade": "CC",
+     "psl": 0.1682
+    },
+    {
+     "marketId": "morpho-blue:999:0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
+     "key": "0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
+     "usd": 859039.1436707077,
+     "share": 0.3473762502722177,
+     "grade": "CC",
+     "psl": 0.1259
+    },
+    {
+     "marketId": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
+     "key": "0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
+     "usd": 543493.3697010126,
+     "share": 0.21977658434493952,
+     "grade": "CC",
+     "psl": 0.16855
+    },
+    {
+     "marketId": null,
+     "key": "0xbdceb93661a9efbd67f97ff2842d159a493f792e71f762c8ba426b586dc1c565",
+     "usd": 8890.155537786297,
+     "share": 0.0035949804124837345,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xcd9898604b9b658fc3295f86d4cd7f02fa3a6b0a573879f1db9b83369f4951fb",
+     "usd": 8613.155159175361,
+     "share": 0.0034829676438516964,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xc1256ae5ff1cf2719d4937adb3bbccab2e00a2ca",
+   "address": "0xc1256Ae5FF1cf2719D4937adb3bbCCab2E00A2Ca",
+   "chainId": 8453,
+   "name": "Moonwell Flagship USDC",
+   "symbol": "mwUSDC",
+   "asset": "USDC",
+   "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+   "timelockSeconds": 345600,
+   "fee": 0.15,
+   "totalAssetsUsd": 2432120.140293552,
+   "netApy": 0.036956161704347214,
+   "ratedShare": 0.9999850197871331,
+   "psl": 0.21150443556570508,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CC": 0.9551962880265666,
+    "BBB": 0.0002152404081852484,
+    "C": 0.044573491352381214
+   },
+   "topShare": 0.9551962880265666,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 2323152.130043053,
+     "share": 0.9551962880265666,
+     "grade": "CC",
+     "psl": 0.17655
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 108408.08604132681,
+     "share": 0.044573491352381214,
+     "grade": "C",
+     "psl": 0.96155
+    },
+    {
+     "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "usd": 523.4905317523477,
+     "share": 0.0002152404081852484,
+     "grade": "BBB",
+     "psl": 0.008
+    },
+    {
+     "marketId": null,
+     "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
+     "usd": 36.43367741939501,
+     "share": 0.000014980212866868306,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xc54b4e08c1dcc199fdd35c6b5ab589ffd3428a8d",
+   "address": "0xc54b4E08C1Dcc199fdd35c6b5Ab589ffD3428a8d",
+   "chainId": 1,
+   "name": "Vault Bridge USDT",
+   "symbol": "vbgtUSDT",
+   "asset": "USDT",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 2393076.5780293685,
+   "netApy": 0.02844920125117528,
+   "ratedShare": 0.9990018808645041,
+   "psl": 0.012594431389713853,
+   "worstGrade": "BBB",
+   "gradeMix": {
+    "BBB": 0.9981589943329383,
+    "A": 0.0008428865315659251
+   },
+   "topShare": 0.9981589939610349,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 2388670.90959751,
+     "share": 0.9981589939610349,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": null,
+     "key": "0x5c6aaf2dfecf6b2d60ef4ee8192b83c53ade0b35cb8e7f763a83a30db10502d1",
+     "usd": 2388.5755252383055,
+     "share": 0.000998119135495961,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "key": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+     "usd": 2017.092016626827,
+     "share": 0.0008428865315659251,
+     "grade": "A",
+     "psl": 0.006
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 0.0008899932582089999,
+     "share": 3.719033759220044e-10,
+     "grade": "BBB",
+     "psl": 0.0098
+    }
+   ]
+  },
+  {
+   "id": "vault:999:0x808f72b6ff632fba005c88b49c2a76ab01cab545",
+   "address": "0x808F72b6Ff632fba005C88b49C2a76AB01CAB545",
+   "chainId": 999,
+   "name": "Felix USDC (Frontier)",
+   "symbol": "feUSDC2",
+   "asset": "USDC",
+   "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 2323079.674574915,
+   "netApy": 0.038488219622588124,
+   "ratedShare": 0.9110949996204788,
+   "psl": 0.16762565975378468,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.9110949996204788
+   },
+   "topShare": 0.8987243488779829,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:999:0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
+     "key": "0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
+     "usd": 2087808.2679240168,
+     "share": 0.8987243488779829,
+     "grade": "CC",
+     "psl": 0.1682
+    },
+    {
+     "marketId": null,
+     "key": "0xcac72237bf1391fd999e993cb8824dc38d4ef941856fc9c2680b96b8961b133b",
+     "usd": 201453.6017622088,
+     "share": 0.08671833513375794,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:999:0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
+     "key": "0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
+     "usd": 28738.007301157373,
+     "share": 0.01237065074249593,
+     "grade": "CC",
+     "psl": 0.1259
+    },
+    {
+     "marketId": null,
+     "key": "0xbdceb93661a9efbd67f97ff2842d159a493f792e71f762c8ba426b586dc1c565",
+     "usd": 5079.797587532135,
+     "share": 0.0021866652457633224,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef0c18715acddc14a3123a608f491319f1c28c",
+   "address": "0xbEEf0c18715ACDdC14a3123a608F491319F1C28C",
+   "chainId": 1,
+   "name": "Safe x Smokehouse USDT",
+   "symbol": "safe-bbqUSDT",
+   "asset": "USDT",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0.115,
+   "totalAssetsUsd": 2306541.569175569,
+   "netApy": 0.06153477339198602,
+   "ratedShare": 0.9376126118020773,
+   "psl": 0.13978426239709257,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.433394660184489,
+    "B": 0.003263038377063514,
+    "BBB": 0.5009549132405247
+   },
+   "topShare": 0.44203614884721665,
+   "marketCount": 8,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "key": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+     "usd": 1019574.7523943846,
+     "share": 0.44203614884721665,
+     "grade": "BBB",
+     "psl": 0.0126
+    },
+    {
+     "marketId": "morpho-blue:1:0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
+     "key": "0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
+     "usd": 999642.799574244,
+     "share": 0.433394660184489,
+     "grade": "C",
+     "psl": 0.2879
+    },
+    {
+     "marketId": "morpho-blue:1:0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "key": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+     "usd": 135898.57927762647,
+     "share": 0.05891876439330808,
+     "grade": "BBB",
+     "psl": 0.0098
+    },
+    {
+     "marketId": null,
+     "key": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
+     "usd": 65415.27323476031,
+     "share": 0.028360760590212034,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xc2c53d2b868e163da71de14a5113cc2743fc9b5ad7488334720ed2846566a8f6",
+     "usd": 60427.6461903334,
+     "share": 0.026198377257918723,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xdc5333039bcf15f1237133f74d5806675d83d9cf19cfd4cfdd9be674842651bf",
+     "usd": 18056.004802369367,
+     "share": 0.007828172292088,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "key": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+     "usd": 7526.333658512181,
+     "share": 0.003263038377063514,
+     "grade": "B",
+     "psl": 0.04355
+    },
+    {
+     "marketId": null,
+     "key": "0xdb1966b0052cc35716936b66a42982563f5c1db86a181f0b0dc6feb36dffbc28",
+     "usd": 0.18004333873445297,
+     "share": 7.805770385434941e-8,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xef417a2512c5a41f69ae4e021648b69a7cde5d03",
+   "address": "0xef417a2512C5a41f69AE4e021648b69a7CdE5D03",
+   "chainId": 8453,
+   "name": "Yearn OG USDC",
+   "symbol": "ymvOG-USDC",
+   "asset": "USDC",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 2100501.310542165,
+   "netApy": 0.04774455094655873,
+   "ratedShare": 0.9941842149296577,
+   "psl": 0.18791362267549117,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.9899867986454053,
+    "B": 0.004197416284252519
+   },
+   "topShare": 0.9461068519789045,
+   "marketCount": 6,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "usd": 1987298.6824927195,
+     "share": 0.9461068519789045,
+     "grade": "CC",
+     "psl": 0.18865
+    },
+    {
+     "marketId": "morpho-blue:8453:0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
+     "key": "0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
+     "usd": 92162.00504526474,
+     "share": 0.04387619497441034,
+     "grade": "CC",
+     "psl": 0.18555
+    },
+    {
+     "marketId": "morpho-blue:8453:0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
+     "key": "0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
+     "usd": 8816.678405955048,
+     "share": 0.004197416284252519,
+     "grade": "B",
+     "psl": 0.04665
+    },
+    {
+     "marketId": null,
+     "key": "0x67a66cbacb2fe48ec4326932d4528215ad11656a86135f2795f5b90e501eb538",
+     "usd": 8328.061716673514,
+     "share": 0.003964797200974784,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x0b2df036bb06b49d893a8f5578cb5a31619f46d7a79cbf11783838204cfdf9e3",
+     "usd": 3888.002445400344,
+     "share": 0.0018509878693674816,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 7.880434152565315,
+     "share": 0.0000037516920903699792,
+     "grade": "CC",
+     "psl": 0.17655
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xc582f04d8a82795aa2ff9c8bb4c1c889fe7b754e",
+   "address": "0xc582F04d8a82795aa2Ff9c8bb4c1c889fe7b754e",
+   "chainId": 1,
+   "name": "Gauntlet USDC Frontier",
+   "symbol": "gtusdcf",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 1911250.72255927,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": null,
+   "marketCount": 0,
+   "holdings": []
+  },
+  {
+   "id": "vault:1:0xbeefce6c76c7d7a8066562fe9ff0e343a52dd92f",
+   "address": "0xbEeFCe6c76C7D7A8066562Fe9FF0e343a52dD92F",
+   "chainId": 1,
+   "name": "Safe x Steakhouse USDC",
+   "symbol": "safe-steakUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.1,
+   "totalAssetsUsd": 1782786.2782761704,
+   "netApy": 0.03108201192991854,
+   "ratedShare": 1,
+   "psl": 0.00914738127667313,
+   "worstGrade": "C",
+   "gradeMix": {
+    "BBB": 0.9999999887024348,
+    "C": 1.1297565241347425e-8
+   },
+   "topShare": 0.9474123822991842,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "key": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+     "usd": 1689033.7950319229,
+     "share": 0.9474123822991842,
+     "grade": "BBB",
+     "psl": 0.00915
+    },
+    {
+     "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "usd": 93752.46310310328,
+     "share": 0.052587606403250615,
+     "grade": "BBB",
+     "psl": 0.0091
+    },
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 0.020141144290204,
+     "share": 1.1297565241347425e-8,
+     "grade": "C",
+     "psl": 0.95245
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+   "address": "0xd63070114470f685b75B74D60EEc7c1113d33a3D",
+   "chainId": 1,
+   "name": " Usual Boosted USDC",
+   "symbol": "USUALUSDC+",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.225,
+   "totalAssetsUsd": 1775513.8985123555,
+   "netApy": 0.056970343651408455,
+   "ratedShare": 0.9878414179471507,
+   "psl": 0.5631628594822307,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.5176075767815358,
+    "BBB": 0.07219995537047179,
+    "A": 0.000027090286419275307,
+    "CC": 0.3980067955087239
+   },
+   "topShare": 0.5176075767815358,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
+     "key": "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
+     "usd": 919019.446550918,
+     "share": 0.5176075767815358,
+     "grade": "C",
+     "psl": 0.98185
+    },
+    {
+     "marketId": "morpho-blue:1:0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+     "key": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+     "usd": 706666.5971281043,
+     "share": 0.3980067955087239,
+     "grade": "CC",
+     "psl": 0.1185
+    },
+    {
+     "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "usd": 128192.02423224445,
+     "share": 0.07219995537047179,
+     "grade": "BBB",
+     "psl": 0.013
+    },
+    {
+     "marketId": null,
+     "key": "0x95c28d447950ca6c8bbfd25fc05b80b1fd7a1cdd17a3610b4b3f1ffc8dc2e2ed",
+     "usd": 21587.731421036588,
+     "share": 0.012158582052849169,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
+     "key": "0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
+     "usd": 48.09918005210382,
+     "share": 0.000027090286419275307,
+     "grade": "A",
+     "psl": 0.00715
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xcddcdd18a16ed441f6cb10c3909e5e7ec2b9e8f3",
+   "address": "0xcdDCDd18A16ED441F6CB10c3909e5e7ec2B9e8f3",
+   "chainId": 8453,
+   "name": "Apostro Resolv USDC",
+   "symbol": "aprUSDC",
+   "asset": "USDC",
+   "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1736896.1322140787,
+   "netApy": 1338.43068037405,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9999999999953951,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x1478d70d1fde3fd5b8eb5766e82b03aa56a1df72a54fc8cd33aad666b0bd5008",
+     "usd": 1736896.1322060805,
+     "share": 0.9999999999953951,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x04f7605a25699d0eff9f92908d25da8702ff59596d159e8bb66eca24b021d99f",
+     "usd": 0.00000499879487,
+     "share": 2.8780044916260312e-12,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x669b68ae003954dde5b2be025fa373bfc6b6134fc3180ea746c31e892243ae81",
+     "usd": 0.0000029992769219999997,
+     "share": 1.7268026949756187e-12,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:999:0xfc5126377f0efc0041c0969ef9ba903ce67d151e",
+   "address": "0xFc5126377F0efc0041C0969Ef9BA903Ce67d151e",
+   "chainId": 999,
+   "name": "Felix USDT0",
+   "symbol": "feUSDT0",
+   "asset": "USD₮0",
+   "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1599946.4745733244,
+   "netApy": 0.05094282811167726,
+   "ratedShare": 0.8261493550474726,
+   "psl": 0.14355,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.8261493550474726
+   },
+   "topShare": 0.8261493550474726,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:999:0xace279b5c6eff0a1ce7287249369fa6f4d3d32225e1629b04ef308e0eb568fb0",
+     "key": "0xace279b5c6eff0a1ce7287249369fa6f4d3d32225e1629b04ef308e0eb568fb0",
+     "usd": 1321794.7480792294,
+     "share": 0.8261493550474726,
+     "grade": "CC",
+     "psl": 0.14355
+    },
+    {
+     "marketId": null,
+     "key": "0x707dddc200e95dc984feb185abf1321cabec8486dca5a9a96fb5202184106e54",
+     "usd": 228499.18146990277,
+     "share": 0.14281676612390373,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xb39e45107152f02502c001a46e2d3513f429d2363323cdaffbc55a951a69b998",
+     "usd": 49645.57139406528,
+     "share": 0.031029520163982246,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xfea758e88403739fee1113b26623f43d3c37b51dc1e1e8231b78b23d1404e439",
+     "usd": 6.9736291280401295,
+     "share": 0.0000043586640171196134,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x888679b2af61343a4c7c0da0639fc5ca5fc5727e246371c4425e4d634c09e1f6",
+     "usd": 9.989003673582177e-7,
+     "share": 6.243336156758654e-13,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xc0c5689e6f4d256e861f65465b691aeecc0deb12",
+   "address": "0xc0c5689e6f4D256E861F65465b691aeEcC0dEb12",
+   "chainId": 8453,
+   "name": "Gauntlet USDC Core",
+   "symbol": "gtUSDCc",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1569437.6438862868,
+   "netApy": 0.03915405429511093,
+   "ratedShare": 0.9571788034913823,
+   "psl": 0.15001655254912802,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CC": 0.7970052880987487,
+    "C": 0.0017441412967702562,
+    "BBB": 0.1584293740958633
+   },
+   "topShare": 0.7821503710083998,
+   "marketCount": 9,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 1227536.2354402079,
+     "share": 0.7821503710083998,
+     "grade": "CC",
+     "psl": 0.17655
+    },
+    {
+     "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "usd": 248645.02360339076,
+     "share": 0.1584293740958633,
+     "grade": "BBB",
+     "psl": 0.008
+    },
+    {
+     "marketId": null,
+     "key": "0x52a2a376586d0775e3e80621facc464f6e96d81c8cb70fd461527dde195a079f",
+     "usd": 32807.862535740336,
+     "share": 0.0209042153815685,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "key": "0x0ca10126f6c94cbd9cf0a48cc9516ae5e3dec5aa68303e6d988ee37c5149bf0d",
+     "usd": 23313.86607840322,
+     "share": 0.014854917090348845,
+     "grade": "CC",
+     "psl": 0.1723
+    },
+    {
+     "marketId": null,
+     "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
+     "usd": 20634.8027230013,
+     "share": 0.013147895874285779,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x6a331b22b56c9c0ee32a1a7d6f852d2c682ea8b27a1b0f99a9c484a37a951eb7",
+     "usd": 13762.529872768155,
+     "share": 0.008769083579956056,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 2737.3210074078834,
+     "share": 0.0017441412967702562,
+     "grade": "C",
+     "psl": 0.96155
+    },
+    {
+     "marketId": null,
+     "key": "0xdba352d93a64b17c71104cbddc6aef85cd432322a1446b5b65163cbbc615cd0c",
+     "usd": 0.001522632917402,
+     "share": 9.701773901839213e-10,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xa066f3893b780833699043f824e5bb88b8df039886f524f62b9a1ac83cb7f1f0",
+     "usd": 0.0011027341483219998,
+     "share": 7.026301125232206e-10,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:999:0x2900abd73631b2f60747e687095537b673c06a76",
+   "address": "0x2900ABd73631b2f60747e687095537B673c06A76",
+   "chainId": 999,
+   "name": "Felix HYPE",
+   "symbol": "feHYPE",
+   "asset": "WHYPE",
+   "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1502963.9513913163,
+   "netApy": 0.005934172187002026,
+   "ratedShare": 0.9835532059039519,
+   "psl": 0.0821,
+   "worstGrade": "CCC",
+   "gradeMix": {
+    "CCC": 0.9835532059039519
+   },
+   "topShare": 0.9835532059039519,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:999:0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
+     "key": "0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
+     "usd": 1478245.0127490007,
+     "share": 0.9835532059039519,
+     "grade": "CCC",
+     "psl": 0.0821
+    },
+    {
+     "marketId": null,
+     "key": "0xbcae0d8e381f600b2919194434a0733899697a4c3b6715a5fa75acf8b84bd755",
+     "usd": 23153.410943367857,
+     "share": 0.015405167184438717,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xa13b394993cb7006f2202338fe8a02e88156dd145c1582b5cc466d8ca3a33854",
+     "usd": 1565.527698947998,
+     "share": 0.0010416269116094005,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x4881ef0bf6d2365d3dd6499ccd7532bcdbce0658",
+   "address": "0x4881Ef0BF6d2365D3dd6499ccd7532bcdBCE0658",
+   "chainId": 1,
+   "name": "Gauntlet LRT Core",
+   "symbol": "gtLRTcore",
+   "asset": "WETH",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1404851.4518818527,
+   "netApy": 0.012903868780050128,
+   "ratedShare": 0.9850500068214638,
+   "psl": 0.01604442037894605,
+   "worstGrade": "B",
+   "gradeMix": {
+    "A": 0.7350984711402605,
+    "B": 0.24995153568120332
+   },
+   "topShare": 0.7350984711402605,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 1032704.1544575254,
+     "share": 0.7350984711402605,
+     "grade": "A",
+     "psl": 0.0088
+    },
+    {
+     "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "usd": 351144.77780183725,
+     "share": 0.24995153568120332,
+     "grade": "B",
+     "psl": 0.03735
+    },
+    {
+     "marketId": null,
+     "key": "0xc54d7acf14de29e0e5527cabd7a576506870346a78a11a6762e2cca66322ec41",
+     "usd": 21002.519622490185,
+     "share": 0.014949993178536063,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef390d2e65d6e43a67875106d4a48f700f2832",
+   "address": "0xbEEf390D2e65d6E43A67875106d4A48f700F2832",
+   "chainId": 1,
+   "name": "Safe x Smokehouse USDC",
+   "symbol": "safe-bbqUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0.115,
+   "totalAssetsUsd": 1357978.7454460983,
+   "netApy": 0.04845243110394587,
+   "ratedShare": 0.9999757052646606,
+   "psl": 0.15840105813341326,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.9999757052646606
+   },
+   "topShare": 0.7367492115475154,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+     "key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+     "usd": 1000489.770005697,
+     "share": 0.7367492115475154,
+     "grade": "CC",
+     "psl": 0.14545
+    },
+    {
+     "marketId": "morpho-blue:1:0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "key": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+     "usd": 357455.983706184,
+     "share": 0.2632264937171451,
+     "grade": "CC",
+     "psl": 0.19465
+    },
+    {
+     "marketId": null,
+     "key": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+     "usd": 32.99173421720011,
+     "share": 0.00002429473533944176,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xbeef086b8807dc5e5a1740c5e3a7c4c366ea6ab5",
+   "address": "0xBeEF086b8807Dc5E5A1740C5E3a7C4c366eA6ab5",
+   "chainId": 8453,
+   "name": "Steakhouse EURC",
+   "symbol": "steakEURC",
+   "asset": "EURC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 1319434.7327946324,
+   "netApy": 0.02015956963106384,
+   "ratedShare": 0.8382438692357205,
+   "psl": 0.008459507468794734,
+   "worstGrade": "BB",
+   "gradeMix": {
+    "A": 0.7423344520489226,
+    "BB": 0.09590941718679791
+   },
+   "topShare": 0.7423344520489226,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
+     "key": "0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
+     "usd": 979461.8593834201,
+     "share": 0.7423344520489226,
+     "grade": "A",
+     "psl": 0.0064
+    },
+    {
+     "marketId": null,
+     "key": "0xa9b5142fa687a24c275faf731f13b52faa9873252bb4e1cb6077aa1f412edb0b",
+     "usd": 165961.8501340553,
+     "share": 0.12578253854401675,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
+     "key": "0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
+     "usd": 126546.21623835163,
+     "share": 0.09590941718679791,
+     "grade": "BB",
+     "psl": 0.0244
+    },
+    {
+     "marketId": null,
+     "key": "0x7fc498ddcb7707d6f85f6dc81f61edb6dc8d7f1b47a83b55808904790564929a",
+     "usd": 47464.80703880551,
+     "share": 0.0359735922202628,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x581cc9a73ec7431723a4a80699b8f801205841f1",
+   "address": "0x581Cc9a73Ec7431723A4a80699B8f801205841F1",
+   "chainId": 8453,
+   "name": "OUSD Vault V1",
+   "symbol": "OUSDb-V1",
+   "asset": "USDC",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 1274416.3926683415,
+   "netApy": 0.04804200799453422,
+   "ratedShare": 0.5349632252666484,
+   "psl": 0.18865,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.5349632252666484
+   },
+   "topShare": 0.5349632252666484,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "usd": 681765.9037545434,
+     "share": 0.5349632252666484,
+     "grade": "CC",
+     "psl": 0.18865
+    },
+    {
+     "marketId": null,
+     "key": "0x67a66cbacb2fe48ec4326932d4528215ad11656a86135f2795f5b90e501eb538",
+     "usd": 592650.4889137981,
+     "share": 0.46503677473335164,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:999:0x08c00f8279dff5b0cb5a04d349e7d79708ceadf3",
+   "address": "0x08C00F8279dFF5B0CB5a04d349E7d79708Ceadf3",
+   "chainId": 999,
+   "name": "Gauntlet USDC",
+   "symbol": "gtUSDCc",
+   "asset": "USDC",
+   "curator": "0xe3ea927a0f41B4a84fA9900812E52F8BcB84f396",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1218212.9805947817,
+   "netApy": 0.03723232575434308,
+   "ratedShare": 0.17250181806370884,
+   "psl": 0.16855,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.17250181806370884
+   },
+   "topShare": 0.43785002961302255,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x45af9c72aa97978e143a646498c8922058b7c6f18b6f7b05d7316c8cf7ab942f",
+     "usd": 533394.5896283936,
+     "share": 0.43785002961302255,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xd13b1bad542045a8dc729fa0ffcc4f538b9771592c2666e1f09667dcf85804fc",
+     "usd": 474674.43702497863,
+     "share": 0.38964815232326866,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
+     "key": "0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
+     "usd": 210143.9539414095,
+     "share": 0.17250181806370884,
+     "grade": "CC",
+     "psl": 0.16855
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x13f9e48e5240ba49f1f1838c81c6eb79c27fd467",
+   "address": "0x13f9e48e5240bA49F1f1838c81c6eB79c27FD467",
+   "chainId": 8453,
+   "name": "Jarvis jEUR",
+   "symbol": "mjEUR",
+   "asset": "jEUR",
+   "curator": "0x334F27956Ee60237b2Fbca12B2d2cCe72d86b482",
+   "timelockSeconds": 86400,
+   "fee": 0.1,
+   "totalAssetsUsd": 1202673.3153499314,
+   "netApy": 0.00627769812449604,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.5558565031558296,
+   "marketCount": 10,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x73fab0206d9770153b79e25575b6e2bbd86fbd51dc5d5be325f48d4e3403899c",
+     "usd": 668513.7835092412,
+     "share": 0.5558565031558296,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xbd9754505799c229af1b85a02e4f5cda74603411ba7edb585025eefd7ef9e5f4",
+     "usd": 217625.4165855603,
+     "share": 0.18095139703190283,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe32fcf598d047731b53ddfbf37efe4b44fcb313f878090aa785cbce753b2147d",
+     "usd": 176988.01188153483,
+     "share": 0.1471621675001895,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xee583a6d2a32aa00e9cf1e7f5da776110c4c359bf789b2aa908183ae2f929d3f",
+     "usd": 53659.96154623657,
+     "share": 0.044617237999184836,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xad2f9c623eda791625053a20ed3eb3365bfffca9e37674c82825faa518735ba6",
+     "usd": 27959.034750171748,
+     "share": 0.02324740591923481,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x842e13441248394cf66c5f67973d7feca59eca7458528f14690607c3a40f9b8c",
+     "usd": 24497.81254274715,
+     "share": 0.02036946544841168,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xfe777f5be5bbfe9936fb73065994444e08540a612291be745e6c5af0340f0943",
+     "usd": 20978.76792500586,
+     "share": 0.017443446742561052,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5491f55541ed48e1b368fff005a6d5fd5cf8364ac9ff1bf7d5cbebca819e0c98",
+     "usd": 5438.006464150614,
+     "share": 0.004521599003440402,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x6767e6495b802fa1f6f9ce9c1dba21f2735872f33a020615a0dcaa4292bc0687",
+     "usd": 5437.999101715805,
+     "share": 0.004521592881715812,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x24671820d07d04ec33698c12624be903bfc09e7c80f9e049d533d71cacf8798b",
+     "usd": 1574.5210435673462,
+     "share": 0.0013091843175295043,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef96b330ef1fe7ebe41ece0bd4a41a94bc03dc",
+   "address": "0xbeEf96B330ef1Fe7Ebe41eCe0Bd4a41A94Bc03DC",
+   "chainId": 1,
+   "name": "Cronos USDC",
+   "symbol": "cronosUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 1153529.5698771272,
+   "netApy": 0.03458015103062499,
+   "ratedShare": 1,
+   "psl": 0.0091,
+   "worstGrade": "BBB",
+   "gradeMix": {
+    "BBB": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "key": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+     "usd": 1153529.5698771272,
+     "share": 1,
+     "grade": "BBB",
+     "psl": 0.0091
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0x5c0c306aaa9f877de636f4d5822ca9f2e81563ba",
+   "address": "0x5c0C306Aaa9F877de636f4d5822cA9F2E81563BA",
+   "chainId": 42161,
+   "name": "Steakhouse High Yield USDC",
+   "symbol": "bbqUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1054137.6290144867,
+   "netApy": 0.05835863556362507,
+   "ratedShare": 0.8080541634188058,
+   "psl": 0.00645,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.8080541634188058
+   },
+   "topShare": 0.8080541634188058,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "usd": 851800.2999318902,
+     "share": 0.8080541634188058,
+     "grade": "A",
+     "psl": 0.00645
+    },
+    {
+     "marketId": null,
+     "key": "0x33e0c8ab132390822b07e5dc95033cf250c963153320b7ffca73220664da2ea0",
+     "usd": 159941.43220755787,
+     "share": 0.15172727716674664,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xca83d02be579485cc10945c9597a6141e772f1cf0e0aa28d09a327b6cbd8642c",
+     "usd": 30514.471416891458,
+     "share": 0.02894733152232382,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xed3f9a960d927791a354cc4549b1b44af9dd06c11566ea9d0bff66b8e4969610",
+     "usd": 11881.425446150033,
+     "share": 0.011271227892123726,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x701907283a57ff77e255c3f1aad790466b8ce4ef",
+   "address": "0x701907283a57FF77E255C3f1aAD790466B8CE4ef",
+   "chainId": 1,
+   "name": "Index Coop hyETH",
+   "symbol": "mhyETH",
+   "asset": "WETH",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1046993.9272098882,
+   "netApy": 0.01367489067471656,
+   "ratedShare": 1,
+   "psl": 0.0088,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 1046993.9272098882,
+     "share": 1,
+     "grade": "A",
+     "psl": 0.0088
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x2ed10624315b74a78f11fabedaa1a228c198aefb",
+   "address": "0x2ed10624315b74a78f11FAbedAa1A228c198aEfB",
+   "chainId": 1,
+   "name": "Gauntlet EURC Core",
+   "symbol": "gteurcc",
+   "asset": "EURC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1033682.4289622431,
+   "netApy": 0.01383311045072794,
+   "ratedShare": 0.41359191847773075,
+   "psl": 0.00465,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.41359191847773075
+   },
+   "topShare": 0.41798821444992634,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x7421c2741e064e8c53fcb5de9faf7f0025dce75bc1caf26774dd878291c81dac",
+     "usd": 432067.07279019087,
+     "share": 0.41798821444992634,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75",
+     "key": "0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75",
+     "usd": 427522.6988912148,
+     "share": 0.41359191847773075,
+     "grade": "A",
+     "psl": 0.00465
+    },
+    {
+     "marketId": null,
+     "key": "0x8b45b8c46b2a8d69fa6a6c1d18154089875a5e7d68977ad7b14099b6660e51c2",
+     "usd": 147349.68695631032,
+     "share": 0.1425483135127302,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x7384bd82fb2f2a562555d4aab25583b4e40deed124b7c95dc16be34547434193",
+     "usd": 26742.845432543807,
+     "share": 0.02587143273722091,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x0cb56971212f588d1ea229118f35126b50f9aec4fa1c19bf7860bdcc0e02210e",
+     "usd": 0.12489198336805256,
+     "share": 1.2082239174118187e-7,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x132e6c9c33a62d7727cd359b1f51e5b566e485eb",
+   "address": "0x132E6C9C33A62D7727cd359b1f51e5B566E485Eb",
+   "chainId": 1,
+   "name": "Resolv USDC",
+   "symbol": "resolvUSDC",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 1030722.5745160034,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": null,
+   "marketCount": 0,
+   "holdings": []
+  },
+  {
+   "id": "vault:1:0x62fe596d59fb077c2df736df212e0affb522dc78",
+   "address": "0x62fE596d59fB077c2Df736dF212E0AFfb522dC78",
+   "chainId": 1,
+   "name": "Clearstar USDC Reactor",
+   "symbol": "CSUSDC",
+   "asset": "USDC",
+   "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
+   "timelockSeconds": 259200,
+   "fee": 0.18,
+   "totalAssetsUsd": 972307.1716882605,
+   "netApy": 0.06977812258297736,
+   "ratedShare": 0.9994064045052942,
+   "psl": 0.9229,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.9994064045052942
+   },
+   "topShare": 0.9994064045052942,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
+     "key": "0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
+     "usd": 971730.0145276795,
+     "share": 0.9994064045052942,
+     "grade": "C",
+     "psl": 0.9229
+    },
+    {
+     "marketId": null,
+     "key": "0x278ca5513e54e0718a93515d453442f8ecc9a3640dfaf3a88db69f4c8a4880d9",
+     "usd": 577.1571565819961,
+     "share": 0.000593595494705882,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x543257ef2161176d7c8cd90ba65c2d4caef5a796",
+   "address": "0x543257eF2161176D7C8cD90BA65C2d4CaEF5a796",
+   "chainId": 8453,
+   "name": "Moonwell Frontier cbBTC",
+   "symbol": "mwcbBTC",
+   "asset": "cbBTC",
+   "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+   "timelockSeconds": 345600,
+   "fee": 0.15,
+   "totalAssetsUsd": 929698.062560573,
+   "netApy": 0.0014667962844060777,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.5065919361753684,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x4944a1169bc07b441473b830308ffe5bb535c10a9f824e33988b60738120c48e",
+     "usd": 470977.54157104937,
+     "share": 0.5065919361753684,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe04a6c17bd59c9fcbc2bcf0035be0e78974f2741b15dc079635e2f0137d38f2c",
+     "usd": 458720.5209895237,
+     "share": 0.49340806382463176,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xdef1fce2df6270fdf7e1214343bebbab8583d43d",
+   "address": "0xdef1Fce2df6270Fdf7E1214343BeBbaB8583D43d",
+   "chainId": 1,
+   "name": "IMF USDS",
+   "symbol": "IMF-USDS",
+   "asset": "USDS",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 86400,
+   "fee": 0.1,
+   "totalAssetsUsd": 820004.4888198652,
+   "netApy": 0.009814591444529733,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.992279549904735,
+   "marketCount": 8,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x74812bbebc266a8054473a62722aeab79ed54fd9f7f23ddb88dfe6af35ef6eb5",
+     "usd": 1103.7440090712112,
+     "share": 0.992279549904735,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x37997b3cf7cea3555abb101f94f39963e8256be71408165937d4fb7642039ac7",
+     "usd": 8.585386001868052,
+     "share": 0.007718368469207617,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xb1115c39bd889bbf0295e1482a50a3c3582bd08668fd73bedcbc26c3cb939225",
+     "usd": 0.0011263774729974587,
+     "share": 0.0000010126273146155221,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x2910f6b4ff92dacd6987a6bf74a4c6d15ed1f3acbde6d04fc8cf41c43bb5dbbf",
+     "usd": 0.0009975363548790153,
+     "share": 8.967975518760865e-7,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x02e723fdfc0c26779c2c06bbf783e2f4d6aebd03cedc1806981b742f1a644105",
+     "usd": 0.00019154484539315712,
+     "share": 1.7220119104721804e-7,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xa5a49fa08443783f5a5cdc99b604033378f65148ec5cb6b2e718e801c4e7fe08",
+     "usd": 2.7993274238863675e-17,
+     "share": 2.5166300640194313e-20,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x0976b2b8e796994ef3e2fcc6c2f808c420917d531bb9cfaa4537773ca6860e1c",
+     "usd": 2.9992793827353938e-18,
+     "share": 2.6963893543065335e-21,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x44f51e6b7356132597872e40c8d4a5bb2f1fc2c99e7292ee3b3953d9074086b6",
+     "usd": 2.9992793827353938e-18,
+     "share": 2.6963893543065335e-21,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xbeefa7b88064feef0cee02aaebbd95d30df3878f",
+   "address": "0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F",
+   "chainId": 8453,
+   "name": "Steakhouse High Yield USDC v1.1",
+   "symbol": "bbqUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 816077.7034321863,
+   "netApy": 0.05323652647876631,
+   "ratedShare": 0.9889112658056025,
+   "psl": 0.16885352315463975,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "AA": 0.021611851323575525,
+    "A": 0.031869137187477026,
+    "CC": 0.8700279924542905,
+    "B": 0.06110041486765332,
+    "BBB": 0.00430186997260618
+   },
+   "topShare": 0.4971133432275127,
+   "marketCount": 11,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "usd": 405683.1154771619,
+     "share": 0.4971133432275127,
+     "grade": "CC",
+     "psl": 0.18865
+    },
+    {
+     "marketId": "morpho-blue:8453:0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
+     "key": "0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
+     "usd": 204019.42662561152,
+     "share": 0.25000000094637287,
+     "grade": "CC",
+     "psl": 0.1899
+    },
+    {
+     "marketId": "morpho-blue:8453:0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
+     "key": "0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
+     "usd": 93663.12717057684,
+     "share": 0.1147723149141767,
+     "grade": "CC",
+     "psl": 0.18555
+    },
+    {
+     "marketId": "morpho-blue:8453:0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
+     "key": "0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
+     "usd": 49862.686242787706,
+     "share": 0.06110041486765332,
+     "grade": "B",
+     "psl": 0.04665
+    },
+    {
+     "marketId": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
+     "key": "0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
+     "usd": 26007.69228571617,
+     "share": 0.031869137187477026,
+     "grade": "A",
+     "psl": 0.006
+    },
+    {
+     "marketId": "morpho-blue:8453:0x7dc02ff6c536b1d49d7fba770438d79f5bd1f1c78884629b7d1aaee19675782b",
+     "key": "0x7dc02ff6c536b1d49d7fba770438d79f5bd1f1c78884629b7d1aaee19675782b",
+     "usd": 17636.949994650844,
+     "share": 0.021611851323575525,
+     "grade": "AA",
+     "psl": 0.00315
+    },
+    {
+     "marketId": null,
+     "key": "0x9125d0fa03c3137166df68bcc72283477830de2a4a5536512374c573ad4583c3",
+     "usd": 6718.1639504397135,
+     "share": 0.008232260141824042,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x09276541cfecb6920a80679a1deced4dde3ae64bf5fc2c9c1f9c21e0c152e1a5",
+     "key": "0x09276541cfecb6920a80679a1deced4dde3ae64bf5fc2c9c1f9c21e0c152e1a5",
+     "usd": 6644.77671393613,
+     "share": 0.00814233336622823,
+     "grade": "CC",
+     "psl": 0.1579
+    },
+    {
+     "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "usd": 3510.6601676266177,
+     "share": 0.00430186997260618,
+     "grade": "BBB",
+     "psl": 0.008
+    },
+    {
+     "marketId": null,
+     "key": "0x76629002c9fdb20fb2092053a4f22c5c65e04a81887218b9546f2a2d82b4c0a8",
+     "usd": 1437.2774642452478,
+     "share": 0.0017612017314453392,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x4440abd9eff38ebf76b8f64c074682acef8c89e77555075478a7582883206604",
+     "usd": 893.827320438159,
+     "share": 0.0010952723211279825,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x777791c4d6dc2ce140d00d2828a7c93503c67777",
+   "address": "0x777791C4d6DC2CE140D00D2828a7C93503c67777",
+   "chainId": 1,
+   "name": "Hyperithm USDC Apex",
+   "symbol": "hyperUSDCa",
+   "asset": "USDC",
+   "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 800074.176571177,
+   "netApy": 0.05486199186627981,
+   "ratedShare": 0.5273311193221472,
+   "psl": 0.2758,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.5273311193221472
+   },
+   "topShare": 0.5273311193221472,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618",
+     "key": "0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618",
+     "usd": 421904.01107202395,
+     "share": 0.5273311193221472,
+     "grade": "CC",
+     "psl": 0.2758
+    },
+    {
+     "marketId": null,
+     "key": "0x9de73bf59b4b09f9b974081c30a2570174f212ea62de8da777c7770a4832ae72",
+     "usd": 378170.165499153,
+     "share": 0.47266888067785284,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:999:0xd19e3d00f8547f7d108abfd4bbb015486437b487",
+   "address": "0xd19e3d00f8547f7d108abFD4bbb015486437B487",
+   "chainId": 999,
+   "name": "MEV Capital HYPE",
+   "symbol": "mcHYPE",
+   "asset": "WHYPE",
+   "curator": "0xb830B8B1A41c38603dBC6E4b562Ff599eDB415C4",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 793682.4013417026,
+   "netApy": 0.017086062013812013,
+   "ratedShare": 1,
+   "psl": 0.6598274953161211,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CCC": 0.3490761136655725,
+    "C": 0.6509238863344274
+   },
+   "topShare": 0.6509238863344274,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:999:0x0e5172eeb1bbf076fccc101f4a47e6f2db42eb7c39e44bd015c64b5e63e3da3d",
+     "key": "0x0e5172eeb1bbf076fccc101f4a47e6f2db42eb7c39e44bd015c64b5e63e3da3d",
+     "usd": 516626.8331965818,
+     "share": 0.6509238863344274,
+     "grade": "C",
+     "psl": 0.96965
+    },
+    {
+     "marketId": "morpho-blue:999:0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
+     "key": "0x64e7db7f042812d4335947a7cdf6af1093d29478aff5f1ccd93cc67f8aadfddc",
+     "usd": 277055.5681451207,
+     "share": 0.3490761136655725,
+     "grade": "CCC",
+     "psl": 0.0821
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xf24608e0ccb972b0b0f4a6446a0bbf58c701a026",
+   "address": "0xf24608E0CCb972b0b0f4A6446a0BBf58c701a026",
+   "chainId": 8453,
+   "name": "Moonwell Flagship EURC",
+   "symbol": "mwEURC",
+   "asset": "EURC",
+   "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+   "timelockSeconds": 345600,
+   "fee": 0.15,
+   "totalAssetsUsd": 747646.5240278468,
+   "netApy": 0.019462968957292496,
+   "ratedShare": 0.909298254712316,
+   "psl": 0.01821113224096383,
+   "worstGrade": "BB",
+   "gradeMix": {
+    "BB": 0.5966578851602654,
+    "A": 0.31264036955205055
+   },
+   "topShare": 0.5966578851602654,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
+     "key": "0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
+     "usd": 446089.19387387857,
+     "share": 0.5966578851602654,
+     "grade": "BB",
+     "psl": 0.0244
+    },
+    {
+     "marketId": "morpho-blue:8453:0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
+     "key": "0x67ebd84b2fb39e3bc5a13d97e4c07abe1ea617e40654826e9abce252e95f049e",
+     "usd": 233744.48556637205,
+     "share": 0.31264036955205055,
+     "grade": "A",
+     "psl": 0.0064
+    },
+    {
+     "marketId": null,
+     "key": "0x0103cbcd14c690f68a91ec7c84607153311e9954c94ac6eac06c9462db3fabb6",
+     "usd": 52819.24969935357,
+     "share": 0.0706473554037232,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x7fc498ddcb7707d6f85f6dc81f61edb6dc8d7f1b47a83b55808904790564929a",
+     "usd": 12425.123868083578,
+     "share": 0.016618981656123893,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5a99a8103b9d467c1b8e829e5bb3e41bca6eca4c443abc09911a19b71c598a13",
+     "usd": 2568.4710201590196,
+     "share": 0.003435408227837029,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x443df5eee3196e9b2dd77cabd3ea76c3dee8f9b2",
+   "address": "0x443df5eEE3196e9b2Dd77CaBd3eA76C3dee8f9b2",
+   "chainId": 1,
+   "name": "Gauntlet WBTC Core",
+   "symbol": "gtWBTCc",
+   "asset": "WBTC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 744086.0102637751,
+   "netApy": 5.8972320173886725e-9,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.8932808255464991,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xa36e440fbc54d7ed744ae4895b2729642a8be5d488cdd477c59b54afbb90b5bf",
+     "usd": 664677.7655260259,
+     "share": 0.8932808255464991,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xce68c7aa336675e42bbc8eaa8b5ecc7ebd816bf8625b5316330c6ac2dabc4cf2",
+     "usd": 79408.2447377492,
+     "share": 0.1067191744535008,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x616a4e1db48e22028f6bbf20444cd3b8e3273738",
+   "address": "0x616a4E1db48e22028f6bbf20444Cd3b8e3273738",
+   "chainId": 8453,
+   "name": "Seamless USDC Vault",
+   "symbol": "smUSDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.15,
+   "totalAssetsUsd": 697571.9624629859,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x38c846197ac32a752a60c25d4536ebb0c3920c532e9a859c38c91efb7b8c2abb",
+     "usd": 315759.5954367375,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x9b7cca326004967f9d2b7cf5f2328d82cf65b302",
+   "address": "0x9B7cca326004967f9D2B7cF5F2328d82cF65b302",
+   "chainId": 1,
+   "name": "August AUSD",
+   "symbol": "augustAUSD",
+   "asset": "AUSD",
+   "curator": "0x7AE0c0A7800466A6738e8a41DFC0CDd854aBF017",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 673715.4948588717,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x08bd0186c5d6ee272f973a307815ac9a8f5ed42bc8308d4b109f254011776c34",
+     "usd": 9.990154940244477e-7,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x749794e985af5a9a384b9cee6d88dab4ce1576a1",
+   "address": "0x749794E985Af5a9A384B9cEe6D88DaB4CE1576A1",
+   "chainId": 1,
+   "name": "MEV Capital USD0",
+   "symbol": "MC_USD0",
+   "asset": "USD0",
+   "curator": "0x38afC3aA2c76b4cA1F8e1DabA68e998e1F4782DB",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 663327.7148165588,
+   "netApy": 1338.4267157066802,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9999851468121682,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xcc39b6c92fd03ac608b9239618db8b80a4a2034b0450bdf47b404229571312da",
+     "usd": 663317.8622854166,
+     "share": 0.9999851468121682,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xf6afd03c76ba631ff376892050a6bb0d50431644c57a6dd98e61891ca90bbe41",
+     "usd": 9.851730807478843,
+     "share": 0.000014851981286811315,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x07cd0d69b60deb9f1e6f07025707658969ce1c6ce4f228b0594cc9ecf1a5222a",
+     "usd": 0.0008003347570890941,
+     "share": 1.2065450292702217e-9,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xa6c4cbcfa20ec490e4ed3091a41a9c7cbefab586728fdde59ac3907e64c41989",
+     "usd": 2.94989500272867e-13,
+     "share": 4.447115561189019e-19,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xddac4d5caa0b1923ef338d53e01876af69c5b68ebf8e268082c7d3e2be2e7f8e",
+     "usd": 3.0945921417434147e-17,
+     "share": 4.665253799321825e-23,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+   "address": "0xa60643c90A542A95026C0F1dbdB0615fF42019Cf",
+   "chainId": 42161,
+   "name": "MEV Capital USDC",
+   "symbol": "MCUSDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 651933.3343149223,
+   "netApy": 3.153600000049726e-11,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x06a5954e8222a1f4719934d370ac558b657c6a5321d6cae615127b6596d10d32",
+     "usd": 0.00000499879487,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xca7c196f00e04a5e1c71b91476d0d58f82499734",
+   "address": "0xca7c196f00e04A5e1c71B91476d0d58f82499734",
+   "chainId": 1,
+   "name": "Tanken USDC",
+   "symbol": "tkUSDC",
+   "asset": "USDC",
+   "curator": "0x12393CCf9553Eb402fFEB43678565ea5727cEcF6",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 640834.8690815081,
+   "netApy": 1338.4307632917341,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.8581911462279627,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc",
+     "usd": 549958.8108399059,
+     "share": 0.8581911462279627,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe1b65304edd8ceaea9b629df4c3c926a37d1216e27900505c04f14b2ed279f33",
+     "usd": 90876.05817561813,
+     "share": 0.14180885366907142,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xeb17955ea422baeddbfb0b8d8c9086c5be7a9cfdefb292119a102e981a30062e",
+     "usd": 0.000065984092284,
+     "share": 1.0296582702900246e-10,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x62578b2c9676e951c476d77406f8914e5446b661",
+   "address": "0x62578B2C9676E951c476d77406f8914e5446b661",
+   "chainId": 1,
+   "name": "Hybrid Tandem Propulsion USDC",
+   "symbol": "HTP USDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 345600,
+   "fee": 0,
+   "totalAssetsUsd": 614931.8767692923,
+   "netApy": 0.00012141059432570931,
+   "ratedShare": 0.0016877848337451718,
+   "psl": 0.1120920595690748,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.0016875709193175743,
+    "BBB": 1.0695721379880684e-7,
+    "B": 1.0695721379880684e-7
+   },
+   "topShare": 0.9983122151662549,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4",
+     "usd": 9.331503322849422,
+     "share": 0.9983122151662549,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
+     "key": "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
+     "usd": 0.015773197332797997,
+     "share": 0.0016874639621037755,
+     "grade": "CC",
+     "psl": 0.1121
+    },
+    {
+     "marketId": "morpho-blue:1:0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "key": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+     "usd": 9.997589739999998e-7,
+     "share": 1.0695721379880684e-7,
+     "grade": "BBB",
+     "psl": 0.013
+    },
+    {
+     "marketId": "morpho-blue:1:0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+     "key": "0x1e9d614631a7df0ec07fb05b2c8cb2491575fd1a63a33bf187a6afb295a4fc64",
+     "usd": 9.997589739999998e-7,
+     "share": 1.0695721379880684e-7,
+     "grade": "CC",
+     "psl": 0.14545
+    },
+    {
+     "marketId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+     "key": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+     "usd": 9.997589739999998e-7,
+     "share": 1.0695721379880684e-7,
+     "grade": "B",
+     "psl": 0.05255
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0x76b2406d29f1a2be4db638abbd5c7cab2ee2d8fe",
+   "address": "0x76B2406D29F1A2Be4DB638aBBD5c7Cab2eE2D8FE",
+   "chainId": 42161,
+   "name": "Vaultik USDC",
+   "symbol": "vUSDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 0,
+   "fee": 0,
+   "totalAssetsUsd": 608110.799886525,
+   "netApy": 2979.9579868427436,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x9e90aec7d768403dacc9dd0d8320307fda3f980eed4df43e3e52168a1c667709",
+     "usd": 608110.799886525,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xbeefe1372c0a384acecbe8a0adf3c94c389f6704",
+   "address": "0xbeEFe1372c0A384aCEcBe8a0Adf3c94c389F6704",
+   "chainId": 8453,
+   "name": "Safe x Steakhouse USDC",
+   "symbol": "safe-steakUSDC",
+   "asset": "USDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.1,
+   "totalAssetsUsd": 526683.3241788351,
+   "netApy": 0.03837654578653989,
+   "ratedShare": 0.9072246540716519,
+   "psl": 0.02584369023061496,
+   "worstGrade": "C",
+   "gradeMix": {
+    "CC": 5.282736507710771e-9,
+    "C": 0.01697680751552214,
+    "BBB": 0.8902478412733932
+   },
+   "topShare": 0.8902478412733932,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "key": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+     "usd": 468878.69238490274,
+     "share": 0.8902478412733932,
+     "grade": "BBB",
+     "psl": 0.008
+    },
+    {
+     "marketId": null,
+     "key": "0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad",
+     "usd": 48863.22759538373,
+     "share": 0.09277534592834809,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 8941.40141621943,
+     "share": 0.01697680751552214,
+     "grade": "C",
+     "psl": 0.96155
+    },
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 0.0027823292246419995,
+     "share": 5.282736507710771e-9,
+     "grade": "CC",
+     "psl": 0.17655
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0x7c574174da4b2be3f705c6244b4bfa0815a8b3ed",
+   "address": "0x7c574174DA4b2be3f705c6244B4BfA0815a8B3Ed",
+   "chainId": 42161,
+   "name": "Gauntlet USDC Prime",
+   "symbol": "gtUSDCp",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 475376.63403243973,
+   "netApy": 0.06104657180300857,
+   "ratedShare": 0.88834288146903,
+   "psl": 0.00645,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.88834288146903
+   },
+   "topShare": 0.88834288146903,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "usd": 422297.4488594261,
+     "share": 0.88834288146903,
+     "grade": "A",
+     "psl": 0.00645
+    },
+    {
+     "marketId": null,
+     "key": "0xca83d02be579485cc10945c9597a6141e772f1cf0e0aa28d09a327b6cbd8642c",
+     "usd": 53079.185173013706,
+     "share": 0.11165711853097006,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x78fc2c2ed1a4cdb5402365934ae5648adad094d0",
+   "address": "0x78Fc2c2eD1A4cDb5402365934aE5648aDAd094d0",
+   "chainId": 1,
+   "name": "Re7 WETH",
+   "symbol": "Re7WETH",
+   "asset": "WETH",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0.2,
+   "totalAssetsUsd": 465674.12959331507,
+   "netApy": 0.012173740905804952,
+   "ratedShare": 1,
+   "psl": 0.00655,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 1
+   },
+   "topShare": 1,
+   "marketCount": 1,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "usd": 465674.12959331507,
+     "share": 1,
+     "grade": "A",
+     "psl": 0.00655
+    }
+   ]
+  },
+  {
+   "id": "vault:137:0x781fb7f6d845e3be129289833b04d43aa8558c42",
+   "address": "0x781FB7F6d845E3bE129289833b04d43Aa8558c42",
+   "chainId": 137,
+   "name": "Compound USDC",
+   "symbol": "compUSDC",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 455510.0647885558,
+   "netApy": 0.06414317022087224,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.999999997537421,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x1cfe584af3db05c7f39d60e458a87a8b2f6b5d8c6125631984ec489f1d13553b",
+     "usd": 455510.0636668262,
+     "share": 0.999999997537421,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xfacd2aaa4ba788e9161c4572a44ce7bbe0944768fac271859d9034f2422e606c",
+     "usd": 0.0011217295688279998,
+     "share": 2.462579107552098e-9,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:10:0xc30ce6a5758786e0f640cc5f881dd96e9a1c5c59",
+   "address": "0xC30ce6A5758786e0F640cC5f881Dd96e9a1C5C59",
+   "chainId": 10,
+   "name": "Gauntlet USDC Prime",
+   "symbol": "gtusdcp",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.2,
+   "totalAssetsUsd": 455299.52379164414,
+   "netApy": 0.0416432083319124,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9452024542232166,
+   "marketCount": 4,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x8e77af0efaf4a3d59f37126c77f6f0ee7b56bcb1363c0986b8f6087b93ba833e",
+     "usd": 430350.22729452385,
+     "share": 0.9452024542232166,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x80aa1cba2c5907533b5f4e454786c9628ffe8e4ed1a9edcf139325c0fcf09d01",
+     "usd": 23860.311986979035,
+     "share": 0.0524057477334373,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xc7ae57c1998c67a4c21804df606db1309b68a518ba5acc8b1dc3ffcb1b26b071",
+     "usd": 656.8566123098407,
+     "share": 0.0014426911911518576,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x173b66359f0741b1c7f1963075cd271c739b6dc73b658e108a54ce6febeb279b",
+     "usd": 432.127897831409,
+     "share": 0.0009491068521942074,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xbeef346d7099865208ff331e4f648f4154ddaa05",
+   "address": "0xbeEF346d7099865208Ff331e4f648f4154DDAa05",
+   "chainId": 1,
+   "name": "Waterline Reservoir USDC",
+   "symbol": "reservoirUSDC",
+   "asset": "USDC",
+   "curator": "0xC5fA35a7DA6798211d4AcD6b1D36F2f3E8c6dBdB",
+   "timelockSeconds": 604800,
+   "fee": 0.05,
+   "totalAssetsUsd": 440600.1240643087,
+   "netApy": 0.06883933978178838,
+   "ratedShare": 0.9999999630615712,
+   "psl": 0.3492,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.9999999630615712
+   },
+   "topShare": 0.9999999630615712,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
+     "key": "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
+     "usd": 440600.1077892324,
+     "share": 0.9999999630615712,
+     "grade": "C",
+     "psl": 0.3492
+    },
+    {
+     "marketId": null,
+     "key": "0x32e253d33f1594a67fc6ef51bf7a39cc4bf2d14904998dee769706fcde489ed9",
+     "usd": 0.016275076337745997,
+     "share": 3.69384288583871e-8,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x23479229e52ab6aad312d0b03df9f33b46753b5e",
+   "address": "0x23479229e52Ab6aaD312D0B03DF9F33B46753B5e",
+   "chainId": 8453,
+   "name": "Extrafi XLend USDC",
+   "symbol": "exmUSDC",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 433103.60794420715,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": null,
+   "marketCount": 0,
+   "holdings": []
+  },
+  {
+   "id": "vault:1:0x3dfe70b05657949a5db340754ad664810ac63b21",
+   "address": "0x3Dfe70B05657949A5dB340754aD664810ac63b21",
+   "chainId": 1,
+   "name": "WETH ARM Vault",
+   "symbol": "WETH-ARM",
+   "asset": "WETH",
+   "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+   "timelockSeconds": 259200,
+   "fee": 0.05,
+   "totalAssetsUsd": 412611.93849890755,
+   "netApy": 0.013075568564590098,
+   "ratedShare": 1,
+   "psl": 0.02081262871121044,
+   "worstGrade": "B",
+   "gradeMix": {
+    "A": 0.5690547748417949,
+    "B": 0.4309452251582051
+   },
+   "topShare": 0.4397847894834323,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "key": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+     "usd": 181460.45451109298,
+     "share": 0.4397847894834323,
+     "grade": "A",
+     "psl": 0.0088
+    },
+    {
+     "marketId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "key": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+     "usd": 177813.1447393752,
+     "share": 0.4309452251582051,
+     "grade": "B",
+     "psl": 0.03735
+    },
+    {
+     "marketId": "morpho-blue:1:0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "key": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+     "usd": 53338.33924843939,
+     "share": 0.12926998535836262,
+     "grade": "A",
+     "psl": 0.00655
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x786977528b0265c5c5bc9544ac56c863c03e34d1",
+   "address": "0x786977528B0265C5C5Bc9544ac56C863c03e34D1",
+   "chainId": 1,
+   "name": "Longtail Strategy USDS",
+   "symbol": "LTSTRAT-USDS",
+   "asset": "USDS",
+   "curator": "0x4533f3b2012CCc8786CC19A489b373b6C4FCA751",
+   "timelockSeconds": 0,
+   "fee": 0.5,
+   "totalAssetsUsd": 371375.94234311837,
+   "netApy": 0.0002677231440698064,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 1,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x44f51e6b7356132597872e40c8d4a5bb2f1fc2c99e7292ee3b3953d9074086b6",
+     "usd": 24.86322310562238,
+     "share": 1,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5ffdf15c5a4d7c6affb3f12634eeda1a20e60b92c0eb547f61754f656b55841e",
+     "usd": 9.997597942451313e-19,
+     "share": 4.021038583766934e-20,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xc080f56504e0278828a403269db945f6c6d6e014",
+   "address": "0xc080f56504e0278828A403269DB945F6c6D6E014",
+   "chainId": 1,
+   "name": "Gauntlet eUSD Core",
+   "symbol": "gteUSDc",
+   "asset": "eUSD",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 343755.49911737465,
+   "netApy": 0.013739481061344273,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": 0.9936007299861704,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x461da96754b33fec844fc5e5718bf24298a2c832d8216c5ffd17a5230548f01f",
+     "usd": 341555.7148597838,
+     "share": 0.9936007299861704,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x6029eea874791e01e2f3ce361f2e08839cd18b1e26eea6243fa3e43fe8f6fa23",
+     "usd": 2199.784257590846,
+     "share": 0.006399270013829609,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x3f4d007982a480dd99052c05d811cf6838ce61b2a2be8dc52fca107f783d1f15",
+     "usd": 9.983389902523895e-19,
+     "share": 2.9042124207924558e-24,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x5435bc53f2c61298167cdb11cdf0db2bfa259ca0",
+   "address": "0x5435BC53f2C61298167cdB11Cdf0Db2BFa259ca0",
+   "chainId": 8453,
+   "name": "UltraYield USDC",
+   "symbol": "edgeUSDC",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 343171.5902034433,
+   "netApy": 0.07803423996630254,
+   "ratedShare": 0.2603251632483109,
+   "psl": 0.96155,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.2603251632483109
+   },
+   "topShare": 0.7396748367516892,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x2e2548390b8894d2ffaaababebc2b5f2501920e03a4c611b63b46e19bfc6b75d",
+     "usd": 253835.38996154952,
+     "share": 0.7396748367516892,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "key": "0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+     "usd": 89336.20024189382,
+     "share": 0.2603251632483109,
+     "grade": "C",
+     "psl": 0.96155
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0x5b56f90340dbaa6a8693dadb141d620f0e154fe6",
+   "address": "0x5b56F90340dBAa6a8693DADb141D620f0e154fE6",
+   "chainId": 1,
+   "name": "Avantgarde USDC Core",
+   "symbol": "AVGUSDCCORE",
+   "asset": "USDC",
+   "curator": "0x0000000000000000000000000000000000000000",
+   "timelockSeconds": 259200,
+   "fee": 0,
+   "totalAssetsUsd": 343092.1837900676,
+   "netApy": 0,
+   "ratedShare": 0,
+   "psl": null,
+   "worstGrade": null,
+   "gradeMix": {},
+   "topShare": null,
+   "marketCount": 0,
+   "holdings": []
+  },
+  {
+   "id": "vault:42161:0x7e97fa6893871a2751b5fe961978dccb2c201e65",
+   "address": "0x7e97fa6893871A2751B5fE961978DCCb2c201E65",
+   "chainId": 42161,
+   "name": "Gauntlet USDC Core",
+   "symbol": "gtUSDCc",
+   "asset": "USDC",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 341617.477435333,
+   "netApy": 0.058343230031625816,
+   "ratedShare": 0.8807449821094292,
+   "psl": 0.00645,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.8807449821094292
+   },
+   "topShare": 0.8807449821094292,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "usd": 300877.87905205076,
+     "share": 0.8807449821094292,
+     "grade": "A",
+     "psl": 0.00645
+    },
+    {
+     "marketId": null,
+     "key": "0x77fe2f7c2dd6f4da6bc5f445b06052ff8df55cb70cfce9afc16ec3c69a5fd3a3",
+     "usd": 40739.598383282304,
+     "share": 0.11925501789057077,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0x6b13c060f13af1fdb319f52315bbbf3fb1d88844",
+   "address": "0x6b13c060F13Af1fdB319F52315BbbF3fb1D88844",
+   "chainId": 8453,
+   "name": "Gauntlet WETH Core",
+   "symbol": "gtWETHc",
+   "asset": "WETH",
+   "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 340886.2438317729,
+   "netApy": 0.016514745325842503,
+   "ratedShare": 0.6752017706632047,
+   "psl": 0.21739104009039475,
+   "worstGrade": "C",
+   "gradeMix": {
+    "A": 0.2512533843002064,
+    "C": 0.4239483863629983
+   },
+   "topShare": 0.4239483863629983,
+   "marketCount": 7,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
+     "key": "0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba",
+     "usd": 144518.17300582372,
+     "share": 0.4239483863629983,
+     "grade": "C",
+     "psl": 0.34365
+    },
+    {
+     "marketId": "morpho-blue:8453:0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
+     "key": "0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
+     "usd": 85648.8224241183,
+     "share": 0.2512533843002064,
+     "grade": "A",
+     "psl": 0.00435
+    },
+    {
+     "marketId": null,
+     "key": "0x144bf18d6bf4c59602548a825034f73bf1d20177fc5f975fc69d5a5eba929b45",
+     "usd": 53727.49842367244,
+     "share": 0.15761122484657056,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x6aa81f51dfc955df598e18006deae56ce907ac02b0b5358705f1a28fcea23cc0",
+     "usd": 27129.743051906593,
+     "share": 0.07958591331510313,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x78d11c03944e0dc298398f0545dc8195ad201a18b0388cb8058b1bcb89440971",
+     "usd": 20907.676599683793,
+     "share": 0.06133329513291159,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x6600aae6c56d242fa6ba68bd527aff1a146e77813074413186828fd3f1cdca91",
+     "usd": 6950.11396257842,
+     "share": 0.020388367346405138,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x5dffffc7d75dc5abfa8dbe6fad9cbdadf6680cbe1428bafe661497520c84a94c",
+     "usd": 2004.2163639896373,
+     "share": 0.005879428695804798,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:8453:0xe74c499fa461af1844fca84204490877787ced56",
+   "address": "0xE74c499fA461AF1844fCa84204490877787cED56",
+   "chainId": 8453,
+   "name": "Yield Clearstar USDC",
+   "symbol": "YCSUSDC",
+   "asset": "USDC",
+   "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
+   "timelockSeconds": 259200,
+   "fee": 0.25,
+   "totalAssetsUsd": 300377.99987697555,
+   "netApy": 0.04016463303812756,
+   "ratedShare": 0.8900882271736179,
+   "psl": 0.18340114867847782,
+   "worstGrade": "CC",
+   "gradeMix": {
+    "CC": 0.8567514002651845,
+    "B": 0.0333368269084337
+   },
+   "topShare": 0.7424760791290937,
+   "marketCount": 8,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:8453:0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "key": "0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109",
+     "usd": 222925.955086071,
+     "share": 0.7424760791290937,
+     "grade": "CC",
+     "psl": 0.18865
+    },
+    {
+     "marketId": "morpho-blue:8453:0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
+     "key": "0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
+     "usd": 28846.945992770132,
+     "share": 0.09607749509154825,
+     "grade": "CC",
+     "psl": 0.1899
+    },
+    {
+     "marketId": null,
+     "key": "0x45f3b5688e7ba25071f78d1ce51d1b893faa3c86897b12204cdff3af6b3611f8",
+     "usd": 12982.83884388401,
+     "share": 0.04324057859054652,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
+     "key": "0xfdfecf85a4dd90a7637ae2aaf28b35061166f0e62bfc714c565eed9f7e959783",
+     "usd": 10009.270583934165,
+     "share": 0.0333368269084337,
+     "grade": "B",
+     "psl": 0.04665
+    },
+    {
+     "marketId": null,
+     "key": "0x9125d0fa03c3137166df68bcc72283477830de2a4a5536512374c573ad4583c3",
+     "usd": 10009.243777396794,
+     "share": 0.03333673762671343,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x67a66cbacb2fe48ec4326932d4528215ad11656a86135f2795f5b90e501eb538",
+     "usd": 10008.55890950756,
+     "share": 0.03333445660912208,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:8453:0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
+     "key": "0x73527ddd796e6d4f48387adaae36f6f3d49d606d7f2a15eb0c931416a58875d8",
+     "usd": 5403.955286262635,
+     "share": 0.017998386644498536,
+     "grade": "CC",
+     "psl": 0.18555
+    },
+    {
+     "marketId": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "key": "0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836",
+     "usd": 59.88101163975035,
+     "share": 0.0001994394000438375,
+     "grade": "CC",
+     "psl": 0.17655
+    }
+   ]
+  },
+  {
+   "id": "vault:42161:0x4b6f1c9e5d470b97181786b26da0d0945a7cf027",
+   "address": "0x4B6F1C9E5d470b97181786b26da0d0945A7cf027",
+   "chainId": 42161,
+   "name": "Hyperithm USDC Apex",
+   "symbol": "hyperUSDCa",
+   "asset": "USDC",
+   "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
+   "timelockSeconds": 259200,
+   "fee": 0.1,
+   "totalAssetsUsd": 298417.89052418957,
+   "netApy": 0.06044988260907131,
+   "ratedShare": 0.9426791689401472,
+   "psl": 0.00645,
+   "worstGrade": "A",
+   "gradeMix": {
+    "A": 0.9426791689401472
+   },
+   "topShare": 0.9426791689401472,
+   "marketCount": 5,
+   "holdings": [
+    {
+     "marketId": "morpho-blue:42161:0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "key": "0xe6392ff19d10454b099d692b58c361ef93e31af34ed1ef78232e07c78fe99169",
+     "usd": 281312.32903621485,
+     "share": 0.9426791689401472,
+     "grade": "A",
+     "psl": 0.00645
+    },
+    {
+     "marketId": null,
+     "key": "0xca83d02be579485cc10945c9597a6141e772f1cf0e0aa28d09a327b6cbd8642c",
+     "usd": 10746.032987227698,
+     "share": 0.03601001591543866,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xe6be8ab6e38852172dc56fe7964b6e9ced1b1641bc5685ba1ef12c3aaaa9d361",
+     "usd": 3294.2178444309393,
+     "share": 0.011038942198285903,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xf86f3edd6f16cd8211f4d206866dc4ecd41be6211063ac11f8508e1b7112ef40",
+     "usd": 1666.7100157033392,
+     "share": 0.0055851544717230575,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0x77fe2f7c2dd6f4da6bc5f445b06052ff8df55cb70cfce9afc16ec3c69a5fd3a3",
+     "usd": 1398.6006406127556,
+     "share": 0.004686718474405226,
+     "grade": null,
+     "psl": null
+    }
+   ]
+  },
+  {
+   "id": "vault:1:0xf29ce940178c8794802fb48a6c1b2edddac96431",
+   "address": "0xf29ce940178C8794802fB48a6c1B2EdDdAC96431",
+   "chainId": 1,
+   "name": "Lulo USDC",
+   "symbol": "luloUSDC",
+   "asset": "USDC",
+   "curator": "0x3E7b25304a7002E6EaF65B10717d0594Ed2247ED",
+   "timelockSeconds": 86400,
+   "fee": 0,
+   "totalAssetsUsd": 283662.4511341262,
+   "netApy": 0.0009728760048097555,
+   "ratedShare": 2.8995845736185528e-8,
+   "psl": 0.95245,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 2.8995845736185528e-8
+   },
+   "topShare": 0.999996926440352,
+   "marketCount": 3,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4",
+     "usd": 34.47928059340958,
+     "share": 0.999996926440352,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": null,
+     "key": "0xed05fcc2893b78b3fa468d21b6e4d2925e7f2c64eb1f16279757c43f87502a99",
+     "usd": 0.00010497469226999999,
+     "share": 0.000003044563802299481,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:1:0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "key": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+     "usd": 9.997589739999998e-7,
+     "share": 2.8995845736185528e-8,
+     "grade": "C",
+     "psl": 0.95245
+    }
+   ]
+  },
+  {
+   "id": "vault:747474:0x61d4f9d3797ba4da152238c53a6f93fb665c3c1d",
+   "address": "0x61D4F9D3797BA4dA152238c53a6f93Fb665C3c1d",
+   "chainId": 747474,
+   "name": "Steakhouse Prime USDC",
+   "symbol": "steakUSDC",
+   "asset": "vbUSDC",
+   "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+   "timelockSeconds": 604800,
+   "fee": 0.1,
+   "totalAssetsUsd": 281785.35711480305,
+   "netApy": 0.0037612385818930074,
+   "ratedShare": 0.2495026825983007,
+   "psl": 0.3999,
+   "worstGrade": "C",
+   "gradeMix": {
+    "C": 0.2495026825983007
+   },
+   "topShare": 0.7504973174016993,
+   "marketCount": 2,
+   "holdings": [
+    {
+     "marketId": null,
+     "key": "0x5ccaa3e4958c08051e26d60f7fd2454516bd981375c2ede584826490dc2e7280",
+     "usd": 211479.15459773957,
+     "share": 0.7504973174016993,
+     "grade": null,
+     "psl": null
+    },
+    {
+     "marketId": "morpho-blue:747474:0xcd2dc555dced7422a3144a4126286675449019366f83e9717be7c2deb3daae3e",
+     "key": "0xcd2dc555dced7422a3144a4126286675449019366f83e9717be7c2deb3daae3e",
+     "usd": 70306.20251706353,
+     "share": 0.2495026825983007,
+     "grade": "C",
+     "psl": 0.3999
+    }
+   ]
+  }
+ ]
+}
