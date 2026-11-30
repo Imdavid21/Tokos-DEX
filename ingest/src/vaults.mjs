@@ -10,20 +10,27 @@ const API = "https://blue-api.morpho.org/graphql";
 const CHAINS = [1, 8453, 137, 42161, 10, 130, 480, 747474, 999];
 const GRADE_ORDER = ["AAA", "AA", "A", "BBB", "BB", "B", "CCC", "CC", "C", "D"];
 
-const QUERY = `query($chains:[Int!],$skip:Int!){vaults(first:100,skip:$skip,orderBy:TotalAssetsUsd,orderDirection:Desc,where:{chainId_in:$chains,totalAssetsUsd_gte:250000}){items{address chain{id} name symbol asset{symbol} state{totalAssetsUsd apy netApy fee curator timelock allocation{supplyAssetsUsd market{uniqueKey}}}}}}`;
-
-const QUERY_MIN = `query($skip:Int!){vaults(first:100,skip:$skip,orderBy:TotalAssetsUsd,orderDirection:Desc){items{address chain{id} name symbol asset{symbol} state{totalAssetsUsd netApy allocation{supplyAssetsUsd market{uniqueKey}}}}}}`;
+// The Morpho API has renamed the market key field before. Try each known name and keep the first that validates.
+const KEY_FIELDS = ["marketId", "uniqueKey", "id"];
+const q = (key, withChains) => `query($skip:Int!${withChains ? ",$chains:[Int!]" : ""}){vaults(first:100,skip:$skip,orderBy:TotalAssetsUsd,orderDirection:Desc${withChains ? ",where:{chainId_in:$chains,totalAssetsUsd_gte:250000}" : ""}){items{address chain{id} name symbol asset{symbol} state{totalAssetsUsd netApy${withChains ? " fee curator timelock" : ""} allocation{supplyAssetsUsd market{${key}}}}}}}`;
+let WORKING = null;
+async function post(query, variables) {
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(30000) });
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch { throw new Error(`morpho api ${r.status}: ${t.slice(0, 200)}`); }
+  if (!r.ok || j.errors) throw new Error(`morpho api ${r.status}: ${(j.errors?.[0]?.message ?? t).slice(0, 200)}`);
+  return j.data.vaults.items;
+}
 async function gql(skip) {
+  if (WORKING) { const items = await post(WORKING.query, { skip, ...(WORKING.chains ? { chains: CHAINS } : {}) }); return items.map((x) => norm(x, WORKING.key)); }
   let last = "";
-  for (const [query, variables] of [[QUERY, { chains: CHAINS, skip }], [QUERY_MIN, { skip }]]) {
-    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(30000) });
-    if (!r.ok) { last = `morpho api ${r.status}: ${(await r.text()).slice(0, 300)}`; continue; }
-    const j = await r.json();
-    if (j.errors) { last = `morpho api: ${j.errors[0]?.message}`; continue; }
-    return j.data.vaults.items;
+  for (const key of KEY_FIELDS) for (const chains of [true, false]) {
+    try { const query = q(key, chains); const items = await post(query, { skip, ...(chains ? { chains: CHAINS } : {}) }); WORKING = { query, key, chains }; return items.map((x) => norm(x, key)); }
+    catch (e) { last = e.message; }
   }
   throw new Error(last);
 }
+const norm = (v, key) => ({ ...v, state: v.state && { ...v.state, allocation: (v.state.allocation ?? []).map((a) => ({ ...a, market: { uniqueKey: String(a.market?.[key] ?? "") } })) } });
 
 export async function buildVaults() {
   const ratings = (await readJson("latest/ratings.json", null))?.ratings ?? [];

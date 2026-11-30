@@ -100,6 +100,7 @@ function exposureView() {
   ])}
   <section class="section"><div class="two"><div><h3 class="sub-title">Collateral families</h3><p class="d-sub">Supply lent against each family.</p>${bars(fams)}</div>
   <div><h3 class="sub-title">What lenders hold</h3><p class="d-sub">Supply by loan asset family, pooled reserves included.</p>${bars(lf)}</div></div></section>
+  <section class="section">${riskMap(live())}</section>
   <section class="section"><h2 class="section-title">Who lends against what</h2><p class="d-sub">Loan family down the side, collateral family across the top. Darker cells hold more supply.</p>${matrix}</section>
   <section class="section"><h2 class="section-title">Collateral that moves together</h2><div id="corr">${empty("Loading correlations", "Daily returns over 90 days.")}</div></section>
   <section class="section"><h2 class="section-title">Shared price feeds</h2><p class="d-sub">Oracles that secure the most isolated supply. One bad feed reaches every market that reads it.</p>
@@ -304,7 +305,7 @@ function benchStrip() {
     return w ? { v: rows.reduce((a, m) => a + state.rating.get(m.id).riskAdjustedApy * m.supplyUsd, 0) / w, n: rows.length, w } : null;
   };
   const aave = live().find((m) => m.protocol === "aave-v3" && m.chainId === 1 && m.loanSymbol === "USDC" && /Ethereum$/.test(m.marketName ?? ""));
-  const cards = [["USDC", ig("USDC")], ["USDT", ig("USDT")], ["WETH", ig("WETH")]].filter((x) => x[1]).map(([s, x]) => ({ label: `Investment grade ${s} rate`, value: apy(x.v), sub: `risk adjusted, ${x.n} markets, ${usd(x.w)}` }));
+  const cards = [["USDC", ig("USDC")], ["USDT", ig("USDT")], ["WETH", ig("WETH")]].filter((x) => x[1]).map(([s, x]) => ({ label: `Investment grade ${s} rate`, value: apy(x.v), sub: x.v < 0 ? `below zero: supply rates sit under modeled loss, ${x.n} markets` : `after modeled loss, ${x.n} markets, ${usd(x.w)}` }));
   if (aave) cards.push({ label: "Aave V3 USDC on Ethereum", value: apy(aave.supplyApy), sub: "pooled supply rate, for reference" });
   return cards.length ? `<h2 class="section-title">Benchmark rates</h2><p class="d-sub">What investment grade lending pays after modeled losses, weighted by supply.</p>${tiles(cards)}` : "";
 }
@@ -317,6 +318,7 @@ const PAGES = {
   compare: { title: "Compare", view: compareView, wire: wireCompare },
 };
 setNav = function () {
+  const vn = document.querySelector('#nav a[href="#/vaults"]'); if (vn) vn.hidden = !(state.vaults?.length);
   const h = (location.hash || "#/").split("?")[0];
   const sec = h === "#/" ? "#/" : /^#\/(ratings|market)/.test(h) ? "#/ratings" : /^#\/(vaults)/.test(h) ? "#/vaults" : /^#\/(stress)/.test(h) ? "#/stress" : /^#\/(exposure)/.test(h) ? "#/exposure" : /^#\/(portfolio|compare)/.test(h) ? "#/portfolio" : /^#\/(methodology)/.test(h) ? "#/methodology" : "#/protocols";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === sec));

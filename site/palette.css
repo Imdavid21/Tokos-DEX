@@ -31,9 +31,7 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .ch .frontier { stroke: var(--accent); }
 .nav a.on, .chip.on, .pillbtn.on { background: var(--text); color: var(--bg); }
 .star.on { color: var(--amber); }
-.metric::after, .verdict::after { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.shine { background-image: linear-gradient(100deg, var(--text) 35%, var(--accent) 48%, var(--verdigris) 55%, var(--text) 68%); }
 
 /* new components */
 .pick { background: var(--glass); border: 1px solid var(--glass-line); color: var(--text); border-radius: 999px; padding: 7px 14px; font: inherit; min-width: 240px; }
@@ -52,3 +50,4 @@ table.hm td { text-align: right; }
 .pick { min-width: 300px; }
 .pick { min-width: 300px; }
 .pick.num { min-width: 0; }
+details.inputs { margin-top: 20px; } details.inputs summary { cursor: pointer; list-style: none; } details.inputs summary::before { content: "+ "; color: var(--muted); } details.inputs[open] summary::before { content: "− "; }
