@@ -1,0 +1,27 @@
+name: Probe free data sources
+
+# Verifies every free, unauthenticated data source the static build depends on.
+# Run manually before changing ingestion, and weekly so upstream deprecations
+# surface before they break the hourly ingest.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Install probe dependencies
+        run: npm install --no-save --no-audit --no-fund viem@2 @bgd-labs/aave-address-book
+
+      - name: Run probe
+        run: node scripts/probe-sources.mjs
