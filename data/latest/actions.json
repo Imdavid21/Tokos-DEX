@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T18:58:34.549Z",
+ "generatedAt": "2026-11-30T19:04:12.603Z",
  "actions": [
   {
    "id": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836@2026-11-30T14:18:25.287Z",
@@ -1795,114 +1795,103 @@
    "observedAt": "2026-11-30T18:52:40.599Z"
   },
   {
-   "id": "morpho-blue:1:0xddac43c721a67ea9f19b1c57d2de12039c99f3f271c90123f7d8fc9edb591ee6@2026-11-30T18:58:34.549Z",
-   "entityId": "morpho-blue:1:0xddac43c721a67ea9f19b1c57d2de12039c99f3f271c90123f7d8fc9edb591ee6",
+   "id": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3@2026-11-30T19:04:12.603Z",
+   "entityId": "morpho-blue:1:0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
    "action": "downgrade",
-   "fromGrade": "BB",
-   "toGrade": "B",
-   "fromPsl": 0.0271,
-   "toPsl": 0.03525,
+   "fromGrade": "CC",
+   "toGrade": "C",
+   "fromPsl": 0.2034,
+   "toPsl": 0.9293,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:1:0x37a584c981f6f59f7532ae5565732ee54647773d425978eb94d4cd29c21ff53b@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:1:0x37a584c981f6f59f7532ae5565732ee54647773d425978eb94d4cd29c21ff53b@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:1:0x37a584c981f6f59f7532ae5565732ee54647773d425978eb94d4cd29c21ff53b",
    "action": "downgrade",
    "fromGrade": "CC",
    "toGrade": "C",
    "fromPsl": 0.26985,
-   "toPsl": 0.3608,
+   "toPsl": 0.35255,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:1:0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:1:0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:1:0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
    "action": "downgrade",
    "fromGrade": "CCC",
    "toGrade": "CC",
    "fromPsl": 0.1162,
-   "toPsl": 0.14385,
+   "toPsl": 0.1439,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
    "action": "upgrade",
    "fromGrade": "CC",
    "toGrade": "CCC",
    "fromPsl": 0.1553,
-   "toPsl": 0.0846,
+   "toPsl": 0.08265,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:42161:0xe0efd408da3b410004daccdc9c8b42c05dfd9d33afa679329029f62ac2cb534a@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:42161:0xe0efd408da3b410004daccdc9c8b42c05dfd9d33afa679329029f62ac2cb534a@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:42161:0xe0efd408da3b410004daccdc9c8b42c05dfd9d33afa679329029f62ac2cb534a",
    "action": "downgrade",
    "fromGrade": "B",
    "toGrade": "CCC",
    "fromPsl": 0.05355,
-   "toPsl": 0.07465,
+   "toPsl": 0.0776,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:1:0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
    "action": "downgrade",
    "fromGrade": "B",
    "toGrade": "CCC",
    "fromPsl": 0.0558,
-   "toPsl": 0.0806,
+   "toPsl": 0.0801,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:1:0x20e35137c177aa10018609f47c6aac573d161b4e5645b6c5fd83bc3763173e64@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:1:0x20e35137c177aa10018609f47c6aac573d161b4e5645b6c5fd83bc3763173e64@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:1:0x20e35137c177aa10018609f47c6aac573d161b4e5645b6c5fd83bc3763173e64",
    "action": "downgrade",
    "fromGrade": "B",
    "toGrade": "CCC",
    "fromPsl": 0.05655,
-   "toPsl": 0.0774,
+   "toPsl": 0.0762,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327@2026-11-30T18:58:34.549Z",
-   "entityId": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
-   "action": "downgrade",
-   "fromGrade": "A",
-   "toGrade": "CC",
-   "fromPsl": 0.00515,
-   "toPsl": 0.152,
-   "notches": 5,
-   "observedAt": "2026-11-30T18:58:34.549Z"
-  },
-  {
-   "id": "morpho-blue:1:0xa5f6b409e74e34a0aa8b75642db4c954c533cf537ee48e04d4bae1888869bd3f@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:1:0xa5f6b409e74e34a0aa8b75642db4c954c533cf537ee48e04d4bae1888869bd3f@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:1:0xa5f6b409e74e34a0aa8b75642db4c954c533cf537ee48e04d4bae1888869bd3f",
    "action": "downgrade",
    "fromGrade": "B",
    "toGrade": "CCC",
    "fromPsl": 0.0455,
-   "toPsl": 0.06615,
+   "toPsl": 0.07065,
    "notches": 1,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   },
   {
-   "id": "morpho-blue:1:0x64d2f82e674b764d618b630297813cd34bdc42a0fa66f92efa2ac8b1efe4bbd5@2026-11-30T18:58:34.549Z",
+   "id": "morpho-blue:1:0x64d2f82e674b764d618b630297813cd34bdc42a0fa66f92efa2ac8b1efe4bbd5@2026-11-30T19:04:12.603Z",
    "entityId": "morpho-blue:1:0x64d2f82e674b764d618b630297813cd34bdc42a0fa66f92efa2ac8b1efe4bbd5",
    "action": "upgrade",
    "fromGrade": "B",
    "toGrade": "BBB",
    "fromPsl": 0.04185,
-   "toPsl": 0.0147,
+   "toPsl": 0.01495,
    "notches": 2,
-   "observedAt": "2026-11-30T18:58:34.549Z"
+   "observedAt": "2026-11-30T19:04:12.603Z"
   }
  ]
 }
