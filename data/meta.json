@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T13:36:44.701Z",
- "runtimeMs": 27002,
+ "generatedAt": "2026-11-30T13:40:50.097Z",
+ "runtimeMs": 38631,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -22,6 +22,10 @@
   "decimals": {
    "mismatchedMarkets": 6,
    "mismatchedTokens": 1
+  },
+  "zombies": {
+   "flagged": 965,
+   "borrowApyThreshold": 5
   },
   "coverage": {
    "kept": 1359,
