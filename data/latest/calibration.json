@@ -35,6 +35,20 @@
     "badDebtUsd": 0,
     "auc": null
    }
+  },
+  {
+   "at": "2026-11-30T20:46:27.516Z",
+   "methodologyVersion": "indenture-psl-v2",
+   "graded": 143,
+   "backtested": 110,
+   "rhoWorst7d": -0.19,
+   "rhoLiquidatable7d": -0.24,
+   "realized": {
+    "markets": 143,
+    "withBadDebt": 0,
+    "badDebtUsd": 0,
+    "auc": null
+   }
   }
  ]
 }

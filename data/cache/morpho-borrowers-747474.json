@@ -1,5 +1,5 @@
 {
- "lastBlock": 49328366,
+ "lastBlock": 49328810,
  "pairs": {
   "0x2fb14719030835b8e0a39a1461b384ad6a9c8392550197a7c857cf9fcbd6c534": [
    "0x000000e28faa823d5b53ff6c2922c28335840375",
@@ -6150,5 +6150,8 @@
   }
  },
  "caughtUp": true,
- "head": 49328366
+ "head": 49328810,
+ "sources": [
+  "rpc"
+ ]
 }
