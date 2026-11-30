@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - "ingest/**"
+      - "packages/ratings/src/**"
       - ".github/workflows/ingest.yml"
   schedule:
     # Every 3 hours, on a minute nobody else picks, to stay off the scheduler's
