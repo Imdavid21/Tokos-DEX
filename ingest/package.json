@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@bgd-labs/aave-address-book": "^4",
+    "@morpho-org/blue-sdk": "^4",
     "viem": "^2"
   }
 }

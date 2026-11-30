@@ -11,6 +11,7 @@
  */
 
 import { ingestAave } from "./aave.mjs";
+import { ingestMorpho } from "./morpho.mjs";
 import { fetchPrices, toUsd } from "./prices.mjs";
 import { appendDailyHistory, storeSize, writeLatest } from "./write.mjs";
 
@@ -30,6 +31,16 @@ async function main() {
   } catch (e) {
     console.error(`aave: hard failure: ${e}`);
     sources["aave-v3"] = { ok: false, markets: 0, error: String(e).slice(0, 300) };
+  }
+
+  // --- Morpho Blue ------------------------------------------------------------
+  try {
+    const { rows, failures } = await ingestMorpho();
+    markets.push(...rows);
+    sources["morpho-blue"] = { ok: rows.length > 0, markets: rows.length, failures: failures.length, detail: failures };
+  } catch (e) {
+    console.error(`morpho: hard failure: ${e}`);
+    sources["morpho-blue"] = { ok: false, markets: 0, error: String(e).slice(0, 300) };
   }
 
   if (!markets.length) {
