@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-11-30T20:27:38.039Z",
+ "generatedAt": "2026-11-30T20:34:45.575Z",
  "protocols": [
   {
    "protocol": "aave-v3",
    "protocolName": "Aave V3",
    "markets": 192,
    "chains": 12,
-   "supplyUsd": 25505300000,
-   "borrowUsd": 10338700000,
+   "supplyUsd": 25510100000,
+   "borrowUsd": 10340500000,
    "pricedMarkets": 174,
    "pricedShare": 0.9063
   },
@@ -16,8 +16,8 @@
    "protocolName": "Morpho Blue",
    "markets": 373,
    "chains": 8,
-   "supplyUsd": 4677250000,
-   "borrowUsd": 4016070000,
+   "supplyUsd": 4679380000,
+   "borrowUsd": 4016310000,
    "pricedMarkets": 373,
    "pricedShare": 1
   },
@@ -26,8 +26,8 @@
    "protocolName": "Spark Lend",
    "markets": 16,
    "chains": 1,
-   "supplyUsd": 4506610000,
-   "borrowUsd": 1594210000,
+   "supplyUsd": 4505480000,
+   "borrowUsd": 1592560000,
    "pricedMarkets": 16,
    "pricedShare": 1
   },
@@ -36,8 +36,8 @@
    "protocolName": "Compound V3",
    "markets": 9,
    "chains": 5,
-   "supplyUsd": 631888000,
-   "borrowUsd": 520045000,
+   "supplyUsd": 632177000,
+   "borrowUsd": 520078000,
    "pricedMarkets": 9,
    "pricedShare": 1
   },
@@ -46,7 +46,7 @@
    "protocolName": "Fluid",
    "markets": 6,
    "chains": 1,
-   "supplyUsd": 295979000,
+   "supplyUsd": 295993000,
    "borrowUsd": 0,
    "pricedMarkets": 6,
    "pricedShare": 1
@@ -56,8 +56,8 @@
    "protocolName": "Euler V2",
    "markets": 51,
    "chains": 1,
-   "supplyUsd": 58065100,
-   "borrowUsd": 39397400,
+   "supplyUsd": 58063000,
+   "borrowUsd": 39403800,
    "pricedMarkets": 35,
    "pricedShare": 0.6863
   }
