@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,12 +7,13 @@
 <meta name="description" content="Open, reproducible risk grades for lending markets on Aave, Morpho and Spark. Read from contracts every 3 hours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="mobile.css">
-<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="anystock.css">
+<meta name="theme-color" content="#f2f1ec">
 </head>
 <body>
 
@@ -27,13 +28,13 @@
 
   <div id="view-home">
   <section class="hero">
-    <h1 class="page-title">Risk ratings for onchain lending</h1>
+    <h1 class="page-title">Risk ratings for <em>onchain</em> lending</h1>
     <p class="lede">
       Each grade measures one thing: the chance a lender loses more than 1% of principal within a year.
       We read <span id="lede-count">…</span> markets across <span id="lede-chains">…</span> chains straight from their contracts,
       show every input behind a grade, and leave a figure blank when we cannot source it.
     </p>
-    <div class="cta"><a class="pillbtn on" href="#/" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'});return false;">Find a market</a><a class="pillbtn" href="#/methodology">How grades work</a></div>
+    <div class="cta"><a class="pillbtn" href="#/methodology">How grades work</a></div>
   </section>
 
   <section class="section" id="bench"></section>
@@ -126,5 +127,6 @@
 <script src="depth.js"></script>
 <script src="polish.js"></script>
 <script src="mobile.js"></script>
+<script src="anystock.js"></script>
 </body>
 </html>
