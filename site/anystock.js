@@ -12,6 +12,7 @@
     cv.className = "halftone"; cv.setAttribute("aria-hidden", "true");
     hero.prepend(cv);
     const draw = () => {
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "234,88,12";
       const w = hero.clientWidth, h = hero.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = w * dpr; cv.height = h * dpr;
       const c = cv.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, w, h);
@@ -27,12 +28,13 @@
           const v = Math.min(1, glow + scatter);
           if (rnd() > v * 1.05) continue;
           const r = (cell * 0.5) * (0.28 + 0.72 * v) * (0.7 + rnd() * 0.5);
-          c.fillStyle = `rgba(234,88,12,${0.35 + 0.65 * v})`;
+          c.fillStyle = `rgba(${rgb},${0.3 + 0.6 * v})`;
           c.beginPath(); c.arc(x + cell / 2, y + cell / 2, r, 0, 6.2832); c.fill();
         }
       }
     };
     draw();
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
   }
 
@@ -44,4 +46,20 @@
     const cta = hero.querySelector(".cta");
     if (cta) cta.before(b); else hero.append(b);
   }
+})();
+
+/* theme toggle cycles hyperlend, paper, ink */
+(() => {
+  const btn = document.getElementById("theme");
+  if (!btn) return;
+  const fresh = btn.cloneNode(true); btn.replaceWith(fresh);
+  const order = ["hyperlend", "light", "dark"], bg = { hyperlend: "#061210", light: "#f2f1ec", dark: "#0e0f0c" };
+  const apply = (t) => { document.documentElement.dataset.theme = t; document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg[t]); };
+  try { const s = localStorage.getItem("theme"); if (s && order.includes(s)) apply(s); else apply("hyperlend"); } catch { apply("hyperlend"); }
+  fresh.title = "Switch theme";
+  fresh.addEventListener("click", () => {
+    const next = order[(order.indexOf(document.documentElement.dataset.theme) + 1) % order.length];
+    apply(next);
+    try { localStorage.setItem("theme", next); } catch { /* storage can be unavailable */ }
+  });
 })();

@@ -19,7 +19,7 @@
   --amber: #b4842e; --ember: #d23a3f; --ember-soft: rgba(210,58,63,.1);
   --accent: #ea580c; --warn: #d23a3f; --blue-glow: transparent;
   --glass: rgba(248,247,243,.86); --glass-2: #f8f7f3; --glass-line: rgba(14,15,12,.09);
-  --on-grade: #ffffff;
+  --on-grade: #ffffff; --primary: #0e0f0c; --on-primary: #f2f1ec; --halftone: 234,88,12;
 }
 :root[data-theme="dark"] {
   --bg: #0e0f0c; --surface: #161714; --surface-2: #23241f;
@@ -30,7 +30,20 @@
   --amber: #d6a44b; --ember: #e5484d; --ember-soft: rgba(229,72,77,.14);
   --accent: #ea580c; --warn: #e5484d; --blue-glow: transparent;
   --glass: rgba(22,22,20,.76); --glass-2: #161714; --glass-line: rgba(255,255,255,.08);
-  --on-grade: #0e0f0c;
+  --on-grade: #0e0f0c; --primary: #f2f1ec; --on-primary: #0e0f0c; --halftone: 234,88,12;
+}
+
+/* HyperLend inspired: deep teal black, mint accent. Approximated from memory of the brand, swap the tokens below to match exactly. */
+:root[data-theme="hyperlend"] {
+  --bg: #061210; --surface: #0b1c19; --surface-2: #112622;
+  --text: #e9f6f2; --text-soft: #cfe3de; --muted: #86a69e; --muted-2: #587670;
+  --border: #173029; --border-strong: #2a4a42; --grid: rgba(151,252,228,.06);
+  --fill: rgba(151,252,228,.04); --fill-2: rgba(151,252,228,.08);
+  --verdigris: #3fdcae; --verdigris-soft: rgba(63,220,174,.14);
+  --amber: #e8b94f; --ember: #f26a72; --ember-soft: rgba(242,106,114,.14);
+  --accent: #97fce4; --warn: #f26a72; --blue-glow: transparent;
+  --glass: rgba(11,28,25,.72); --glass-2: #0b1c19; --glass-line: rgba(151,252,228,.1);
+  --on-grade: #04110e; --primary: #97fce4; --on-primary: #04110e; --halftone: 151,252,228;
 }
 
 html, body { font-family: var(--font-sans); font-size: 14px; line-height: 1.55; }
@@ -79,6 +92,8 @@ th[title], th abbr, th span[title] { border-bottom: 0; text-decoration: none; }
 #view-home .hero > *:not(.halftone) { position: relative; z-index: 1; }
 .halftone { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .95; }
 :root[data-theme="light"] .halftone { mix-blend-mode: multiply; }
+.page-title em { color: var(--accent); }
+:root[data-theme="light"] .page-title em, :root[data-theme="dark"] .page-title em { color: inherit; }
 #view-home .hero .page-title {
   font-family: var(--font-sans); font-size: clamp(40px, 7.4vw, 72px); font-weight: 600; line-height: 1.02;
   letter-spacing: -.045em; max-width: 12em; margin: 0 auto;
@@ -120,9 +135,9 @@ th[title], th abbr, th span[title] { border-bottom: 0; text-decoration: none; }
 .controls input:focus, .controls select:focus, .pick:focus { border-color: var(--text); outline: 0; }
 .chip, .pillbtn { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; }
 .chip:hover, .pillbtn:hover { border-color: var(--border-strong); }
-.chip.on, .pillbtn.on, .nav a.on.solid { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip.on, .pillbtn.on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 .pillbtn { padding: 10px 20px; }
-.pillbtn.on:hover, .chip.on:hover { color: var(--bg); }
+.pillbtn.on:hover, .chip.on:hover { color: var(--on-primary); }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 /* ranked list: one rounded card, rows that lift on hover */
