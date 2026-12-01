@@ -62,7 +62,7 @@ async function load() {
     search: `${m.loan?.symbol ?? ""} ${m.collateral?.symbol ?? ""} ${m.protocolName} ${m.marketName} ${m.chain}`.toLowerCase(),
   }));
 
-  renderMeta(meta, markets, chains);
+  renderMeta(meta, markets, chains, protocols);
   renderMetrics(meta, markets, protocols, chains);
   if (typeof renderHomeCharts === "function") renderHomeCharts();
   renderApi(meta);
@@ -70,10 +70,12 @@ async function load() {
   applyFilters();
 }
 
-function renderMeta(meta, markets, chains) {
+function renderMeta(meta, markets, chains, protocols) {
+  const supply = protocols.protocols.reduce((a, p) => a + (p.supplyUsd ?? 0), 0);
   const live = state.markets.filter((m) => !m.degenerate).length;
   $("topbar-meta").textContent = `${live.toLocaleString()} markets · updated ${ago(meta.generatedAt)}`;
   $("lede-count").textContent = live.toLocaleString();
+  $("lede-supply").textContent = usd(supply);
   $("lede-chains").textContent = chains.chains.length;
   $("foot-meta").textContent = `snapshot ${meta.generatedAt} | run took ${(meta.runtimeMs / 1000).toFixed(1)}s`;
 }
@@ -90,7 +92,8 @@ function renderMetrics(meta, markets, protocols, chains) {
     { label: "Markets", value: live.length.toLocaleString(), sub: `${protocols.protocols.length} protocols | ${chains.chains.length} chains` },
   ];
 
-  $("metrics").innerHTML = cards
+  const mt = $("metrics");
+  if (mt) mt.innerHTML = cards
     .map(
       (c) => `<div class="metric">
         <div class="metric-label">${c.label}</div>
@@ -311,40 +314,6 @@ function tiles(items) {
   return `<section class="metrics">${items.map((c) => `<div class="metric"><div class="metric-label">${c.label}</div><div class="metric-value">${c.value}</div><div class="metric-sub">${esc(c.sub ?? "")}</div></div>`).join("")}</section>`;
 }
 
-function breakdown(title, rows, keyFn, linkFn, nameFn) {
-  const g = new Map();
-  for (const m of rows) { const k = keyFn(m); const x = g.get(k) ?? { k, name: nameFn(m), rs: [] }; x.rs.push(m); g.set(k, x); }
-  const list = [...g.values()].sort((a, b) => sum(b.rs, "supplyUsd") - sum(a.rs, "supplyUsd"));
-  const total = sum(rows, "supplyUsd") || 1;
-  return `<section class="section"><h2 class="section-title">${title}</h2><div class="table-wrap"><table class="grid"><thead><tr>
-    <th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Share</th></tr></thead><tbody>
-    ${list.map((x) => `<tr><td class="t-left sym"><a class="row-link" href="${linkFn(x.k)}">${esc(x.name)}</a></td><td>${x.rs.length}</td><td>${usd(sum(x.rs, "supplyUsd"))}</td><td>${usd(sum(x.rs, "borrowUsd"))}</td><td class="dim">${pct(sum(x.rs, "supplyUsd") / total, 1)}</td></tr>`).join("")}
-    </tbody></table></div></section>`;
-}
-
-function entityView({ kind, title, sub, rows, crumb }) {
-  const supply = sum(rows, "supplyUsd"), borrow = sum(rows, "borrowUsd");
-  const top = [...rows].sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0));
-  const best = [...rows].filter((m) => m.supplyApy != null && (m.supplyUsd ?? 0) >= 1e6).sort((a, b) => b.supplyApy - a.supplyApy)[0];
-  const parts = [
-    `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>${esc(crumb)}</span></div>`,
-    `<h1 class="d-title">${esc(title)}</h1><p class="d-sub">${esc(sub)}</p>`,
-    tiles([
-      { label: "Supplied", value: usd(supply), sub: "loan side only" },
-      { label: "Borrowed", value: usd(borrow), sub: supply ? `${pct(borrow / supply, 1)} utilization` : "" },
-      { label: "Markets", value: rows.length.toLocaleString(), sub: `${new Set(rows.map((m) => m.chain)).size} chains | ${new Set(rows.map((m) => m.protocol)).size} protocols` },
-      { label: "Best supply APY", value: best ? apy(best.supplyApy) : '<span class="na">—</span>', sub: best ? `${best.loanSymbol} on ${best.protocolName}, markets above $1M` : "no market above $1M" },
-    ]),
-  ];
-  if (kind !== "protocol") parts.push(breakdown("By protocol", rows, (m) => m.protocol, (k) => `#/protocol/${enc(k)}`, (m) => m.protocolName));
-  if (kind !== "chain") parts.push(breakdown("By chain", rows, (m) => m.chainId, (k) => `#/chain/${k}`, (m) => m.chain));
-  if (kind !== "asset") parts.push(breakdown("By loan asset", rows, (m) => m.loanSymbol, (k) => `#/asset/${enc(k)}`, (m) => m.loanSymbol));
-  parts.push(ratingRollup(rows));
-  parts.push(extras(rows, kind));
-  parts.push(`<section class="section"><h2 class="section-title">Largest markets</h2>${mini(top, { limit: 60 })}</section>`);
-  return parts.join("");
-}
-
 async function loadHistory() {
   if (state.hist) return state.hist;
   const d = new Date(state.meta.generatedAt);
@@ -411,26 +380,12 @@ async function marketView(id) {
 
 async function routeDetail() {
   const home = $("view-home"), detail = $("view-detail");
-  const m = location.hash.match(/^#\/(market|protocol|chain|asset)\/(.+)$/);
+  const m = location.hash.match(/^#\/market\/(.+)$/);
   if (!m) { home.hidden = false; detail.hidden = true; document.title = "Lending"; return; }
-  const [, kind, raw] = m;
-  const id = decodeURIComponent(raw);
-  const rows = live();
-  let html = "";
-  if (kind === "market") html = await marketView(id);
-  else if (kind === "protocol") {
-    const rs = rows.filter((x) => x.protocol === id);
-    html = rs.length ? entityView({ kind, title: rs[0].protocolName, sub: `Every ${rs[0].protocolName} market tracked, read from the contracts on ${new Set(rs.map((x) => x.chain)).size} chains.`, rows: rs, crumb: rs[0].protocolName }) : "";
-  } else if (kind === "chain") {
-    const rs = rows.filter((x) => String(x.chainId) === id);
-    html = rs.length ? entityView({ kind, title: rs[0].chain, sub: `Lending markets on ${rs[0].chain} across ${new Set(rs.map((x) => x.protocol)).size} protocols.`, rows: rs, crumb: rs[0].chain }) : "";
-  } else {
-    const rs = rows.filter((x) => x.loanSymbol === id);
-    html = rs.length ? entityView({ kind, title: id, sub: `Where ${id} can be lent, and what each venue pays.`, rows: rs, crumb: id }) : "";
-  }
+  const id = decodeURIComponent(m[1]);
+  const html = await marketView(id);
   detail.innerHTML = html || `<div class="crumb"><a href="#/">Earn</a></div><p class="error">No protocol, chain, asset or market matches this link. It may have dropped below $25K supplied.</p>`;
   home.hidden = true; detail.hidden = false;
-  fillAggHistory();
   document.title = `${id.length > 40 ? id.slice(0, 18) + "…" : id} | Lending`;
   window.scrollTo(0, 0);
 }
@@ -535,18 +490,6 @@ function extras(rows, kind) {
   return `<section class="section"><h2 class="section-title">Breakdown</h2><div class="two">${out.join("")}</div></section>`;
 }
 
-async function fillAggHistory() {
-  const el = document.querySelector("#agg-history .spark-wrap");
-  if (!el) return;
-  const ids = new Set(el.dataset.ids.split("|"));
-  const hist = await loadHistory();
-  const days = new Map();
-  for (const [id, arr] of hist) { if (!ids.has(id)) continue; for (const r of arr) { const x = days.get(r.d) ?? { d: r.d, s: 0, b: 0 }; x.s += r.s ?? 0; x.b += r.b ?? 0; days.set(r.d, x); } }
-  const pts = [...days.values()].sort((a, c) => a.d.localeCompare(c.d));
-  if (pts.length < 2) { el.innerHTML = `<div class="note mono">${pts.length ? `History starts ${pts[0].d}. The chart appears after a second daily snapshot.` : "No history recorded yet."}</div>`; return; }
-  el.innerHTML = `<div class="legend"><span><i></i>supplied</span><span><i class="b"></i>borrowed</span></div><svg viewBox="0 0 600 120" preserveAspectRatio="none">${sparkline(pts, "s", "")}${sparkline(pts, "b", "b")}</svg><div class="note mono">${pts.length} days, ${pts[0].d} to ${pts.at(-1).d}</div>`;
-}
-
 function ratingPanel(m) {
   const r = state.rating.get(m.id);
   if (!r) return `<section class="section"><h2 class="section-title">Rating</h2><p class="notice">${m.kind === "pooled" ? "Not rated. This is a pooled reserve: lenders share one pool and borrowers post a changing mix of collateral, which the model does not yet represent. A grade on a guessed mix would be worse than none." : (m.supplyUsd ?? 0) < 1e6 ? "Not rated. Markets under $1M supplied are not rated." : "Not rated in the latest run."}</p></section>`;
@@ -569,6 +512,7 @@ function ratingsView() {
   return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Ratings</span></div>
   <h1 class="d-title">Ratings</h1><p class="d-sub">Each grade is the modeled chance of losing more than 1% of principal within a year. BBB or better is investment grade.</p>
   <p class="notice">Grades are provisional. Below we test them against last year's price moves and against bad debt Morpho markets actually realized. Read them as a ranking, not a default forecast.</p>
+  <section class="section"><h2 class="section-title">Isolated markets by grade</h2><p class="d-sub">Every graded Morpho market, sized by supply and colored by grade. Aave and Spark pools share collateral, so they are not graded.</p>${treemapSvg(live())}${legendGrades()}</section>
   <section class="section"><h2 class="section-title">Calibration</h2><div id="calib"></div></section>
   <section class="section"><div class="two"><div><h3 class="sub-title">Distribution by supply</h3><div class="bars">${d.html}</div></div>
   <div><h3 class="sub-title">Scale</h3>${scale.length ? `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-num">PSL up to</th><th class="t-left">Meaning</th></tr></thead><tbody>${scale.map((b) => `<tr><td class="t-left"><span class="grade ${gradeClass(b.grade)}">${b.grade}</span></td><td class="mono">${b.maxPsl == null || b.maxPsl >= 1 ? "above" : pct(b.maxPsl, 2)}</td><td class="t-left dim">${esc(b.label)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="note mono">The scale appears after the next data update.</div>'}</div></div></section>

@@ -1,13 +1,6 @@
 /* Polish layer: a soft spotlight on cards, tooltips, toasts, search hint, compact rows.
  */
 
-/* spotlight and edge glow on cards */
-.metric, .verdict, .rating-head, .table-wrap, .notice { position: relative; }
-.metric::before, .verdict::before, .rating-head::before, .table-wrap::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.075), transparent 60%);
-}
-.metric:hover::before, .verdict:hover::before, .rating-head:hover::before, .table-wrap:hover::before { opacity: 1; }
 /* tooltips */
 [data-tip] { cursor: help; text-decoration: underline dotted var(--muted-2); text-underline-offset: 3px; position: relative; }
 .tip { position: fixed; z-index: 80; max-width: 280px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--glass-line); background: var(--surface-2); color: var(--text-soft); font-size: 12px; line-height: 1.5; box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
@@ -18,11 +11,6 @@
 .toast { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--glass-line); background: var(--surface-2); box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); animation: toastin .3s cubic-bezier(.2,.8,.2,1); font-size: 12.5px; }
 .toast.out { opacity: 0; transform: translateY(6px); transition: all .25s; }
 @keyframes toastin { from { opacity: 0; transform: translateY(10px); } }
-
-/* keyboard hint in the top bar */
-.kbd { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--muted); border-radius: 999px; padding: 4px 6px 4px 12px; font: inherit; font-size: 11.5px; cursor: pointer; }
-.kbd:hover { color: var(--text); border-color: var(--text); }
-.kbd kbd { font: inherit; border: 1px solid var(--glass-line); border-radius: 6px; padding: 0 6px; color: var(--text); }
 
 /* density toggle for the market table */
 table.dense td, table.dense th { padding-top: 3px; padding-bottom: 3px; }

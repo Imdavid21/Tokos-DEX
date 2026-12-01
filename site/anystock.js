@@ -48,14 +48,14 @@
   }
 })();
 
-/* theme toggle cycles hyperlend, paper, ink */
+/* theme toggle: paper and ink */
 (() => {
   const btn = document.getElementById("theme");
   if (!btn) return;
   const fresh = btn.cloneNode(true); btn.replaceWith(fresh);
-  const order = ["hyperlend", "light", "dark"], bg = { hyperlend: "#061210", light: "#f2f1ec", dark: "#0e0f0c" };
+  const order = ["light", "dark"], bg = { light: "#f2f1ec", dark: "#0e0f0c" };
   const apply = (t) => { document.documentElement.dataset.theme = t; document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg[t]); };
-  try { const s = localStorage.getItem("theme"); if (s && order.includes(s)) apply(s); else apply("hyperlend"); } catch { apply("hyperlend"); }
+  try { const s = localStorage.getItem("theme"); if (s && order.includes(s)) apply(s); else apply("light"); } catch { apply("light"); }
   fresh.title = "Switch theme";
   fresh.addEventListener("click", () => {
     const next = order[(order.indexOf(document.documentElement.dataset.theme) + 1) % order.length];

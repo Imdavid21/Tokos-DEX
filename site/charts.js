@@ -88,8 +88,7 @@ function renderHomeCharts() {
   const el = $("charts-home");
   if (!el) return;
   const rows = live();
-  el.innerHTML = `<h2 class="section-title">Isolated markets by grade</h2><p class="d-sub">Every graded Morpho market, sized by supply and colored by grade. Aave and Spark pools share collateral, so they are not graded or shown here.</p>${treemapSvg(rows)}${legendGrades()}
-    <div style="margin-top:28px">${rateRisk(rows)}</div>`;
+  el.innerHTML = `${rateRisk(rows)}`;
 }
 function hydrateCharts() {
   const tm = document.querySelector("[data-treemap]");

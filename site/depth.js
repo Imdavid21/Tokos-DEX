@@ -299,11 +299,4 @@ const _rh2 = window.renderHomeCharts;
 window.renderHomeCharts = function () {
   _rh2();
   const b = $("bench"); if (b) b.innerHTML = benchStrip();
-  const d = $("dir-cards");
-  if (d) d.innerHTML = tiles([
-    { label: "Protocols", value: `<a class="row-link" href="#/protocols">${state.protocols.length}</a>`, sub: state.protocols.map((p) => p.protocolName).join(", ") },
-    { label: "Chains", value: `<a class="row-link" href="#/chains">${state.chains.length}</a>`, sub: state.chains.slice(0, 4).map((c) => c.chain).join(", ") + (state.chains.length > 4 ? " and more" : "") },
-    { label: "Loan assets", value: `<a class="row-link" href="#/assets">${new Set(live().map((m) => m.loanSymbol)).size}</a>`, sub: "with the best rate per venue" },
-    { label: "Exposure", value: `<a class="row-link" href="#/exposure">${new Set(live().map((m) => famColl(m)).filter(Boolean)).size} families</a>`, sub: "collateral, correlation and price feeds" },
-  ]);
 };
