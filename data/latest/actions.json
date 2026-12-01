@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T21:01:41.515Z",
+ "generatedAt": "2026-12-01T06:06:59.850Z",
  "actions": [
   {
    "id": "morpho-blue:8453:0x9103c3b4e834476c9a62ea009ba2c884ee42e94e6e314a26f04d312434191836@2026-11-30T14:18:25.287Z",
@@ -4114,6 +4114,215 @@
    "toPsl": 0.0099,
    "notches": 5,
    "observedAt": "2026-11-30T21:01:41.515Z"
+  },
+  {
+   "id": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+   "action": "downgrade",
+   "fromGrade": "BB",
+   "toGrade": "B",
+   "fromPsl": 0.02715,
+   "toPsl": 0.0401,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+   "action": "downgrade",
+   "fromGrade": "A",
+   "toGrade": "B",
+   "fromPsl": 0.0087,
+   "toPsl": 0.0532,
+   "notches": 3,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:999:0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:999:0x96c47d3797394dd25e33f814216793a89d2e6edcc54d1dac3ab4c2b2d82a73b9",
+   "action": "downgrade",
+   "fromGrade": "BBB",
+   "toGrade": "B",
+   "fromPsl": 0.01105,
+   "toPsl": 0.036,
+   "notches": 2,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0x6acd18854e43f93f5a90446004c35c72a68af1ad99f08cb247782ce6457914ca",
+   "action": "upgrade",
+   "fromGrade": "BBB",
+   "toGrade": "A",
+   "fromPsl": 0.01005,
+   "toPsl": 0.0061,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+   "action": "downgrade",
+   "fromGrade": "A",
+   "toGrade": "BBB",
+   "fromPsl": 0.00885,
+   "toPsl": 0.00975,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0xd98cd88ae5b336086b39fb1d62ba6171282e946105b010143f0e89f8fe7cff36@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0xd98cd88ae5b336086b39fb1d62ba6171282e946105b010143f0e89f8fe7cff36",
+   "action": "upgrade",
+   "fromGrade": "CC",
+   "toGrade": "BBB",
+   "fromPsl": 0.23985,
+   "toPsl": 0.0088,
+   "notches": 4,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:999:0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:999:0xd7d38220652d19c87099c3b23de9a70a1893620a050c635d1a94bd947c9c59a8",
+   "action": "downgrade",
+   "fromGrade": "A",
+   "toGrade": "BB",
+   "fromPsl": 0.0076,
+   "toPsl": 0.02725,
+   "notches": 2,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+   "action": "downgrade",
+   "fromGrade": "BBB",
+   "toGrade": "CCC",
+   "fromPsl": 0.00875,
+   "toPsl": 0.0983,
+   "notches": 3,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:8453:0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:8453:0x84662b4f95b85d6b082b68d32cf71bb565b3f22f216a65509cc2ede7dccdfe8c",
+   "action": "downgrade",
+   "fromGrade": "A",
+   "toGrade": "BBB",
+   "fromPsl": 0.0054,
+   "toPsl": 0.01225,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:999:0xe7aa046832007a975d4619260d221229e99cc27da2e6ef162881202b4cd2349b",
+   "action": "downgrade",
+   "fromGrade": "AA",
+   "toGrade": "BB",
+   "fromPsl": 0.00265,
+   "toPsl": 0.02025,
+   "notches": 3,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:8453:0x2e26ecfe44dd56f2e6b0257e421e69474e838397b7194e2c934195c6d975af62@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:8453:0x2e26ecfe44dd56f2e6b0257e421e69474e838397b7194e2c934195c6d975af62",
+   "action": "upgrade",
+   "fromGrade": "C",
+   "toGrade": "A",
+   "fromPsl": 0.25125,
+   "toPsl": 0.00665,
+   "notches": 6,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:8453:0xe458a501c1103ca3b256f2bcb45d223263fb34b6349d82675494ce3a94ce1327",
+   "action": "downgrade",
+   "fromGrade": "BBB",
+   "toGrade": "BB",
+   "fromPsl": 0.00945,
+   "toPsl": 0.0179,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:8453:0x13c42741a359ac4a8aa8287d2be109dcf28344484f91185f9a79bd5a805a55ae",
+   "action": "upgrade",
+   "fromGrade": "CCC",
+   "toGrade": "B",
+   "fromPsl": 0.0762,
+   "toPsl": 0.0507,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:8453:0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:8453:0xd7520ad198b497b6eb75bc690268f4597630dbc12e305e9d4105843bab36e41d",
+   "action": "downgrade",
+   "fromGrade": "BBB",
+   "toGrade": "BB",
+   "fromPsl": 0.01405,
+   "toPsl": 0.01895,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
+   "action": "upgrade",
+   "fromGrade": "BBB",
+   "toGrade": "A",
+   "fromPsl": 0.00875,
+   "toPsl": 0.00675,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0xcbc07d381ec87f070af7d94be1569458af6a95066933bb3f8f821a415ef88055@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0xcbc07d381ec87f070af7d94be1569458af6a95066933bb3f8f821a415ef88055",
+   "action": "initiate",
+   "fromGrade": null,
+   "toGrade": "A",
+   "fromPsl": null,
+   "toPsl": 0.0063,
+   "notches": 0,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:8453:0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:8453:0xf7e40290f8ca1d5848b3c129502599aa0f0602eb5f5235218797a34242719561",
+   "action": "downgrade",
+   "fromGrade": "BBB",
+   "toGrade": "BB",
+   "fromPsl": 0.0096,
+   "toPsl": 0.0208,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:1:0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:1:0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
+   "action": "upgrade",
+   "fromGrade": "CC",
+   "toGrade": "AA",
+   "fromPsl": 0.17145,
+   "toPsl": 0.00315,
+   "notches": 6,
+   "observedAt": "2026-12-01T06:06:59.850Z"
+  },
+  {
+   "id": "morpho-blue:999:0x0e5172eeb1bbf076fccc101f4a47e6f2db42eb7c39e44bd015c64b5e63e3da3d@2026-12-01T06:06:59.850Z",
+   "entityId": "morpho-blue:999:0x0e5172eeb1bbf076fccc101f4a47e6f2db42eb7c39e44bd015c64b5e63e3da3d",
+   "action": "upgrade",
+   "fromGrade": "BBB",
+   "toGrade": "A",
+   "fromPsl": 0.0099,
+   "toPsl": 0.0063,
+   "notches": 1,
+   "observedAt": "2026-12-01T06:06:59.850Z"
   }
  ]
 }
