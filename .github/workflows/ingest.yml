@@ -14,7 +14,7 @@ on:
   schedule:
     # Every 3 hours, on a minute nobody else picks, to stay off the scheduler's
     # busiest moment. GitHub delays scheduled jobs at peak times regardless.
-    - cron: "37 */3 * * *"
+    - cron: "17 */3 * * *"
 
 concurrency:
   group: ingest
