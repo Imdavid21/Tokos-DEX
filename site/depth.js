@@ -1,5 +1,5 @@
 /* Depth layer: what the book depends on, how collateral moves together, named scenarios,
-   a portfolio you can share, side by side comparison, position sizing and benchmark rates.
+   side by side comparison, position sizing and benchmark rates.
    Loaded after app.js, charts.js and journey.js; uses their globals. */
 
 /* ---------- collateral families ---------- */
@@ -170,60 +170,6 @@ function wireStress2() {
   renderStress2();
 }
 
-/* ---------- portfolio ---------- */
-let PF = [];
-const pfEncode = () => PF.map((p) => `${encodeURIComponent(p.id)}~${Math.round(p.usd)}`).join(",");
-function pfDecode() { const p = qs().get("p"); PF = p ? p.split(",").map((x) => { const [id, v] = x.split("~"); return { id: decodeURIComponent(id), usd: Number(v) || 0 }; }).filter((x) => state.markets.some((m) => m.id === x.id)) : PF; }
-function pfSync() { history.replaceState(null, "", `#/portfolio${PF.length ? `?p=${pfEncode()}` : ""}`); }
-function portfolioView() {
-  pfDecode();
-  return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Portfolio</span></div>
-  <h1 class="d-title">Portfolio</h1><p class="d-sub">Build an allocation across markets and see its grade, expected loss, concentration, exit capacity and scenario loss. Nothing connects to a wallet. The link holds the whole portfolio.</p>
-  <div class="controls" style="margin:14px 0">${picker("pf-pick", "Add a market: WBTC / USDC")}<input class="pick num" id="pf-amt" type="number" min="0" step="1000" value="100000" style="width:140px;border-radius:999px" aria-label="Amount in USD"><button type="button" class="btn" id="pf-add">Add</button><button type="button" class="btn" id="pf-watch">Add watchlist</button><button type="button" class="btn" id="pf-share">Copy link</button></div>
-  <div id="pf-out"></div>`;
-}
-function renderPortfolio() {
-  const out = $("pf-out"); if (!out) return;
-  const rows = PF.map((p) => ({ ...p, m: state.markets.find((x) => x.id === p.id), r: state.rating.get(p.id) })).filter((x) => x.m);
-  if (!rows.length) { out.innerHTML = empty("No positions yet", "Add a market above, or add every market on your watchlist."); return; }
-  const tot = rows.reduce((a, x) => a + x.usd, 0) || 1;
-  const sc = SCENARIOS[stressState.key]?.shocks ?? stressState.shocks;
-  for (const x of rows) {
-    x.apy = x.m.supplyApy ?? 0; x.el = x.r?.expectedLoss ?? null; x.psl = x.r?.psl ?? null;
-    x.share = x.usd / ((x.m.supplyUsd ?? 0) + x.usd); x.exit = Math.min(x.usd, x.m.availableUsd ?? 0);
-    const d = famColl(x.m) ? dropFor(x.m, sc) : 0, res = d > 0 && x.r?.depth ? stressMarket(x.m, x.r, d, stressState.mult) : null;
-    x.scen = res ? x.usd * (res.loss / (x.m.supplyUsd || 1)) : 0; x.scenKnown = !!x.r?.depth || d === 0;
-  }
-  const graded = rows.filter((x) => x.psl != null), gw = graded.reduce((a, x) => a + x.usd, 0);
-  const wpsl = gw ? graded.reduce((a, x) => a + x.psl * x.usd, 0) / gw : null;
-  const earn = rows.reduce((a, x) => a + x.usd * x.apy, 0), elUsd = graded.reduce((a, x) => a + x.usd * x.el, 0);
-  const fam = new Map(); for (const x of rows) { const f = famColl(x.m) ?? "Pooled reserve"; fam.set(f, (fam.get(f) ?? 0) + x.usd); }
-  const exit = rows.reduce((a, x) => a + x.exit, 0), scen = rows.reduce((a, x) => a + x.scen, 0);
-  const g = gradeFromPsl(wpsl);
-  out.innerHTML = `<section class="verdict ${gradeClass(g)}"><div class="v-grade ${gradeClass(g)}">${g ?? "NR"}</div><div class="v-body">
-    <p class="v-line"><b>${usd(tot)} across ${rows.length} markets.</b> Supply weighted PSL is ${pslFmt(wpsl)}${gw < tot ? `, on the ${pct(gw / tot, 0)} that is graded` : ""}.</p>
-    <p class="v-line dim">You earn about ${usd(earn)} a year (${pct(earn / tot, 2)}). Modeled expected loss is ${usd(elUsd)}, so ${earn >= elUsd ? `after losses you keep about ${usd(earn - elUsd)}` : `modeled losses exceed interest by ${usd(elUsd - earn)}`}.</p></div></section>
-  ${tiles([
-    { label: "Exit now", value: pct(exit / tot, 0), sub: `${usd(exit)} withdrawable at current liquidity` },
-    { label: "Market concentration", value: hhi(rows.map((x) => x.usd)).toFixed(2), sub: "HHI across positions" },
-    { label: "Largest family", value: esc([...fam.entries()].sort((a, b) => b[1] - a[1])[0][0]), sub: pct(Math.max(...fam.values()) / tot, 0) + " of the portfolio" },
-    { label: SCENARIOS[stressState.key]?.label ?? "Custom scenario", value: usd(scen), sub: `${pct(scen / tot, 2)} modeled loss` },
-  ])}
-  <div class="chips" style="margin-top:14px"><span class="dim mono" style="align-self:center">Scenario</span>${Object.entries(SCENARIOS).map(([k, s]) => `<button type="button" class="chip${stressState.key === k ? " on" : ""}" data-pscen="${k}">${esc(s.label)}</button>`).join("")}</div>
-  <section class="section"><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Market</th><th class="t-left">Grade</th><th class="t-num">Amount</th><th class="t-num">Supply APY</th><th class="t-num">Expected loss</th><th class="t-num">Your share</th><th class="t-num">Exit now</th><th class="t-num">Scenario loss</th><th></th></tr></thead><tbody>${rows.map((x, i) => `<tr><td class="t-left">${mLink(x.m)} <span class="dim">${esc(venue(x.m))}</span></td><td class="t-left">${gradeBadge(x.m.grade, x.m)}</td><td><input class="pick num" type="number" min="0" step="1000" value="${Math.round(x.usd)}" data-pf="${i}" aria-label="Amount for ${esc(mName(x.m))}"></td><td>${apy(x.apy)}</td><td>${x.el != null ? usd(x.usd * x.el) : "n/a"}</td><td>${pct(x.share, 2)}</td><td>${pct(x.exit / (x.usd || 1), 0)}</td><td>${x.scenKnown ? usd(x.scen) : "n/a"}</td><td><button type="button" class="btn" data-rm="${i}" aria-label="Remove">Remove</button></td></tr>`).join("")}</tbody></table></div></section>
-  <section class="section"><h3 class="sub-title">By collateral family</h3>${bars([...fam.entries()].sort((a, b) => b[1] - a[1]))}</section>`;
-  out.querySelectorAll("[data-pf]").forEach((i) => i.addEventListener("change", () => { PF[Number(i.dataset.pf)].usd = Number(i.value) || 0; pfSync(); renderPortfolio(); }));
-  out.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { PF.splice(Number(b.dataset.rm), 1); pfSync(); renderPortfolio(); }));
-  out.querySelectorAll("[data-pscen]").forEach((b) => b.addEventListener("click", () => { stressState.key = b.dataset.pscen; stressState.shocks = { ...SCENARIOS[b.dataset.pscen].shocks }; renderPortfolio(); }));
-}
-function wirePortfolio() {
-  const add = (id, usdv) => { if (!id) return; const e = PF.find((p) => p.id === id); if (e) e.usd += usdv; else PF.push({ id, usd: usdv }); pfSync(); renderPortfolio(); };
-  $("pf-add").addEventListener("click", () => { const id = idFromPicker($("pf-pick")); if (!id) { toast("Pick a market from the list"); return; } add(id, Number($("pf-amt").value) || 0); $("pf-pick").value = ""; });
-  $("pf-watch").addEventListener("click", () => { const ids = watchList(); if (!ids.length) { toast("Your watchlist is empty"); return; } ids.forEach((id) => add(id, Number($("pf-amt").value) || 0)); toast(`Added ${ids.length} markets`); });
-  $("pf-share").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch { toast("Copy the address bar to share"); } });
-  renderPortfolio();
-}
-
 /* ---------- compare ---------- */
 function compareIds() { const q = qs().get("ids"); return (q ? q.split(",").map(decodeURIComponent) : watchList()).filter((id) => state.markets.some((m) => m.id === id)).slice(0, 5); }
 function compareView() {
@@ -271,7 +217,7 @@ function positionPanel(m) {
   const famUsd = f ? live().filter((x) => famColl(x) === f).reduce((a, x) => a + (x.supplyUsd ?? 0), 0) : 0;
   return `<section class="section"><h2 class="section-title">Your position</h2>
   <div class="two"><div><label class="mono dim">Deposit <input class="pick" id="pos-amt" type="number" min="0" step="10000" value="250000" style="width:150px"></label><div id="pos-out" style="margin-top:12px"></div>
-  <div class="chips"><a class="chip" href="#/compare?ids=${[...new Set([...watchList(), m.id])].slice(-5).map(encodeURIComponent).join(",")}">Compare with watchlist</a><a class="chip" href="#/portfolio?p=${encodeURIComponent(m.id)}~250000">Open in portfolio</a></div></div>
+  <div class="chips"><a class="chip" href="#/compare?ids=${[...new Set([...watchList(), m.id])].slice(-5).map(encodeURIComponent).join(",")}">Compare with watchlist</a></div></div>
   <div><h3 class="sub-title">What it depends on</h3><dl class="kv">
     <div><dt>Collateral family</dt><dd>${f ? `${esc(f)}, ${usd(famUsd)} lent against it across all markets` : "Pooled reserve, mixed collateral"}</dd></div>
     <div><dt>Loan asset family</dt><dd>${esc(famLoan(m))}</dd></div>
@@ -316,13 +262,12 @@ function benchStrip() {
 const PAGES = {
   exposure: { title: "Exposure", view: exposureView, wire: wireExposure },
   stress: { title: "Stress test", view: stressView2, wire: wireStress2 },
-  portfolio: { title: "Portfolio", view: portfolioView, wire: wirePortfolio },
   compare: { title: "Compare", view: compareView, wire: wireCompare },
 };
 setNav = function () {
   const vn = document.querySelector('#nav a[href="#/vaults"]'); if (vn) vn.hidden = !(state.vaults?.length);
   const h = (location.hash || "#/").split("?")[0];
-  const sec = h === "#/" ? "#/" : /^#\/(ratings|market)/.test(h) ? "#/ratings" : /^#\/(vaults)/.test(h) ? "#/vaults" : /^#\/(stress)/.test(h) ? "#/stress" : /^#\/(exposure)/.test(h) ? "#/exposure" : /^#\/(portfolio|compare)/.test(h) ? "#/portfolio" : /^#\/(methodology)/.test(h) ? "#/methodology" : "#/protocols";
+  const sec = h === "#/" ? "#/" : /^#\/(ratings|market)/.test(h) ? "#/ratings" : /^#\/(vaults)/.test(h) ? "#/vaults" : /^#\/(stress)/.test(h) ? "#/stress" : /^#\/(exposure)/.test(h) ? "#/exposure" : /^#\/(compare)/.test(h) ? "#/compare" : /^#\/(methodology)/.test(h) ? "#/methodology" : "#/protocols";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === sec));
 };
 const _route = route;
