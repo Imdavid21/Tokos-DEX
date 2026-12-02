@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T02:25:10.637Z",
- "runtimeMs": 411525,
+ "generatedAt": "2026-12-02T07:00:12.207Z",
+ "runtimeMs": 396590,
  "sources": {
   "aave-v3": {
    "ok": true,
@@ -10,7 +10,7 @@
   },
   "morpho-blue": {
    "ok": true,
-   "markets": 3718,
+   "markets": 3721,
    "failures": 0,
    "detail": []
   },
@@ -43,7 +43,7 @@
   },
   "prices": {
    "ok": true,
-   "resolved": 841,
+   "resolved": 839,
    "requested": 1754
   },
   "decimals": {
@@ -55,37 +55,37 @@
    "borrowApyThreshold": 5
   },
   "coverage": {
-   "kept": 1439,
-   "considered": 4235,
+   "kept": 1442,
+   "considered": 4238,
    "minMarketUsd": 25000,
    "dropped": {
-    "dust": 2564,
-    "unpriced": 232
+    "dust": 2558,
+    "unpriced": 238
    }
   },
   "ratings": {
    "ok": true,
-   "rated": 144,
-   "considered": 144,
+   "rated": 143,
+   "considered": 143,
    "grades": {
     "BBB": 43,
-    "CCC": 8,
-    "B": 12,
-    "A": 49,
-    "BB": 13,
-    "AA": 14,
+    "CCC": 9,
+    "B": 16,
+    "A": 43,
+    "AA": 16,
+    "BB": 11,
     "C": 2,
     "CC": 3
    },
-   "observedVol": 138,
+   "observedVol": 137,
    "observedDepth": 65
   },
   "vaults": {
    "ok": true,
    "count": 102,
-   "totalUsd": 3333562206.056069
+   "totalUsd": 3341885446.517769
   }
  },
- "marketCount": 1439,
- "pricedCount": 1406
+ "marketCount": 1442,
+ "pricedCount": 1405
 }
