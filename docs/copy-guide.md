@@ -176,7 +176,7 @@ Reader: a DeFi native who lends or allocates onchain capital and wants to know w
 - G7. Say "since" for start dates of series.
 - G8. Do not write "currently" or "now" when a timestamp is nearby.
 - G9. Do not write "recently". Give the date.
-- G10. Refresh cadence is stated once, in one place: every 3 hours.
+- G10. Refresh cadence is stated once, in one place: every hour.
 
 ## H. Risk and ratings language
 - H1. A grade is a rating of loss probability, not of quality or returns.

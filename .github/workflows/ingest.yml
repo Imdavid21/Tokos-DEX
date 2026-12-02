@@ -12,9 +12,9 @@ on:
       - "packages/ratings/src/**"
       - ".github/workflows/ingest.yml"
   schedule:
-    # Every 3 hours, on a minute nobody else picks, to stay off the scheduler's
+    # Hourly, on a minute nobody else picks, to stay off the scheduler's
     # busiest moment. GitHub delays scheduled jobs at peak times regardless.
-    - cron: "17 */3 * * *"
+    - cron: "7 * * * *"
 
 concurrency:
   group: ingest

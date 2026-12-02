@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Risk ratings for onchain lending · Indenture</title>
-<meta name="description" content="Open, reproducible risk grades for lending markets on Aave, Morpho and Spark. Read from contracts every 3 hours.">
+<meta name="description" content="Open, reproducible risk grades for lending markets on Aave, Morpho and Spark. Read from contracts every hour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@
     <h2 class="section-title">Raw data</h2>
     <p class="lede">
       Every number here is a JSON file in a public repository. No key and no rate limit.
-      A scheduled job rewrites the files every 3 hours.
+      A scheduled job rewrites the files every hour.
     </p>
     <div class="table-wrap"><table class="grid" id="api"></table></div>
   </section>
@@ -126,5 +126,6 @@
 <script src="ui.js"></script>
 <script src="entity.js"></script>
 <script src="anystock.js"></script>
+<script src="live.js"></script>
 </body>
 </html>
