@@ -1,5 +1,5 @@
 {
- "lastBlock": 49362453,
+ "lastBlock": 49435134,
  "pairs": {
   "0x2fb14719030835b8e0a39a1461b384ad6a9c8392550197a7c857cf9fcbd6c534": [
    "0x000000e28faa823d5b53ff6c2922c28335840375",
@@ -5920,6 +5920,9 @@
   ],
   "0x94a3931fcbae5bd6a5ace3fc6d351097020ae4c186d6c5f64d25560f31ba4a46": [
    "0x75a1253432356f90611546a487b5350cef08780d"
+  ],
+  "0xc715b319c48d69c9b176297a1ae175d61e4facb4e9a2c00ffd00026c5a54a5da": [
+   "0x75a1253432356f90611546a487b5350cef08780d"
   ]
  },
  "liq": {
@@ -6150,7 +6153,7 @@
   }
  },
  "caughtUp": true,
- "head": 49362453,
+ "head": 49435134,
  "sources": [
   "rpc"
  ]
