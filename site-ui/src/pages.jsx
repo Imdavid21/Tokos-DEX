@@ -249,6 +249,54 @@ export function AssetPage({ id: sym, D }) {
 }
 
 /* ---------------- vault ---------------- */
+
+function VaultRisk({ v, D, addr }) {
+  const R = window.Risk;
+  const idx = useMemo(() => R.index(D.markets), [D]);
+  const st = useMemo(() => R.vaultStress(v, idx), [v, idx]);
+  const ex = useMemo(() => R.vaultExit(v, idx), [v, idx]);
+  const or = useMemo(() => R.vaultOracles(v, idx), [v, idx]);
+  const none = !v.holdings?.length;
+  if (none) return null;
+  const top = [...st.rows].filter((r) => r.loss30 != null).sort((a, b) => b.loss30 - a.loss30);
+  const lossShare = (x) => (st.total && st.coverage ? x / (st.total * st.coverage) : null);
+  return (
+    <>
+      <h2 className="section-title u-sec">Exit and oracle exposure</h2>
+      <div className="u-grid">
+        <Card title="Exit today" sub="Most the vault could pull out right now, if no other depositor exits first">
+          {ex.shareOut != null ? (
+            <div className="u-steps">
+              <div><span>Idle cash in held markets</span><b>{usd(ex.out)}</b></div>
+              <div><span>Share of deposits that can leave</span><b>{pct(ex.shareOut, 0)}</b></div>
+              <div><span>Holdings read</span><b>{pct(ex.coverage, 0)}</b></div>
+              <div><span>Timelock on governance changes</span><b>{days(v.timelockSeconds)}</b></div>
+            </div>
+          ) : <Empty>Market cash could not be read for this vault.</Empty>}
+          <p className="u-note">Depositors withdraw from the underlying markets, so the timelock covers curator changes, not exits. Cash is per market and shared with every other supplier.</p>
+        </Card>
+        <Card title="Oracle exposure" sub="Share of deposits behind each price oracle contract">
+          <BarList labelW="42%" rows={or.map((o) => ({ key: o.oracle ?? "unknown", label: o.oracle ? addr(o.oracle) : "not read", value: o.share, text: `${pct(o.share, 0)} · ${o.markets} mkt`, tone: o.share > 0.5 ? "neg" : "" }))} />
+          <p className="u-note">The feed vendor and who controls each oracle are not read yet. Treat each share as the amount at stake if that oracle misprices.</p>
+        </Card>
+        <Card title="Stress estimate" sub="Bad debt reaching the vault if collateral falls, ceiling" wide>
+          {st.coverage > 0 ? (
+            <>
+              <Stats items={[
+                { label: "Collateral down 30%", value: usd(st.loss30), sub: `${pct(lossShare(st.loss30), 1)} of read deposits` },
+                { label: "Collateral down 50%", value: usd(st.loss50), sub: `${pct(lossShare(st.loss50), 1)} of read deposits` },
+                { label: "Holdings read", value: pct(st.coverage, 0), sub: "isolated markets only" },
+              ]} />
+              <BarList labelW="40%" rows={top.map((r) => ({ key: r.h.key, label: marketName(r.m), href: mhref(r.m), value: r.loss30, text: `${usd(r.loss30)} at 30%, ${usd(r.loss50)} at 50%`, tone: "neg" }))} />
+            </>
+          ) : <Empty>No isolated market holdings could be matched, so there is nothing to stress.</Empty>}
+          <p className="u-note">Assumes every borrower sits at the liquidation LTV and nothing is liquidated, so real losses are lower. It ranks exposure, it does not forecast.</p>
+        </Card>
+      </div>
+    </>
+  );
+}
+
 export function VaultPage({ id, D }) {
   const v = D.vaults.find((x) => x.id === id);
   if (!v) return <NotFound />;
@@ -292,6 +340,7 @@ export function VaultPage({ id, D }) {
           <BarList rows={holdings.map((h) => ({ key: h.key, label: h.m ? marketName(h.m) : short(h.key), href: h.m ? mhref(h.m) : null, value: h.share, text: pct(h.share, 1), tone: h.grade ? gc(h.grade) : "nr" }))} limit={10} />
         </Card>
       </div>
+      <VaultRisk v={v} D={D} addr={addr} />
       <h2 className="section-title u-sec">Holdings</h2>
       <Table cols={cols} rows={holdings} sort={{ key: "usd", dir: -1 }} />
       {sibs.length > 0 && <><h2 className="section-title u-sec">Other {v.asset} vaults on {chain}</h2><Table cols={vaultCols(D)} rows={sibs} sort={{ key: "totalAssetsUsd", dir: -1 }} pageSize={10} /></>}

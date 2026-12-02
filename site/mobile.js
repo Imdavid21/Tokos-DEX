@@ -19,6 +19,8 @@
     <button type="button" data-act="search">Search <span class="dim">markets, protocols, assets</span></button>
     <a href="#/exposure">Exposure <span class="dim">families, correlation, feeds</span></a>
     <a href="#/compare">Compare <span class="dim">up to five markets</span></a>
+    <a href="#/alerts">Alerts <span class="dim">rating changes and thin exits</span></a>
+    <a href="#/api">API <span class="dim">open data and badge</span></a>
     <a href="#/protocols">Explore <span class="dim">protocols, chains, assets</span></a>
     <a href="#/methodology">Method <span class="dim">and raw data</span></a>
     <button type="button" data-act="theme">Switch theme <span class="dim">light or dark</span></button></div>`;
