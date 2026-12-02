@@ -1,0 +1,31 @@
+name: Site QA
+
+# Drives the static site in Chromium and checks the stress, exit, oracle, token, alert and badge numbers
+# against values recomputed from the committed JSON. Runs when the site or its checks change.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["site/**", "site-ui/**", "scripts/site_qa.py", "vercel.json"]
+  push:
+    branches: [main]
+    paths: ["site/**", "site-ui/**", "scripts/site_qa.py", "vercel.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Run site QA
+        run: python3 scripts/site_qa.py
