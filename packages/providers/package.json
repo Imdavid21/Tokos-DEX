@@ -15,8 +15,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "tsc -p tsconfig.build.json"
+    "typecheck": "tsc6 --noEmit -p tsconfig.json",
+    "build": "tsc6 -p tsconfig.build.json"
   },
   "devDependencies": {
     "vitest": "^4.0.0"

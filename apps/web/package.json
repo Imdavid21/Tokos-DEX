@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc6 --noEmit -p tsconfig.json",
     "lint": "eslint app components lib --max-warnings=0",
     "test:e2e": "playwright test",
     "mock:build": "tsx scripts/build-mock.ts"

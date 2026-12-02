@@ -10,8 +10,8 @@
     "zod": "^4.1.0"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "tsc -p tsconfig.build.json"
+    "typecheck": "tsc6 --noEmit -p tsconfig.json",
+    "build": "tsc6 -p tsconfig.build.json"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts"
