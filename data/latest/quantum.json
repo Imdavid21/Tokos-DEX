@@ -2,7 +2,7 @@
  "version": "qel-v0.1",
  "status": "provisional",
  "referenceDate": "2026-12-04",
- "generatedAt": "2026-12-04T06:27:37.636Z",
+ "generatedAt": "2026-12-04T06:30:11.694Z",
  "note": "Chain layer only. Parameters marked assumption are stated defaults, not measurements. Grades are upper bounds until E0, adoption half-life and per-chain latency are measured.",
  "scenarios": {
   "baseline": {
