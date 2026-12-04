@@ -32,3 +32,4 @@ export const METHODOLOGY_RECORD = {
     "Ratings are comparable only within one methodology version",
   ],
 } as const;
+export * from "./quantum.js";

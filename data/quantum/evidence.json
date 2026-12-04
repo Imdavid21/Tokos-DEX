@@ -1,0 +1,27 @@
+{
+  "version": "qel-v0.1",
+  "referenceDate": "2026-12-04",
+  "status": "provisional",
+  "note": "Chain layer only. Parameters marked assumption are stated defaults, not measurements. Grades are upper bounds until E0, adoption half-life and per-chain latency are measured.",
+  "arrival": {
+    "baseline": {
+      "label": "Baseline, Global Risk Institute 2025 survey",
+      "fit": { "t1": 10, "p1": 0.385, "t2": 15, "p2": 0.605 },
+      "basis": "Lognormal through the midpoints of the survey ranges: 28 to 49% within 10 years, 51 to 70% within 15.",
+      "source": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+    },
+    "early": { "label": "Early, median 2030", "medianYear": 2030, "basis": "Project Eleven optimistic date as the median, baseline sigma." },
+    "late": { "label": "Late, median 2042", "medianYear": 2042, "basis": "Project Eleven pessimistic date as the median, baseline sigma." }
+  },
+  "defaults": {
+    "e0": { "value": 1, "status": "assumption", "basis": "Share of value whose key is exposed is not yet measured. Set to 1, so every grade is an upper bound." },
+    "dormant": { "value": 0, "status": "assumption", "basis": "Dormant floor not yet measured." },
+    "halfLifeYears": { "value": 3, "status": "assumption", "basis": "No per-chain migration history measured yet." },
+    "yearsPerStage": { "value": 1.5, "status": "assumption", "basis": "Stated default for spec to activation latency per remaining stage." },
+    "stage": { "value": 0, "status": "default", "basis": "No primary-source check done for this chain yet; treated as stage 0." }
+  },
+  "stageScale": ["No plan", "Draft proposals", "Testnet or accepted spec", "Opt-in on mainnet", "Default", "Legacy sunset"],
+  "chains": {
+    "1": { "stage": 1, "status": "secondary", "basis": "Public roadmap work and draft proposals; no mainnet post-quantum signature path. Primary links pending.", "source": "https://claude.ai/artifact/TpGzrVJ3hbqo668UHFBANA" }
+  }
+}

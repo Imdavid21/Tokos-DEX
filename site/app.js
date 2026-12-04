@@ -418,11 +418,12 @@ function directoryView(kind) {
 }
 function setNav() {
   const hs = location.hash || "#/";
-  const sec = hs === "#/" || hs === "" ? "#/" : /^#\/(ratings|market)/.test(hs) ? "#/ratings" : /^#\/vaults/.test(hs) ? "#/vaults" : /^#\/stress/.test(hs) ? "#/stress" : /^#\/methodology/.test(hs) ? "#/methodology" : "#/protocols";
+  const sec = hs === "#/" || hs === "" ? "#/" : /^#\/(ratings|market)/.test(hs) ? "#/ratings" : /^#\/vaults/.test(hs) ? "#/vaults" : /^#\/stress/.test(hs) ? "#/stress" : /^#\/methodology/.test(hs) ? "#/methodology" : /^#\/quantum/.test(hs) ? "#/quantum" : "#/protocols";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === sec));
 }
 async function route() {
   setNav();
+  if (location.hash === "#/quantum") { $("view-detail").innerHTML = '<p class="dim">loading</p>'; $("view-home").hidden = true; $("view-detail").hidden = false; document.title = "quantum | Lending"; window.scrollTo(0, 0); $("view-detail").innerHTML = await window.quantumView(); return; }
   const sp = location.hash.match(/^#\/(ratings|methodology|vaults)$/);
   if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : sp[1] === "vaults" ? vaultsView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); hydrateCharts(); return; }
   const m = location.hash.match(/^#\/(protocols|assets|chains)$/);

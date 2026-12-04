@@ -1,0 +1,551 @@
+{
+ "version": "qel-v0.1",
+ "status": "provisional",
+ "referenceDate": "2026-12-04",
+ "generatedAt": "2026-12-04T06:22:15.258Z",
+ "note": "Chain layer only. Parameters marked assumption are stated defaults, not measurements. Grades are upper bounds until E0, adoption half-life and per-chain latency are measured.",
+ "scenarios": {
+  "baseline": {
+   "id": "baseline",
+   "label": "Baseline, Global Risk Institute 2025 survey",
+   "medianYears": 12.363835293810363,
+   "sigma": 0.7257483892386954
+  },
+  "early": {
+   "id": "early",
+   "label": "Early, median 2030",
+   "medianYears": 3.577344284736455,
+   "sigma": 0.7257483892386954
+  },
+  "late": {
+   "id": "late",
+   "label": "Late, median 2042",
+   "medianYears": 15.577344284736455,
+   "sigma": 0.7257483892386954
+  }
+ },
+ "defaults": {
+  "e0": {
+   "value": 1,
+   "status": "assumption",
+   "basis": "Share of value whose key is exposed is not yet measured. Set to 1, so every grade is an upper bound."
+  },
+  "dormant": {
+   "value": 0,
+   "status": "assumption",
+   "basis": "Dormant floor not yet measured."
+  },
+  "halfLifeYears": {
+   "value": 3,
+   "status": "assumption",
+   "basis": "No per-chain migration history measured yet."
+  },
+  "yearsPerStage": {
+   "value": 1.5,
+   "status": "assumption",
+   "basis": "Stated default for spec to activation latency per remaining stage."
+  },
+  "stage": {
+   "value": 0,
+   "status": "default",
+   "basis": "No primary-source check done for this chain yet; treated as stage 0."
+  }
+ },
+ "stageScale": [
+  "No plan",
+  "Draft proposals",
+  "Testnet or accepted spec",
+  "Opt-in on mainnet",
+  "Default",
+  "Legacy sunset"
+ ],
+ "gradeBands": [
+  {
+   "grade": "Q-A",
+   "below": 0.01
+  },
+  {
+   "grade": "Q-B",
+   "below": 0.05
+  },
+  {
+   "grade": "Q-C",
+   "below": 0.15
+  },
+  {
+   "grade": "Q-D",
+   "below": 0.35
+  },
+  {
+   "grade": "Q-E",
+   "below": null
+  }
+ ],
+ "chains": [
+  {
+   "chainId": 1,
+   "chain": "Ethereum",
+   "supplyUsd": 28906000000,
+   "borrowUsd": 13106600000,
+   "stage": 1,
+   "stageStatus": "secondary",
+   "stageBasis": "Public roadmap work and draft proposals; no mainnet post-quantum signature path. Primary links pending.",
+   "stageSource": "https://claude.ai/artifact/TpGzrVJ3hbqo668UHFBANA",
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 3
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2262,
+    "early": 0.7409,
+    "late": 0.1577
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0.2
+  },
+  {
+   "chainId": 8453,
+   "chain": "Base",
+   "supplyUsd": 2739550000,
+   "borrowUsd": 2060420000,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 9745,
+   "chain": "Plasma",
+   "supplyUsd": 875812000,
+   "borrowUsd": 401053000,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 42161,
+   "chain": "Arbitrum",
+   "supplyUsd": 857692000,
+   "borrowUsd": 421859000,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 43114,
+   "chain": "Avalanche",
+   "supplyUsd": 314150000,
+   "borrowUsd": 112724000,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 56,
+   "chain": "BNB Chain",
+   "supplyUsd": 224919000,
+   "borrowUsd": 65353800,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 137,
+   "chain": "Polygon",
+   "supplyUsd": 153369000,
+   "borrowUsd": 53406300,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 10,
+   "chain": "Optimism",
+   "supplyUsd": 58872100,
+   "borrowUsd": 26091400,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 100,
+   "chain": "Gnosis",
+   "supplyUsd": 47994000,
+   "borrowUsd": 13184000,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 999,
+   "chain": "HyperEVM",
+   "supplyUsd": 46125600,
+   "borrowUsd": 42268300,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 747474,
+   "chain": "Katana",
+   "supplyUsd": 10243200,
+   "borrowUsd": 8910620,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 59144,
+   "chain": "Linea",
+   "supplyUsd": 8418500,
+   "borrowUsd": 3558230,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 146,
+   "chain": "Sonic",
+   "supplyUsd": 3726110,
+   "borrowUsd": 1121560,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 534352,
+   "chain": "Scroll",
+   "supplyUsd": 1295480,
+   "borrowUsd": 218751,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  },
+  {
+   "chainId": 130,
+   "chain": "Unichain",
+   "supplyUsd": 504088,
+   "borrowUsd": 428143,
+   "stage": 0,
+   "stageStatus": "default",
+   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageSource": null,
+   "params": {
+    "e0": 1,
+    "dormant": 0,
+    "halfLifeYears": 3,
+    "availYears": 4.5
+   },
+   "assumptions": [
+    "e0",
+    "dormant",
+    "halfLifeYears",
+    "yearsPerStage"
+   ],
+   "qel": {
+    "baseline": 0.2993,
+    "early": 0.8342,
+    "late": 0.2127
+   },
+   "grade": "Q-D",
+   "gradeEarly": "Q-E",
+   "gradeLate": "Q-D",
+   "evidenceCoverage": 0
+  }
+ ]
+}

@@ -14,6 +14,7 @@ Anyone may use it. No key, no rate limit, no signup. Attribution is appreciated.
 | `latest/markets.json` | Every tracked market, full detail | Every run |
 | `latest/protocols.json` | Per-protocol rollup | Every run |
 | `latest/chains.json` | Per-chain rollup | Every run |
+| `latest/quantum.json` | Quantum Expected Loss per chain, provisional v0.1; inputs in `quantum/evidence.json` | Every run |
 | `history/YYYY-MM.ndjson` | One compact row per market per day | Once a day |
 
 ## A market record

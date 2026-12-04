@@ -152,9 +152,17 @@ def main():
         pg.goto(base + "#/", wait_until="load"); pg.wait_for_timeout(2200)
         check("rates from snapshot" in pg.inner_text("#topbar-meta"), "snapshot label when feed fails")
 
+        # 7b quantum page: grades come from the committed file and match the engine bands
+        qd = json.load(open(ROOT / "data/latest/quantum.json")) if "ROOT" in globals() else json.load(open("data/latest/quantum.json"))
+        pg.goto(base + "#/quantum", wait_until="load"); pg.wait_for_timeout(1500)
+        qtxt = pg.inner_text("#view-detail")
+        check(all(c["chain"] in qtxt for c in qd["chains"][:5]), "quantum page lists chains")
+        check(f"{qd['chains'][0]['qel']['baseline'] * 100:.1f}%" in qtxt, "quantum top chain QEL shown")
+        check("upper bounds" in qtxt, "quantum page states assumptions")
+
         # 8 phone width, no horizontal scroll
         m = ctx.new_page(); m.set_viewport_size({"width": 390, "height": 800})
-        for r in ["#/", "#/ratings", "#/alerts", "#/api", "#/vault/" + vault["id"], "#/market/" + big["id"]]:
+        for r in ["#/", "#/ratings", "#/alerts", "#/api", "#/quantum", "#/vault/" + vault["id"], "#/market/" + big["id"]]:
             m.goto(base + r, wait_until="load"); m.wait_for_timeout(1800)
             check(m.evaluate("document.documentElement.scrollWidth") <= 392, f"no overflow at 390px {r[:24]}")
         b.close()

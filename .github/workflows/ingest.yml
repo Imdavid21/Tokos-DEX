@@ -48,6 +48,9 @@ jobs:
         working-directory: ingest
         run: node src/index.mjs
 
+      - name: Build quantum readiness
+        run: node scripts/build-quantum.mjs
+
       - name: Commit snapshot
         run: |
           git config user.name "tokos-ingest"
