@@ -2,7 +2,7 @@
  "version": "qel-v0.2",
  "status": "provisional",
  "referenceDate": "2026-12-04",
- "generatedAt": "2026-12-04T06:42:28.315Z",
+ "generatedAt": "2026-12-04T06:44:09.072Z",
  "note": "Chain layer. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption.",
  "scenarios": {
   "baseline": {
