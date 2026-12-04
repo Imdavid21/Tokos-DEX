@@ -1,557 +1,124 @@
-/* Static client. Fetches the committed JSON at runtime, so new data appears
-   without rebuilding or redeploying the site: the ingest commits, the files
-   change, the next page load shows them. */
+/* Indenture: quantum readiness for finance and crypto. Reads data/latest/quantum.json, committed by the build. */
+(() => {
+  const view = document.getElementById("view");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (n) => (n == null ? '<span class="dim">n/a</span>' : `${(n * 100).toFixed(1)}%`);
+  const KIND = { structural: "ig", measured: "ig", sourced: "ig", inherited: "ig", primary: "ig", secondary: "sp", proxy: "sp", assumption: "bad", default: "bad", unrated: "" };
+  const chip = (t, cls) => `<span class="chip ${cls ?? KIND[t] ?? ""}">${esc(t)}</span>`;
+  const grade = (e) => (e.grade ? `<span class="chip sp">${esc(e.grade)}</span>` : '<span class="chip">not rated</span>');
+  const SECTOR = {};
+  let Q = null;
+  const state = { q: "", sector: "", ratedOnly: false, sort: "name", dir: 1 };
 
-const $ = (id) => document.getElementById(id);
-const PAGE = 100;
+  const load = async () => {
+    const r = await fetch("data/latest/quantum.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("missing");
+    Q = await r.json();
+    Q.sectors.forEach((s) => (SECTOR[s.id] = s.label));
+    document.getElementById("foot-meta").textContent = `${Q.version}, ${Q.status}, built ${Q.generatedAt.slice(0, 10)}`;
+  };
 
-const state = { markets: [], view: [], shown: PAGE, sortKey: "supplyUsd", sortDir: -1 };
+  const links = (ss) => (ss && ss.length ? ss.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>`).join("<br>") : '<span class="dim">none</span>');
+  const sectorName = (e) => SECTOR[e.sector] ?? e.sector;
 
-/* ---------- formatting. A missing figure is blank, never a zero. ---------- */
+  // Home
+  const homeView = () => {
+    const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
+    const cards = Q.sectors.map((s) => `<a class="card ${state.sector === s.id ? "on" : ""}" href="#/s/${s.id}"><b>${esc(s.label)}</b><span>${s.rated} graded of ${s.count}</span></a>`).join("");
+    view.innerHTML = `<h1>Quantum readiness for finance and crypto</h1>
+    <p class="lede">An open grade for how much of an institution's, asset's or blockchain's value is still exposed on the day a quantum computer can break today's signatures. Every grade links to its evidence, and an entity with no reviewed evidence gets no grade.</p>
+    <div class="tiles"><div class="tile"><b>${ents.length}</b><span>entities tracked</span></div><div class="tile"><b>${rated}</b><span>with a grade</span></div><div class="tile"><b>${Q.sectors.length}</b><span>sectors</span></div><div class="tile"><b>${esc(Q.status)}</b><span>grade status, ${esc(Q.version)}</span></div></div>
+    <div class="notice">Most graded entities land in Q-C under the published bands, so read the expected loss, the migration stage and the evidence share together. Institutions are graded from public statements only and say nothing about internal systems.</div>
+    <h2>Sectors</h2><div class="cards">${cards}</div>
+    <h2>Entities</h2>
+    <div class="controls"><input type="search" id="q" placeholder="Search by name, symbol or country" aria-label="Search entities" value="${esc(state.q)}"><select id="sec" aria-label="Sector"><option value="">All sectors</option>${Q.sectors.map((s) => `<option value="${s.id}" ${state.sector === s.id ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select><label class="check"><input type="checkbox" id="ro" ${state.ratedOnly ? "checked" : ""}> graded only</label></div>
+    <div class="table-wrap"><table id="tbl"><thead><tr><th class="l sortable" data-k="name">Entity</th><th class="l sortable" data-k="sector">Sector</th><th class="l hide-s sortable" data-k="country">Country</th><th class="l sortable" data-k="grade">Grade</th><th class="sortable" data-k="qel">QEL baseline</th><th class="sortable" data-k="stage">Stage</th><th class="l hide-s sortable" data-k="stageStatus">Evidence</th><th class="hide-s sortable" data-k="cov">Evidence share</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="sub" id="count"></p>`;
+    const draw = () => {
+      const key = { name: (e) => e.name.toLowerCase(), sector: (e) => sectorName(e), country: (e) => e.country ?? "~", grade: (e) => e.grade ?? "~", qel: (e) => e.qel?.baseline ?? 9, stage: (e) => e.stage ?? -1, stageStatus: (e) => e.stageStatus, cov: (e) => e.evidenceCoverage ?? -1 }[state.sort];
+      const needle = state.q.trim().toLowerCase();
+      const xs = Q.entities.filter((e) => (!state.sector || e.sector === state.sector) && (!state.ratedOnly || e.rated) && (!needle || `${e.name} ${e.symbol ?? ""} ${e.country ?? ""}`.toLowerCase().includes(needle)))
+        .sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * state.dir; });
+      document.getElementById("rows").innerHTML = xs.map((e) => `<tr><td class="l"><a href="#/e/${esc(e.id)}">${esc(e.name)}</a>${e.symbol ? ` <span class="dim mono">${esc(e.symbol)}</span>` : ""}</td><td class="l dim">${esc(sectorName(e))}</td><td class="l dim hide-s">${esc(e.country ?? "")}</td><td class="l">${grade(e)}</td><td class="num">${pct(e.qel?.baseline)}</td><td class="num">${e.stage ?? '<span class="dim">n/a</span>'}</td><td class="l hide-s">${chip(e.stageStatus)}</td><td class="num hide-s">${e.evidenceCoverage == null ? '<span class="dim">n/a</span>' : Math.round(e.evidenceCoverage * 100) + "%"}</td></tr>`).join("") || '<tr><td class="l" colspan="8">No entity matches.</td></tr>';
+      document.getElementById("count").textContent = `${xs.length} of ${Q.entities.length} entities shown. Stage runs 0 to 5 on a scale that differs for chains and institutions, see the method page.`;
+    };
+    draw();
+    document.getElementById("q").addEventListener("input", (ev) => { state.q = ev.target.value; draw(); });
+    document.getElementById("sec").addEventListener("change", (ev) => { state.sector = ev.target.value; draw(); });
+    document.getElementById("ro").addEventListener("change", (ev) => { state.ratedOnly = ev.target.checked; draw(); });
+    document.querySelectorAll("#tbl th.sortable").forEach((th) => th.addEventListener("click", () => { const k = th.dataset.k; state.dir = state.sort === k ? -state.dir : 1; state.sort = k; draw(); }));
+  };
 
-const usd = (n) => {
-  if (n == null || !Number.isFinite(n)) return '<span class="na">—</span>';
-  const a = Math.abs(n);
-  if (a >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
-  if (a >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
-  if (a >= 1e3) return `$${(n / 1e3).toFixed(0)}K`;
-  return `$${n.toFixed(0)}`;
-};
-const pct = (n, digits = 2) => {
-  if (n == null || !Number.isFinite(n)) return '<span class="na">—</span>';
-  return `${(n * 100).toFixed(digits)}%`;
-};
-const apy = (n) => {
-  if (n == null || !Number.isFinite(n)) return '<span class="na">—</span>';
-  const cls = n >= 0.05 ? "pos" : "";
-  return `<span class="${cls}">${(n * 100).toFixed(2)}%</span>`;
-};
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-const ago = (iso) => {
-  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
-  const h = Math.round(mins / 60);
-  if (h < 48) return `${h}h ago`;
-  return `${Math.round(h / 24)}d ago`;
-};
-
-/* ---------- load ---------- */
-
-async function load() {
-  const optional = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [ratingsFile, actionsFile, vaultsFile, quantumFile] = await Promise.all([optional("data/latest/ratings.json"), optional("data/latest/actions.json"), optional("data/latest/vaults.json"), optional("data/latest/quantum.json")]);
-  state.quantum = quantumFile;
-  const qByChain = new Map((quantumFile?.chains ?? []).map((c) => [c.chainId, c]));
-  state.vaults = vaultsFile?.vaults ?? [];
-  const [meta, markets, protocols, chains] = await Promise.all([
-    fetch("data/meta.json").then((r) => r.json()),
-    fetch("data/latest/markets.json").then((r) => r.json()),
-    fetch("data/latest/protocols.json").then((r) => r.json()),
-    fetch("data/latest/chains.json").then((r) => r.json()),
-  ]);
-
-  state.ratingsFile=ratingsFile;state.actions=actionsFile?.actions??[];state.rating=new Map((ratingsFile?.ratings??[]).map((r)=>[r.id,r]));
-  state.meta=meta;state.protocols=protocols.protocols;state.chains=chains.chains;
-  // Flatten the fields the table sorts and filters on.
-  state.markets = markets.markets.map((m) => ({
-    ...m,
-    qgrade: qByChain.get(m.chainId)?.grade ?? null,
-    grade: state.rating.get(m.id)?.grade ?? null,
-    psl: state.rating.get(m.id)?.psl ?? null,
-    loanSymbol: m.loan?.symbol ?? "",
-    collateralSymbol: m.collateral?.symbol ?? "",
-    search: `${m.loan?.symbol ?? ""} ${m.collateral?.symbol ?? ""} ${m.protocolName} ${m.marketName} ${m.chain}`.toLowerCase(),
-  }));
-
-  renderMeta(meta, markets, chains, protocols);
-  renderMetrics(meta, markets, protocols, chains);
-  if (typeof renderHomeCharts === "function") renderHomeCharts();
-  renderApi(meta);
-  buildFilters(protocols.protocols, chains.chains);
-  applyFilters();
-  if (typeof window.quantumHome === "function") window.quantumHome(state);
-}
-
-function renderMeta(meta, markets, chains, protocols) {
-  const supply = protocols.protocols.reduce((a, p) => a + (p.supplyUsd ?? 0), 0);
-  const live = state.markets.filter((m) => !m.degenerate).length;
-  $("topbar-meta").textContent = `${live.toLocaleString()} markets · updated ${ago(meta.generatedAt)}`;
-  $("lede-count").textContent = live.toLocaleString();
-  $("lede-supply").textContent = usd(supply);
-  $("lede-chains").textContent = chains.chains.length;
-  $("foot-meta").textContent = `snapshot ${meta.generatedAt} | run took ${(meta.runtimeMs / 1000).toFixed(1)}s`;
-}
-
-function renderMetrics(meta, markets, protocols, chains) {
-  const live = state.markets.filter((m) => !m.degenerate);
-  const supply = protocols.protocols.reduce((a, p) => a + (p.supplyUsd ?? 0), 0);
-  const borrow = protocols.protocols.reduce((a, p) => a + (p.borrowUsd ?? 0), 0);
-  const unpriced = live.filter((m) => m.supplyUsd == null).length;
-
-  const cards = [
-    { label: "Supplied", value: usd(supply), sub: "loan side only, collateral excluded" },
-    { label: "Borrowed", value: usd(borrow), sub: `${pct(borrow / supply, 1)} of supply` },
-    { label: "Markets", value: live.length.toLocaleString(), sub: `${protocols.protocols.length} protocols | ${chains.chains.length} chains` },
-  ];
-
-  const mt = $("metrics");
-  if (mt) mt.innerHTML = cards
-    .map(
-      (c) => `<div class="metric">
-        <div class="metric-label">${c.label}</div>
-        <div class="metric-value">${c.value}</div>
-        <div class="metric-sub">${esc(c.sub)}</div>
-      </div>`,
-    )
-    .join("");
-}
-
-
-
-function renderApi(meta) {
-  const base = location.origin + location.pathname.replace(/\/$/, "");
-  const files = [
-    ["data/latest/markets.json", "Every market we read, with all fields", "every run"],
-    ["data/latest/protocols.json", "Totals per protocol", "every run"],
-    ["data/latest/chains.json", "Totals per chain", "every run"],
-    ["data/meta.json", "Run status, counts and every filter applied", "every run"],
-    [`data/history/${(meta.generatedAt ?? "").slice(0, 7)}.ndjson`, "One row per market per day", "daily"],
-  ];
-  $("api").innerHTML = `
-    <thead><tr><th class="t-left">File</th><th class="t-left">What it is</th><th class="t-left">Cadence</th></tr></thead>
-    <tbody>${files
-      .map(
-        ([p, d, c]) => `<tr>
-        <td class="t-left"><a href="${p}" rel="noopener">${p}</a></td>
-        <td class="t-left dim">${esc(d)}</td>
-        <td class="t-left dim">${esc(c)}</td>
-      </tr>`,
-      )
-      .join("")}</tbody>`;
-}
-
-/* ---------- filters and table ---------- */
-
-function buildFilters(protocols, chains) {
-  $("f-protocol").insertAdjacentHTML(
-    "beforeend",
-    protocols.map((p) => `<option value="${esc(p.protocol)}">${esc(p.protocolName)}</option>`).join(""),
-  );
-  $("f-chain").insertAdjacentHTML(
-    "beforeend",
-    chains.map((c) => `<option value="${esc(c.chain)}">${esc(c.chain)}</option>`).join(""),
-  );
-}
-
-function applyFilters() {
-  const q = $("q").value.trim().toLowerCase();
-  const fp = $("f-protocol").value;
-  const fc = $("f-chain").value;
-  const fk = $("f-kind").value;
-  const showFlagged = $("f-zombie").checked;
-  const fg = $("f-grade").value, fmin = Number($("f-min").value), fapy = Number($("f-apy").value) / 100;
-  $("f-apy-v").textContent = `${$("f-apy").value}%`;
-
-  state.view = state.markets.filter((m) => {
-    if (!showFlagged && m.degenerate) return false;
-    if (fg && (fg === "NR" ? m.grade : m.grade !== fg)) return false;
-    if (fmin && (m.supplyUsd ?? 0) < fmin) return false;
-    if (fapy && (m.supplyApy ?? 0) < fapy) return false;
-    if (fp && m.protocol !== fp) return false;
-    if (fc && m.chain !== fc) return false;
-    if (fk && m.kind !== fk) return false;
-    if (q && !m.search.includes(q)) return false;
-    return true;
-  });
-
-  sortView();
-  state.shown = PAGE;
-
-  const flagged = state.view.filter((m) => m.degenerate).length;
-  $("result-note").innerHTML =
-    `${state.view.length.toLocaleString()} markets` +
-    (flagged ? `, <span class="hot">${flagged} flagged</span> and left out of the totals above` : "");
-
-  renderMarkets();
-}
-
-function sortView() {
-  const k = state.sortKey;
-  const d = state.sortDir;
-  state.view.sort((a, b) => {
-    const x = a[k];
-    const y = b[k];
-    // Missing values sort last whichever way the column is pointing.
-    if (x == null && y == null) return 0;
-    if (x == null) return 1;
-    if (y == null) return -1;
-    if (typeof x === "string") return d * x.localeCompare(y);
-    return d * (x - y);
-  });
-}
-
-function renderMarkets() {
-  const rows = state.view.slice(0, state.shown);
-  if (!rows.length) {
-    $("markets-body").innerHTML = `<tr><td colspan="12" class="t-left loading">No markets match.</td></tr>`;
-    $("more").hidden = true;
-    return;
-  }
-
-  $("markets-body").innerHTML = rows
-    .map((m) => {
-      const u = m.utilization ?? 0;
-      const util =
-        m.utilization == null
-          ? '<span class="na">—</span>'
-          : `<span class="util">${pct(u, 1)}<span class="util-bar"><span class="util-fill ${u > 0.9 ? "high" : ""}" style="width:${Math.min(100, u * 100).toFixed(0)}%"></span></span></span>`;
-      return `<tr>
-        <td class="t-left sym"><a class="row-link" href="#/market/${encodeURIComponent(m.id)}">${esc(m.loanSymbol)}</a>${m.degenerate ? ' <span class="tag flag">flagged</span>' : ""}</td>
-        <td class="t-left dim">${m.collateralSymbol ? `<a class="row-link" href="#/asset/${encodeURIComponent(m.collateralSymbol)}">${esc(m.collateralSymbol)}</a>` : '<span class="na">pooled</span>'}</td>
-        <td class="t-left dim"><a class="row-link" href="#/protocol/${encodeURIComponent(m.protocol)}">${esc(m.protocolName)}</a></td>
-        <td class="t-left">${m.qgrade ? `<a class="grade ${m.qgrade === "Q-A" || m.qgrade === "Q-B" ? "ig" : m.qgrade === "Q-C" ? "sp" : "ds"} row-link" href="#/quantum" title="quantum expected loss, baseline arrival">${m.qgrade}</a>` : '<span class="grade nr">NR</span>'}</td>
-        <td class="t-left">${gradeBadge(m.grade, m)}</td>
-        <td class="t-left dim"><a class="row-link" href="#/chain/${m.chainId}">${esc(m.chain)}</a></td>
-        <td>${usd(m.supplyUsd)}</td>
-        <td>${usd(m.borrowUsd)}</td>
-        <td>${util}</td>
-        <td>${apy(m.supplyApy)}</td>
-        <td>${apy(m.borrowApy)}</td>
-        <td class="dim">${m.lltv ? pct(m.lltv, 0) : '<span class="na">—</span>'}</td>
-      </tr>`;
-    })
-    .join("");
-
-  $("more").hidden = state.shown >= state.view.length;
-  $("more").textContent = `Show more (${(state.view.length - state.shown).toLocaleString()} left)`;
-}
-
-/* ---------- events ---------- */
-
-document.querySelectorAll(".sortable th").forEach((th) => {
-  th.addEventListener("click", () => {
-    const k = th.dataset.k;
-    if (!k) return;
-    if (state.sortKey === k) state.sortDir *= -1;
-    else {
-      state.sortKey = k;
-      state.sortDir = typeof state.markets[0]?.[k] === "string" ? 1 : -1;
+  // Entity
+  const entityView = (id) => {
+    const e = Q.entities.find((x) => x.id === id);
+    if (!e) { view.innerHTML = `<p class="empty">No entity with that id. <a href="#/">Back to the list</a>.</p>`; return; }
+    const scale = e.stageScale === "institution" ? Q.institutionStageScale : Q.stageScale;
+    const crumb = `<div class="crumb"><a href="#/">Entities</a><span>/</span><a href="#/s/${esc(e.sector)}">${esc(sectorName(e))}</a><span>/</span>${esc(e.name)}</div>`;
+    const head = `<h1>${esc(e.name)}${e.symbol ? ` <span class="dim mono">${esc(e.symbol)}</span>` : ""}</h1><p class="lede">${esc(sectorName(e))}${e.country ? `, ${esc(e.country)}` : ""}</p>`;
+    if (!e.rated) {
+      view.innerHTML = `${crumb}${head}<div class="grade-line"><span class="grade-big nr">not rated</span></div>
+      <p class="sub">${esc(e.stageBasis)} A grade needs at least one reviewed public document on the entity's migration plan. Evidence can be submitted through the source repository.</p>`;
+      return;
     }
-    document.querySelectorAll(".sortable th").forEach((o) => o.classList.remove("sorted-asc", "sorted-desc"));
-    th.classList.add(state.sortDir === 1 ? "sorted-asc" : "sorted-desc");
-    sortView();
-    renderMarkets();
-  });
-});
+    const sc = Q.scenarios;
+    const scen = `<div class="table-wrap"><table><thead><tr><th class="l">Arrival of a capable quantum computer</th><th>Median</th><th>QEL</th><th class="l">Grade</th></tr></thead><tbody>
+      <tr><td class="l">${esc(sc.early.label)}</td><td class="num">${sc.early.medianYears.toFixed(1)} years</td><td class="num">${pct(e.qel.early)}</td><td class="l">${chip(e.gradeEarly, "sp")}</td></tr>
+      <tr><td class="l"><b>${esc(sc.baseline.label)}</b></td><td class="num">${sc.baseline.medianYears.toFixed(1)} years</td><td class="num"><b>${pct(e.qel.baseline)}</b></td><td class="l">${chip(e.grade, "sp")}</td></tr>
+      <tr><td class="l">${esc(sc.late.label)}</td><td class="num">${sc.late.medianYears.toFixed(1)} years</td><td class="num">${pct(e.qel.late)}</td><td class="l">${chip(e.gradeLate, "sp")}</td></tr></tbody></table></div>`;
+    const brk = `<div class="table-wrap"><table><thead><tr><th class="l">Input</th><th class="l">Kind</th><th>Value</th><th class="l">Basis</th><th class="l">Sources</th></tr></thead><tbody>${e.breakdown.map((b) => `<tr><td class="l">${esc(b.label)}</td><td class="l">${chip(b.kind)}</td><td class="num">${esc(b.value)}</td><td class="l dim wrap-cell">${esc(b.basis)}</td><td class="l">${links(b.sources)}</td></tr>`).join("")}</tbody></table></div>`;
+    const s = e.sensitivity, rng = (a) => `${pct(a[0])} to ${pct(a[1])}`;
+    const sens = `<p class="sub">Baseline QEL when one input moves to the end of its published range: years per stage ${rng(s.yearsPerStage)}, half-life ${rng(s.halfLifeYears)}, dormant floor ${rng(s.dormant)}${s.e0 ? `, exposed share ${rng(s.e0)}` : ""}.</p>`;
+    let extra = "";
+    if (e.sector === "asset") {
+      extra = `<h2>Chains tracked</h2><p class="sub">${esc(e.note)}</p><div class="table-wrap"><table><thead><tr><th class="l">Chain</th><th class="l">Grade</th><th>QEL baseline</th><th>Stage</th><th class="l">Evidence</th></tr></thead><tbody>${e.chains.map((c) => `<tr><td class="l"><a href="#/e/${esc(c.id)}">${esc(c.name)}</a></td><td class="l">${grade(c)}</td><td class="num">${pct(c.qel)}</td><td class="num">${c.stage}</td><td class="l">${chip(c.stageStatus)}</td></tr>`).join("")}</tbody></table></div>`;
+      extra += e.issuer ? `<h2>Issuer</h2><p class="sub"><a href="#/e/${esc(e.issuer.id)}">${esc(e.issuer.name)}</a> issues this asset. ${e.issuer.rated ? `Its own migration stage is ${e.issuer.stage} (${esc(e.issuer.stageStatus)}). The issuer's key surface is shown here and not scored.` : "Its migration plan has not been reviewed yet."}</p>` : "";
+    }
+    const note = e.indicative ? `<div class="notice">Indicative grade. This institution is scored with the same arrival model as chains. The migration stage comes from public statements, and the exposed share is an assumption of 1. It says nothing about internal systems.</div>` : "";
+    view.innerHTML = `${crumb}${head}<div class="grade-line"><span class="grade-big">${esc(e.grade)}</span><span>${pct(e.qel.baseline)} baseline QEL, migration stage ${e.stage} of 5 (${esc(scale[e.stage])})</span></div>
+    <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live in about ${e.pathLiveYear}.</p>${note}
+    <h2>Expected loss by arrival scenario</h2>${scen}
+    <h2>Why this stage</h2><p class="sub">${esc(e.stageBasis)}</p><p class="sub">${links(e.sources)}</p>
+    <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}`;
+  };
 
-let debounce;
-$("q").addEventListener("input", () => {
-  clearTimeout(debounce);
-  debounce = setTimeout(applyFilters, 120);
-});
-["f-protocol", "f-chain", "f-kind", "f-zombie", "f-grade", "f-min"].forEach((id) => $(id).addEventListener("change", applyFilters));
-$("f-apy").addEventListener("input", applyFilters);
-$("more").addEventListener("click", () => {
-  state.shown += PAGE * 4;
-  renderMarkets();
-});
+  // Method
+  const methodView = () => {
+    const P = Q.parameters, sc = Q.scenarios;
+    const prow = Object.keys(P).map((k) => `<tr><td class="l">${esc(P[k].label)}</td><td class="l">${chip(P[k].kind)}</td><td class="num">${P[k].value}</td><td class="num">${P[k].range ? `${P[k].range[0]} to ${P[k].range[1]}` : '<span class="dim">n/a</span>'}</td><td class="l dim wrap-cell">${esc(P[k].basis)}<br><span class="dim">Limits: ${esc(P[k].limits)}</span></td><td class="l">${links(P[k].sources)}</td></tr>`).join("");
+    const ds = P.yearsPerStage.dataset.map((d) => `<tr><td class="l">${esc(d.item)}</td><td class="num">${esc(d.created)}</td><td class="num">${esc(d.activated)}</td><td class="num">${d.years.toFixed(2)}</td></tr>`).join("");
+    const bands = Q.gradeBands.map((b) => `${b.grade} ${b.below == null ? "35% or more" : "under " + b.below * 100 + "%"}`).join(", ");
+    const list = (a) => a.map((s, i) => `${i} ${esc(s.toLowerCase())}`).join(", ");
+    view.innerHTML = `<h1>Method and sources</h1>
+    <p class="lede">Quantum expected loss, QEL, is the share of an entity's value still exposed when a quantum computer can break its signatures. It is averaged over a published range of arrival dates.</p>
+    <h2>Model</h2>
+    <p class="sub">QEL integrates the exposed share E(t) against the arrival density f(t). Exposure stays at E0 until a post-quantum path is live, then halves every h years toward a dormant floor. Bands: ${esc(bands)}.</p>
+    <p class="sub">Arrival is lognormal. The baseline median is ${sc.baseline.medianYears.toFixed(1)} years, fitted to the Global Risk Institute 2025 expert survey. Early uses a 2030 median and late a 2042 median, both with the baseline spread.</p>
+    <p class="sub">Chain stage scale: ${list(Q.stageScale)}. Institution stage scale: ${list(Q.institutionStageScale)}. The stage sets how soon a post-quantum path is live.</p>
+    <h2>Evidence</h2>
+    <div class="table-wrap"><table><tbody>${Object.entries(Q.statusKey).map(([k, v]) => `<tr><td class="l">${chip(k)}</td><td class="l">${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+    <h2>Parameters and sources</h2>
+    <p class="sub">Kind says how solid each input is. Structural follows from how the system works, measured comes from dated data, proxy is measured on an analog, assumption is stated and not measured.</p>
+    <div class="table-wrap"><table><thead><tr><th class="l">Input</th><th class="l">Kind</th><th>Value</th><th>Range</th><th class="l">Basis</th><th class="l">Sources</th></tr></thead><tbody>${prow}</tbody></table></div>
+    <p class="sub">Latency data behind years per stage, from each change's draft date to its mainnet fork.</p>
+    <div class="table-wrap"><table><thead><tr><th class="l">Change</th><th>Drafted</th><th>Live</th><th>Years</th></tr></thead><tbody>${ds}</tbody></table></div>
+    <h2>Limits</h2>
+    <p class="sub">Latency rests on three Ethereum upgrades and is applied to every entity as a proxy. Half-life is a Bitcoin analog. The dormant floor and the institutional exposed share are assumptions. Oracle signers, asset issuer keys and administrator keys are not scored.</p><p class="sub">A chain with no evidence found is held at stage 0. An institution with no reviewed evidence gets no grade, because silence from an institution is not a finding. Treat every grade as a provisional estimate and use the ranges.</p>
+    <h2>Independence</h2>
+    <p class="sub">No entity pays for a grade or a change to one. The maintainer does business development for onchain lending teams, and none of them is graded here. Any entity with a commercial tie to the maintainer will carry a disclosure next to its grade.</p>
+    <p class="sub">Data: <a href="data/latest/quantum.json">quantum.json</a> and <a href="data/latest/entities.csv">entities.csv</a>.</p>`;
+  };
 
-$("theme").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try {
-    localStorage.setItem("theme", next);
-  } catch {
-    /* storage can be unavailable; the toggle still works for this visit */
-  }
-});
-try {
-  const saved = localStorage.getItem("theme");
-  if (saved) document.documentElement.dataset.theme = saved;
-} catch {
-  /* ignore */
-}
-
-$("markets-body").innerHTML = `<tr><td colspan="12" class="t-left loading">Loading…</td></tr>`;
-load().then(() => route()).catch((e) => {
-  console.error(e);
-  $("markets-body").innerHTML = `<tr><td colspan="12" class="t-left error">Could not load the data files: ${esc(e.message)}</td></tr>`;
-  $("topbar-meta").textContent = "data unavailable";
-});
-
-
-/* ---------- detail pages: hash routes #/market/:id, #/protocol/:id, #/chain/:id, #/asset/:symbol ---------- */
-
-const EXPLORER = {
-  1: "https://etherscan.io", 10: "https://optimistic.etherscan.io", 56: "https://bscscan.com", 100: "https://gnosisscan.io",
-  130: "https://uniscan.xyz", 137: "https://polygonscan.com", 146: "https://sonicscan.org", 8453: "https://basescan.org",
-  42161: "https://arbiscan.io", 43114: "https://snowtrace.io", 59144: "https://lineascan.build", 534352: "https://scrollscan.com",
-};
-const addr = (chainId, a) => {
-  if (!a) return '<span class="na">—</span>';
-  const base = EXPLORER[chainId];
-  const short = `${a.slice(0, 8)}…${a.slice(-6)}`;
-  return base ? `<a href="${base}/address/${a}" rel="noopener" class="mono" title="${a}">${short}</a>` : `<span class="mono" title="${a}">${short}</span>`;
-};
-const enc = encodeURIComponent;
-const live = () => state.markets.filter((m) => !m.degenerate);
-const sum = (rows, k) => rows.reduce((a, m) => a + (m[k] ?? 0), 0);
-
-function mini(rows, { limit = 50, hideProtocol = false } = {}) {
-  const shown = rows.slice(0, limit);
-  return `<div class="table-wrap"><table class="grid"><thead><tr>
-    <th class="t-left">Loan</th><th class="t-left">Collateral</th>${hideProtocol ? "" : '<th class="t-left">Protocol</th>'}<th class="t-left">Grade</th><th class="t-left">Chain</th>
-    <th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Util</th><th class="t-num">Supply APY</th><th class="t-num">Borrow APY</th><th class="t-num">LLTV</th>
-  </tr></thead><tbody>${shown.map((m) => `<tr>
-    <td class="t-left sym"><a class="row-link" href="#/market/${enc(m.id)}">${esc(m.loanSymbol)}</a></td>
-    <td class="t-left dim">${m.collateralSymbol ? `<a class="row-link" href="#/asset/${encodeURIComponent(m.collateralSymbol)}">${esc(m.collateralSymbol)}</a>` : '<span class="na">pooled</span>'}</td>
-    ${hideProtocol ? "" : `<td class="t-left dim"><a class="row-link" href="#/protocol/${enc(m.protocol)}">${esc(m.protocolName)}</a></td>`}
-    <td class="t-left">${gradeBadge(m.grade, m)}</td>
-    <td class="t-left dim"><a class="row-link" href="#/chain/${m.chainId}">${esc(m.chain)}</a></td>
-    <td>${usd(m.supplyUsd)}</td><td>${usd(m.borrowUsd)}</td><td>${pct(m.utilization, 1)}</td><td>${apy(m.supplyApy)}</td><td>${apy(m.borrowApy)}</td>
-    <td class="dim">${m.lltv ? pct(m.lltv, 0) : '<span class="na">—</span>'}</td>
-  </tr>`).join("")}</tbody></table></div>${rows.length > limit ? `<div class="result-note mono">showing top ${limit} of ${rows.length.toLocaleString()} by supply</div>` : ""}`;
-}
-
-function tiles(items) {
-  return `<section class="metrics">${items.map((c) => `<div class="metric"><div class="metric-label">${c.label}</div><div class="metric-value">${c.value}</div><div class="metric-sub">${esc(c.sub ?? "")}</div></div>`).join("")}</section>`;
-}
-
-async function loadHistory() {
-  if (state.hist) return state.hist;
-  const d = new Date(state.meta.generatedAt);
-  const months = [0, 1, 2].map((i) => { const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1)); return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, "0")}`; });
-  const texts = await Promise.all(months.map((mo) => fetch(`data/history/${mo}.ndjson`).then((r) => (r.ok ? r.text() : "")).catch(() => "")));
-  const by = new Map();
-  for (const t of texts) for (const line of t.split("\n")) { if (!line) continue; try { const r = JSON.parse(line); (by.get(r.id) ?? by.set(r.id, []).get(r.id)).push(r); } catch { /* skip bad line */ } }
-  for (const arr of by.values()) arr.sort((a, b) => a.d.localeCompare(b.d));
-  state.hist = by;
-  return by;
-}
-
-function sparkline(points, key, cls) {
-  const vals = points.map((p) => p[key]).filter((v) => v != null);
-  if (vals.length < 2) return "";
-  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
-  const d = points.map((p, i) => `${i ? "L" : "M"}${(i / (points.length - 1)) * 600},${110 - ((p[key] - lo) / span) * 100}`).join("");
-  return `<path class="spark-line ${cls}" d="${d}"/>`;
-}
-
-async function marketView(id) {
-  const m = state.markets.find((x) => x.id === id);
-  if (!m) return `<div class="crumb"><a href="#/">Earn</a></div><p class="error">No market with this id in the latest snapshot. It may have dropped below $25K supplied.</p>`;
-  const hist = (await loadHistory()).get(id) ?? [];
-  const same = live().filter((x) => x.loanSymbol === m.loanSymbol && x.id !== m.id && x.supplyApy != null).sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0));
-  const pair = m.collateralSymbol ? live().filter((x) => x.id !== m.id && x.loanSymbol === m.loanSymbol && x.collateralSymbol === m.collateralSymbol) : [];
-  const f = m.flags ?? {};
-  const kv = [
-    ["Protocol", `<a href="#/protocol/${enc(m.protocol)}">${esc(m.protocolName)}</a> (${m.kind})`],
-    ["Chain", `<a href="#/chain/${m.chainId}">${esc(m.chain)}</a>`],
-    ["Loan asset", `<a href="#/asset/${enc(m.loanSymbol)}">${esc(m.loanSymbol)}</a> ${m.loan?.address ? addr(m.chainId, m.loan.address) : ""}`],
-    ["Collateral", m.collateral ? `${esc(m.collateralSymbol)} ${addr(m.chainId, m.collateral.address)}` : "pooled across the protocol's collateral set"],
-    ["Loan to value limit (LLTV)", m.lltv ? pct(m.lltv, 1) : "—"],
-    ["Liquidation bonus", m.liquidationBonus != null ? pct(m.liquidationBonus, 2) : "—"],
-    ["Reserve factor / fee", m.reserveFactor != null ? pct(m.reserveFactor, 1) : "—"],
-    ["Oracle", addr(m.chainId, m.oracle)],
-    ["Interest rate model", addr(m.chainId, m.irm)],
-    ["Supply cap / borrow cap", m.caps ? `${m.caps.supplyCap ?? "none"} / ${m.caps.borrowCap ?? "none"}` : "none reported"],
-    ["Status", m.degenerate ? `flagged: ${esc(m.degenerateReason ?? "")}` : [f.active === false ? "inactive" : "active", f.frozen ? "frozen" : null, f.borrowingEnabled === false ? "borrowing off" : null].filter(Boolean).join(", ") || "active"],
-    ["Read at block", m.blockNumber ? m.blockNumber.toLocaleString() : "—"],
-    ["Market id", `<span class="mono">${esc(m.marketId ?? m.id)}</span>`],
-  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-  const chart = hist.length >= 2
-    ? `<div class="legend"><span><i></i>supply APY</span><span><i class="b"></i>borrow APY</span></div><svg viewBox="0 0 600 120" preserveAspectRatio="none">${sparkline(hist, "sa", "")}${sparkline(hist, "ba", "b")}</svg><div class="note mono">${hist.length} daily points, ${hist[0].d} to ${hist.at(-1).d}</div>`
-    : `<div class="note mono">${hist.length ? `History starts ${hist[0].d}. A chart appears once there are two or more daily snapshots.` : m.degenerate || (m.supplyUsd ?? 0) < 250000 ? "Markets under $250k supplied, and flagged markets, are not kept in history." : "No history recorded for this market yet."}</div>`;
-  return [
-    `<div class="crumb"><a href="#/">Earn</a><span>/</span><a href="#/protocol/${enc(m.protocol)}">${esc(m.protocolName)}</a><span>/</span><span>${esc(m.chain)}</span></div>`,
-    `<h1 class="d-title">${esc(m.collateralSymbol ? `${m.collateralSymbol} / ${m.loanSymbol}` : m.loanSymbol)}</h1>`,
-    `<p class="d-sub">${esc(m.marketName)}. ${m.kind === "isolated" ? "An isolated market: one loan asset against one collateral asset." : "A pooled reserve: lenders share one pool, borrowers post from the protocol's collateral set."}</p>`,
-    tiles([
-      { label: "Supplied", value: usd(m.supplyUsd), sub: "loan asset deposited" },
-      { label: "Borrowed", value: usd(m.borrowUsd), sub: `${usd(m.availableUsd)} available` },
-      { label: "Utilization", value: pct(m.utilization, 1), sub: "borrowed over supplied" },
-      { label: "Supply APY", value: apy(m.supplyApy), sub: "what lenders earn now" },
-      { label: "Borrow APY", value: apy(m.borrowApy), sub: "what borrowers pay now" },
-    ]),
-    ratingPanel(m),
-    `<section class="section"><h2 class="section-title">Parameters</h2><dl class="kv">${kv}</dl></section>`,
-    `<section class="section"><h2 class="section-title">Rate history</h2><div class="spark-wrap">${chart}</div></section>`,
-    same.length && !state.rating.get(m.id) ? `<section class="section"><h2 class="section-title">${esc(m.loanSymbol)} elsewhere</h2><p class="d-sub">Other venues lending the same asset, largest first.</p>${mini(same, { limit: 25 })}</section>` : "",
-    pair.length ? `<section class="section"><h2 class="section-title">Same pair</h2>${mini(pair, { limit: 25 })}</section>` : "",
-  ].join("");
-}
-
-async function routeDetail() {
-  const home = $("view-home"), detail = $("view-detail");
-  const m = location.hash.match(/^#\/market\/(.+)$/);
-  if (!m) { home.hidden = false; detail.hidden = true; document.title = "Lending"; return; }
-  const id = decodeURIComponent(m[1]);
-  const html = await marketView(id);
-  detail.innerHTML = html || `<div class="crumb"><a href="#/">Earn</a></div><p class="error">No protocol, chain, asset or market matches this link. It may have dropped below $25K supplied.</p>`;
-  home.hidden = true; detail.hidden = false;
-  document.title = `${id.length > 40 ? id.slice(0, 18) + "…" : id} | Lending`;
-  window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", () => { if (state.meta) route(); });
-
-
-/* ---------- assets on home, directory pages, nav state ---------- */
-
-function assetRows() {
-  const g = new Map();
-  for (const m of live()) { const x = g.get(m.loanSymbol) ?? []; x.push(m); g.set(m.loanSymbol, x); }
-  return [...g.entries()].map(([sym, rs]) => {
-    const rates = rs.filter((m) => m.supplyApy != null && (m.supplyUsd ?? 0) >= 1e6);
-    const best = rates.sort((a, b) => b.supplyApy - a.supplyApy)[0];
-    return { sym, rs, supply: sum(rs, "supplyUsd"), borrow: sum(rs, "borrowUsd"), protocols: new Set(rs.map((m) => m.protocol)).size, chains: new Set(rs.map((m) => m.chainId)).size, best };
-  }).sort((a, b) => b.supply - a.supply);
-}
-function assetTable(rows) {
-  return `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Asset</th><th class="t-num">Markets</th><th class="t-num">Protocols</th><th class="t-num">Chains</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th><th class="t-num">Best supply APY</th></tr></thead><tbody>${rows.map((a) => `<tr>
-    <td class="t-left sym"><a class="row-link" href="#/asset/${enc(a.sym)}">${esc(a.sym)}</a></td><td>${a.rs.length}</td><td>${a.protocols}</td><td>${a.chains}</td><td>${usd(a.supply)}</td><td>${usd(a.borrow)}</td>
-    <td>${a.best ? `${apy(a.best.supplyApy)} <span class="dim">on <a class="row-link" href="#/market/${enc(a.best.id)}">${esc(a.best.protocolName)}</a></span>` : '<span class="na">—</span>'}</td></tr>`).join("")}</tbody></table></div>`;
-}
-
-function directoryView(kind) {
-  const crumb = `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Explore</span></div><div class="chips" style="margin-bottom:18px">${["protocols", "assets", "chains"].map((k) => `<a class="chip${k === kind ? " on" : ""}" href="#/${k}">${k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</div>`;
-  if (kind === "assets") return `${crumb}<h1 class="d-title">Assets</h1><p class="d-sub">Every loan asset we read, where it is lent, and the best supply rate. Open one to compare venues.</p>${assetTable(assetRows())}`;
-  const list = kind === "protocols" ? state.protocols : state.chains;
-  const rows = list.map((x) => ({ href: kind === "protocols" ? `#/protocol/${enc(x.protocol)}` : `#/chain/${x.chainId}`, name: kind === "protocols" ? x.protocolName : x.chain, ...x }));
-  return `${crumb}<h1 class="d-title">${kind === "protocols" ? "Protocols" : "Chains"}</h1><p class="d-sub">Open one for its markets, breakdowns and parameters.</p><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Name</th><th class="t-num">Markets</th><th class="t-num">Supplied</th><th class="t-num">Borrowed</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="t-left sym"><a class="row-link" href="${r.href}">${esc(r.name)}</a></td><td>${r.markets.toLocaleString()}</td><td>${usd(r.supplyUsd)}</td><td>${usd(r.borrowUsd)}</td></tr>`).join("")}</tbody></table></div>`;
-}
-function setNav() {
-  const hs = location.hash || "#/";
-  const sec = hs === "#/" || hs === "" ? "#/" : /^#\/quantum/.test(hs) ? "#/quantum" : /^#\/(ratings|market)/.test(hs) ? "#/ratings" : /^#\/vaults/.test(hs) ? "#/vaults" : /^#\/stress/.test(hs) ? "#/stress" : /^#\/methodology/.test(hs) ? "#/methodology" : /^#\/quantum/.test(hs) ? "#/quantum" : "#/protocols";
-  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === sec));
-}
-async function route() {
-  setNav();
-  if (location.hash === "#/quantum") { $("view-detail").innerHTML = '<p class="dim">loading</p>'; $("view-home").hidden = true; $("view-detail").hidden = false; document.title = "quantum | Lending"; window.scrollTo(0, 0); $("view-detail").innerHTML = await window.quantumView(); return; }
-  const sp = location.hash.match(/^#\/(ratings|methodology|vaults)$/);
-  if (sp) { $("view-detail").innerHTML = sp[1] === "ratings" ? ratingsView() : sp[1] === "vaults" ? vaultsView() : methodologyView(); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${sp[1]} | Lending`; window.scrollTo(0, 0); wireRatings(); hydrateCharts(); return; }
-  const m = location.hash.match(/^#\/(protocols|assets|chains)$/);
-
-  if (m) { $("view-detail").innerHTML = directoryView(m[1]); $("view-home").hidden = true; $("view-detail").hidden = false; document.title = `${m[1]} | Lending`; window.scrollTo(0, 0); return; }
-  return routeDetail();
-}
-
-
-/* ---------- ratings ---------- */
-
-const IG = ["AAA", "AA", "A", "BBB"], SP = ["BB", "B"];
-const GRADE_ORDER = ["AAA", "AA", "A", "BBB", "BB", "B", "CCC", "CC", "C", "D"];
-const gradeClass = (g) => (IG.includes(g) ? "ig" : SP.includes(g) ? "sp" : g === "NR" || !g ? "nr" : "ds");
-function gradeBadge(g, m) {
-  if (g) return `<a class="grade ${gradeClass(g)} row-link" href="#/market/${enc(m.id)}" title="annual probability of losing more than 1% of principal">${g}</a>`;
-  return `<span class="grade nr" title="${m && m.kind === "pooled" ? "pooled reserve: borrower collateral mix not modeled" : (m && (m.supplyUsd ?? 0) < 1e6 ? "under $1M supplied" : "not rated")}">NR</span>`;
-}
-const pslFmt = (p) => (p == null ? "—" : p < 0.001 ? "<0.1%" : pct(p, p < 0.1 ? 2 : 1));
-
-function distribution(rows) {
-  const g = new Map();
-  for (const m of rows) { if (!m.grade || m.grade === "NR") continue; const x = g.get(m.grade) ?? { n: 0, s: 0 }; x.n++; x.s += m.supplyUsd ?? 0; g.set(m.grade, x); }
-  const total = [...g.values()].reduce((a, x) => a + x.s, 0) || 1;
-  const max = Math.max(...[...g.values()].map((x) => x.s), 1);
-  return { g, total, html: GRADE_ORDER.filter((x) => g.has(x)).map((x) => `<div class="bar-row"><span class="grade ${gradeClass(x)}">${x}</span><div class="track"><div class="fill ${gradeClass(x)}" style="width:${(g.get(x).s / max * 100).toFixed(1)}%"></div></div><span class="val mono">${g.get(x).n} | ${usd(g.get(x).s)}</span></div>`).join("") };
-}
-
-function ratingRollup(rows) {
-  const rated = rows.filter((m) => m.grade && m.grade !== "NR");
-  if (!rated.length) return `<section class="section"><h2 class="section-title">Ratings</h2><p class="d-sub">No market here has a grade yet. We grade isolated markets above $1M supplied. Pooled reserves are not graded.</p></section>`;
-  const d = distribution(rows), supply = sum(rated, "supplyUsd"), wpsl = rated.reduce((a, m) => a + m.psl * (m.supplyUsd ?? 0), 0) / (supply || 1);
-  const ig = rated.filter((m) => IG.includes(m.grade));
-  return `<section class="section"><h2 class="section-title">Ratings</h2>${tiles([
-    { label: "Rated markets", value: String(rated.length), sub: `of ${rows.length.toLocaleString()} here` },
-    { label: "Rated supply", value: usd(supply), sub: `${pct(supply / (sum(rows, "supplyUsd") || 1), 0)} of supplied` },
-    { label: "Investment grade", value: pct(sum(ig, "supplyUsd") / (supply || 1), 0), sub: "share of rated supply" },
-    { label: "Weighted loss probability", value: pslFmt(wpsl), sub: "weighted by supply" },
-  ])}<div class="bars" style="margin-top:18px">${d.html}</div></section>`;
-}
-
-function extras(rows, kind) {
-  const live_ = rows.filter((m) => (m.supplyUsd ?? 0) > 0);
-  const out = [];
-  // utilisation histogram, supply weighted
-  const b = Array(10).fill(0);
-  for (const m of live_) if (m.utilization != null) b[Math.min(9, Math.floor(m.utilization * 10))] += m.supplyUsd;
-  const bm = Math.max(...b, 1);
-  out.push(`<div><h3 class="sub-title">Utilization by supply</h3><div class="bars">${b.map((v, i) => `<div class="bar-row"><span class="mono dim">${i * 10}-${i * 10 + 10}%</span><div class="track"><div class="fill ${i >= 9 ? "ds" : ""}" style="width:${(v / bm * 100).toFixed(1)}%"></div></div><span class="val mono">${usd(v)}</span></div>`).join("")}</div></div>`);
-  // rate dispersion, supply weighted quantiles
-  const wq = (key, qs) => { const a = live_.filter((m) => m[key] != null).sort((x, y) => x[key] - y[key]); const t = sum(a, "supplyUsd"); return qs.map((q) => { let c = 0; for (const m of a) { c += m.supplyUsd; if (c >= q * t) return m[key]; } return null; }); };
-  const s = wq("supplyApy", [0.1, 0.5, 0.9]), bo = wq("borrowApy", [0.1, 0.5, 0.9]);
-  out.push(`<div><h3 class="sub-title">Rate dispersion, weighted by supply</h3><dl class="kv"><div><dt>Supply APY at the 10th, 50th and 90th percentile</dt><dd class="mono">${s.map((v) => apy(v)).join(" · ")}</dd></div><div><dt>Borrow APY at the 10th, 50th and 90th percentile</dt><dd class="mono">${bo.map((v) => apy(v)).join(" | ")}</dd></div><div><dt>Median LLTV</dt><dd class="mono">${(() => { const l = live_.filter((m) => m.lltv).map((m) => m.lltv).sort((x, y) => x - y); return l.length ? pct(l[Math.floor(l.length / 2)], 0) : "—"; })()}</dd></div><div><dt>Markets at full utilization</dt><dd class="mono">${live_.filter((m) => (m.utilization ?? 0) >= 0.99).length} of ${live_.length}</dd></div></dl></div>`);
-  // collateral breakdown
-  const cg = new Map();
-  for (const m of live_) { if (!m.collateralSymbol) continue; const x = cg.get(m.collateralSymbol) ?? { n: 0, s: 0 }; x.n++; x.s += m.supplyUsd; cg.set(m.collateralSymbol, x); }
-  const cl = [...cg.entries()].sort((a, c) => c[1].s - a[1].s).slice(0, 10);
-  if (cl.length) out.push(`<div><h3 class="sub-title">Collateral behind these loans</h3><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Collateral</th><th class="t-num">Markets</th><th class="t-num">Loans against it</th></tr></thead><tbody>${cl.map(([k, x]) => `<tr><td class="t-left sym"><a class="row-link" href="#/asset/${enc(k)}">${esc(k)}</a></td><td>${x.n}</td><td>${usd(x.s)}</td></tr>`).join("")}</tbody></table></div></div>`);
-  // highest rates, big enough to matter
-  const hi = live_.filter((m) => m.supplyApy != null && m.supplyUsd >= 1e6).sort((a, c) => c.supplyApy - a.supplyApy).slice(0, 8);
-  if (hi.length) out.push(`<div><h3 class="sub-title">Highest supply rates over $1M</h3>${mini(hi, { limit: 8 })}</div>`);
-  const stress = live_.filter((m) => (m.utilization ?? 0) >= 0.95 && m.supplyUsd >= 1e6).sort((a, c) => c.supplyUsd - a.supplyUsd).slice(0, 6);
-  if (stress.length) out.push(`<div><h3 class="sub-title">Withdrawals at risk, 95% utilization or more</h3>${mini(stress, { limit: 6 })}</div>`);
-  out.push(`<div id="agg-history"><h3 class="sub-title">Supply and borrow over time</h3><div class="spark-wrap" data-ids="${esc(rows.map((m) => m.id).join("|"))}"><div class="note mono">Loading daily history</div></div></div>`);
-  return `<section class="section"><h2 class="section-title">Breakdown</h2><div class="two">${out.join("")}</div></section>`;
-}
-
-function ratingPanel(m) {
-  const r = state.rating.get(m.id);
-  if (!r) return `<section class="section"><h2 class="section-title">Rating</h2><p class="notice">${m.kind === "pooled" ? "Not rated. This is a pooled reserve: lenders share one pool and borrowers post a changing mix of collateral, which the model does not yet represent. A grade on a guessed mix would be worse than none." : (m.supplyUsd ?? 0) < 1e6 ? "Not rated. Markets under $1M supplied are not rated." : "Not rated in the latest run."}</p></section>`;
-  const acts = state.actions.filter((a) => a.entityId === m.id).slice(-5).reverse();
-  return `<section class="section"><h2 class="section-title">Why this grade</h2>
-    <p class="d-sub">PSL is the modeled chance of losing more than 1% of principal within a year. ${r.observed.volatility ? "" : "Collateral volatility is assumed from its asset class, not observed. "}${r.observed.depth ? "" : "Exit depth is assumed, not observed. "}</p>
-    <div class="two"><div><h3 class="sub-title">What drives it</h3><div class="bars">${r.drivers.filter((d) => d.share > 0.005).map((d) => `<div class="bar-row drv"><span class="mono dim">${esc(d.label)}</span><div class="track"><div class="fill" style="width:${(d.share * 100).toFixed(0)}%"></div></div><span class="val mono">${(d.share * 100).toFixed(0)}%</span></div>`).join("") || '<div class="note mono">no single driver</div>'}</div></div>
-    <div><h3 class="sub-title">Limitations</h3><ul class="prose" style="padding-left:18px;margin:0">${r.limitations.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
-    <details class="inputs"><summary class="sub-title">All ${r.inputs.length} inputs, with source</summary><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Input</th><th class="t-num">Value</th><th class="t-left">Unit</th><th class="t-left">Source</th><th class="t-left">Note</th></tr></thead><tbody>${r.inputs.map((i) => `<tr><td class="t-left">${esc(i.key.replaceAll("_", " "))}</td><td class="mono">${typeof i.value === "number" ? (Math.abs(i.value) >= 1000 ? Math.round(i.value).toLocaleString() : +i.value.toFixed(4)) : esc(i.value)}</td><td class="t-left dim">${esc(i.unit)}</td><td class="t-left src-${i.source}">${i.source}</td><td class="t-left dim">${esc(i.note ?? "")}</td></tr>`).join("")}</tbody></table></div></details>
-    ${acts.length ? `<h3 class="sub-title" style="margin-top:20px">Rating actions</h3><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Date</th><th class="t-left">Action</th><th class="t-left">From</th><th class="t-left">To</th></tr></thead><tbody>${acts.map((a) => `<tr><td class="t-left mono">${a.observedAt.slice(0, 10)}</td><td class="t-left">${a.action}</td><td class="t-left">${a.fromGrade ?? "—"}</td><td class="t-left">${a.toGrade}</td></tr>`).join("")}</tbody></table></div>` : ""}
-  </section>`;
-}
-
-
-function ratingsView() {
-  const rows = live().filter((m) => m.grade && m.grade !== "NR").sort((a, c) => (c.supplyUsd ?? 0) - (a.supplyUsd ?? 0));
-  const d = distribution(live());
-  const scale = state.ratingsFile?.scale ?? [];
-  const recent = state.actions.slice(-12).reverse().map((a) => ({ ...a, m: state.markets.find((x) => x.id === a.entityId) })).filter((a) => a.m);
-  return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Ratings</span></div>
-  <h1 class="d-title">Ratings</h1><p class="d-sub">Each grade is the modeled chance of losing more than 1% of principal within a year. BBB or better is investment grade.</p>
-  <p class="notice">Grades are provisional. Below we test them against last year's price moves and against bad debt Morpho markets actually realized. Read them as a ranking, not a default forecast.</p>
-  <section class="section"><h2 class="section-title">Isolated markets by grade</h2><p class="d-sub">Every graded Morpho market, sized by supply and colored by grade. Aave and Spark pools share collateral, so they are not graded.</p>${treemapSvg(live())}${legendGrades()}</section>
-  <section class="section"><h2 class="section-title">Calibration</h2><div id="calib"></div></section>
-  <section class="section"><div class="two"><div><h3 class="sub-title">Distribution by supply</h3><div class="bars">${d.html}</div></div>
-  <div><h3 class="sub-title">Scale</h3>${scale.length ? `<div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-num">PSL up to</th><th class="t-left">Meaning</th></tr></thead><tbody>${scale.map((b) => `<tr><td class="t-left"><span class="grade ${gradeClass(b.grade)}">${b.grade}</span></td><td class="mono">${b.maxPsl == null || b.maxPsl >= 1 ? "above" : pct(b.maxPsl, 2)}</td><td class="t-left dim">${esc(b.label)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="note mono">The scale appears after the next data update.</div>'}</div></div></section>
-  <section class="section"><div class="section-head"><h2 class="section-title">Rated markets</h2><select id="r-grade"><option value="">all grades</option>${GRADE_ORDER.filter((g) => d.g.has(g)).map((g) => `<option>${g}</option>`).join("")}</select></div><div id="r-table">${ratedTable(rows)}</div></section>
-  ${recent.length ? `<section class="section"><h2 class="section-title">Recent rating actions</h2><div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Date</th><th class="t-left">Market</th><th class="t-left">Action</th><th class="t-left">From</th><th class="t-left">To</th></tr></thead><tbody>${recent.map((a) => `<tr><td class="t-left mono">${a.observedAt.slice(0, 10)}</td><td class="t-left sym"><a class="row-link" href="#/market/${enc(a.m.id)}">${esc(a.m.collateralSymbol)} / ${esc(a.m.loanSymbol)}</a></td><td class="t-left">${a.action}</td><td class="t-left">${a.fromGrade ?? "—"}</td><td class="t-left">${a.toGrade}</td></tr>`).join("")}</tbody></table></div></section>` : ""}`;
-}
-function ratedTable(rows) {
-  return `<div class="table-wrap scroll"><table class="grid"><thead><tr><th class="t-left">Grade</th><th class="t-left">Market</th><th class="t-left">Protocol</th><th class="t-left">Chain</th><th class="t-num">Supplied</th><th class="t-num">PSL</th><th class="t-num">Loss given default</th><th class="t-num">Risk adj APY</th><th class="t-num">Coverage</th><th class="t-left">Main driver</th></tr></thead><tbody>${rows.map((m) => { const r = state.rating.get(m.id); return `<tr><td class="t-left">${gradeBadge(m.grade, m)}</td><td class="t-left sym"><a class="row-link" href="#/market/${enc(m.id)}">${esc(m.collateralSymbol)} / ${esc(m.loanSymbol)}</a></td><td class="t-left dim">${esc(m.protocolName)}</td><td class="t-left dim">${esc(m.chain)}</td><td>${usd(m.supplyUsd)}</td><td>${pslFmt(r.psl)}</td><td>${pct(r.lgd, 0)}</td><td>${r.riskAdjustedApy == null ? '<span class="na">—</span>' : apy(r.riskAdjustedApy)}</td><td class="dim">${(r.coverage * 100).toFixed(0)}%</td><td class="t-left dim">${esc(r.topDriver ?? "—")}</td></tr>`; }).join("")}</tbody></table></div>`;
-}
-function wireRatings() {
-  const s = $("r-grade");
-  if (!s) return;
-  s.addEventListener("change", () => {
-    const rows = live().filter((m) => m.grade && m.grade !== "NR" && (!s.value || m.grade === s.value)).sort((a, c) => (c.supplyUsd ?? 0) - (a.supplyUsd ?? 0));
-    $("r-table").innerHTML = ratedTable(rows);
-  });
-}
-
-function methodologyView() {
-  const f = state.ratingsFile;
-  return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Methodology</span></div>
-  <h1 class="d-title">Methodology</h1><p class="d-sub">Quantum readiness ${esc(state.quantum?.version ?? "qel-v0.1")} leads. Loss grades ${esc(f?.methodologyVersion ?? "indenture-psl-v1")} sit beside it. How a grade is made and where it stops being reliable.</p>
-  <div class="prose">
-  <p><b>Quantum readiness.</b> Quantum expected loss is the share of a chain's value still exposed on the day a quantum computer can break its signatures, averaged over a published range of arrival dates. Exposure holds until a post-quantum path is live on the chain, then halves every adoption half-life toward a dormant floor. Markets, protocols and vaults take the grade of the chain they sit on. Oracle, issuer and admin key surfaces are not assessed yet. Grades run Q-A under 1% to Q-E at 35% or more. Every stage links to its source, and defaults are labeled. The full method and data are on the <a class="row-link" href="#/quantum">Quantum page</a>.</p>
-  <p><b>Loss grade.</b> The second grade is the credit view, described below.</p>
-  <p><b>What a grade means.</b> PSL, the probability of significant loss, is the modeled chance that lenders lose more than 1% of principal within 365 days. Grades run from AAA to D by PSL band. Expected loss is PSL times loss given default. Risk adjusted APY is supply APY minus expected loss.</p>
-  <p><b>How it is computed.</b> We simulate the collateral to loan price ratio with jumps and stress regimes, starting from the positions borrowers actually hold. A position is liquidated when it crosses LLTV, and lenders lose only when the collateral seized is worth less than the debt. Liquidators take only as much per day as the liquidation bonus pays for at the observed exit depth, so thin markets liquidate slowly. The same inputs always give the same grade.</p><p><b>Calibration.</b> Jump and stress frequencies are scaled once so the average grade sits between two records: bad debt Morpho markets actually realized, and a replay of last year&#39;s worst moves against today&#39;s positions. Both are published with every run on the Ratings page.</p>
-  <p><b>Observed inputs.</b> LLTV, utilization, supply and available liquidity come from contract reads. Collateral to loan volatility is the larger of the last 90 days and the last year. Exit depth comes from a live aggregator quote. Borrower positions come from Morpho's Borrow events and each position's debt and collateral read on chain. Each rating marks every input observed, derived or assumed.</p><p><b>Collateral class.</b> A token we cannot name is classed by how it traded. One that stayed within 15% of its peak with under 12% volatility for a year is treated like a dollar or a wrapper, not a long-tail coin.</p>
-  <p><b>Coverage.</b> Each input carries a weight. A market needs at least ${((f?.floor ?? 0.5) * 100).toFixed(0)}% observed weight to receive a grade. Below that it stays unrated rather than showing a guess.</p>
-  <p><b>What is graded.</b> Isolated markets with one collateral asset and at least $1M supplied. Pooled reserves are not graded, because borrowers post a changing mix of collateral that this model does not represent.</p>
-  <p><b>Where it falls short.</b> Realized bad debt is a short record, because few markets have lost lender money. Protocol risk comes from a published scorecard, not from code review. Pooled reserves on Aave, Spark, Compound, Euler and Fluid are not graded. Read grades as a consistent ranking, not a forecast of default.</p>
-  <p><b>Stress estimate.</b> For an isolated market we assume every borrower sits at the liquidation LTV, the collateral falls 30% or 50%, and nothing is liquidated. Bad debt is borrowed value times one minus the remaining collateral over LLTV. This is a ceiling that ranks exposure and does not forecast a loss. A vault takes each held market's share of supply lost.</p>
-  <p><b>Exit and oracles.</b> Exit today is the most a vault can withdraw if no other depositor leaves first. For each held market it is the smaller of the vault's position and the market's idle cash. Oracle exposure groups held markets by the oracle contract they read. We do not yet read the feed vendor or who controls it.</p>
-  <p><b>Open data.</b> Every number on this site is a file in a public repository. Ratings are in <a class="row-link" href="data/latest/ratings.json">data/latest/ratings.json</a> and rating actions in <a class="row-link" href="data/latest/actions.json">data/latest/actions.json</a>.</p>
-  </div>`;
-}
+  const route = () => {
+    if (!Q) return;
+    const h = location.hash.replace(/^#\/?/, "");
+    const [a, b] = h.split("/");
+    document.querySelectorAll("#nav a[data-r]").forEach((n) => n.classList.toggle("on", n.dataset.r === (a === "method" ? "method" : "home")));
+    if (a === "e" && b) entityView(decodeURIComponent(b));
+    else if (a === "method") methodView();
+    else { if (a === "s" && b) state.sector = b; else if (a === "") state.sector = ""; homeView(); }
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", route);
+  load().then(route).catch(() => { view.innerHTML = '<p class="empty">The grades could not be loaded. Try again shortly.</p>'; });
+})();

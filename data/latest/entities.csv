@@ -1,0 +1,52 @@
+id,name,sector,country,rated,grade,qel_baseline,qel_early,qel_late,stage,stage_status,evidence_coverage
+arbitrum,Arbitrum,chain,,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.6
+avalanche,Avalanche,chain,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+bnb-chain,BNB Chain,chain,,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.7
+base,Base,chain,,true,Q-C,0.1123,0.5502,0.0721,1,inherited,0.7
+bitcoin,Bitcoin,chain,,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.6
+ethereum,Ethereum,chain,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+gnosis,Gnosis,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+hyperevm,HyperEVM,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+katana,Katana,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+linea,Linea,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+optimism,Optimism,chain,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+plasma,Plasma,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+polygon,Polygon,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+scroll,Scroll,chain,,true,Q-C,0.1484,0.6543,0.096,0,default,0.5
+solana,Solana,chain,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+sonic,Sonic,chain,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+unichain,Unichain,chain,,true,Q-C,0.1123,0.5502,0.0721,1,inherited,0.7
+btc,Bitcoin,asset,,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.6
+eth,Ether,asset,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+sol,Solana,asset,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+usdc,USD Coin,asset,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+usdt,Tether,asset,,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.7
+jpmorgan,JPMorgan Chase,bank,US,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.5
+hsbc,HSBC,bank,UK,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.5
+citi,Citigroup,bank,US,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.4
+santander,Banco Santander,bank,Spain,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.4
+mastercard,Mastercard,payments,US,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.5
+swift,Swift,payments,Belgium,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.5
+nacha,Nacha,payments,US,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.5
+dtcc,DTCC,market_infra,US,true,Q-C,0.1123,0.5502,0.0721,1,primary,0.5
+banque-de-france,Banque de France,central_bank,France,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.5
+bundesbank,Deutsche Bundesbank,central_bank,Germany,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.5
+banca-ditalia,Banca d'Italia,central_bank,Italy,true,Q-C,0.0835,0.4302,0.0535,2,primary,0.5
+coinbase,Coinbase,crypto_firm,US,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.4
+circle,Circle,crypto_firm,US,true,Q-C,0.1123,0.5502,0.0721,1,secondary,0.4
+goldman-sachs,Goldman Sachs,bank,US,false,,,,,,unrated,
+bank-of-america,Bank of America,bank,US,false,,,,,,unrated,
+wells-fargo,Wells Fargo,bank,US,false,,,,,,unrated,
+morgan-stanley,Morgan Stanley,bank,US,false,,,,,,unrated,
+barclays,Barclays,bank,UK,false,,,,,,unrated,
+deutsche-bank,Deutsche Bank,bank,Germany,false,,,,,,unrated,
+bnp-paribas,BNP Paribas,bank,France,false,,,,,,unrated,
+ubs,UBS,bank,Switzerland,false,,,,,,unrated,
+standard-chartered,Standard Chartered,bank,UK,false,,,,,,unrated,
+bbva,BBVA,bank,Spain,false,,,,,,unrated,
+visa,Visa,payments,US,false,,,,,,unrated,
+cme-group,CME Group,market_infra,US,false,,,,,,unrated,
+nasdaq,Nasdaq,market_infra,US,false,,,,,,unrated,
+lseg,LSEG,market_infra,UK,false,,,,,,unrated,
+tether,Tether,crypto_firm,,false,,,,,,unrated,
+binance,Binance,crypto_firm,,false,,,,,,unrated,

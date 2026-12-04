@@ -1,12 +1,12 @@
-// Builds data/latest/quantum.json from data/quantum/evidence.json and the latest chain totals.
-// Parameters without evidence use the stated defaults and are flagged. Nothing is filled in silently.
+// Builds data/latest/quantum.json and entities.csv from data/quantum/registry.json and data/quantum/evidence.json.
+// A parameter without evidence keeps its stated kind and is flagged. An entity with no reviewed stage gets no grade.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const eng = await import(path.join(root, "packages/ratings/dist/index.js"));
+const eng = await import(path.join(root, "packages/qel/dist/index.js"));
 const ev = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/evidence.json"), "utf8"));
-const chains = JSON.parse(fs.readFileSync(path.join(root, "data/latest/chains.json"), "utf8"));
+const reg = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/registry.json"), "utf8"));
 const ref = new Date(ev.referenceDate + "T00:00:00Z");
 const refYear = ref.getUTCFullYear() + (ref - Date.UTC(ref.getUTCFullYear(), 0, 1)) / (365.25 * 864e5);
 const yearsTo = (y) => y - refYear;
@@ -18,66 +18,99 @@ const scenarios = {
 };
 const P = ev.params;
 const KIND_WEIGHT = { structural: 1, measured: 1, proxy: 0.5, assumption: 0 };
+const STAGE_WEIGHT = { primary: 1, inherited: 1, secondary: 0.5, default: 0 };
 const round = (n) => Math.round(n * 1e4) / 1e4;
-const rows = chains.chains.map((c) => {
-  const e = ev.chains[String(c.chainId)];
-  const stage = e ? e.stage : ev.defaults.stage.value;
-  // A chain level measured value in the evidence file overrides the registry value and must carry source, method and date.
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+const src = (u) => ({ title: host(u), url: u });
+
+// Scores one entity from a stage and an exposed share parameter key. The other parameters come from the registry.
+function score({ stage, e0Key, measured }) {
   const val = (k) => {
-    const m = e?.measured?.[k];
+    const m = measured?.[k];
     if (m == null) return { v: P[k].value, kind: P[k].kind, sources: P[k].sources, chainLevel: false };
-    if (typeof m.value !== "number" || !m.source || !m.method || !m.measuredAt) throw new Error(`measured ${k} for chain ${c.chainId} needs value, source, method, measuredAt`);
+    if (typeof m.value !== "number" || !m.source || !m.method || !m.measuredAt) throw new Error(`measured ${k} needs value, source, method, measuredAt`);
     return { v: m.value, kind: "measured", sources: [{ title: m.method, url: m.source }], chainLevel: true };
   };
-  const E0 = val("e0"), DM = val("dormant"), HL = val("halfLifeYears"), YS = val("yearsPerStage");
+  const E0 = val(e0Key), DM = val("dormant"), HL = val("halfLifeYears"), YS = val("yearsPerStage");
   const mk = (e0, dm, hl, ys) => ({ e0, dormant: dm, halfLifeYears: hl, availYears: eng.availYearsForStage(stage, ys) });
   const p = mk(E0.v, DM.v, HL.v, YS.v);
-  const qAll = (pp) => Object.fromEntries(Object.keys(scenarios).map((k) => [k, round(eng.qel(pp, scenarios[k]))]));
-  const q = qAll(p);
+  const base = scenarios.baseline;
+  const q = Object.fromEntries(Object.keys(scenarios).map((k) => [k, round(eng.qel(p, scenarios[k]))]));
   const rg = (k) => P[k].range ?? [P[k].value, P[k].value];
-  const sens = {
+  const at = (e0, dm, hl, ys) => round(eng.qel(mk(e0, dm, hl, ys), base));
+  const sensitivity = {
     note: "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
-    yearsPerStage: [round(eng.qel(mk(E0.v, DM.v, HL.v, rg("yearsPerStage")[0]), scenarios.baseline)), round(eng.qel(mk(E0.v, DM.v, HL.v, rg("yearsPerStage")[1]), scenarios.baseline))],
-    halfLifeYears: [round(eng.qel(mk(E0.v, DM.v, rg("halfLifeYears")[0], YS.v), scenarios.baseline)), round(eng.qel(mk(E0.v, DM.v, rg("halfLifeYears")[1], YS.v), scenarios.baseline))],
-    dormant: [round(eng.qel(mk(E0.v, rg("dormant")[0], HL.v, YS.v), scenarios.baseline)), round(eng.qel(mk(E0.v, rg("dormant")[1], HL.v, YS.v), scenarios.baseline))],
+    yearsPerStage: [at(E0.v, DM.v, HL.v, rg("yearsPerStage")[0]), at(E0.v, DM.v, HL.v, rg("yearsPerStage")[1])],
+    halfLifeYears: [at(E0.v, DM.v, rg("halfLifeYears")[0], YS.v), at(E0.v, DM.v, rg("halfLifeYears")[1], YS.v)],
+    dormant: [at(E0.v, rg("dormant")[0], HL.v, YS.v), at(E0.v, rg("dormant")[1], HL.v, YS.v)],
   };
-  const stageSourced = e && (e.status === "primary" || e.status === "inherited");
-  const parts = [stageSourced ? 1 : 0, ...[E0, DM, HL, YS].map((x) => KIND_WEIGHT[x.kind])];
+  if (P[e0Key].range) sensitivity.e0 = [at(rg(e0Key)[0], DM.v, HL.v, YS.v), at(rg(e0Key)[1], DM.v, HL.v, YS.v)];
+  const inputs = [[e0Key, E0], ["yearsPerStage", YS], ["halfLifeYears", HL], ["dormant", DM]];
+  return { p, q, sensitivity, inputs, kindParts: [E0, DM, HL, YS].map((x) => KIND_WEIGHT[x.kind]),
+    assumptions: inputs.filter(([, x]) => x.kind === "assumption").map(([k]) => k), proxies: inputs.filter(([, x]) => x.kind === "proxy").map(([k]) => k), refYear };
+}
+
+function row(base, { stage, status, basis, sources, e0Key, measured, scale }) {
+  const s = score({ stage, e0Key, measured });
+  const stageParts = STAGE_WEIGHT[status] ?? 0;
   const breakdown = [
-    { param: "stage", label: "Migration stage", value: stage, kind: stageSourced ? "sourced" : "default", basis: e ? e.basis : ev.defaults.stage.basis, sources: [e?.source, e?.source2].filter(Boolean).map((u) => ({ title: u, url: u })) },
-    ...[["e0", E0], ["yearsPerStage", YS], ["halfLifeYears", HL], ["dormant", DM]].map(([k, x]) => ({ param: k, label: P[k].label, value: x.v, kind: x.kind, basis: P[k].basis, sources: x.sources })),
+    { param: "stage", label: "Migration stage", value: stage, kind: status === "primary" || status === "inherited" ? "sourced" : status === "secondary" ? "secondary" : "default", basis, sources },
+    ...s.inputs.map(([k, x]) => ({ param: k, label: P[k].label, value: x.v, kind: x.kind, basis: P[k].basis, sources: x.sources })),
   ];
   return {
-    chainId: c.chainId, chain: c.chain, supplyUsd: c.supplyUsd, borrowUsd: c.borrowUsd,
-    stage, stageStatus: e ? e.status : "default", stageBasis: e ? e.basis : ev.defaults.stage.basis, stageSource: e?.source ?? null, stageSource2: e?.source2 ?? null,
-    params: p, assumptions: [["e0", E0], ["dormant", DM], ["halfLifeYears", HL], ["yearsPerStage", YS]].filter(([, x]) => x.kind === "assumption").map(([k]) => k),
-    proxies: [["e0", E0], ["dormant", DM], ["halfLifeYears", HL], ["yearsPerStage", YS]].filter(([, x]) => x.kind === "proxy").map(([k]) => k),
-    qel: q, grade: eng.qelGrade(q.baseline), gradeEarly: eng.qelGrade(q.early), gradeLate: eng.qelGrade(q.late),
-    pathLiveYear: Math.round((refYear + p.availYears) * 10) / 10,
-    sensitivity: sens, breakdown, evidenceCoverage: round(parts.reduce((a, b) => a + b, 0) / 5),
+    ...base, rated: true, stage, stageScale: scale, stageStatus: status, stageBasis: basis, sources,
+    params: s.p, assumptions: s.assumptions, proxies: s.proxies,
+    qel: s.q, grade: eng.qelGrade(s.q.baseline), gradeEarly: eng.qelGrade(s.q.early), gradeLate: eng.qelGrade(s.q.late),
+    pathLiveYear: Math.round((refYear + s.p.availYears) * 10) / 10,
+    sensitivity: s.sensitivity, breakdown, evidenceCoverage: round((stageParts + s.kindParts.reduce((a, b) => a + b, 0)) / 5),
+  };
+}
+
+const chains = reg.chains.map((c) => {
+  const has = c.stage != null;
+  const sources = [c.source, c.source2].filter(Boolean).map(src);
+  return row({ id: c.id, name: c.name, sector: "chain", chainId: c.chainId ?? null },
+    { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : ev.defaults.stage.basis, sources, e0Key: "e0", measured: c.measured, scale: "chain" });
+});
+const byId = new Map(chains.map((c) => [c.id, c]));
+
+const insts = reg.institutions.map((i) => {
+  const base = { id: i.id, name: i.name, sector: i.sector, country: i.country ?? null };
+  if (i.stage == null) return { ...base, rated: false, stage: null, stageScale: "institution", stageStatus: "unrated", stageBasis: "No evidence reviewed yet. This is not a finding that no programme exists.", sources: [], qel: null, grade: null, indicative: false };
+  return { ...row(base, { stage: i.stage, status: i.status, basis: i.basis, sources: i.sources.map(src), e0Key: "e0Institution", scale: "institution" }), indicative: true };
+});
+
+const slim = (c) => ({ id: c.id, name: c.name, stage: c.stage, stageStatus: c.stageStatus, qel: c.qel.baseline, grade: c.grade });
+const instById = new Map(insts.map((i) => [i.id, i]));
+const assets = reg.assets.map((a) => {
+  const cs = a.chains.map((id) => { const c = byId.get(id); if (!c) throw new Error(`asset ${a.id} names unknown chain ${id}`); return c; });
+  const worst = cs.reduce((m, c) => (c.qel.baseline > m.qel.baseline ? c : m));
+  const iss = a.issuer ? instById.get(a.issuer) : null;
+  if (a.issuer && !iss) throw new Error(`asset ${a.id} names unknown issuer ${a.issuer}`);
+  return {
+    ...worst, id: a.id, name: a.name, symbol: a.symbol, sector: "asset", assetKind: a.kind, chainId: undefined, country: null,
+    worstChain: worst.name, chains: cs.map(slim),
+    issuer: iss ? { id: iss.id, name: iss.name, rated: iss.rated, stage: iss.stage, stageStatus: iss.stageStatus, grade: iss.grade } : a.issuer === null ? null : null,
+    issuerSurface: a.kind === "native" ? "none" : iss && iss.rated ? "plan published, not scored" : "unassessed",
+    note: "The grade is the chain with the highest QEL among those tracked. The issuer key surface is shown, not scored.",
   };
 });
-// Layers above the chain. A market fails on the same day as its chain, so it takes the chain's QEL. The oracle signer set,
-// the collateral and loan issuers and any admin or curator key are surfaces that can only add delay, and none is assessed yet.
-const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "data/latest", f), "utf8"));
-const byChain = new Map(rows.map((r) => [r.chainId, r]));
-const SURFACES = { chain: "assessed", oracle: "unassessed", collateralIssuer: "unassessed", loanIssuer: "unassessed", admin: "unassessed" };
-const wavg = (items, key, w) => { const t = items.reduce((a, x) => a + w(x), 0); return t ? round(items.reduce((a, x) => a + key(x) * w(x), 0) / t) : null; };
-const gradeOf = (v) => (v == null ? null : eng.qelGrade(v));
-const markets = read("markets.json").markets.filter((m) => !m.degenerate && (m.supplyUsd ?? 0) > 0);
-const protoMap = new Map();
-for (const m of markets) { const c = byChain.get(m.chainId); if (!c) continue; const x = protoMap.get(m.protocol) ?? { protocol: m.protocol, protocolName: m.protocolName, items: [] }; x.items.push({ supplyUsd: m.supplyUsd, c }); protoMap.set(m.protocol, x); }
-const protocols = [...protoMap.values()].map((x) => { const q = Object.fromEntries(Object.keys(scenarios).map((k) => [k, wavg(x.items, (i) => i.c.qel[k], (i) => i.supplyUsd)])); return { protocol: x.protocol, protocolName: x.protocolName, supplyUsd: x.items.reduce((a, i) => a + i.supplyUsd, 0), markets: x.items.length, chains: [...new Set(x.items.map((i) => i.c.chain))], qel: q, grade: gradeOf(q.baseline), surfaces: SURFACES }; }).sort((a, b) => b.supplyUsd - a.supplyUsd);
-const vaults = read("vaults.json").vaults.map((v) => { const c = byChain.get(v.chainId); if (!c) return null; return { id: v.id, name: v.name, chainId: v.chainId, chain: c.chain, totalAssetsUsd: v.totalAssetsUsd, curator: v.curator, qel: c.qel, grade: c.grade, surfaces: { ...SURFACES, curatorKey: "unassessed" } }; }).filter(Boolean);
-const gradeSupply = {};
-for (const m of markets) { const c = byChain.get(m.chainId); if (!c) continue; gradeSupply[c.grade] = (gradeSupply[c.grade] ?? 0) + m.supplyUsd; }
-const totalSupply = Object.values(gradeSupply).reduce((a, b) => a + b, 0);
-const layers = { markets: { count: markets.length, supplyUsd: totalSupply, qelBaseline: wavg(markets.filter((m) => byChain.has(m.chainId)), (m) => byChain.get(m.chainId).qel.baseline, (m) => m.supplyUsd), supplyByGrade: gradeSupply, rule: "A market takes its chain's QEL. Other surfaces are unassessed." }, protocols, vaults };
+
+const SECTORS = [
+  ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
+  ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
+];
+const entities = [...chains, ...assets, ...insts];
+const sectors = SECTORS.map(([id, label]) => { const xs = entities.filter((e) => e.sector === id); return { id, label, count: xs.length, rated: xs.filter((e) => e.rated).length }; });
+
 const out = {
   version: ev.version, status: ev.status, referenceDate: ev.referenceDate, generatedAt: new Date().toISOString(), note: ev.note,
-  scenarios, parameters: P, stageScale: ev.stageScale, gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  layers,
-  chains: rows.sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0)),
+  scenarios, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
+  gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
+  sectors, entities,
 };
+fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out, null, 1) + "\n");
-console.log(`quantum.json: ${rows.length} chains`, rows.slice(0, 3).map((r) => `${r.chain} ${r.grade} ${r.qel.baseline}`).join(" | "));
+const csv = ["id,name,sector,country,rated,grade,qel_baseline,qel_early,qel_late,stage,stage_status,evidence_coverage"].concat(entities.map((e) => [e.id, e.name, e.sector, e.country ?? "", e.rated, e.grade ?? "", e.qel?.baseline ?? "", e.qel?.early ?? "", e.qel?.late ?? "", e.stage ?? "", e.stageStatus, e.evidenceCoverage ?? ""].map((v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v)).join(","))).join("\n");
+fs.writeFileSync(path.join(root, "data/latest/entities.csv"), csv + "\n");
+console.log(`quantum.json: ${entities.length} entities`, sectors.map((s) => `${s.id} ${s.rated}/${s.count}`).join(" | "));

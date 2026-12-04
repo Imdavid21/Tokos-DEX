@@ -1,6 +1,6 @@
 // Pulls every human readable string out of the site files so copy can be reviewed and linted in one place.
 import fs from "node:fs";
-const files = ["site/index.html", "site/app.js", "site/charts.js", "site/journey.js", "site/polish.js"];
+const files = ["site/index.html", "site/app.js"];
 export function extract() {
   const out = [];
   for (const f of files) {

@@ -1,0 +1,487 @@
+{
+ "chains": [
+  {
+   "id": "arbitrum",
+   "name": "Arbitrum",
+   "chainId": 42161,
+   "status": "secondary",
+   "stage": 1,
+   "basis": "Coinbase's advisory board paper lists Arbitrum among the networks that have announced a post-quantum plan. The Arbitrum primary source is still to be located, so this stays secondary.",
+   "source": "https://cryptoslate.com/is-your-favorite-cryptocurrency-quantum-ready-the-new-trend-among-crypto-developers/",
+   "sector": "chain"
+  },
+  {
+   "id": "avalanche",
+   "name": "Avalanche",
+   "chainId": 43114,
+   "stage": 1,
+   "status": "primary",
+   "basis": "Community ACP proposal AIP-QR-001 is open as a pull request on the Avalanche ACP repository. Not adopted.",
+   "source": "https://github.com/avalanche-foundation/ACPs/pull/278",
+   "sector": "chain"
+  },
+  {
+   "id": "bnb-chain",
+   "name": "BNB Chain",
+   "chainId": 56,
+   "stage": 2,
+   "status": "primary",
+   "basis": "BNB Chain published a migration report on 14 May 2026 after testing ML-DSA-44 transaction signatures and pqSTARK vote aggregation in a benchmark. No activation date or mainnet release.",
+   "source": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+   "sector": "chain"
+  },
+  {
+   "id": "base",
+   "name": "Base",
+   "chainId": 8453,
+   "stage": 1,
+   "status": "inherited",
+   "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Base specific plan checked.",
+   "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "sector": "chain"
+  },
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "BIP-360 (Pay-to-Merkle-Root) was merged into the BIPs repository in February 2026 as a draft. It removes Taproot key path spending but adds no post-quantum signature, which needs further proposals. BIP-361, a legacy signature sunset, is also a draft. Nothing is activated. Secondary reporting, repository link pending. The exposed share is held at the common value of 1 for comparability. BIP-361 is reported to state that over 34% of coins had revealed public keys on March 1, 2026, and the rest are exposed when spent.",
+   "source": "https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not",
+   "source2": "https://decrypt.co/358068?amp=1"
+  },
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "chainId": 1,
+   "stage": 1,
+   "status": "primary",
+   "basis": "Dedicated Ethereum Foundation post-quantum team since January 2026, public roadmap and interop devnets. EIP-8141 account abstraction is a candidate for Hegota, not accepted. No post-quantum signature path on mainnet.",
+   "source": "https://pq.ethereum.org/",
+   "source2": "https://ethereum.org/roadmap/future-proofing/",
+   "sector": "chain"
+  },
+  {
+   "id": "gnosis",
+   "name": "Gnosis",
+   "chainId": 100,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "hyperevm",
+   "name": "HyperEVM",
+   "chainId": 999,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "katana",
+   "name": "Katana",
+   "chainId": 747474,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "linea",
+   "name": "Linea",
+   "chainId": 59144,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "optimism",
+   "name": "Optimism",
+   "chainId": 10,
+   "stage": 1,
+   "status": "primary",
+   "basis": "OP Labs published a Superchain post-quantum roadmap on 14 January 2026. The signature scheme is not yet decided.",
+   "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "sector": "chain"
+  },
+  {
+   "id": "plasma",
+   "name": "Plasma",
+   "chainId": 9745,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "polygon",
+   "name": "Polygon",
+   "chainId": 137,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "scroll",
+   "name": "Scroll",
+   "chainId": 534352,
+   "status": "default",
+   "stage": 0,
+   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "sector": "chain"
+  },
+  {
+   "id": "solana",
+   "name": "Solana",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Solana Foundation roadmap of April 27, 2026: keep researching Falcon, adopt a post-quantum scheme for new wallets if the threat becomes credible, then migrate existing wallets. Anza and Firedancer have initial Falcon implementations. The Winternitz vault is an optional quantum resistant wallet feature already live. The Foundation says no change is required today.",
+   "source": "https://solana.com/news/quantum-readiness"
+  },
+  {
+   "id": "sonic",
+   "name": "Sonic",
+   "chainId": 146,
+   "stage": 1,
+   "status": "primary",
+   "basis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
+   "source": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
+   "sector": "chain"
+  },
+  {
+   "id": "unichain",
+   "name": "Unichain",
+   "chainId": 130,
+   "stage": 1,
+   "status": "inherited",
+   "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Unichain specific plan checked.",
+   "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "sector": "chain"
+  }
+ ],
+ "assets": [
+  {
+   "id": "btc",
+   "name": "Bitcoin",
+   "symbol": "BTC",
+   "kind": "native",
+   "chains": [
+    "bitcoin"
+   ],
+   "issuer": null
+  },
+  {
+   "id": "eth",
+   "name": "Ether",
+   "symbol": "ETH",
+   "kind": "native",
+   "chains": [
+    "ethereum"
+   ],
+   "issuer": null
+  },
+  {
+   "id": "sol",
+   "name": "Solana",
+   "symbol": "SOL",
+   "kind": "native",
+   "chains": [
+    "solana"
+   ],
+   "issuer": null
+  },
+  {
+   "id": "usdc",
+   "name": "USD Coin",
+   "symbol": "USDC",
+   "kind": "stablecoin",
+   "chains": [
+    "ethereum",
+    "base",
+    "solana",
+    "arbitrum"
+   ],
+   "issuer": "circle"
+  },
+  {
+   "id": "usdt",
+   "name": "Tether",
+   "symbol": "USDT",
+   "kind": "stablecoin",
+   "chains": [
+    "ethereum",
+    "solana"
+   ],
+   "issuer": "tether"
+  }
+ ],
+ "institutions": [
+  {
+   "id": "jpmorgan",
+   "name": "JPMorgan Chase",
+   "sector": "bank",
+   "country": "US",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Announced a quantum secured, crypto agile network as part of a dual plan that combines post-quantum cryptography with quantum key distribution, and published work on post-quantum signatures for public blockchains in September 2025. Enterprise wide migration status is not disclosed.",
+   "sources": [
+    "https://www.jpmorgan.com/technology/news/firm-establishes-quantum-secured-crypto-agile-network",
+    "https://www.jpmorganchase.com/about/technology/blog/pioneering-advanced-cryptography"
+   ]
+  },
+  {
+   "id": "hsbc",
+   "name": "HSBC",
+   "sector": "bank",
+   "country": "UK",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Piloted post-quantum cryptography for tokenised gold transactions in September 2024 with Quantinuum and has tested a post-quantum VPN tunnel for distributed ledgers. Running a quantum programme since 2022. Production migration is not disclosed.",
+   "sources": [
+    "https://hsbc.com/news-and-views/news/media-releases/2024/hsbc-pilots-quantum-safe-technology-for-tokenised-gold",
+    "https://www.gbm.hsbc.com/-/media/media/gbm-global/pdf/articles/asset-tokenisation-in-the-quantum-age-future-proofing-gold-tokens-with-post-quantum-security.pdf?download=1"
+   ]
+  },
+  {
+   "id": "citi",
+   "name": "Citigroup",
+   "sector": "bank",
+   "country": "US",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "A Citi cybersecurity architect told CSO Online that its post-quantum migration project started in 2021 and runs in phases. Citi's own publication is still to be located.",
+   "sources": [
+    "https://www.csoonline.com/article/4030898/prepping-for-the-quantum-threat-requires-a-phased-approach-to-crypto-agility.html"
+   ]
+  },
+  {
+   "id": "santander",
+   "name": "Banco Santander",
+   "sector": "bank",
+   "country": "Spain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "CSIS reports that the 2025 group annual report describes a leadership role in post-quantum security. A Santander lead chairs the Quantum Safe Financial Forum and led the FS-ISAC timelines paper. No deployment is disclosed.",
+   "sources": [
+    "https://www.csis.org/analysis/us-banking-system-ready-post-quantum-future",
+    "https://www.fsisac.com/hubfs/Knowledge/PQC/PQC%20Timelines.pdf?hsLang=en"
+   ]
+  },
+  {
+   "id": "mastercard",
+   "name": "Mastercard",
+   "sector": "payments",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Published a post-quantum migration white paper in October 2025 and launched a Quantum Advisory Practice on November 18, 2026. Its own network migration status is not disclosed.",
+   "sources": [
+    "https://www.mastercard.com/us/en/news-and-trends/press/2026/november/quantum-readiness-post-quantum-cybersecurity.html",
+    "https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/stories/2025/quantum-explainer-and-white-paper/Migration-to-post-quantum-cryptography-WhitePaper_2025.pdf"
+   ]
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "sector": "payments",
+   "country": "Belgium",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Took part in the BIS Innovation Hub's Project Leap phase 2 test of post-quantum cryptography in an operational payment system, with the Bank of Italy, Bank of France, Deutsche Bundesbank and Nexi-Colt. Calls post-quantum readiness a strategic priority. Production rollout is not disclosed.",
+   "sources": [
+    "https://www.bis.org/publ/othp107.pdf",
+    "https://www.swift.com/insights/perspectives/securing-trust-quantum-era-why-financial-industry-must-prepare-together"
+   ]
+  },
+  {
+   "id": "nacha",
+   "name": "Nacha",
+   "sector": "payments",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Published a Quantum-Safe Payments Readiness Implementation Road Map in April 2026, a multi-year plan for the ACH network community.",
+   "sources": [
+    "https://www.nacha.org/sites/default/files/2026-04/Quantum-Safe-Readiness-Plan.pdf"
+   ]
+  },
+  {
+   "id": "dtcc",
+   "name": "DTCC",
+   "sector": "market_infra",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Published a post-quantum security white paper in 2022 setting out first steps, and its 2026 move to X9 Financial PKI cites post-quantum concerns. Its own cryptography migration status is not disclosed.",
+   "sources": [
+    "https://www.dtcc.com/press-releases/2022/dtcc-outlines-post-quantum-security-risks-and-considerations",
+    "https://www.dtcc.com/insights/2026/from-industry-change-to-client-action-helping-clients-prepare-for-x9-financial-pki"
+   ]
+  },
+  {
+   "id": "banque-de-france",
+   "name": "Banque de France",
+   "sector": "central_bank",
+   "country": "France",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Tested post-quantum cryptography in an operational payment system in BIS Project Leap phase 2. Production migration is not disclosed.",
+   "sources": [
+    "https://www.bis.org/publ/othp107.pdf"
+   ]
+  },
+  {
+   "id": "bundesbank",
+   "name": "Deutsche Bundesbank",
+   "sector": "central_bank",
+   "country": "Germany",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Tested post-quantum cryptography in an operational payment system in BIS Project Leap phase 2. Production migration is not disclosed.",
+   "sources": [
+    "https://www.bis.org/publ/othp107.pdf"
+   ]
+  },
+  {
+   "id": "banca-ditalia",
+   "name": "Banca d'Italia",
+   "sector": "central_bank",
+   "country": "Italy",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Tested post-quantum cryptography in an operational payment system in BIS Project Leap phase 2. Production migration is not disclosed.",
+   "sources": [
+    "https://www.bis.org/publ/othp107.pdf"
+   ]
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "sector": "crypto_firm",
+   "country": "US",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "Reported to be building PQ-CoreKMS, a post-quantum version of its key management system targeted within a year, and reviewing its cryptographic infrastructure. Coinbase's own announcement is still to be located.",
+   "sources": [
+    "https://dig.watch/?p=263834",
+    "https://onekey.so/blog/ecosystem/coinbase-starts-a-full-post-quantum-cryptography-upgrade-pq-corekms-targeted-within-one-year-and-a-bitcoin-developer-workshop-with-stanford-20260723232009/"
+   ]
+  },
+  {
+   "id": "circle",
+   "name": "Circle",
+   "sector": "crypto_firm",
+   "country": "US",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "Reported to have published a post-quantum security whitepaper in May 2026 for USDC and its Arc chain, with an opt-in post-quantum signature scheme planned at Arc mainnet. Circle's own document is still to be located.",
+   "sources": [
+    "https://www.cointelegraph.com/news/circle-quantum-proof-roadmap-layer-1-arc",
+    "https://bitcoinist.com/circle-targets-post-quantum-security-in-bold-usdc-roadmap/"
+   ]
+  },
+  {
+   "id": "goldman-sachs",
+   "name": "Goldman Sachs",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "bank-of-america",
+   "name": "Bank of America",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "wells-fargo",
+   "name": "Wells Fargo",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "morgan-stanley",
+   "name": "Morgan Stanley",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "barclays",
+   "name": "Barclays",
+   "sector": "bank",
+   "country": "UK"
+  },
+  {
+   "id": "deutsche-bank",
+   "name": "Deutsche Bank",
+   "sector": "bank",
+   "country": "Germany"
+  },
+  {
+   "id": "bnp-paribas",
+   "name": "BNP Paribas",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "ubs",
+   "name": "UBS",
+   "sector": "bank",
+   "country": "Switzerland"
+  },
+  {
+   "id": "standard-chartered",
+   "name": "Standard Chartered",
+   "sector": "bank",
+   "country": "UK"
+  },
+  {
+   "id": "bbva",
+   "name": "BBVA",
+   "sector": "bank",
+   "country": "Spain"
+  },
+  {
+   "id": "visa",
+   "name": "Visa",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "cme-group",
+   "name": "CME Group",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "nasdaq",
+   "name": "Nasdaq",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "lseg",
+   "name": "LSEG",
+   "sector": "market_infra",
+   "country": "UK"
+  },
+  {
+   "id": "tether",
+   "name": "Tether",
+   "sector": "crypto_firm",
+   "country": null
+  },
+  {
+   "id": "binance",
+   "name": "Binance",
+   "sector": "crypto_firm",
+   "country": null
+  }
+ ]
+}

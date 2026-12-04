@@ -1,137 +1,29 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quantum readiness for onchain lending · Indenture</title>
-<meta name="description" content="Open quantum readiness grades for onchain lending: how much value is still exposed when a quantum computer breaks today's signatures. Loss grades for every market alongside.">
+<title>Quantum readiness for finance and crypto · Indenture</title>
+<meta name="description" content="Open quantum readiness grades for banks, payment networks, market infrastructure, assets and blockchains, each linked to its evidence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="polish.css">
-<link rel="stylesheet" href="palette.css">
-<link rel="stylesheet" href="mobile.css">
-<link rel="stylesheet" href="anystock.css">
-<link rel="stylesheet" href="ui.css">
-<meta name="theme-color" content="#f2f1ec">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#f4f3ee">
 </head>
 <body>
-
 <header class="topbar">
-  <div class="brand"><a href="#/"><b>Indenture</b> <span>quantum readiness</span></a></div>
-  <nav class="nav" id="nav"><a href="#/">Earn</a><a href="#/quantum">Quantum</a><a href="#/ratings">Loss grades</a><a href="#/vaults">Vaults</a><a href="#/exposure">Exposure</a><a href="#/stress">Stress</a><a href="#/compare">Compare</a><a href="#/alerts">Alerts</a><a href="#/protocols">Explore</a><a href="#/api">API</a><a href="#/methodology">Method</a></nav>
-  <div class="topbar-meta mono" id="topbar-meta">loading</div>
-  <button class="theme" id="theme" type="button" title="Toggle theme">◐</button>
+  <a class="brand" href="#/"><b>Indenture</b> <span>quantum readiness</span></a>
+  <nav class="nav" id="nav"><a href="#/" data-r="home">Entities</a><a href="#/method" data-r="method">Method</a><a href="data/latest/entities.csv">CSV</a><a href="data/latest/quantum.json">JSON</a></nav>
 </header>
-
-<main class="wrap">
-
-  <div id="view-home">
-  <section class="hero">
-    <h1 class="page-title">Quantum readiness for <em>onchain</em> lending</h1>
-    <p class="lede">
-      Each quantum grade measures one thing: how much of a chain's value is still exposed on the day a quantum computer can break its signatures.
-      We cover <span id="lede-count">…</span> markets holding <span id="lede-supply">…</span> across <span id="lede-chains">…</span> chains, and show the evidence behind every stage.
-      The loss grade, the chance a lender loses more than 1% of principal within a year, sits beside it on every market.
-    </p>
-    <div id="qhome"></div>
-  </section>
-
-  <section class="section" id="bench"></section>
-
-  <section class="section" id="earn"></section>
-
-  <section class="section" id="follow"></section>
-
-  
-
-  <section class="section"><div id="charts-home"></div></section>
-
-  
-
-  
-
-  
-
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">Markets</h2>
-      <div class="controls">
-        <input type="search" id="q" placeholder="USDC, Morpho, Base" autocomplete="off" spellcheck="false">
-        <select id="f-protocol"><option value="">all protocols</option></select>
-        <select id="f-chain"><option value="">all chains</option></select>
-        <select id="f-kind">
-          <option value="">all types</option>
-          <option value="pooled">pooled</option>
-          <option value="isolated">isolated</option>
-        </select>
-        <select id="f-grade"><option value="">all grades</option></select>
-        <select id="f-min"><option value="0">any size</option><option value="1000000">over $1M</option><option value="10000000">over $10M</option><option value="100000000">over $100M</option></select>
-        <label class="check mono">supply APY over <b id="f-apy-v">0%</b> <input type="range" id="f-apy" min="0" max="20" step="0.5" value="0"></label>
-        <label class="check"><input type="checkbox" id="f-zombie"> show flagged</label>
-        <button type="button" class="btn" id="csv">Download CSV</button>
-      </div>
-    </div>
-    <div class="result-note mono" id="result-note"></div>
-    <div class="table-wrap scroll">
-      <table class="grid sortable" id="markets">
-        <thead>
-          <tr>
-            <th data-k="loanSymbol" class="t-left">Asset</th>
-            <th data-k="collateralSymbol" class="t-left">Collateral</th>
-            <th data-k="marketName" class="t-left">Market</th>
-            <th data-k="qgrade" class="t-left">Quantum</th>
-            <th data-k="psl" class="t-left">Loss grade</th>
-            <th data-k="chain" class="t-left">Chain</th>
-            <th data-k="supplyUsd" class="t-num sorted-desc">Supplied</th>
-            <th data-k="borrowUsd" class="t-num">Borrowed</th>
-            <th data-k="utilization" class="t-num">Util</th>
-            <th data-k="supplyApy" class="t-num">Supply APY</th>
-            <th data-k="borrowApy" class="t-num">Borrow APY</th>
-            <th data-k="lltv" class="t-num">LLTV</th>
-          </tr>
-        </thead>
-        <tbody id="markets-body"></tbody>
-      </table>
-    </div>
-    <div class="more"><button type="button" id="more">Show more</button></div>
-  </section>
-
-  <section class="section" hidden>
-    <h2 class="section-title">Raw data</h2>
-    <p class="lede">
-      Every number here is a JSON file in a public repository. No key and no rate limit.
-      A scheduled job rewrites the files every hour.
-    </p>
-    <div class="table-wrap"><table class="grid" id="api"></table></div>
-  </section>
-
-  </div>
-  <div id="view-detail" hidden></div>
-
-  <footer class="foot mono">
-    <span id="foot-meta">—</span>
-    <span class="sep">|</span>
-    <a href="https://github.com/Imdavid21/Tokos-DEX" rel="noopener">source</a>
-    <span class="sep">|</span>
-    <a href="#/methodology">methodology</a>
-  </footer>
-</main>
-
+<main class="wrap" id="view" aria-live="polite"><p class="empty">Loading the latest grades.</p></main>
+<footer class="foot">
+  <span id="foot-meta">Provisional estimates</span>
+  <span class="sep">|</span>
+  <a href="https://github.com/Imdavid21/Tokos-DEX" rel="noopener">source</a>
+  <span class="sep">|</span>
+  <a href="#/method">method and sources</a>
+</footer>
 <script src="app.js"></script>
-<script src="charts.js"></script>
-<script src="journey.js"></script>
-<script src="depth.js"></script>
-<script src="polish.js"></script>
-<script src="mobile.js"></script>
-<script src="ui.js"></script>
-<script src="entity.js"></script>
-<script src="anystock.js"></script>
-<script src="live.js"></script>
-<script src="risk.js"></script>
-<script src="more.js"></script>
-<script src="quantum.js"></script>
-<script src="embed.js"></script>
 </body>
 </html>

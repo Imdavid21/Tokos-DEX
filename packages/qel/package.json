@@ -1,0 +1,16 @@
+{
+  "name": "@indenture/qel",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Quantum expected loss engine: how much of an entity's value is exposed when a quantum computer breaks its signatures.",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  }
+}

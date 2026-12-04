@@ -36,7 +36,7 @@ for (const s of extract()) {
   if (body.split(/\s+/).length > 70) report("WARN", s, "B3", "long paragraph");
   if ((body.match(/;/g) || []).length > 1) report("WARN", s, "D23", "more than one semicolon");
 }
-for (const f of ["site/app.css", "site/polish.css"]) {
+for (const f of ["site/styles.css"]) {
   const css = fs.readFileSync(f, "utf8");
   if (/text-transform:\s*uppercase/.test(css)) { console.error(`ERROR E22 ${f}  text-transform: uppercase is not allowed`); errors++; }
 }

@@ -1,1 +1,0 @@
-import Link from "next/link";export default function NotFound(){return <div className="page"><div className="empty"><div><h2>Not found</h2><p>This entity is not in the Indenture universe.</p><Link className="btn" href="/ratings" style={{marginTop:14}}>Browse rated markets</Link></div></div></div>}
