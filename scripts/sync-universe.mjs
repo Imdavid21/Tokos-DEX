@@ -9,7 +9,7 @@ const outFile = path.join(root, "data/quantum/universe.json");
 const reg = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/registry.json"), "utf8"));
 const prev = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")) : { chains: [], coins: {}, stablecoins: [] };
 
-const MIN_TVL = 1e5;
+const MIN_TVL = 0;
 const get = async (url) => {
   for (let i = 0; i < 3; i++) {
     try {
