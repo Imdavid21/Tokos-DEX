@@ -2,7 +2,7 @@
  "version": "qel-v0.3",
  "status": "provisional",
  "referenceDate": "2026-12-04",
- "generatedAt": "2026-12-04T06:59:43.894Z",
+ "generatedAt": "2026-12-04T07:00:05.039Z",
  "note": "Chains, assets and institutions. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption. An entity with no reviewed evidence gets no grade.",
  "scenarios": {
   "baseline": {
