@@ -1,9 +1,9 @@
 {
- "version": "qel-v0.1",
+ "version": "qel-v0.2",
  "status": "provisional",
  "referenceDate": "2026-12-04",
- "generatedAt": "2026-12-04T06:30:57.892Z",
- "note": "Chain layer only. Parameters marked assumption are stated defaults, not measurements. Grades are upper bounds until E0, adoption half-life and per-chain latency are measured.",
+ "generatedAt": "2026-12-04T06:42:28.315Z",
+ "note": "Chain layer. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption.",
  "scenarios": {
   "baseline": {
    "id": "baseline",
@@ -24,31 +24,117 @@
    "sigma": 0.7257483892386954
   }
  },
- "defaults": {
+ "parameters": {
   "e0": {
+   "label": "Exposed share, E0",
    "value": 1,
-   "status": "assumption",
-   "basis": "Share of value whose key is exposed is not yet measured. Set to 1, so every grade is an upper bound."
+   "kind": "structural",
+   "range": null,
+   "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+   "sources": [
+    {
+     "title": "ethereum.org, post-quantum cryptography on Ethereum",
+     "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+    },
+    {
+     "title": "Babbush et al., arXiv 2603.28846",
+     "url": "https://arxiv.org/abs/2603.28846"
+    }
+   ],
+   "limits": "Holds for secp256k1 account chains. Revisit when a chain ships post-quantum accounts."
   },
   "dormant": {
+   "label": "Dormant floor, D",
    "value": 0,
-   "status": "assumption",
-   "basis": "Dormant floor not yet measured."
+   "kind": "assumption",
+   "range": [
+    0,
+    0.05
+   ],
+   "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+   "sources": [],
+   "limits": "Would need a count of lending balances idle for years."
   },
   "halfLifeYears": {
-   "value": 3,
-   "status": "assumption",
-   "basis": "No per-chain migration history measured yet."
+   "label": "Adoption half-life, h",
+   "value": 2.06,
+   "kind": "proxy",
+   "range": [
+    1.17,
+    2.06
+   ],
+   "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+   "sources": [
+    {
+     "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+     "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+    },
+    {
+     "title": "Decrypt, SegWit transactions now over 50%",
+     "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+    },
+    {
+     "title": "Spark, SegWit and Taproot adoption tracker",
+     "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+    },
+    {
+     "title": "Coinglass, SegWit adoption data since 2017-08-24",
+     "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+    }
+   ],
+   "limits": "One analog, Bitcoin, measured on transaction share not value. A post-quantum account migration asks users to move keys, which may be slower."
   },
   "yearsPerStage": {
-   "value": 1.5,
-   "status": "assumption",
-   "basis": "Stated default for spec to activation latency per remaining stage."
-  },
-  "stage": {
-   "value": 0,
-   "status": "default",
-   "basis": "No primary-source check done for this chain yet; treated as stage 0."
+   "label": "Years per remaining stage",
+   "value": 0.893,
+   "kind": "measured",
+   "range": [
+    0.5,
+    1.157
+   ],
+   "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+   "dataset": [
+    {
+     "item": "EIP-1559",
+     "created": "2019-04-13",
+     "activated": "2021-08-05",
+     "fork": "London",
+     "years": 2.31
+    },
+    {
+     "item": "EIP-4844",
+     "created": "2022-02-25",
+     "activated": "2024-03-13",
+     "fork": "Cancun",
+     "years": 2.05
+    },
+    {
+     "item": "EIP-7702",
+     "created": "2024-05-07",
+     "activated": "2025-05-07",
+     "fork": "Prague",
+     "years": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "EIP-1559",
+     "url": "https://eips.ethereum.org/EIPS/eip-1559"
+    },
+    {
+     "title": "EIP-4844",
+     "url": "https://eips.ethereum.org/EIPS/eip-4844"
+    },
+    {
+     "title": "EIP-7702",
+     "url": "https://eips.ethereum.org/EIPS/eip-7702"
+    },
+    {
+     "title": "ethereum.org, fork dates",
+     "url": "https://ethereum.org/history"
+    }
+   ],
+   "limits": "Three data points. A post-quantum change is more invasive than these, so the true figure may be higher. Applied to every chain as a proxy, because no other chain's history was measured."
   }
  },
  "stageScale": [
@@ -83,11 +169,11 @@
  ],
  "layers": {
   "markets": {
-   "count": 612,
-   "supplyUsd": 34248698434.96212,
-   "qelBaseline": 0.2301,
+   "count": 606,
+   "supplyUsd": 33410844346.41504,
+   "qelBaseline": 0.1142,
    "supplyByGrade": {
-    "Q-D": 34248698434.96212
+    "Q-C": 33410844346.41504
    },
    "rule": "A market takes its chain's QEL. Other surfaces are unassessed."
   },
@@ -95,8 +181,8 @@
    {
     "protocol": "aave-v3",
     "protocolName": "Aave V3",
-    "supplyUsd": 24232931118.72496,
-    "markets": 173,
+    "supplyUsd": 23865675614.377125,
+    "markets": 172,
     "chains": [
      "Ethereum",
      "Plasma",
@@ -112,40 +198,11 @@
      "Scroll"
     ],
     "qel": {
-     "baseline": 0.231,
-     "early": 0.7464,
-     "late": 0.1613
+     "baseline": 0.1147,
+     "early": 0.5568,
+     "late": 0.0737
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed"
-    }
-   },
-   {
-    "protocol": "morpho-blue",
-    "protocolName": "Morpho Blue",
-    "supplyUsd": 4644913559.896323,
-    "markets": 373,
-    "chains": [
-     "Base",
-     "Ethereum",
-     "Arbitrum",
-     "HyperEVM",
-     "Katana",
-     "Optimism",
-     "Polygon",
-     "Unichain"
-    ],
-    "qel": {
-     "baseline": 0.2292,
-     "early": 0.7447,
-     "late": 0.1599
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -157,17 +214,46 @@
    {
     "protocol": "spark",
     "protocolName": "Spark Lend",
-    "supplyUsd": 4390780472.502284,
+    "supplyUsd": 4372096098.978837,
     "markets": 16,
     "chains": [
      "Ethereum"
     ],
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   },
+   {
+    "protocol": "morpho-blue",
+    "protocolName": "Morpho Blue",
+    "supplyUsd": 4231115000.1745806,
+    "markets": 368,
+    "chains": [
+     "Base",
+     "Ethereum",
+     "Arbitrum",
+     "HyperEVM",
+     "Katana",
+     "Optimism",
+     "Polygon",
+     "Unichain"
+    ],
+    "qel": {
+     "baseline": 0.1138,
+     "early": 0.5546,
+     "late": 0.0731
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -179,7 +265,7 @@
    {
     "protocol": "compound-v3",
     "protocolName": "Compound V3",
-    "supplyUsd": 623445545.309287,
+    "supplyUsd": 601375438.1467651,
     "markets": 9,
     "chains": [
      "Ethereum",
@@ -189,11 +275,11 @@
      "Polygon"
     ],
     "qel": {
-     "baseline": 0.2292,
-     "early": 0.7447,
-     "late": 0.16
+     "baseline": 0.1138,
+     "early": 0.5546,
+     "late": 0.0731
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -205,17 +291,17 @@
    {
     "protocol": "fluid",
     "protocolName": "Fluid",
-    "supplyUsd": 300191656.64699435,
+    "supplyUsd": 284559892.1967401,
     "markets": 6,
     "chains": [
      "Ethereum"
     ],
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -227,17 +313,17 @@
    {
     "protocol": "euler-v2",
     "protocolName": "Euler V2",
-    "supplyUsd": 56436081.88229207,
+    "supplyUsd": 56022302.54100285,
     "markets": 35,
     "chains": [
      "Ethereum"
     ],
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -253,14 +339,14 @@
     "name": "Adpend USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1612711435.8297844,
+    "totalAssetsUsd": 1644404835.5366187,
     "curator": "0xf630D85a72628d73d7c7ffDf8fb4974c2b68a997",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -275,14 +361,14 @@
     "name": "1337 USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 860216348.0906578,
+    "totalAssetsUsd": 876734880.7679708,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -297,14 +383,14 @@
     "name": "Gauntlet USDC Prime",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 394631128.27509075,
+    "totalAssetsUsd": 394837175.3927941,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -319,586 +405,14 @@
     "name": "Steakhouse USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 98255628.08612597,
+    "totalAssetsUsd": 96181817.52188855,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xbeef047a543e45807105e51a8bbefcc5950fcfba",
-    "name": "Steakhouse USDT",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 68894901.7663577,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
-    "name": "Steakhouse USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 61779834.191947415,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xa0804346780b4c2e3be118ac957d1db82f9d7484",
-    "name": "Smokehouse USDT",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 19674005.702687826,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:42161:0x3014ed70b39be395e1a5eb8ab4c4b8a5378e6522",
-    "name": "Not Gauntlet",
-    "chainId": 42161,
-    "chain": "Arbitrum",
-    "totalAssetsUsd": 19079186.919210017,
-    "curator": "0x0000000000000000000000000000000000000000",
-    "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xdd0f28e19c1780eb6396170735d45153d261490d",
-    "name": "Gauntlet USDC Prime",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 15972865.169781929,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0xbeefe94c8ad530842bfe7d8b397938ffc1cb83b2",
-    "name": "Steakhouse Prime USDC",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 11488242.193168363,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x974c8fbf4fd795f66b85b73ebc988a51f1a040a9",
-    "name": "Hakutora USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 11062273.953311604,
-    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xbeefff209270748ddd194831b3fa287a5386f5bc",
-    "name": "Smokehouse USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 10022877.533332381,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x31a5684983eee865d943a696aac155363ba024f9",
-    "name": "Vault Bridge WETH",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 9841283.65616431,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xbeefb9f61cc44895d8aec381373555a64191a9c4",
-    "name": "Vault Bridge USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 8172549.553616405,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x812b2c6ab3f4471c0e43d4bb61098a9211017427",
-    "name": "Vault Bridge WBTC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 7288201.494209109,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x0b6c8ef0de1be5ed1b59e6e7a67fb9442fb9e49c",
-    "name": "Duplicated Key",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 7245592.512439829,
-    "curator": "0x27DE5155c2407Bc0161e571b2086d0B700446D73",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x4ff4186188f8406917293a9e01a1ca16d3cf9e59",
-    "name": "SwissBorg Morpho USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 7060045.610334685,
-    "curator": "0xC684c6587712e5E7BDf9fD64415F23Bd2b05fAec",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xa8875aaebc4f830524e35d57f9772ffacbdd6c45",
-    "name": "Gauntlet USDC RWA",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 6462854.669080921,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x79fd640000f8563a866322483524a4b48f1ed702",
-    "name": "Gauntlet USDT Frontier",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 6202723.580407441,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xbeef050ecd6a16c4e7bffbb52ebba7846c4b8cd4",
-    "name": "Steakhouse ETH",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 5408334.550958506,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0xa71d08a159258553a5ac190d60fa919425ff02ea",
-    "name": "Hakutora USDT",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 5174686.861386964,
-    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0x43cd00de63485618a5ceebe0de364cd6cbeb26e7",
-    "name": "Metronome msETH Vault",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 4771957.880568042,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x2371e134e3455e0593363cbf89d3b6cf53740618",
-    "name": "Gauntlet WETH Prime",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 4769320.288629981,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x1265a81d42d513df40d0031f8f2e1346954d665a",
-    "name": "MEV Capital Elixir USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 4366697.687798521,
-    "curator": "0x0000000000000000000000000000000000000000",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:42161:0xc3415c9231dad88f8146107372143f6dae042967",
-    "name": "frobUSDC",
-    "chainId": 42161,
-    "chain": "Arbitrum",
-    "totalAssetsUsd": 4044048.815455933,
-    "curator": "0x0000000000000000000000000000000000000000",
-    "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0x1401d1271c47648ac70cbcdfa3776d4a87ce006b",
-    "name": "Pangolins USDC",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 3852948.9882480847,
-    "curator": "0x9855475778aa3B492C14E4E12ca0d44c253C9884",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x5b8b9fa8e4145ee06025f642cadb1b47e5f39f04",
-    "name": "OUSD Vault V1",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 3700723.9357026317,
-    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x8eb67a509616cd6a7c1b3c8c21d48ff57df3d458",
-    "name": "Gauntlet USDC Core",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 3552652.2188689,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x8cb3649114051ca5119141a34c200d65dc0faa73",
-    "name": "Gauntlet USDT Prime",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 3538641.7706919373,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x214b47c50057efaa7adc1b1c2608c3751cd77d78",
-    "name": "Apostro Resolv USDC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 3389725.343434807,
-    "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -913,14 +427,520 @@
     "name": "Spark USDC Vault",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 3324927.0084418035,
+    "totalAssetsUsd": 93277473.19145778,
     "curator": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef047a543e45807105e51a8bbefcc5950fcfba",
+    "name": "Steakhouse USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 68458427.29510356,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+    "name": "Steakhouse USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 55257424.87365689,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xa0804346780b4c2e3be118ac957d1db82f9d7484",
+    "name": "Smokehouse USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 19660913.715151783,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x3014ed70b39be395e1a5eb8ab4c4b8a5378e6522",
+    "name": "Not Gauntlet",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 19445616.988729462,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xdd0f28e19c1780eb6396170735d45153d261490d",
+    "name": "Gauntlet USDC Prime",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 15542383.763405997,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xbeefe94c8ad530842bfe7d8b397938ffc1cb83b2",
+    "name": "Steakhouse Prime USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 11508054.859534105,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x974c8fbf4fd795f66b85b73ebc988a51f1a040a9",
+    "name": "Hakutora USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 11064213.04024811,
+    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x31a5684983eee865d943a696aac155363ba024f9",
+    "name": "Vault Bridge WETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 10822044.737198193,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeefff209270748ddd194831b3fa287a5386f5bc",
+    "name": "Smokehouse USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 10022100.761473006,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeefb9f61cc44895d8aec381373555a64191a9c4",
+    "name": "Vault Bridge USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 8743421.842843253,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x0b6c8ef0de1be5ed1b59e6e7a67fb9442fb9e49c",
+    "name": "Duplicated Key",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 7388834.175125191,
+    "curator": "0x27DE5155c2407Bc0161e571b2086d0B700446D73",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x4ff4186188f8406917293a9e01a1ca16d3cf9e59",
+    "name": "SwissBorg Morpho USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 7026209.874591341,
+    "curator": "0xC684c6587712e5E7BDf9fD64415F23Bd2b05fAec",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x812b2c6ab3f4471c0e43d4bb61098a9211017427",
+    "name": "Vault Bridge WBTC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 6821544.567555406,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xa8875aaebc4f830524e35d57f9772ffacbdd6c45",
+    "name": "Gauntlet USDC RWA",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 6390921.764184823,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x79fd640000f8563a866322483524a4b48f1ed702",
+    "name": "Gauntlet USDT Frontier",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 6171609.230801504,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef050ecd6a16c4e7bffbb52ebba7846c4b8cd4",
+    "name": "Steakhouse ETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 5370941.859947952,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xa71d08a159258553a5ac190d60fa919425ff02ea",
+    "name": "Hakutora USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 5174337.41243697,
+    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x2371e134e3455e0593363cbf89d3b6cf53740618",
+    "name": "Gauntlet WETH Prime",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 4736347.552837236,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x43cd00de63485618a5ceebe0de364cd6cbeb26e7",
+    "name": "Metronome msETH Vault",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 4677781.796288647,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x1265a81d42d513df40d0031f8f2e1346954d665a",
+    "name": "MEV Capital Elixir USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 4455727.413039309,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0xc3415c9231dad88f8146107372143f6dae042967",
+    "name": "frobUSDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 4120984.5819473257,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x1401d1271c47648ac70cbcdfa3776d4a87ce006b",
+    "name": "Pangolins USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 3798750.9307021797,
+    "curator": "0x9855475778aa3B492C14E4E12ca0d44c253C9884",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x5b8b9fa8e4145ee06025f642cadb1b47e5f39f04",
+    "name": "OUSD Vault V1",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3718956.8901433046,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -935,14 +955,14 @@
     "name": "Yearn USDT",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 3162898.53387806,
+    "totalAssetsUsd": 3565292.039084588,
     "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -953,18 +973,62 @@
     }
    },
    {
-    "id": "vault:1:0xf9bddd4a9b3a45f980e11fdde96e16364ddbec49",
-    "name": "Yearn OG USDC",
+    "id": "vault:1:0x8eb67a509616cd6a7c1b3c8c21d48ff57df3d458",
+    "name": "Gauntlet USDC Core",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 3157059.9137743656,
-    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "totalAssetsUsd": 3545079.541755352,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x8cb3649114051ca5119141a34c200d65dc0faa73",
+    "name": "Gauntlet USDT Prime",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3535166.503875692,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x214b47c50057efaa7adc1b1c2608c3751cd77d78",
+    "name": "Apostro Resolv USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3458695.4695470557,
+    "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -979,14 +1043,36 @@
     "name": "Clearstar Yield USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 3103223.210519105,
+    "totalAssetsUsd": 3103515.7575406255,
     "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xf9bddd4a9b3a45f980e11fdde96e16364ddbec49",
+    "name": "Yearn OG USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3057154.001335053,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1001,14 +1087,14 @@
     "name": "Safe x Steakhouse USDT",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 2949288.1756805424,
+    "totalAssetsUsd": 2949093.512778801,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1023,14 +1109,14 @@
     "name": "MEV Capital wETH",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 2918142.964008332,
+    "totalAssetsUsd": 2897968.9639206487,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1045,36 +1131,14 @@
     "name": "Moonwell Flagship ETH",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 2759697.191587758,
+    "totalAssetsUsd": 2846694.096703409,
     "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x2bb005127069a0f0325fb7370967e8a2b64fb77e",
-    "name": "Yearn WBTC",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 2657163.9031211236,
-    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1089,14 +1153,14 @@
     "name": "Gauntlet DAI Core",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 2613698.29466871,
+    "totalAssetsUsd": 2734515.2021471364,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1111,14 +1175,14 @@
     "name": "Metronome msETH Vault",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 2572906.7263991735,
+    "totalAssetsUsd": 2523157.0538851935,
     "curator": "0xCE3187216B39ED222319D877956aC6b2eF1961E9",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1133,14 +1197,36 @@
     "name": "Felix USDC",
     "chainId": 999,
     "chain": "HyperEVM",
-    "totalAssetsUsd": 2476134.0511877746,
+    "totalAssetsUsd": 2473034.5923526413,
     "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x2bb005127069a0f0325fb7370967e8a2b64fb77e",
+    "name": "Yearn WBTC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2471284.146966012,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1155,14 +1241,14 @@
     "name": "Vault Bridge USDT",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 2472489.276274751,
+    "totalAssetsUsd": 2471109.950420671,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1177,36 +1263,14 @@
     "name": "Felix USDC (Frontier)",
     "chainId": 999,
     "chain": "HyperEVM",
-    "totalAssetsUsd": 2322768.405349707,
+    "totalAssetsUsd": 2323258.241875886,
     "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0xc1256ae5ff1cf2719d4937adb3bbccab2e00a2ca",
-    "name": "Moonwell Flagship USDC",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 2305219.3183272094,
-    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1221,14 +1285,36 @@
     "name": "Safe x Smokehouse USDT",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 2304930.188223857,
+    "totalAssetsUsd": 2304971.1439228244,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xc1256ae5ff1cf2719d4937adb3bbccab2e00a2ca",
+    "name": "Moonwell Flagship USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 2286154.7052537263,
+    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1243,14 +1329,14 @@
     "name": "Yearn OG USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 2080519.1014663149,
+    "totalAssetsUsd": 2080542.5864919773,
     "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1265,14 +1351,14 @@
     "name": "Gauntlet USDC Frontier",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1911075.9997754975,
+    "totalAssetsUsd": 1911256.1607093737,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1287,14 +1373,14 @@
     "name": "Apostro Resolv USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 1836230.5944623186,
+    "totalAssetsUsd": 1871961.4667473626,
     "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1309,14 +1395,14 @@
     "name": "Safe x Steakhouse USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1782525.2550293126,
+    "totalAssetsUsd": 1782819.4739558091,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1331,14 +1417,14 @@
     "name": " Usual Boosted USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1774627.4951824637,
+    "totalAssetsUsd": 1772737.2889673428,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1353,14 +1439,14 @@
     "name": "Felix USDT0",
     "chainId": 999,
     "chain": "HyperEVM",
-    "totalAssetsUsd": 1597913.6928807155,
+    "totalAssetsUsd": 1596671.3543302894,
     "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1375,36 +1461,14 @@
     "name": "Yearn OG WETH",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1555770.103211515,
+    "totalAssetsUsd": 1545019.9057131333,
     "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0xc0c5689e6f4d256e861f65465b691aeecc0deb12",
-    "name": "Gauntlet USDC Core",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 1535346.2349329798,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1419,14 +1483,36 @@
     "name": "Felix HYPE",
     "chainId": 999,
     "chain": "HyperEVM",
-    "totalAssetsUsd": 1439258.5412450098,
+    "totalAssetsUsd": 1461248.917342661,
     "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xc0c5689e6f4d256e861f65465b691aeecc0deb12",
+    "name": "Gauntlet USDC Core",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 1456514.2242285241,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1441,14 +1527,14 @@
     "name": "Safe x Smokehouse USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1368305.73901256,
+    "totalAssetsUsd": 1394380.4876714866,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1463,14 +1549,14 @@
     "name": "Gauntlet LRT Core",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1358668.6177016778,
+    "totalAssetsUsd": 1349276.1134237389,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1485,14 +1571,14 @@
     "name": "Steakhouse EURC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 1290178.2291330893,
+    "totalAssetsUsd": 1292848.529827981,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1507,14 +1593,14 @@
     "name": "OUSD Vault V1",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 1274742.8214552912,
+    "totalAssetsUsd": 1275028.918287877,
     "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1529,14 +1615,14 @@
     "name": "Gauntlet USDC",
     "chainId": 999,
     "chain": "HyperEVM",
-    "totalAssetsUsd": 1218345.1328000138,
+    "totalAssetsUsd": 1193649.4478817866,
     "curator": "0xe3ea927a0f41B4a84fA9900812E52F8BcB84f396",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1551,14 +1637,14 @@
     "name": "Jarvis jEUR",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 1195397.0396930038,
+    "totalAssetsUsd": 1193202.6228119563,
     "curator": "0x334F27956Ee60237b2Fbca12B2d2cCe72d86b482",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1573,14 +1659,14 @@
     "name": "Clearstar USDC Reactor",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1174723.067543223,
+    "totalAssetsUsd": 1175035.7206986707,
     "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1595,36 +1681,14 @@
     "name": "Cronos USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1150076.4716873732,
+    "totalAssetsUsd": 1149061.1451320427,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:42161:0x5c0c306aaa9f877de636f4d5822ca9f2e81563ba",
-    "name": "Steakhouse High Yield USDC",
-    "chainId": 42161,
-    "chain": "Arbitrum",
-    "totalAssetsUsd": 1037082.1119019664,
-    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
-    "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1639,36 +1703,14 @@
     "name": "Resolv USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1030628.347884515,
+    "totalAssetsUsd": 1030725.5072678445,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x2ed10624315b74a78f11fabedaa1a228c198aefb",
-    "name": "Gauntlet EURC Core",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 1026776.2935018343,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1683,14 +1725,58 @@
     "name": "Index Coop hyETH",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 1012741.1760783602,
+    "totalAssetsUsd": 957351.0931017398,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x5c0c306aaa9f877de636f4d5822ca9f2e81563ba",
+    "name": "Steakhouse High Yield USDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 948936.3821391145,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
+    },
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x2ed10624315b74a78f11fabedaa1a228c198aefb",
+    "name": "Gauntlet EURC Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 915932.0748261457,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1705,36 +1791,14 @@
     "name": "Steakhouse High Yield USDC v1.1",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 845447.0564869136,
+    "totalAssetsUsd": 884321.5437370512,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0x543257ef2161176d7c8cd90ba65c2d4caef5a796",
-    "name": "Moonwell Frontier cbBTC",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 829947.6800378789,
-    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1749,14 +1813,14 @@
     "name": "IMF USDS",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 819958.1800958075,
+    "totalAssetsUsd": 820032.6284880295,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1767,18 +1831,18 @@
     }
    },
    {
-    "id": "vault:8453:0xf24608e0ccb972b0b0f4a6446a0bbf58c701a026",
-    "name": "Moonwell Flagship EURC",
+    "id": "vault:8453:0x543257ef2161176d7c8cd90ba65c2d4caef5a796",
+    "name": "Moonwell Frontier cbBTC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 742443.2350878251,
+    "totalAssetsUsd": 797228.0624147085,
     "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1793,14 +1857,14 @@
     "name": "MEV Capital HYPE",
     "chainId": 999,
     "chain": "HyperEVM",
-    "totalAssetsUsd": 733164.1072298713,
+    "totalAssetsUsd": 744548.178504003,
     "curator": "0xb830B8B1A41c38603dBC6E4b562Ff599eDB415C4",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1811,18 +1875,18 @@
     }
    },
    {
-    "id": "vault:1:0x443df5eee3196e9b2dd77cabd3ea76c3dee8f9b2",
-    "name": "Gauntlet WBTC Core",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 715977.6430180536,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "id": "vault:8453:0xf24608e0ccb972b0b0f4a6446a0bbf58c701a026",
+    "name": "Moonwell Flagship EURC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 733555.811240532,
+    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1837,36 +1901,14 @@
     "name": "Seamless USDC Vault",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 697389.4564768788,
+    "totalAssetsUsd": 697098.4620641576,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:1:0x749794e985af5a9a384b9cee6d88dab4ce1576a1",
-    "name": "MEV Capital USD0",
-    "chainId": 1,
-    "chain": "Ethereum",
-    "totalAssetsUsd": 678607.7641466188,
-    "curator": "0x38afC3aA2c76b4cA1F8e1DabA68e998e1F4782DB",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1881,14 +1923,36 @@
     "name": "Tanken USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 676893.3352521531,
+    "totalAssetsUsd": 689884.0079009656,
     "curator": "0x12393CCf9553Eb402fFEB43678565ea5727cEcF6",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x749794e985af5a9a384b9cee6d88dab4ce1576a1",
+    "name": "MEV Capital USD0",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 684075.3085916631,
+    "curator": "0x38afC3aA2c76b4cA1F8e1DabA68e998e1F4782DB",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1903,14 +1967,14 @@
     "name": "August AUSD",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 673375.3730281378,
+    "totalAssetsUsd": 674359.194050237,
     "curator": "0x7AE0c0A7800466A6738e8a41DFC0CDd854aBF017",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1921,18 +1985,18 @@
     }
    },
    {
-    "id": "vault:42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
-    "name": "MEV Capital USDC",
-    "chainId": 42161,
-    "chain": "Arbitrum",
-    "totalAssetsUsd": 651873.7358521197,
-    "curator": "0x0000000000000000000000000000000000000000",
+    "id": "vault:1:0x443df5eee3196e9b2dd77cabd3ea76c3dee8f9b2",
+    "name": "Gauntlet WBTC Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 665891.6736937079,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1947,14 +2011,36 @@
     "name": "Vaultik USDC",
     "chainId": 42161,
     "chain": "Arbitrum",
-    "totalAssetsUsd": 641913.7417952531,
+    "totalAssetsUsd": 654596.4226270186,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+    "name": "MEV Capital USDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 651935.1892851775,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1969,14 +2055,14 @@
     "name": "Hybrid Tandem Propulsion USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 614876.1968497798,
+    "totalAssetsUsd": 614934.3580656787,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -1991,14 +2077,14 @@
     "name": "Hyperithm USDC Apex",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 596747.2609678967,
+    "totalAssetsUsd": 596884.0184191898,
     "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2013,14 +2099,14 @@
     "name": "Safe x Steakhouse USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 526605.6156174642,
+    "totalAssetsUsd": 526714.3336051474,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2035,36 +2121,14 @@
     "name": "Metronome msUSD Vault",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 507896.70813553745,
+    "totalAssetsUsd": 498418.46044304967,
     "curator": "0xCE3187216B39ED222319D877956aC6b2eF1961E9",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:8453:0x6b13c060f13af1fdb319f52315bbbf3fb1d88844",
-    "name": "Gauntlet WETH Core",
-    "chainId": 8453,
-    "chain": "Base",
-    "totalAssetsUsd": 488950.15606382047,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2079,14 +2143,14 @@
     "name": "Gauntlet USDC Prime",
     "chainId": 42161,
     "chain": "Arbitrum",
-    "totalAssetsUsd": 469839.4289087808,
+    "totalAssetsUsd": 469931.62027753546,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2101,36 +2165,14 @@
     "name": "Compound USDC",
     "chainId": 137,
     "chain": "Polygon",
-    "totalAssetsUsd": 455815.27321291156,
+    "totalAssetsUsd": 455983.09603336366,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
-    "surfaces": {
-     "chain": "assessed",
-     "oracle": "unassessed",
-     "collateralIssuer": "unassessed",
-     "loanIssuer": "unassessed",
-     "admin": "unassessed",
-     "curatorKey": "unassessed"
-    }
-   },
-   {
-    "id": "vault:10:0xc30ce6a5758786e0f640cc5f881dd96e9a1c5c59",
-    "name": "Gauntlet USDC Prime",
-    "chainId": 10,
-    "chain": "Optimism",
-    "totalAssetsUsd": 453261.18812931475,
-    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
-    },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2145,14 +2187,36 @@
     "name": "Re7 WETH",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 450364.8417835796,
+    "totalAssetsUsd": 447250.1864808671,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:10:0xc30ce6a5758786e0f640cc5f881dd96e9a1c5c59",
+    "name": "Gauntlet USDC Prime",
+    "chainId": 10,
+    "chain": "Optimism",
+    "totalAssetsUsd": 447128.32528606826,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2167,14 +2231,36 @@
     "name": "Waterline Reservoir USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 440719.5823133666,
+    "totalAssetsUsd": 440888.91524422343,
     "curator": "0xC5fA35a7DA6798211d4AcD6b1D36F2f3E8c6dBdB",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x6b13c060f13af1fdb319f52315bbbf3fb1d88844",
+    "name": "Gauntlet WETH Core",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 440714.6170811592,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
+    },
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2189,14 +2275,14 @@
     "name": "Extrafi XLend USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 433064.0144637974,
+    "totalAssetsUsd": 433104.84026940796,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2211,14 +2297,14 @@
     "name": "Longtail Strategy USDS",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 371342.8698826591,
+    "totalAssetsUsd": 371372.3938751167,
     "curator": "0x4533f3b2012CCc8786CC19A489b373b6C4FCA751",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2233,14 +2319,14 @@
     "name": "Gauntlet eUSD Core",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 343313.65418579645,
+    "totalAssetsUsd": 343745.1916386867,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2255,14 +2341,14 @@
     "name": "Avantgarde USDC Core",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 343060.8189771026,
+    "totalAssetsUsd": 343093.16000254086,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2277,14 +2363,14 @@
     "name": "UltraYield USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 341960.16687074443,
+    "totalAssetsUsd": 338595.36958355695,
     "curator": "0x0000000000000000000000000000000000000000",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2299,14 +2385,14 @@
     "name": "Gauntlet USDC Core",
     "chainId": 42161,
     "chain": "Arbitrum",
-    "totalAssetsUsd": 338732.02880369895,
+    "totalAssetsUsd": 336918.23093487177,
     "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2321,14 +2407,14 @@
     "name": "Hyperithm USDC Apex",
     "chainId": 42161,
     "chain": "Arbitrum",
-    "totalAssetsUsd": 294172.7461012071,
+    "totalAssetsUsd": 294217.55980636843,
     "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2343,14 +2429,14 @@
     "name": "Lulo USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 283638.50526708056,
+    "totalAssetsUsd": 283665.9673116517,
     "curator": "0x3E7b25304a7002E6EaF65B10717d0594Ed2247ED",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2365,14 +2451,14 @@
     "name": "Steakhouse Prime USDC",
     "chainId": 747474,
     "chain": "Katana",
-    "totalAssetsUsd": 281699.1690617457,
+    "totalAssetsUsd": 281711.0091921242,
     "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
     "qel": {
-     "baseline": 0.2993,
-     "early": 0.8342,
-     "late": 0.2127
+     "baseline": 0.1484,
+     "early": 0.6543,
+     "late": 0.096
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2387,14 +2473,14 @@
     "name": "Yield Clearstar USDC",
     "chainId": 8453,
     "chain": "Base",
-    "totalAssetsUsd": 277973.11013132153,
+    "totalAssetsUsd": 276487.66703822603,
     "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2409,14 +2495,14 @@
     "name": "SovaBase USDC",
     "chainId": 1,
     "chain": "Ethereum",
-    "totalAssetsUsd": 252701.07431261195,
+    "totalAssetsUsd": 257853.776979675,
     "curator": "0xBa6c285A341b90ec79eBa265c5E7E1Cf7246649a",
     "qel": {
-     "baseline": 0.2262,
-     "early": 0.7409,
-     "late": 0.1577
+     "baseline": 0.1123,
+     "early": 0.5502,
+     "late": 0.0721
     },
-    "grade": "Q-D",
+    "grade": "Q-C",
     "surfaces": {
      "chain": "assessed",
      "oracle": "unassessed",
@@ -2442,55 +2528,272 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 3
+    "halfLifeYears": 2.06,
+    "availYears": 1.786
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2262,
-    "early": 0.7409,
-    "late": 0.1577
+    "baseline": 0.1123,
+    "early": 0.5502,
+    "late": 0.0721
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0.2
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2028.7,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0866,
+     0.1328
+    ],
+    "halfLifeYears": [
+     0.0538,
+     0.1123
+    ],
+    "dormant": [
+     0.1123,
+     0.1567
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 1,
+     "kind": "sourced",
+     "basis": "Dedicated Ethereum Foundation post-quantum team since January 2026, public roadmap and interop devnets. EIP-8141 account abstraction is a candidate for Hegota, not accepted. No post-quantum signature path on mainnet.",
+     "sources": [
+      {
+       "title": "https://pq.ethereum.org/",
+       "url": "https://pq.ethereum.org/"
+      },
+      {
+       "title": "https://ethereum.org/roadmap/future-proofing/",
+       "url": "https://ethereum.org/roadmap/future-proofing/"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   },
   {
    "chainId": 8453,
    "chain": "Base",
    "supplyUsd": 2618630000,
    "borrowUsd": 1928670000,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "inherited",
+   "stageBasis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Base specific plan checked.",
+   "stageSource": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 3
+    "halfLifeYears": 2.06,
+    "availYears": 1.786
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2262,
-    "early": 0.7409,
-    "late": 0.1577
+    "baseline": 0.1123,
+    "early": 0.5502,
+    "late": 0.0721
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0.2
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2028.7,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0866,
+     0.1328
+    ],
+    "halfLifeYears": [
+     0.0538,
+     0.1123
+    ],
+    "dormant": [
+     0.1123,
+     0.1567
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 1,
+     "kind": "sourced",
+     "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Base specific plan checked.",
+     "sources": [
+      {
+       "title": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+       "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   },
   {
    "chainId": 9745,
@@ -2505,24 +2808,125 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 42161,
@@ -2537,86 +2941,401 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 43114,
    "chain": "Avalanche",
    "supplyUsd": 304414000,
    "borrowUsd": 109591000,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "primary",
+   "stageBasis": "Community ACP proposal AIP-QR-001 is open as a pull request on the Avalanche ACP repository. Not adopted.",
+   "stageSource": "https://github.com/avalanche-foundation/ACPs/pull/278",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 3
+    "halfLifeYears": 2.06,
+    "availYears": 1.786
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2262,
-    "early": 0.7409,
-    "late": 0.1577
+    "baseline": 0.1123,
+    "early": 0.5502,
+    "late": 0.0721
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0.2
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2028.7,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0866,
+     0.1328
+    ],
+    "halfLifeYears": [
+     0.0538,
+     0.1123
+    ],
+    "dormant": [
+     0.1123,
+     0.1567
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 1,
+     "kind": "sourced",
+     "basis": "Community ACP proposal AIP-QR-001 is open as a pull request on the Avalanche ACP repository. Not adopted.",
+     "sources": [
+      {
+       "title": "https://github.com/avalanche-foundation/ACPs/pull/278",
+       "url": "https://github.com/avalanche-foundation/ACPs/pull/278"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   },
   {
    "chainId": 56,
    "chain": "BNB Chain",
    "supplyUsd": 216175000,
    "borrowUsd": 63598200,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 2,
+   "stageStatus": "primary",
+   "stageBasis": "BNB Chain published a migration report on 14 May 2026 after testing ML-DSA-44 transaction signatures and pqSTARK vote aggregation in a benchmark. No activation date or mainnet release.",
+   "stageSource": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 1.5
+    "halfLifeYears": 2.06,
+    "availYears": 0.893
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.1629,
-    "early": 0.5978,
-    "late": 0.1127
+    "baseline": 0.0835,
+    "early": 0.4302,
+    "late": 0.0535
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
    "gradeLate": "Q-C",
-   "evidenceCoverage": 0.2
+   "pathLiveYear": 2027.8,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0732,
+     0.0912
+    ],
+    "halfLifeYears": [
+     0.0322,
+     0.0835
+    ],
+    "dormant": [
+     0.0835,
+     0.1293
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 2,
+     "kind": "sourced",
+     "basis": "BNB Chain published a migration report on 14 May 2026 after testing ML-DSA-44 transaction signatures and pqSTARK vote aggregation in a benchmark. No activation date or mainnet release.",
+     "sources": [
+      {
+       "title": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+       "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   },
   {
    "chainId": 137,
@@ -2631,55 +3350,263 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 10,
    "chain": "Optimism",
    "supplyUsd": 57189600,
    "borrowUsd": 25237200,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "primary",
+   "stageBasis": "OP Labs published a Superchain post-quantum roadmap on 14 January 2026. The signature scheme is not yet decided.",
+   "stageSource": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 3
+    "halfLifeYears": 2.06,
+    "availYears": 1.786
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2262,
-    "early": 0.7409,
-    "late": 0.1577
+    "baseline": 0.1123,
+    "early": 0.5502,
+    "late": 0.0721
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0.2
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2028.7,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0866,
+     0.1328
+    ],
+    "halfLifeYears": [
+     0.0538,
+     0.1123
+    ],
+    "dormant": [
+     0.1123,
+     0.1567
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 1,
+     "kind": "sourced",
+     "basis": "OP Labs published a Superchain post-quantum roadmap on 14 January 2026. The signature scheme is not yet decided.",
+     "sources": [
+      {
+       "title": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+       "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   },
   {
    "chainId": 100,
@@ -2694,24 +3621,125 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 999,
@@ -2726,24 +3754,125 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 747474,
@@ -2758,24 +3887,125 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 59144,
@@ -2790,55 +4020,263 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 146,
    "chain": "Sonic",
    "supplyUsd": 3758740,
    "borrowUsd": 1118480,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "primary",
+   "stageBasis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
+   "stageSource": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 3
+    "halfLifeYears": 2.06,
+    "availYears": 1.786
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2262,
-    "early": 0.7409,
-    "late": 0.1577
+    "baseline": 0.1123,
+    "early": 0.5502,
+    "late": 0.0721
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0.2
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2028.7,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0866,
+     0.1328
+    ],
+    "halfLifeYears": [
+     0.0538,
+     0.1123
+    ],
+    "dormant": [
+     0.1123,
+     0.1567
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 1,
+     "kind": "sourced",
+     "basis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
+     "sources": [
+      {
+       "title": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
+       "url": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   },
   {
    "chainId": 534352,
@@ -2853,55 +4291,263 @@
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 4.5
+    "halfLifeYears": 2.06,
+    "availYears": 2.6790000000000003
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1484,
+    "early": 0.6543,
+    "late": 0.096
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2029.6,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.1023,
+     0.1853
+    ],
+    "halfLifeYears": [
+     0.085,
+     0.1484
+    ],
+    "dormant": [
+     0.1484,
+     0.191
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 0,
+     "kind": "default",
+     "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+     "sources": []
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.5
   },
   {
    "chainId": 130,
    "chain": "Unichain",
    "supplyUsd": 499720,
    "borrowUsd": 423336,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "inherited",
+   "stageBasis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Unichain specific plan checked.",
+   "stageSource": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
-    "halfLifeYears": 3,
-    "availYears": 3
+    "halfLifeYears": 2.06,
+    "availYears": 1.786
    },
    "assumptions": [
-    "e0",
-    "dormant",
-    "halfLifeYears",
-    "yearsPerStage"
+    "dormant"
+   ],
+   "proxies": [
+    "halfLifeYears"
    ],
    "qel": {
-    "baseline": 0.2262,
-    "early": 0.7409,
-    "late": 0.1577
+    "baseline": 0.1123,
+    "early": 0.5502,
+    "late": 0.0721
    },
-   "grade": "Q-D",
+   "grade": "Q-C",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0.2
+   "gradeLate": "Q-C",
+   "pathLiveYear": 2028.7,
+   "sensitivity": {
+    "note": "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    "yearsPerStage": [
+     0.0866,
+     0.1328
+    ],
+    "halfLifeYears": [
+     0.0538,
+     0.1123
+    ],
+    "dormant": [
+     0.1123,
+     0.1567
+    ]
+   },
+   "breakdown": [
+    {
+     "param": "stage",
+     "label": "Migration stage",
+     "value": 1,
+     "kind": "sourced",
+     "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Unichain specific plan checked.",
+     "sources": [
+      {
+       "title": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+       "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"
+      }
+     ]
+    },
+    {
+     "param": "e0",
+     "label": "Exposed share, E0",
+     "value": 1,
+     "kind": "structural",
+     "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+     "sources": [
+      {
+       "title": "ethereum.org, post-quantum cryptography on Ethereum",
+       "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+      },
+      {
+       "title": "Babbush et al., arXiv 2603.28846",
+       "url": "https://arxiv.org/abs/2603.28846"
+      }
+     ]
+    },
+    {
+     "param": "yearsPerStage",
+     "label": "Years per remaining stage",
+     "value": 0.893,
+     "kind": "measured",
+     "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+     "sources": [
+      {
+       "title": "EIP-1559",
+       "url": "https://eips.ethereum.org/EIPS/eip-1559"
+      },
+      {
+       "title": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "title": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      },
+      {
+       "title": "ethereum.org, fork dates",
+       "url": "https://ethereum.org/history"
+      }
+     ]
+    },
+    {
+     "param": "halfLifeYears",
+     "label": "Adoption half-life, h",
+     "value": 2.06,
+     "kind": "proxy",
+     "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+     "sources": [
+      {
+       "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+       "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+      },
+      {
+       "title": "Decrypt, SegWit transactions now over 50%",
+       "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+      },
+      {
+       "title": "Spark, SegWit and Taproot adoption tracker",
+       "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+      },
+      {
+       "title": "Coinglass, SegWit adoption data since 2017-08-24",
+       "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+      }
+     ]
+    },
+    {
+     "param": "dormant",
+     "label": "Dormant floor, D",
+     "value": 0,
+     "kind": "assumption",
+     "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+     "sources": []
+    }
+   ],
+   "evidenceCoverage": 0.7
   }
  ]
 }

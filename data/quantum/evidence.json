@@ -1,8 +1,8 @@
 {
-  "version": "qel-v0.1",
+  "version": "qel-v0.2",
   "referenceDate": "2026-12-04",
   "status": "provisional",
-  "note": "Chain layer only. Parameters marked assumption are stated defaults, not measurements. Grades are upper bounds until E0, adoption half-life and per-chain latency are measured.",
+  "note": "Chain layer. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption.",
   "arrival": {
     "baseline": {
       "label": "Baseline, Global Risk Institute 2025 survey",
@@ -27,26 +27,6 @@
     }
   },
   "defaults": {
-    "e0": {
-      "value": 1,
-      "status": "assumption",
-      "basis": "Share of value whose key is exposed is not yet measured. Set to 1, so every grade is an upper bound."
-    },
-    "dormant": {
-      "value": 0,
-      "status": "assumption",
-      "basis": "Dormant floor not yet measured."
-    },
-    "halfLifeYears": {
-      "value": 3,
-      "status": "assumption",
-      "basis": "No per-chain migration history measured yet."
-    },
-    "yearsPerStage": {
-      "value": 1.5,
-      "status": "assumption",
-      "basis": "Stated default for spec to activation latency per remaining stage."
-    },
     "stage": {
       "value": 0,
       "status": "default",
@@ -153,5 +133,118 @@
     "secondary": "Stage from secondary reporting, primary link pending",
     "default": "No evidence found, stage 0 assumed"
   },
-  "measuredSlot": "Add chains.<id>.measured.<param> = { value, source, method, measuredAt } for e0, dormant, halfLifeYears or yearsPerStage. The build refuses a measured value without all four fields."
+  "measuredSlot": "Add chains.<id>.measured.<param> = { value, source, method, measuredAt } for e0, dormant, halfLifeYears or yearsPerStage. The build refuses a measured value without all four fields.",
+  "params": {
+    "e0": {
+      "label": "Exposed share, E0",
+      "value": 1,
+      "kind": "structural",
+      "range": null,
+      "basis": "A lender can only hold a position by signing a deposit, and an Ethereum style account exposes its public key the first time it signs. Every depositor on an ECDSA chain is therefore exposed today. Contract wallets are controlled by ECDSA owner keys. Post-quantum accounts do not exist on these chains yet, so none is excluded.",
+      "sources": [
+        {
+          "title": "ethereum.org, post-quantum cryptography on Ethereum",
+          "url": "https://ethereum.org/roadmap/security/quantum-resistance/"
+        },
+        {
+          "title": "Babbush et al., arXiv 2603.28846",
+          "url": "https://arxiv.org/abs/2603.28846"
+        }
+      ],
+      "limits": "Holds for secp256k1 account chains. Revisit when a chain ships post-quantum accounts."
+    },
+    "dormant": {
+      "label": "Dormant floor, D",
+      "value": 0,
+      "kind": "assumption",
+      "range": [
+        0,
+        0.05
+      ],
+      "basis": "Share of exposed value that never migrates. Not measured. Set to zero and shown with a 5% sensitivity case so readers can see the effect.",
+      "sources": [],
+      "limits": "Would need a count of lending balances idle for years."
+    },
+    "halfLifeYears": {
+      "label": "Adoption half-life, h",
+      "value": 2.06,
+      "kind": "proxy",
+      "range": [
+        1.17,
+        2.06
+      ],
+      "basis": "Closest measured signature format migration: Bitcoin SegWit. Activated August 2017, it reached 50.5% of transactions by September 2019, about 2.06 years, so the legacy share halved in that time. Another published reading had it near 48.5% after 14 months (1.17 years). The slower reading is used.",
+      "sources": [
+        {
+          "title": "Cointelegraph, SegWit share over 50% (Sep 2019)",
+          "url": "https://regional-front.cointelegraph.com/news/share-of-segwit-spending-bitcoin-transactions-now-over-50"
+        },
+        {
+          "title": "Decrypt, SegWit transactions now over 50%",
+          "url": "https://decrypt.co/9278/segwit-transactions-now-make-up-over-50-of-bitcoin-payments"
+        },
+        {
+          "title": "Spark, SegWit and Taproot adoption tracker",
+          "url": "https://www.spark.money/tools/bitcoin-segwit-adoption-tracker"
+        },
+        {
+          "title": "Coinglass, SegWit adoption data since 2017-08-24",
+          "url": "https://www.coinglass.com/pro/onchain/bitcoin-segwit-transaction-adoption-rate"
+        }
+      ],
+      "limits": "One analog, Bitcoin, measured on transaction share not value. A post-quantum account migration asks users to move keys, which may be slower."
+    },
+    "yearsPerStage": {
+      "label": "Years per remaining stage",
+      "value": 0.893,
+      "kind": "measured",
+      "range": [
+        0.5,
+        1.157
+      ],
+      "basis": "Ethereum's own draft to mainnet time for three user facing core changes, halved because stage 1 to stage 3 spans two stages. Mean 1.79 years across the three, so 0.893 years per stage.",
+      "dataset": [
+        {
+          "item": "EIP-1559",
+          "created": "2019-04-13",
+          "activated": "2021-08-05",
+          "fork": "London",
+          "years": 2.31
+        },
+        {
+          "item": "EIP-4844",
+          "created": "2022-02-25",
+          "activated": "2024-03-13",
+          "fork": "Cancun",
+          "years": 2.05
+        },
+        {
+          "item": "EIP-7702",
+          "created": "2024-05-07",
+          "activated": "2025-05-07",
+          "fork": "Prague",
+          "years": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "title": "EIP-1559",
+          "url": "https://eips.ethereum.org/EIPS/eip-1559"
+        },
+        {
+          "title": "EIP-4844",
+          "url": "https://eips.ethereum.org/EIPS/eip-4844"
+        },
+        {
+          "title": "EIP-7702",
+          "url": "https://eips.ethereum.org/EIPS/eip-7702"
+        },
+        {
+          "title": "ethereum.org, fork dates",
+          "url": "https://ethereum.org/history"
+        }
+      ],
+      "limits": "Three data points. A post-quantum change is more invasive than these, so the true figure may be higher. Applied to every chain as a proxy, because no other chain's history was measured."
+    }
+  }
 }

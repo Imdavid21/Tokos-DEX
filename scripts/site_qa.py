@@ -158,7 +158,7 @@ def main():
         qtxt = pg.inner_text("#view-detail")
         check(all(c["chain"] in qtxt for c in qd["chains"][:5]), "quantum page lists chains")
         check(f"{qd['chains'][0]['qel']['baseline'] * 100:.1f}%" in qtxt, "quantum top chain QEL shown")
-        check("upper bounds" in qtxt, "quantum page states assumptions")
+        check("provisional" in qtxt, "quantum page states assumptions")
         L = qd["layers"]
         check(L["protocols"][0]["protocolName"] in qtxt, "quantum page lists protocols")
         check(sum(1 for r in pg.query_selector_all("#view-detail table")) >= 3, "quantum page has chain, protocol and vault tables")
@@ -166,6 +166,15 @@ def main():
         bands = [(0.01,"Q-A"),(0.05,"Q-B"),(0.15,"Q-C"),(0.35,"Q-D"),(9,"Q-E")]
         check(all(next(g for b,g in bands if c["qel"]["baseline"] < b) == c["grade"] for c in qd["chains"]), "quantum grade matches band for every chain")
         check(all(c["qel"]["early"] >= c["qel"]["baseline"] >= c["qel"]["late"] for c in qd["chains"]), "early QEL above baseline above late")
+        PK = ("structural", "measured", "proxy", "assumption")
+        check(all(v["kind"] in PK for v in qd["parameters"].values()), "every parameter has a valid kind")
+        check(all(v["sources"] for v in qd["parameters"].values() if v["kind"] != "assumption"), "every non assumption parameter has a source link")
+        check(all(s["url"].startswith("https://") for v in qd["parameters"].values() for s in v["sources"]), "parameter sources are https links")
+        ds = qd["parameters"]["yearsPerStage"]["dataset"]
+        check(abs(sum(d["years"] for d in ds) / len(ds) / 2 - qd["parameters"]["yearsPerStage"]["value"]) < 0.005, "years per stage equals half the mean of its dataset")
+        check(all(len(c["breakdown"]) == 5 for c in qd["chains"]), "every chain has a full breakdown")
+        check(all(c["sensitivity"]["yearsPerStage"][0] <= c["qel"]["baseline"] <= c["sensitivity"]["yearsPerStage"][1] for c in qd["chains"]), "baseline sits inside its latency sensitivity range")
+        check(pg.evaluate("document.querySelectorAll('#view-detail details').length") == len(qd["chains"]), "quantum page has a breakdown per chain")
         check(all(c["stageStatus"] == "default" or c["stageSource"] for c in qd["chains"]), "every non-default stage carries a source link")
 
         # 8 phone width, no horizontal scroll

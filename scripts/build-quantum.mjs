@@ -8,36 +8,53 @@ const eng = await import(path.join(root, "packages/ratings/dist/index.js"));
 const ev = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/evidence.json"), "utf8"));
 const chains = JSON.parse(fs.readFileSync(path.join(root, "data/latest/chains.json"), "utf8"));
 const ref = new Date(ev.referenceDate + "T00:00:00Z");
-const yearsTo = (y) => y - (ref.getUTCFullYear() + (ref - Date.UTC(ref.getUTCFullYear(), 0, 1)) / (365.25 * 864e5));
+const refYear = ref.getUTCFullYear() + (ref - Date.UTC(ref.getUTCFullYear(), 0, 1)) / (365.25 * 864e5);
+const yearsTo = (y) => y - refYear;
 const sigma = eng.fitLognormal(ev.arrival.baseline.fit.t1, ev.arrival.baseline.fit.p1, ev.arrival.baseline.fit.t2, ev.arrival.baseline.fit.p2);
 const scenarios = {
   baseline: { id: "baseline", label: ev.arrival.baseline.label, ...sigma },
   early: { id: "early", label: ev.arrival.early.label, medianYears: yearsTo(ev.arrival.early.medianYear + 0.5), sigma: sigma.sigma },
   late: { id: "late", label: ev.arrival.late.label, medianYears: yearsTo(ev.arrival.late.medianYear + 0.5), sigma: sigma.sigma },
 };
-const d = ev.defaults;
+const P = ev.params;
+const KIND_WEIGHT = { structural: 1, measured: 1, proxy: 0.5, assumption: 0 };
 const round = (n) => Math.round(n * 1e4) / 1e4;
 const rows = chains.chains.map((c) => {
   const e = ev.chains[String(c.chainId)];
-  const stage = e ? e.stage : d.stage.value;
-  // A measured value in the evidence file overrides the stated default and must carry source, method and date.
-  const meas = (k, dflt) => {
+  const stage = e ? e.stage : ev.defaults.stage.value;
+  // A chain level measured value in the evidence file overrides the registry value and must carry source, method and date.
+  const val = (k) => {
     const m = e?.measured?.[k];
-    if (m == null) return { v: dflt, measured: false };
+    if (m == null) return { v: P[k].value, kind: P[k].kind, sources: P[k].sources, chainLevel: false };
     if (typeof m.value !== "number" || !m.source || !m.method || !m.measuredAt) throw new Error(`measured ${k} for chain ${c.chainId} needs value, source, method, measuredAt`);
-    return { v: m.value, measured: true };
+    return { v: m.value, kind: "measured", sources: [{ title: m.method, url: m.source }], chainLevel: true };
   };
-  const E0 = meas("e0", d.e0.value), DM = meas("dormant", d.dormant.value), HL = meas("halfLifeYears", d.halfLifeYears.value), YS = meas("yearsPerStage", d.yearsPerStage.value);
-  const p = { e0: E0.v, dormant: DM.v, halfLifeYears: HL.v, availYears: eng.availYearsForStage(stage, YS.v) };
-  const q = Object.fromEntries(Object.keys(scenarios).map((k) => [k, round(eng.qel(p, scenarios[k]))]));
-  const stageOk = e && (e.status === "primary" || e.status === "inherited") ? 1 : 0;
-  const sourced = stageOk + [E0, DM, HL, YS].filter((x) => x.measured).length;
+  const E0 = val("e0"), DM = val("dormant"), HL = val("halfLifeYears"), YS = val("yearsPerStage");
+  const mk = (e0, dm, hl, ys) => ({ e0, dormant: dm, halfLifeYears: hl, availYears: eng.availYearsForStage(stage, ys) });
+  const p = mk(E0.v, DM.v, HL.v, YS.v);
+  const qAll = (pp) => Object.fromEntries(Object.keys(scenarios).map((k) => [k, round(eng.qel(pp, scenarios[k]))]));
+  const q = qAll(p);
+  const rg = (k) => P[k].range ?? [P[k].value, P[k].value];
+  const sens = {
+    note: "Baseline arrival QEL with one parameter moved to the end of its published range, others held.",
+    yearsPerStage: [round(eng.qel(mk(E0.v, DM.v, HL.v, rg("yearsPerStage")[0]), scenarios.baseline)), round(eng.qel(mk(E0.v, DM.v, HL.v, rg("yearsPerStage")[1]), scenarios.baseline))],
+    halfLifeYears: [round(eng.qel(mk(E0.v, DM.v, rg("halfLifeYears")[0], YS.v), scenarios.baseline)), round(eng.qel(mk(E0.v, DM.v, rg("halfLifeYears")[1], YS.v), scenarios.baseline))],
+    dormant: [round(eng.qel(mk(E0.v, rg("dormant")[0], HL.v, YS.v), scenarios.baseline)), round(eng.qel(mk(E0.v, rg("dormant")[1], HL.v, YS.v), scenarios.baseline))],
+  };
+  const stageSourced = e && (e.status === "primary" || e.status === "inherited");
+  const parts = [stageSourced ? 1 : 0, ...[E0, DM, HL, YS].map((x) => KIND_WEIGHT[x.kind])];
+  const breakdown = [
+    { param: "stage", label: "Migration stage", value: stage, kind: stageSourced ? "sourced" : "default", basis: e ? e.basis : ev.defaults.stage.basis, sources: [e?.source, e?.source2].filter(Boolean).map((u) => ({ title: u, url: u })) },
+    ...[["e0", E0], ["yearsPerStage", YS], ["halfLifeYears", HL], ["dormant", DM]].map(([k, x]) => ({ param: k, label: P[k].label, value: x.v, kind: x.kind, basis: P[k].basis, sources: x.sources })),
+  ];
   return {
     chainId: c.chainId, chain: c.chain, supplyUsd: c.supplyUsd, borrowUsd: c.borrowUsd,
-    stage, stageStatus: e ? e.status : "default", stageBasis: e ? e.basis : d.stage.basis, stageSource: e?.source ?? null, stageSource2: e?.source2 ?? null,
-    params: p, assumptions: [["e0", E0], ["dormant", DM], ["halfLifeYears", HL], ["yearsPerStage", YS]].filter(([, x]) => !x.measured).map(([k]) => k),
+    stage, stageStatus: e ? e.status : "default", stageBasis: e ? e.basis : ev.defaults.stage.basis, stageSource: e?.source ?? null, stageSource2: e?.source2 ?? null,
+    params: p, assumptions: [["e0", E0], ["dormant", DM], ["halfLifeYears", HL], ["yearsPerStage", YS]].filter(([, x]) => x.kind === "assumption").map(([k]) => k),
+    proxies: [["e0", E0], ["dormant", DM], ["halfLifeYears", HL], ["yearsPerStage", YS]].filter(([, x]) => x.kind === "proxy").map(([k]) => k),
     qel: q, grade: eng.qelGrade(q.baseline), gradeEarly: eng.qelGrade(q.early), gradeLate: eng.qelGrade(q.late),
-    evidenceCoverage: round(sourced / 5),
+    pathLiveYear: Math.round((refYear + p.availYears) * 10) / 10,
+    sensitivity: sens, breakdown, evidenceCoverage: round(parts.reduce((a, b) => a + b, 0) / 5),
   };
 });
 // Layers above the chain. A market fails on the same day as its chain, so it takes the chain's QEL. The oracle signer set,
@@ -58,7 +75,7 @@ const totalSupply = Object.values(gradeSupply).reduce((a, b) => a + b, 0);
 const layers = { markets: { count: markets.length, supplyUsd: totalSupply, qelBaseline: wavg(markets.filter((m) => byChain.has(m.chainId)), (m) => byChain.get(m.chainId).qel.baseline, (m) => m.supplyUsd), supplyByGrade: gradeSupply, rule: "A market takes its chain's QEL. Other surfaces are unassessed." }, protocols, vaults };
 const out = {
   version: ev.version, status: ev.status, referenceDate: ev.referenceDate, generatedAt: new Date().toISOString(), note: ev.note,
-  scenarios, defaults: d, stageScale: ev.stageScale, gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
+  scenarios, parameters: P, stageScale: ev.stageScale, gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
   layers,
   chains: rows.sort((a, b) => (b.supplyUsd ?? 0) - (a.supplyUsd ?? 0)),
 };
