@@ -83,18 +83,55 @@
       <line x1="${xm}" x2="${xm}" y1="${T + 22}" y2="${Y(0)}" stroke="var(--arrive)" stroke-dasharray="4 4"/><text x="${xm + 6}" y="${T + 34}" class="lbl" font-size="${small ? 14 : 12.5}" font-weight="600" fill="var(--arrive)">${small ? "Median" : "Median arrival"} ${yr(sc.medianYears)}</text></svg>`;
   };
 
+  // Halftone field: orange dots follow the baseline arrival curve, dense on the curve and thinning above it.
+  const halftone = () => {
+    const cv = document.querySelector(".halftone");
+    if (!cv) return;
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, w, h);
+    const rgb = getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "234,88,12";
+    const sc = Q.scenarios.baseline; let peak = 0; for (let t = 0.1; t < SPAN; t += 0.1) peak = Math.max(peak, f(t, sc.medianYears, sc.sigma));
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const cell = w < 700 ? 7 : 8;
+    for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
+      const t = (x / w) * SPAN, yc = h * (1 - 0.1 - 0.72 * (f(t, sc.medianYears, sc.sigma) / peak));
+      const dy = (yc - y) / h;
+      const v = Math.min(1, dy >= 0 ? Math.exp(-((dy / 0.07) ** 2)) + Math.exp(-dy / 0.12) * 0.3 : Math.exp(-((dy / 0.26) ** 2)) * 0.9);
+      if (rnd() > v * 1.05) continue;
+      const r = cell * 0.5 * (0.28 + 0.72 * v) * (0.7 + rnd() * 0.5);
+      c.fillStyle = `rgba(${rgb},${0.3 + 0.6 * v})`; c.beginPath(); c.arc(x + cell / 2, y + cell / 2, r, 0, 6.2832); c.fill();
+    }
+  };
+  let ht; window.addEventListener("resize", () => { clearTimeout(ht); ht = setTimeout(halftone, 120); });
+
+  // Theme and header
+  const themeBtn = document.getElementById("theme"), bar = document.getElementById("topbar");
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#0e0f0c" : "#f2f1ec");
+    try { localStorage.setItem("theme", next); } catch { /* storage can be unavailable */ }
+    halftone();
+  });
+  const scrolled = () => bar.toggleAttribute("data-scrolled", window.scrollY > 24);
+  scrolled(); window.addEventListener("scroll", scrolled, { passive: true });
+
   // Home
   const barPos = (q) => { const b = [0, 0.01, 0.05, 0.15, 0.35, 0.6]; for (let i = 0; i < 5; i++) if (q <= b[i + 1]) return (i + (q - b[i]) / (b[i + 1] - b[i])) / 5; return 1; };
   const GC = { A: "var(--gA)", B: "var(--gB)", C: "var(--gC)", D: "var(--gD)", E: "var(--gE)" };
   const homeView = () => {
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
     const cards = Q.sectors.map((s) => `<a class="card ${state.sector === s.id ? "on" : ""}" href="#/s/${s.id}">${esc(s.label)} <span>${s.rated} of ${s.count} graded</span></a>`).join("");
-    view.innerHTML = `<section class="hero"><div><h1>How exposed is finance when quantum arrives?</h1>
-      <p class="lede">Open grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Every grade links to its evidence, and an entity with no reviewed evidence gets no grade.</p>
-      <div class="facts"><div><b>${ents.length}</b><span>entities tracked</span></div><div><b>${rated}</b><span>graded</span></div><div><b>${Q.sectors.length}</b><span>sectors</span></div></div></div>
-      ${heroChart()}</section>
+    const sourced = ents.filter((e) => e.sector === "chain" && e.stageStatus !== "default").length, chains = ents.filter((e) => e.sector === "chain").length;
+    view.innerHTML = `<section class="hero"><canvas class="halftone" aria-hidden="true"></canvas>
+      <h1>Quantum readiness for <em>finance</em> and crypto</h1>
+      <p class="lede">How much of a bank, payment network, asset or blockchain is still exposed on the day a quantum computer can break today's signatures. Every grade links to its evidence, and an entity with no reviewed evidence gets no grade.</p>
+      <div class="facts"><div class="stat"><span>Entities graded</span><b>${rated} of ${ents.length}</b><small>${Q.sectors.length} sectors tracked</small></div><div class="stat"><span>Chains with a sourced stage</span><b>${sourced} of ${chains}</b><small>others held at stage 0</small></div><div class="stat"><span>Grade status</span><b>${esc(Q.status)}</b><small>see method for inputs</small></div></div>
+      <button type="button" class="herosearch" id="herosearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search banks, chains and assets</span></button></section>
+    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. These three scenarios are the ones every entity is scored against.</p>${heroChart()}
     <div class="notice">Most graded entities land in Q-C, so read the expected loss, the migration stage and the evidence together. Institutions are graded from public statements only and say nothing about internal systems.</div>
-    <h2>Sectors</h2><div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="#/">All sectors <span>${ents.length}</span></a>${cards}</div>
+    <h2 id="list">Sectors</h2><div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="#/">All sectors <span>${ents.length}</span></a>${cards}</div>
     <div class="controls"><input type="search" id="q" placeholder="Search by name, symbol or country" aria-label="Search entities" value="${esc(state.q)}"><select id="sec" aria-label="Sector"><option value="">All sectors</option>${Q.sectors.map((s) => `<option value="${s.id}" ${state.sector === s.id ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select><label class="check"><input type="checkbox" id="ro" ${state.ratedOnly ? "checked" : ""}> Graded only</label></div>
     <div class="table-wrap"><table id="tbl"><thead><tr><th class="l sortable" data-k="name">Entity</th><th class="l sortable" data-k="grade">Grade</th><th class="sortable" data-k="qel">Expected loss</th><th class="l hide-s sortable" data-k="stage">Migration stage</th><th class="l hide-s sortable" data-k="stageStatus">Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
     <p class="note-s" id="count"></p>`;
@@ -113,6 +150,8 @@
       document.getElementById("count").textContent = `${xs.length} of ${Q.entities.length} entities shown. On the loss bar each grade band takes an equal width, so the five bands read evenly. Stage runs 0 to 5 on a scale that differs for chains and institutions, see the method page.`;
     };
     draw();
+    halftone();
+    document.getElementById("herosearch").addEventListener("click", () => { document.getElementById("list").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.getElementById("q").focus({ preventScroll: true }), 350); });
     document.getElementById("q").addEventListener("input", (ev) => { state.q = ev.target.value; draw(); });
     document.getElementById("sec").addEventListener("change", (ev) => { state.sector = ev.target.value; draw(); document.querySelectorAll(".card").forEach((c) => c.classList.toggle("on", c.getAttribute("href") === (state.sector ? "#/s/" + state.sector : "#/"))); });
     document.getElementById("ro").addEventListener("change", (ev) => { state.ratedOnly = ev.target.checked; draw(); });
