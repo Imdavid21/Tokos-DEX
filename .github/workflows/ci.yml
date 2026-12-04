@@ -21,5 +21,5 @@ jobs:
         run: cd packages/qel && node_modules/.bin/vitest run
       - name: Grades rebuild matches the committed file
         run: |
-          node scripts/build-quantum.mjs
-          git diff --exit-code -I'"generatedAt"' data/latest/entities.csv
+          REFERENCE_DATE=$(node -p "require('./data/latest/quantum.json').referenceDate") node scripts/build-quantum.mjs
+          git diff --exit-code -I'"generatedAt"' data/latest/quantum.json

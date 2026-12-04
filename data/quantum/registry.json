@@ -8,7 +8,8 @@
    "stage": 1,
    "basis": "Coinbase's advisory board paper lists Arbitrum among the networks that have announced a post-quantum plan. The Arbitrum primary source is still to be located, so this stays secondary.",
    "source": "https://cryptoslate.com/is-your-favorite-cryptocurrency-quantum-ready-the-new-trend-among-crypto-developers/",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Arbitrum"
   },
   {
    "id": "avalanche",
@@ -18,7 +19,8 @@
    "status": "primary",
    "basis": "Community ACP proposal AIP-QR-001 is open as a pull request on the Avalanche ACP repository. Not adopted.",
    "source": "https://github.com/avalanche-foundation/ACPs/pull/278",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Avalanche"
   },
   {
    "id": "bnb-chain",
@@ -28,7 +30,8 @@
    "status": "primary",
    "basis": "BNB Chain published a migration report on 14 May 2026 after testing ML-DSA-44 transaction signatures and pqSTARK vote aggregation in a benchmark. No activation date or mainnet release.",
    "source": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "BSC"
   },
   {
    "id": "base",
@@ -38,7 +41,8 @@
    "status": "inherited",
    "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Base specific plan checked.",
    "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Base"
   },
   {
    "id": "bitcoin",
@@ -49,7 +53,8 @@
    "status": "secondary",
    "basis": "BIP-360 (Pay-to-Merkle-Root) was merged into the BIPs repository in February 2026 as a draft. It removes Taproot key path spending but adds no post-quantum signature, which needs further proposals. BIP-361, a legacy signature sunset, is also a draft. Nothing is activated. Secondary reporting, repository link pending. The exposed share is held at the common value of 1 for comparability. BIP-361 is reported to state that over 34% of coins had revealed public keys on March 1, 2026, and the rest are exposed when spent.",
    "source": "https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not",
-   "source2": "https://decrypt.co/358068?amp=1"
+   "source2": "https://decrypt.co/358068?amp=1",
+   "llama": "Bitcoin"
   },
   {
    "id": "ethereum",
@@ -60,7 +65,8 @@
    "basis": "Dedicated Ethereum Foundation post-quantum team since January 2026, public roadmap and interop devnets. EIP-8141 account abstraction is a candidate for Hegota, not accepted. No post-quantum signature path on mainnet.",
    "source": "https://pq.ethereum.org/",
    "source2": "https://ethereum.org/roadmap/future-proofing/",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Ethereum"
   },
   {
    "id": "gnosis",
@@ -69,7 +75,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Gnosis"
   },
   {
    "id": "hyperevm",
@@ -78,7 +85,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Hyperliquid L1"
   },
   {
    "id": "katana",
@@ -87,7 +95,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Katana"
   },
   {
    "id": "linea",
@@ -96,7 +105,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Linea"
   },
   {
    "id": "optimism",
@@ -106,7 +116,8 @@
    "status": "primary",
    "basis": "OP Labs published a Superchain post-quantum roadmap on 14 January 2026. The signature scheme is not yet decided.",
    "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "OP Mainnet"
   },
   {
    "id": "plasma",
@@ -115,7 +126,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Plasma"
   },
   {
    "id": "polygon",
@@ -124,7 +136,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Polygon"
   },
   {
    "id": "scroll",
@@ -133,7 +146,8 @@
    "status": "default",
    "stage": 0,
    "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Scroll"
   },
   {
    "id": "solana",
@@ -143,7 +157,8 @@
    "stage": 1,
    "status": "primary",
    "basis": "Solana Foundation roadmap of April 27, 2026: keep researching Falcon, adopt a post-quantum scheme for new wallets if the threat becomes credible, then migrate existing wallets. Anza and Firedancer have initial Falcon implementations. The Winternitz vault is an optional quantum resistant wallet feature already live. The Foundation says no change is required today.",
-   "source": "https://solana.com/news/quantum-readiness"
+   "source": "https://solana.com/news/quantum-readiness",
+   "llama": "Solana"
   },
   {
    "id": "sonic",
@@ -153,7 +168,8 @@
    "status": "primary",
    "basis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
    "source": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Sonic"
   },
   {
    "id": "unichain",
@@ -163,7 +179,8 @@
    "status": "inherited",
    "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Unichain specific plan checked.",
    "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
-   "sector": "chain"
+   "sector": "chain",
+   "llama": "Unichain"
   }
  ],
  "assets": [
@@ -175,7 +192,8 @@
    "chains": [
     "bitcoin"
    ],
-   "issuer": null
+   "issuer": null,
+   "gecko": "bitcoin"
   },
   {
    "id": "eth",
@@ -185,7 +203,8 @@
    "chains": [
     "ethereum"
    ],
-   "issuer": null
+   "issuer": null,
+   "gecko": "ethereum"
   },
   {
    "id": "sol",
@@ -195,7 +214,8 @@
    "chains": [
     "solana"
    ],
-   "issuer": null
+   "issuer": null,
+   "gecko": "solana"
   },
   {
    "id": "usdc",
@@ -208,7 +228,8 @@
     "solana",
     "arbitrum"
    ],
-   "issuer": "circle"
+   "issuer": "circle",
+   "gecko": "usd-coin"
   },
   {
    "id": "usdt",
@@ -219,7 +240,8 @@
     "ethereum",
     "solana"
    ],
-   "issuer": "tether"
+   "issuer": "tether",
+   "gecko": "tether"
   }
  ],
  "institutions": [
@@ -482,6 +504,888 @@
    "name": "Binance",
    "sector": "crypto_firm",
    "country": null
+  },
+  {
+   "id": "bank-of-china",
+   "name": "Bank of China",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "icbc",
+   "name": "Industrial and Commercial Bank of China",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "china-construction-bank",
+   "name": "China Construction Bank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "agricultural-bank-of-china",
+   "name": "Agricultural Bank of China",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "mufg",
+   "name": "Mitsubishi UFJ Financial Group",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "mizuho",
+   "name": "Mizuho Financial Group",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "smfg",
+   "name": "Sumitomo Mitsui Financial Group",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "groupe-bpce",
+   "name": "Groupe BPCE",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "credit-agricole",
+   "name": "Crédit Agricole",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "societe-generale",
+   "name": "Société Générale",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "ing",
+   "name": "ING Group",
+   "sector": "bank",
+   "country": "Netherlands"
+  },
+  {
+   "id": "rbc",
+   "name": "Royal Bank of Canada",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "td-bank",
+   "name": "Toronto-Dominion Bank",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "scotiabank",
+   "name": "Scotiabank",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "bmo",
+   "name": "Bank of Montreal",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "cibc",
+   "name": "CIBC",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "state-street",
+   "name": "State Street",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "bny",
+   "name": "BNY",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "capital-one",
+   "name": "Capital One",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "us-bancorp",
+   "name": "U.S. Bancorp",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "pnc",
+   "name": "PNC Financial Services",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "truist",
+   "name": "Truist Financial",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "charles-schwab",
+   "name": "Charles Schwab",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "unicredit",
+   "name": "UniCredit",
+   "sector": "bank",
+   "country": "Italy"
+  },
+  {
+   "id": "intesa-sanpaolo",
+   "name": "Intesa Sanpaolo",
+   "sector": "bank",
+   "country": "Italy"
+  },
+  {
+   "id": "commerzbank",
+   "name": "Commerzbank",
+   "sector": "bank",
+   "country": "Germany"
+  },
+  {
+   "id": "lloyds",
+   "name": "Lloyds Banking Group",
+   "sector": "bank",
+   "country": "UK"
+  },
+  {
+   "id": "natwest",
+   "name": "NatWest Group",
+   "sector": "bank",
+   "country": "UK"
+  },
+  {
+   "id": "nordea",
+   "name": "Nordea",
+   "sector": "bank",
+   "country": "Finland"
+  },
+  {
+   "id": "danske-bank",
+   "name": "Danske Bank",
+   "sector": "bank",
+   "country": "Denmark"
+  },
+  {
+   "id": "abn-amro",
+   "name": "ABN AMRO",
+   "sector": "bank",
+   "country": "Netherlands"
+  },
+  {
+   "id": "rabobank",
+   "name": "Rabobank",
+   "sector": "bank",
+   "country": "Netherlands"
+  },
+  {
+   "id": "caixabank",
+   "name": "CaixaBank",
+   "sector": "bank",
+   "country": "Spain"
+  },
+  {
+   "id": "commonwealth-bank",
+   "name": "Commonwealth Bank of Australia",
+   "sector": "bank",
+   "country": "Australia"
+  },
+  {
+   "id": "westpac",
+   "name": "Westpac",
+   "sector": "bank",
+   "country": "Australia"
+  },
+  {
+   "id": "anz",
+   "name": "ANZ",
+   "sector": "bank",
+   "country": "Australia"
+  },
+  {
+   "id": "nab",
+   "name": "National Australia Bank",
+   "sector": "bank",
+   "country": "Australia"
+  },
+  {
+   "id": "dbs",
+   "name": "DBS Bank",
+   "sector": "bank",
+   "country": "Singapore"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC",
+   "sector": "bank",
+   "country": "Singapore"
+  },
+  {
+   "id": "uob",
+   "name": "United Overseas Bank",
+   "sector": "bank",
+   "country": "Singapore"
+  },
+  {
+   "id": "itau-unibanco",
+   "name": "Itaú Unibanco",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "bradesco",
+   "name": "Bradesco",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "banco-do-brasil",
+   "name": "Banco do Brasil",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "sbi",
+   "name": "State Bank of India",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "hdfc-bank",
+   "name": "HDFC Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "icici-bank",
+   "name": "ICICI Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "kb-financial",
+   "name": "KB Financial Group",
+   "sector": "bank",
+   "country": "South Korea"
+  },
+  {
+   "id": "shinhan",
+   "name": "Shinhan Financial Group",
+   "sector": "bank",
+   "country": "South Korea"
+  },
+  {
+   "id": "qnb",
+   "name": "Qatar National Bank",
+   "sector": "bank",
+   "country": "Qatar"
+  },
+  {
+   "id": "first-abu-dhabi-bank",
+   "name": "First Abu Dhabi Bank",
+   "sector": "bank",
+   "country": "UAE"
+  },
+  {
+   "id": "emirates-nbd",
+   "name": "Emirates NBD",
+   "sector": "bank",
+   "country": "UAE"
+  },
+  {
+   "id": "standard-bank",
+   "name": "Standard Bank Group",
+   "sector": "bank",
+   "country": "South Africa"
+  },
+  {
+   "id": "julius-baer",
+   "name": "Julius Baer",
+   "sector": "bank",
+   "country": "Switzerland"
+  },
+  {
+   "id": "american-express",
+   "name": "American Express",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "block",
+   "name": "Block",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "adyen",
+   "name": "Adyen",
+   "sector": "payments",
+   "country": "Netherlands"
+  },
+  {
+   "id": "fiserv",
+   "name": "Fiserv",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "fis",
+   "name": "FIS",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "global-payments",
+   "name": "Global Payments",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "unionpay",
+   "name": "UnionPay",
+   "sector": "payments",
+   "country": "China"
+  },
+  {
+   "id": "jcb",
+   "name": "JCB",
+   "sector": "payments",
+   "country": "Japan"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "sector": "payments",
+   "country": "UK"
+  },
+  {
+   "id": "klarna",
+   "name": "Klarna",
+   "sector": "payments",
+   "country": "Sweden"
+  },
+  {
+   "id": "zelle",
+   "name": "Zelle (Early Warning Services)",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "the-clearing-house",
+   "name": "The Clearing House",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "fedwire",
+   "name": "Fedwire Funds Service",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "t2",
+   "name": "T2 (Eurosystem)",
+   "sector": "payments",
+   "country": "Euro area"
+  },
+  {
+   "id": "chaps",
+   "name": "CHAPS (Bank of England)",
+   "sector": "payments",
+   "country": "UK"
+  },
+  {
+   "id": "sepa-epc",
+   "name": "SEPA (European Payments Council)",
+   "sector": "payments",
+   "country": "Euro area"
+  },
+  {
+   "id": "upi-npci",
+   "name": "UPI (NPCI)",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "pix",
+   "name": "Pix (Banco Central do Brasil)",
+   "sector": "payments",
+   "country": "Brazil"
+  },
+  {
+   "id": "cips",
+   "name": "CIPS",
+   "sector": "payments",
+   "country": "China"
+  },
+  {
+   "id": "fednow",
+   "name": "FedNow Service",
+   "sector": "payments",
+   "country": "US"
+  },
+  {
+   "id": "worldline",
+   "name": "Worldline",
+   "sector": "payments",
+   "country": "France"
+  },
+  {
+   "id": "ice",
+   "name": "Intercontinental Exchange",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "cboe",
+   "name": "Cboe Global Markets",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "euroclear",
+   "name": "Euroclear",
+   "sector": "market_infra",
+   "country": "Belgium"
+  },
+  {
+   "id": "clearstream",
+   "name": "Clearstream",
+   "sector": "market_infra",
+   "country": "Luxembourg"
+  },
+  {
+   "id": "deutsche-boerse",
+   "name": "Deutsche Börse",
+   "sector": "market_infra",
+   "country": "Germany"
+  },
+  {
+   "id": "euronext",
+   "name": "Euronext",
+   "sector": "market_infra",
+   "country": "Netherlands"
+  },
+  {
+   "id": "six-group",
+   "name": "SIX Group",
+   "sector": "market_infra",
+   "country": "Switzerland"
+  },
+  {
+   "id": "jpx",
+   "name": "Japan Exchange Group",
+   "sector": "market_infra",
+   "country": "Japan"
+  },
+  {
+   "id": "hkex",
+   "name": "Hong Kong Exchanges and Clearing",
+   "sector": "market_infra",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "sgx",
+   "name": "Singapore Exchange",
+   "sector": "market_infra",
+   "country": "Singapore"
+  },
+  {
+   "id": "asx",
+   "name": "ASX",
+   "sector": "market_infra",
+   "country": "Australia"
+  },
+  {
+   "id": "occ",
+   "name": "Options Clearing Corporation",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "cls-group",
+   "name": "CLS Group",
+   "sector": "market_infra",
+   "country": "UK"
+  },
+  {
+   "id": "broadridge",
+   "name": "Broadridge",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "nyse",
+   "name": "New York Stock Exchange",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "tmx-group",
+   "name": "TMX Group",
+   "sector": "market_infra",
+   "country": "Canada"
+  },
+  {
+   "id": "bse-india",
+   "name": "BSE",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "nse-india",
+   "name": "National Stock Exchange of India",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "shanghai-stock-exchange",
+   "name": "Shanghai Stock Exchange",
+   "sector": "market_infra",
+   "country": "China"
+  },
+  {
+   "id": "shenzhen-stock-exchange",
+   "name": "Shenzhen Stock Exchange",
+   "sector": "market_infra",
+   "country": "China"
+  },
+  {
+   "id": "b3",
+   "name": "B3",
+   "sector": "market_infra",
+   "country": "Brazil"
+  },
+  {
+   "id": "federal-reserve",
+   "name": "Federal Reserve",
+   "sector": "central_bank",
+   "country": "US"
+  },
+  {
+   "id": "ecb",
+   "name": "European Central Bank",
+   "sector": "central_bank",
+   "country": "Euro area"
+  },
+  {
+   "id": "bank-of-england",
+   "name": "Bank of England",
+   "sector": "central_bank",
+   "country": "UK"
+  },
+  {
+   "id": "bank-of-japan",
+   "name": "Bank of Japan",
+   "sector": "central_bank",
+   "country": "Japan"
+  },
+  {
+   "id": "pboc",
+   "name": "People's Bank of China",
+   "sector": "central_bank",
+   "country": "China"
+  },
+  {
+   "id": "snb",
+   "name": "Swiss National Bank",
+   "sector": "central_bank",
+   "country": "Switzerland"
+  },
+  {
+   "id": "bank-of-canada",
+   "name": "Bank of Canada",
+   "sector": "central_bank",
+   "country": "Canada"
+  },
+  {
+   "id": "rba",
+   "name": "Reserve Bank of Australia",
+   "sector": "central_bank",
+   "country": "Australia"
+  },
+  {
+   "id": "mas",
+   "name": "Monetary Authority of Singapore",
+   "sector": "central_bank",
+   "country": "Singapore"
+  },
+  {
+   "id": "hkma",
+   "name": "Hong Kong Monetary Authority",
+   "sector": "central_bank",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "bis",
+   "name": "Bank for International Settlements",
+   "sector": "central_bank",
+   "country": "Switzerland"
+  },
+  {
+   "id": "rbi",
+   "name": "Reserve Bank of India",
+   "sector": "central_bank",
+   "country": "India"
+  },
+  {
+   "id": "banco-de-espana",
+   "name": "Banco de España",
+   "sector": "central_bank",
+   "country": "Spain"
+  },
+  {
+   "id": "bcb",
+   "name": "Banco Central do Brasil",
+   "sector": "central_bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "bank-of-korea",
+   "name": "Bank of Korea",
+   "sector": "central_bank",
+   "country": "South Korea"
+  },
+  {
+   "id": "riksbank",
+   "name": "Sveriges Riksbank",
+   "sector": "central_bank",
+   "country": "Sweden"
+  },
+  {
+   "id": "norges-bank",
+   "name": "Norges Bank",
+   "sector": "central_bank",
+   "country": "Norway"
+  },
+  {
+   "id": "dnb",
+   "name": "De Nederlandsche Bank",
+   "sector": "central_bank",
+   "country": "Netherlands"
+  },
+  {
+   "id": "bank-of-israel",
+   "name": "Bank of Israel",
+   "sector": "central_bank",
+   "country": "Israel"
+  },
+  {
+   "id": "cbuae",
+   "name": "Central Bank of the UAE",
+   "sector": "central_bank",
+   "country": "UAE"
+  },
+  {
+   "id": "rbnz",
+   "name": "Reserve Bank of New Zealand",
+   "sector": "central_bank",
+   "country": "New Zealand"
+  },
+  {
+   "id": "sarb",
+   "name": "South African Reserve Bank",
+   "sector": "central_bank",
+   "country": "South Africa"
+  },
+  {
+   "id": "banxico",
+   "name": "Banco de México",
+   "sector": "central_bank",
+   "country": "Mexico"
+  },
+  {
+   "id": "bank-indonesia",
+   "name": "Bank Indonesia",
+   "sector": "central_bank",
+   "country": "Indonesia"
+  },
+  {
+   "id": "bank-of-thailand",
+   "name": "Bank of Thailand",
+   "sector": "central_bank",
+   "country": "Thailand"
+  },
+  {
+   "id": "banco-de-portugal",
+   "name": "Banco de Portugal",
+   "sector": "central_bank",
+   "country": "Portugal"
+  },
+  {
+   "id": "oenb",
+   "name": "Oesterreichische Nationalbank",
+   "sector": "central_bank",
+   "country": "Austria"
+  },
+  {
+   "id": "national-bank-of-belgium",
+   "name": "National Bank of Belgium",
+   "sector": "central_bank",
+   "country": "Belgium"
+  },
+  {
+   "id": "central-bank-of-ireland",
+   "name": "Central Bank of Ireland",
+   "sector": "central_bank",
+   "country": "Ireland"
+  },
+  {
+   "id": "kraken",
+   "name": "Kraken",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "okx",
+   "name": "OKX",
+   "sector": "crypto_firm",
+   "country": null
+  },
+  {
+   "id": "bybit",
+   "name": "Bybit",
+   "sector": "crypto_firm",
+   "country": "UAE"
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "bitstamp",
+   "name": "Bitstamp",
+   "sector": "crypto_firm",
+   "country": "Luxembourg"
+  },
+  {
+   "id": "crypto-com",
+   "name": "Crypto.com",
+   "sector": "crypto_firm",
+   "country": "Singapore"
+  },
+  {
+   "id": "kucoin",
+   "name": "KuCoin",
+   "sector": "crypto_firm",
+   "country": null
+  },
+  {
+   "id": "bitget",
+   "name": "Bitget",
+   "sector": "crypto_firm",
+   "country": null
+  },
+  {
+   "id": "robinhood",
+   "name": "Robinhood",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "bitgo",
+   "name": "BitGo",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "fireblocks",
+   "name": "Fireblocks",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "anchorage-digital",
+   "name": "Anchorage Digital",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "paxos",
+   "name": "Paxos",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "ripple",
+   "name": "Ripple",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "galaxy-digital",
+   "name": "Galaxy Digital",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger",
+   "sector": "crypto_firm",
+   "country": "France"
+  },
+  {
+   "id": "grayscale",
+   "name": "Grayscale",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "upbit-dunamu",
+   "name": "Upbit (Dunamu)",
+   "sector": "crypto_firm",
+   "country": "South Korea"
+  },
+  {
+   "id": "bithumb",
+   "name": "Bithumb",
+   "sector": "crypto_firm",
+   "country": "South Korea"
+  },
+  {
+   "id": "bitfinex",
+   "name": "Bitfinex",
+   "sector": "crypto_firm",
+   "country": null
+  },
+  {
+   "id": "first-digital",
+   "name": "First Digital",
+   "sector": "crypto_firm",
+   "country": "Hong Kong"
   }
  ]
 }

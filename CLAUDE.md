@@ -24,7 +24,7 @@ Quantum expected loss, QEL = integral of E(t) f(t) dt.
 - `data/quantum/registry.json`: 17 chains, 5 assets, 29 institutions with stage evidence and sources.
 - `data/quantum/evidence.json`: scenarios, parameters, stage scales, status key.
 - `packages/qel`: the engine (`src/index.ts`), 6 vitest tests.
-- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` and `entities.csv` (51 entities).
+- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (641 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. No JSON or CSV downloads are offered.
 - `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/`, `#/s/<sector>`, `#/e/<id>`, `#/method`.
 - `vercel.json`: build copies `data/` into `site/data`, output directory `site`, install skipped, CORS on `/data/*`.
 - `scripts/site_qa.py`: 45 browser checks including an independent QEL integration. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.

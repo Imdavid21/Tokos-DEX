@@ -1,5 +1,6 @@
-// Builds data/latest/quantum.json and entities.csv from data/quantum/registry.json and data/quantum/evidence.json.
+// Builds data/latest/quantum.json from data/quantum/registry.json, evidence.json and universe.json.
 // A parameter without evidence keeps its stated kind and is flagged. An entity with no reviewed stage gets no grade.
+// Entities that share a stage, scale and evidence status share one profile, which keeps the file small.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +8,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const eng = await import(path.join(root, "packages/qel/dist/index.js"));
 const ev = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/evidence.json"), "utf8"));
 const reg = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/registry.json"), "utf8"));
-const ref = new Date(ev.referenceDate + "T00:00:00Z");
+const uniFile = path.join(root, "data/quantum/universe.json");
+const uni = fs.existsSync(uniFile) ? JSON.parse(fs.readFileSync(uniFile, "utf8")) : { chains: [], coins: {}, stablecoins: [], feeds: {} };
+// Grades age with the clock: the reference date is the build day unless REFERENCE_DATE pins it.
+const referenceDate = process.env.REFERENCE_DATE ?? new Date().toISOString().slice(0, 10);
+const ref = new Date(referenceDate + "T00:00:00Z");
 const refYear = ref.getUTCFullYear() + (ref - Date.UTC(ref.getUTCFullYear(), 0, 1)) / (365.25 * 864e5);
 const yearsTo = (y) => y - refYear;
 const sigma = eng.fitLognormal(ev.arrival.baseline.fit.t1, ev.arrival.baseline.fit.p1, ev.arrival.baseline.fit.t2, ev.arrival.baseline.fit.p2);
@@ -50,51 +55,110 @@ function score({ stage, e0Key, measured }) {
     assumptions: inputs.filter(([, x]) => x.kind === "assumption").map(([k]) => k), proxies: inputs.filter(([, x]) => x.kind === "proxy").map(([k]) => k), refYear };
 }
 
-function row(base, { stage, status, basis, sources, e0Key, measured, scale }) {
+const profiles = {};
+const profileFor = ({ stage, status, e0Key, measured }) => {
+  const key = [stage, status, e0Key, measured ? JSON.stringify(measured) : ""].join("|");
+  if (profiles[key]) return key;
   const s = score({ stage, e0Key, measured });
-  const stageParts = STAGE_WEIGHT[status] ?? 0;
-  const breakdown = [
-    { param: "stage", label: "Migration stage", value: stage, kind: status === "primary" || status === "inherited" ? "sourced" : status === "secondary" ? "secondary" : "default", basis, sources },
-    ...s.inputs.map(([k, x]) => ({ param: k, label: P[k].label, value: x.v, kind: x.kind, basis: P[k].basis, sources: x.sources })),
-  ];
-  return {
-    ...base, rated: true, stage, stageScale: scale, stageStatus: status, stageBasis: basis, sources,
+  profiles[key] = {
     params: s.p, assumptions: s.assumptions, proxies: s.proxies,
     qel: s.q, grade: eng.qelGrade(s.q.baseline), gradeEarly: eng.qelGrade(s.q.early), gradeLate: eng.qelGrade(s.q.late),
     pathLiveYear: Math.round((refYear + s.p.availYears) * 10) / 10,
-    sensitivity: s.sensitivity, breakdown, evidenceCoverage: round((stageParts + s.kindParts.reduce((a, b) => a + b, 0)) / 5),
+    sensitivity: s.sensitivity,
+    inputs: s.inputs.map(([k, x]) => ({ param: k, label: P[k].label, value: x.v, kind: x.kind, basis: P[k].basis, sources: x.sources })),
+    evidenceCoverage: round(((STAGE_WEIGHT[status] ?? 0) + s.kindParts.reduce((a, b) => a + b, 0)) / 5),
+  };
+  return key;
+};
+
+function row(base, { stage, status, basis, sources, e0Key, measured, scale }) {
+  return {
+    ...base, rated: true, stage, stageScale: scale, stageStatus: status, stageBasis: basis, sources,
+    p: profileFor({ stage, status, e0Key, measured }),
   };
 }
 
-const chains = reg.chains.map((c) => {
+const coins = uni.coins ?? {};
+const llamaToChain = new Map();
+const chainRows = [];
+const curatedIds = new Set(reg.chains.map((c) => c.chainId).filter((x) => x != null));
+const usedIds = new Set();
+const uniq = (id) => { if (usedIds.has(id)) throw new Error(`duplicate entity id ${id}`); usedIds.add(id); return id; };
+
+for (const c of reg.chains) {
+  const u = uni.chains.find((x) => x.llama === c.llama);
   const has = c.stage != null;
   const sources = [c.source, c.source2].filter(Boolean).map(src);
-  return row({ id: c.id, name: c.name, sector: "chain", chainId: c.chainId ?? null },
+  const r = row({ id: uniq(c.id), name: c.name, sector: "chain", chainId: c.chainId ?? null, symbol: u?.symbol ?? null, market: u ? { kind: "tvl", value: u.tvl } : null, geckoId: u?.geckoId ?? null, llama: c.llama },
     { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : ev.defaults.stage.basis, sources, e0Key: "e0", measured: c.measured, scale: "chain" });
-});
+  chainRows.push(r); if (u) llamaToChain.set(u.llama, r);
+}
+for (const u of uni.chains) {
+  if (llamaToChain.has(u.llama) || (u.chainId != null && curatedIds.has(u.chainId))) continue;
+  const r = row({ id: uniq(u.id), name: u.name, sector: "chain", chainId: u.chainId, symbol: u.symbol, market: { kind: "tvl", value: u.tvl }, geckoId: u.geckoId, llama: u.llama, discovered: true },
+    { stage: ev.defaults.stage.value, status: "default", basis: ev.defaults.stage.basis, sources: [], e0Key: "e0", scale: "chain" });
+  chainRows.push(r); llamaToChain.set(u.llama, r);
+}
+const chains = chainRows;
 const byId = new Map(chains.map((c) => [c.id, c]));
 
 const insts = reg.institutions.map((i) => {
-  const base = { id: i.id, name: i.name, sector: i.sector, country: i.country ?? null };
+  const base = { id: uniq(i.id), name: i.name, sector: i.sector, country: i.country ?? null };
   if (i.stage == null) return { ...base, rated: false, stage: null, stageScale: "institution", stageStatus: "unrated", stageBasis: "No evidence reviewed yet. This is not a finding that no programme exists.", sources: [], qel: null, grade: null, indicative: false };
   return { ...row(base, { stage: i.stage, status: i.status, basis: i.basis, sources: i.sources.map(src), e0Key: "e0Institution", scale: "institution" }), indicative: true };
 });
 
-const slim = (c) => ({ id: c.id, name: c.name, stage: c.stage, stageStatus: c.stageStatus, qel: c.qel.baseline, grade: c.grade });
 const instById = new Map(insts.map((i) => [i.id, i]));
-const assets = reg.assets.map((a) => {
+const pf = (c) => profiles[c.p];
+const worstOf = (cs) => cs.reduce((m, c) => (pf(c).qel.baseline > pf(m).qel.baseline ? c : m));
+const assetFrom = (a, cs, extra) => {
+  const worst = worstOf(cs);
+  return { ...worst, ...extra, llama: undefined, id: uniq(a.id), name: a.name, symbol: a.symbol, sector: "asset", assetKind: a.kind, chainId: undefined, geckoId: undefined, discovered: undefined, country: null,
+    worstChain: worst.name, chains: cs.map((c) => ({ id: c.id, share: a.shares?.[c.id] })) };
+};
+const usd = (n) => (Number.isFinite(n) ? Math.round(n) : null);
+const stableByGecko = new Map(uni.stablecoins.filter((s) => s.geckoId).map((s) => [s.geckoId, s]));
+const assets = [];
+const covered = new Set();
+for (const a of reg.assets) {
   const cs = a.chains.map((id) => { const c = byId.get(id); if (!c) throw new Error(`asset ${a.id} names unknown chain ${id}`); return c; });
-  const worst = cs.reduce((m, c) => (c.qel.baseline > m.qel.baseline ? c : m));
   const iss = a.issuer ? instById.get(a.issuer) : null;
   if (a.issuer && !iss) throw new Error(`asset ${a.id} names unknown issuer ${a.issuer}`);
-  return {
-    ...worst, id: a.id, name: a.name, symbol: a.symbol, sector: "asset", assetKind: a.kind, chainId: undefined, country: null,
-    worstChain: worst.name, chains: cs.map(slim),
-    issuer: iss ? { id: iss.id, name: iss.name, rated: iss.rated, stage: iss.stage, stageStatus: iss.stageStatus, grade: iss.grade } : a.issuer === null ? null : null,
+  const co = coins[a.gecko], st = stableByGecko.get(a.gecko);
+  covered.add(a.gecko);
+  assets.push(assetFrom(a, cs, {
+    feed: a.kind === "stablecoin" && st ? `stable:${st.llamaId}` : `gecko:${a.gecko}`,
+    market: { kind: a.kind === "stablecoin" ? "supply" : "cap", value: usd(a.kind === "stablecoin" ? st?.circulating ?? co?.marketCap : co?.marketCap), price: co?.price ?? null, change24h: co?.change24h ?? null, rank: co?.rank ?? null },
+    issuer: iss ? { id: iss.id, name: iss.name, rated: iss.rated, stage: iss.stage, stageStatus: iss.stageStatus, grade: iss.grade } : null,
     issuerSurface: a.kind === "native" ? "none" : iss && iss.rated ? "plan published, not scored" : "unassessed",
     note: "The grade is the chain with the highest QEL among those tracked. The issuer key surface is shown, not scored.",
-  };
-});
+  }));
+}
+// Chain tokens: each chain's own token, tracked on that chain.
+for (const c of chains) {
+  const co = c.geckoId ? coins[c.geckoId] : null;
+  if (!co || covered.has(c.geckoId)) continue;
+  covered.add(c.geckoId);
+  assets.push(assetFrom({ id: `coin-${c.geckoId}`, name: co.name, symbol: co.symbol, kind: "chain token" }, [c], {
+    feed: `gecko:${c.geckoId}`,
+    market: { kind: "cap", value: usd(co.marketCap), price: co.price ?? null, change24h: co.change24h ?? null, rank: co.rank ?? null }, issuer: null, issuerSurface: "none",
+    note: "The grade is the chain this token runs on. The issuer key surface is shown, not scored.",
+  }));
+}
+// Stablecoins: tracked on every graded chain holding at least 5% of supply. Skipped when graded chains hold under half of supply.
+for (const s of uni.stablecoins) {
+  if (s.geckoId && covered.has(s.geckoId)) continue;
+  const held = Object.entries(s.chains).map(([n, v]) => [llamaToChain.get(n), v]).filter(([c]) => c);
+  const total = s.circulating || 1, covg = held.reduce((a, [, v]) => a + v, 0) / total;
+  const tracked = held.filter(([, v]) => v / total >= 0.05);
+  if (covg < 0.5 || !tracked.length) continue;
+  const shares = Object.fromEntries(tracked.map(([c, v]) => [c.id, round(v / total)]));
+  assets.push(assetFrom({ id: `stable-${s.id}`, name: s.name, symbol: s.symbol, kind: "stablecoin", shares }, tracked.map(([c]) => c), {
+    feed: `stable:${s.llamaId}`,
+    market: { kind: "supply", value: usd(s.circulating), price: null, change24h: null, rank: null, coverage: round(covg) }, issuer: null, issuerSurface: "unassessed",
+    note: "The grade is the chain with the highest QEL among those holding at least 5% of supply. The issuer key surface is shown, not scored.",
+  }));
+}
 
 const SECTORS = [
   ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
@@ -104,13 +168,12 @@ const entities = [...chains, ...assets, ...insts];
 const sectors = SECTORS.map(([id, label]) => { const xs = entities.filter((e) => e.sector === id); return { id, label, count: xs.length, rated: xs.filter((e) => e.rated).length }; });
 
 const out = {
-  version: ev.version, status: ev.status, referenceDate: ev.referenceDate, generatedAt: new Date().toISOString(), note: ev.note,
-  scenarios, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
+  feeds: { syncedAt: uni.syncedAt ?? null, sources: Object.values(uni.feeds ?? {}) },
+  version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
+  scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
   sectors, entities,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
-fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out, null, 1) + "\n");
-const csv = ["id,name,sector,country,rated,grade,qel_baseline,qel_early,qel_late,stage,stage_status,evidence_coverage"].concat(entities.map((e) => [e.id, e.name, e.sector, e.country ?? "", e.rated, e.grade ?? "", e.qel?.baseline ?? "", e.qel?.early ?? "", e.qel?.late ?? "", e.stage ?? "", e.stageStatus, e.evidenceCoverage ?? ""].map((v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v)).join(","))).join("\n");
-fs.writeFileSync(path.join(root, "data/latest/entities.csv"), csv + "\n");
-console.log(`quantum.json: ${entities.length} entities`, sectors.map((s) => `${s.id} ${s.rated}/${s.count}`).join(" | "));
+fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");
+console.log(`quantum.json (${Object.keys(profiles).length} profiles): ${entities.length} entities`, sectors.map((s) => `${s.id} ${s.rated}/${s.count}`).join(" | "));

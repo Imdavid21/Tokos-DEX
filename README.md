@@ -13,7 +13,7 @@ Quantum expected loss (QEL) is the share of an entity's value still exposed on t
 - `data/quantum/registry.json`: the entities (chains, assets, institutions) and their evidence.
 - `data/quantum/evidence.json`: arrival scenarios, parameters, stage scales, status key.
 - `packages/qel`: the QEL engine, deterministic and tested.
-- `scripts/build-quantum.mjs`: builds `data/latest/quantum.json` and `entities.csv`.
+- `scripts/build-quantum.mjs`: builds `data/latest/quantum.json`. `scripts/sync-universe.mjs` pulls the live chain, token and stablecoin universe.
 - `site/`: the static site. `vercel.json` copies `data/` into it at deploy.
 - `scripts/site_qa.py`: browser QA with an independent QEL recompute. `scripts/copy-lint.mjs`: copy rules in `docs/copy-guide.md`.
 

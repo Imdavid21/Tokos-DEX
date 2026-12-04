@@ -1,9 +1,11 @@
 name: Quantum
 
-# Rebuilds data/latest/quantum.json and entities.csv when the registry, evidence or engine changes.
+# Rebuilds data/latest/quantum.json when the registry, evidence or engine changes, and every six hours from the live feeds.
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
   push:
     paths:
       - "data/quantum/**"
@@ -30,13 +32,15 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund --prefix packages/qel typescript@5.9
           packages/qel/node_modules/.bin/tsc -p packages/qel/tsconfig.build.json
+      - name: Sync live universe
+        run: node scripts/sync-universe.mjs || echo "Feed sync failed, keeping the last universe."
       - name: Build grades
         run: node scripts/build-quantum.mjs
       - name: Commit
         run: |
           git config user.name "indenture-build"
           git config user.email "noreply@github.com"
-          git add data/latest/quantum.json data/latest/entities.csv
+          git add data/latest/quantum.json data/quantum/universe.json
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "data: quantum readiness rebuild"
           git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true
