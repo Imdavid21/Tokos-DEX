@@ -1151,7 +1151,14 @@
    "id": "bis",
    "name": "Bank for International Settlements",
    "sector": "central_bank",
-   "country": "Switzerland"
+   "country": "Switzerland",
+   "stage": 2,
+   "status": "primary",
+   "basis": "BIS Innovation Hub reports two completed phases of Project Leap: hybrid post-quantum encryption between two central bank systems, then post-quantum digital signatures on liquidity transfers in an existing payment system. These are experiments, not production. BIS Paper 158 (July 2025) sets out a quantum readiness roadmap for the financial system.",
+   "sources": [
+    "https://www.bis.org/about/bisih/topics/cyber_security/leap.htm",
+    "https://www.bis.org/publ/bppdf/bispap158.pdf"
+   ]
   },
   {
    "id": "rbi",
