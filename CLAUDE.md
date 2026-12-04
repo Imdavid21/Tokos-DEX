@@ -25,9 +25,9 @@ Quantum expected loss, QEL = integral of E(t) f(t) dt.
 - `data/quantum/evidence.json`: scenarios, parameters, stage scales, status key.
 - `packages/qel`: the engine (`src/index.ts`), 6 vitest tests.
 - `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (641 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. No JSON or CSV downloads are offered.
-- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/`, `#/s/<sector>`, `#/e/<id>`, `#/method`.
+- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/`, `#/s/<sector>`, `#/all`, `#/e/<id>`, `#/changes`, `#/method`.
 - `vercel.json`: build copies `data/` into `site/data`, output directory `site`, install skipped, CORS on `/data/*`.
-- `scripts/site_qa.py`: 45 browser checks including an independent QEL integration. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.
+- `scripts/site_qa.py`: about 100 browser checks including an independent QEL integration and the slop audit. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.
 - `.github/workflows`: `quantum.yml` rebuilds data on registry changes and commits it, `ci.yml` runs engine tests, `site-qa.yml`, `copy-lint.yml`.
 
 ## Commands
@@ -40,16 +40,15 @@ node scripts/copy-lint.mjs                      # copy rules, must be 0 errors
 python3 scripts/site_qa.py                      # needs playwright and chromium
 ```
 
-Run lint and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `.cards .card`, `.facts`, `#sec`, `#ro`, `#q`, `th[data-k=name]`).
+Run lint and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#lb tr`, `#kfbody`, `#mpbody`, `[data-f]` facets, `#ro`, `#q`, `#count`, `#etabs`, `#pal`, `th[data-k=name]`).
 
 ## Design system
 
-Paper and ink, restored from the pre-pivot site at the user's request.
-- Warm paper `#f2f1ec` and warm ink `#0e0f0c`, light default, toggle stored in localStorage `theme`.
-- IBM Plex Sans, IBM Plex Mono for numbers, one Instrument Serif italic word in the hero title.
-- Floating glass pill header that narrows on scroll, 20px card radius, pill grades (green, sand, red), one orange accent `#ea580c`.
-- The orange halftone dot field in the hero follows the baseline arrival curve.
-- Entity page: chart of arrival shape, share still exposed and the expected loss area, with an early, baseline and late toggle.
+A data terminal in the manner of ethbeat.org and rwa.xyz, checked against the AI design slop list by `scripts/slop_audit.py` (16 tells, run inside `site_qa.py`, must stay at 0 or 1 per page in both themes).
+- Warm paper `#f2f1ec` and warm ink `#0e0f0c`, light default, toggle stored in localStorage `theme`. One accent, orange `#c2410c`. Pill grades use soft fills with dark text for contrast.
+- IBM Plex Sans and IBM Plex Mono for numbers. No serif accent word, no Inter, no purple.
+- Left sidebar grouped by taxonomy with counts, Ctrl K search palette, ruled key figure lists, tabbed entity pages, facet filters with counts, a band rail instead of a gauge, a Changes log computed by the build.
+- Flat surfaces and hairline borders only. No gradients, glass blur, glows, colored card borders, stat banner rows, numbered step sequences or icon feature cards.
 - Never use eyebrow headers (small tracked uppercase labels). No dashes in copy, no exclamation marks, sentence case.
 
 ## User preferences

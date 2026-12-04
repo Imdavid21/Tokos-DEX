@@ -167,7 +167,32 @@ const SECTORS = [
 const entities = [...chains, ...assets, ...insts];
 const sectors = SECTORS.map(([id, label]) => { const xs = entities.filter((e) => e.sector === id); return { id, label, count: xs.length, rated: xs.filter((e) => e.rated).length }; });
 
+// Change log: compare with the previous build and carry earlier entries forward.
+const prevFile = process.env.PREV_FILE ?? path.join(root, "data/latest/quantum.json");
+let prev = null;
+try { prev = JSON.parse(fs.readFileSync(prevFile, "utf8")); } catch { /* first build */ }
+const today = new Date().toISOString().slice(0, 10);
+const changes = [...(prev?.changes ?? [])];
+if (prev) {
+  const pm = new Map(prev.entities.map((e) => [e.id, { ...e, ...(e.p ? prev.profiles[e.p] : {}) }]));
+  const cur = new Map(entities.map((e) => [e.id, { ...e, ...(e.p ? profiles[e.p] : {}) }]));
+  const added = entities.filter((e) => !pm.has(e.id)), fresh = [];
+  for (const e of cur.values()) {
+    const o = pm.get(e.id); if (!o) continue;
+    if (o.stage !== e.stage) fresh.push({ date: today, kind: "stage", id: e.id, name: e.name, text: `${e.name} moved from stage ${o.stage ?? "none"} to stage ${e.stage ?? "none"}.` });
+    else if (o.stageStatus !== e.stageStatus) fresh.push({ date: today, kind: "evidence", id: e.id, name: e.name, text: `${e.name} evidence changed from ${o.stageStatus} to ${e.stageStatus}.` });
+    if ((o.grade ?? null) !== (e.grade ?? null)) fresh.push({ date: today, kind: "grade", id: e.id, name: e.name, text: `${e.name} grade changed from ${o.grade ?? "not rated"} to ${e.grade ?? "not rated"}.` });
+  }
+  if (added.length > 8) {
+    const by = {}; added.forEach((e) => { by[e.sector] = (by[e.sector] || 0) + 1; });
+    fresh.push({ date: today, kind: "added", id: null, name: null, text: `${added.length} entities added: ${SECTORS.filter(([id]) => by[id]).map(([id, l]) => `${by[id]} ${l.toLowerCase()}`).join(", ")}.` });
+  } else added.forEach((e) => fresh.push({ date: today, kind: "added", id: e.id, name: e.name, text: `${e.name} added to ${SECTORS.find(([id]) => id === e.sector)[1].toLowerCase()}.` }));
+  const removed = [...pm.keys()].filter((id) => !cur.has(id));
+  if (removed.length) fresh.push({ date: today, kind: "removed", id: null, name: null, text: `${removed.length} entities left the universe: ${removed.slice(0, 6).join(", ")}${removed.length > 6 ? " and more" : ""}.` });
+  changes.unshift(...fresh);
+}
 const out = {
+  changes: changes.slice(0, 80),
   feeds: { syncedAt: uni.syncedAt ?? null, sources: Object.values(uni.feeds ?? {}) },
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
