@@ -1995,12 +1995,6 @@
    "country": "India"
   },
   {
-   "id": "upi",
-   "name": "UPI",
-   "sector": "market_infra",
-   "country": "India"
-  },
-  {
    "id": "chips",
    "name": "CHIPS",
    "sector": "market_infra",
@@ -2213,6 +2207,2064 @@
   {
    "id": "phantom",
    "name": "Phantom",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "punjab-national-bank",
+   "name": "Punjab National Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "bank-of-baroda",
+   "name": "Bank of Baroda",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "canara-bank",
+   "name": "Canara Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "union-bank-of-india",
+   "name": "Union Bank of India",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "bank-of-india",
+   "name": "Bank of India",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "indian-bank",
+   "name": "Indian Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "indian-overseas-bank",
+   "name": "Indian Overseas Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "central-bank-of-india",
+   "name": "Central Bank of India",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "uco-bank",
+   "name": "UCO Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "bank-of-maharashtra",
+   "name": "Bank of Maharashtra",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "idbi-bank",
+   "name": "IDBI Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "indusind-bank",
+   "name": "IndusInd Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "yes-bank",
+   "name": "Yes Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "federal-bank",
+   "name": "Federal Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "idfc-first-bank",
+   "name": "IDFC First Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "bandhan-bank",
+   "name": "Bandhan Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "rbl-bank",
+   "name": "RBL Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "au-small-finance-bank",
+   "name": "AU Small Finance Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "south-indian-bank",
+   "name": "South Indian Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "karur-vysya-bank",
+   "name": "Karur Vysya Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "city-union-bank",
+   "name": "City Union Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "jammu-and-kashmir-bank",
+   "name": "Jammu and Kashmir Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "ujjivan-small-finance-bank",
+   "name": "Ujjivan Small Finance Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "equitas-small-finance-bank",
+   "name": "Equitas Small Finance Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "paytm-payments-bank",
+   "name": "Paytm Payments Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "india-post-payments-bank",
+   "name": "India Post Payments Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "airtel-payments-bank",
+   "name": "Airtel Payments Bank",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "nabard",
+   "name": "NABARD",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "sidbi",
+   "name": "SIDBI",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "bajaj-finance",
+   "name": "Bajaj Finance",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "hdfc-life",
+   "name": "HDFC Life",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "lic-of-india",
+   "name": "LIC of India",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "standard-chartered-india",
+   "name": "Standard Chartered India",
+   "sector": "bank",
+   "country": "India"
+  },
+  {
+   "id": "nsdl",
+   "name": "NSDL",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "cdsl",
+   "name": "CDSL",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "clearing-corporation-of-india",
+   "name": "Clearing Corporation of India",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "nse-clearing",
+   "name": "NSE Clearing",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "indian-clearing-corporation",
+   "name": "Indian Clearing Corporation",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "multi-commodity-exchange-of-india",
+   "name": "Multi Commodity Exchange of India",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "india-international-exchange",
+   "name": "India International Exchange",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "nse-ix",
+   "name": "NSE IX",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "sebi",
+   "name": "SEBI",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "npci-international",
+   "name": "NPCI International",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "bharat-billpay",
+   "name": "Bharat BillPay",
+   "sector": "market_infra",
+   "country": "India"
+  },
+  {
+   "id": "npci",
+   "name": "NPCI",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "imps",
+   "name": "IMPS",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "neft",
+   "name": "NEFT",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "rtgs",
+   "name": "RTGS",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "bhim",
+   "name": "BHIM",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "google-pay-india",
+   "name": "Google Pay India",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "razorpay",
+   "name": "Razorpay",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "payu",
+   "name": "PayU",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "cashfree",
+   "name": "Cashfree",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "ccavenue",
+   "name": "CCAvenue",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "mobikwik",
+   "name": "Mobikwik",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "freecharge",
+   "name": "Freecharge",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "amazon-pay-india",
+   "name": "Amazon Pay India",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "digital-rupee-e-rupee",
+   "name": "e-rupee (RBI digital rupee)",
+   "sector": "payments",
+   "country": "India"
+  },
+  {
+   "id": "mudrex",
+   "name": "Mudrex",
+   "sector": "crypto_firm",
+   "country": "India"
+  },
+  {
+   "id": "zebpay",
+   "name": "ZebPay",
+   "sector": "crypto_firm",
+   "country": "India"
+  },
+  {
+   "id": "giottus",
+   "name": "Giottus",
+   "sector": "crypto_firm",
+   "country": "India"
+  },
+  {
+   "id": "bitbns",
+   "name": "Bitbns",
+   "sector": "crypto_firm",
+   "country": "India"
+  },
+  {
+   "id": "coinswitch",
+   "name": "CoinSwitch",
+   "sector": "crypto_firm",
+   "country": "India"
+  },
+  {
+   "id": "polygon-labs",
+   "name": "Polygon Labs",
+   "sector": "crypto_firm",
+   "country": "India"
+  },
+  {
+   "id": "national-bank-of-kazakhstan",
+   "name": "National Bank of Kazakhstan",
+   "sector": "central_bank",
+   "country": "Kazakhstan"
+  },
+  {
+   "id": "national-bank-of-ukraine",
+   "name": "National Bank of Ukraine",
+   "sector": "central_bank",
+   "country": "Ukraine"
+  },
+  {
+   "id": "bank-of-greece",
+   "name": "Bank of Greece",
+   "sector": "central_bank",
+   "country": "Greece"
+  },
+  {
+   "id": "national-bank-of-romania",
+   "name": "National Bank of Romania",
+   "sector": "central_bank",
+   "country": "Romania"
+  },
+  {
+   "id": "central-bank-of-the-republic-of-china-taiwan",
+   "name": "Central Bank of the Republic of China (Taiwan)",
+   "sector": "central_bank",
+   "country": "Taiwan"
+  },
+  {
+   "id": "banque-centrale-du-luxembourg",
+   "name": "Banque centrale du Luxembourg",
+   "sector": "central_bank",
+   "country": "Luxembourg"
+  },
+  {
+   "id": "central-bank-of-iceland",
+   "name": "Central Bank of Iceland",
+   "sector": "central_bank",
+   "country": "Iceland"
+  },
+  {
+   "id": "national-bank-of-ethiopia",
+   "name": "National Bank of Ethiopia",
+   "sector": "central_bank",
+   "country": "Ethiopia"
+  },
+  {
+   "id": "central-bank-of-kuwait",
+   "name": "Central Bank of Kuwait",
+   "sector": "central_bank",
+   "country": "Kuwait"
+  },
+  {
+   "id": "central-bank-of-oman",
+   "name": "Central Bank of Oman",
+   "sector": "central_bank",
+   "country": "Oman"
+  },
+  {
+   "id": "central-bank-of-jordan",
+   "name": "Central Bank of Jordan",
+   "sector": "central_bank",
+   "country": "Jordan"
+  },
+  {
+   "id": "central-bank-of-sri-lanka",
+   "name": "Central Bank of Sri Lanka",
+   "sector": "central_bank",
+   "country": "Sri Lanka"
+  },
+  {
+   "id": "nepal-rastra-bank",
+   "name": "Nepal Rastra Bank",
+   "sector": "central_bank",
+   "country": "Nepal"
+  },
+  {
+   "id": "royal-monetary-authority-of-bhutan",
+   "name": "Royal Monetary Authority of Bhutan",
+   "sector": "central_bank",
+   "country": "Bhutan"
+  },
+  {
+   "id": "central-bank-of-uruguay",
+   "name": "Central Bank of Uruguay",
+   "sector": "central_bank",
+   "country": "Uruguay"
+  },
+  {
+   "id": "central-bank-of-the-bahamas",
+   "name": "Central Bank of The Bahamas",
+   "sector": "central_bank",
+   "country": "Bahamas"
+  },
+  {
+   "id": "bank-of-jamaica",
+   "name": "Bank of Jamaica",
+   "sector": "central_bank",
+   "country": "Jamaica"
+  },
+  {
+   "id": "national-bank-of-rwanda",
+   "name": "National Bank of Rwanda",
+   "sector": "central_bank",
+   "country": "Rwanda"
+  },
+  {
+   "id": "bank-of-zambia",
+   "name": "Bank of Zambia",
+   "sector": "central_bank",
+   "country": "Zambia"
+  },
+  {
+   "id": "bank-of-mauritius",
+   "name": "Bank of Mauritius",
+   "sector": "central_bank",
+   "country": "Mauritius"
+  },
+  {
+   "id": "central-bank-of-tunisia",
+   "name": "Central Bank of Tunisia",
+   "sector": "central_bank",
+   "country": "Tunisia"
+  },
+  {
+   "id": "bank-of-algeria",
+   "name": "Bank of Algeria",
+   "sector": "central_bank",
+   "country": "Algeria"
+  },
+  {
+   "id": "croatian-national-bank",
+   "name": "Croatian National Bank",
+   "sector": "central_bank",
+   "country": "Croatia"
+  },
+  {
+   "id": "national-bank-of-slovakia",
+   "name": "National Bank of Slovakia",
+   "sector": "central_bank",
+   "country": "Slovakia"
+  },
+  {
+   "id": "bank-of-lithuania",
+   "name": "Bank of Lithuania",
+   "sector": "central_bank",
+   "country": "Lithuania"
+  },
+  {
+   "id": "eesti-pank",
+   "name": "Eesti Pank",
+   "sector": "central_bank",
+   "country": "Estonia"
+  },
+  {
+   "id": "bank-of-latvia",
+   "name": "Bank of Latvia",
+   "sector": "central_bank",
+   "country": "Latvia"
+  },
+  {
+   "id": "central-bank-of-malta",
+   "name": "Central Bank of Malta",
+   "sector": "central_bank",
+   "country": "Malta"
+  },
+  {
+   "id": "central-bank-of-cyprus",
+   "name": "Central Bank of Cyprus",
+   "sector": "central_bank",
+   "country": "Cyprus"
+  },
+  {
+   "id": "bank-of-slovenia",
+   "name": "Bank of Slovenia",
+   "sector": "central_bank",
+   "country": "Slovenia"
+  },
+  {
+   "id": "china-merchants-bank",
+   "name": "China Merchants Bank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "ping-an-bank",
+   "name": "Ping An Bank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "postal-savings-bank-of-china",
+   "name": "Postal Savings Bank of China",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "industrial-bank",
+   "name": "Industrial Bank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "shanghai-pudong-development-bank",
+   "name": "Shanghai Pudong Development Bank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "china-minsheng-bank",
+   "name": "China Minsheng Bank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "webank",
+   "name": "WeBank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "mybank",
+   "name": "MYbank",
+   "sector": "bank",
+   "country": "China"
+  },
+  {
+   "id": "resona-holdings",
+   "name": "Resona Holdings",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "sumitomo-mitsui-trust",
+   "name": "Sumitomo Mitsui Trust",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "sbi-shinsei-bank",
+   "name": "SBI Shinsei Bank",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "rakuten-bank",
+   "name": "Rakuten Bank",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "japan-post-bank",
+   "name": "Japan Post Bank",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "daiwa-securities",
+   "name": "Daiwa Securities",
+   "sector": "bank",
+   "country": "Japan"
+  },
+  {
+   "id": "kfw",
+   "name": "KfW",
+   "sector": "bank",
+   "country": "Germany"
+  },
+  {
+   "id": "landesbank-baden-wuerttemberg",
+   "name": "Landesbank Baden-Wuerttemberg",
+   "sector": "bank",
+   "country": "Germany"
+  },
+  {
+   "id": "n26",
+   "name": "N26",
+   "sector": "bank",
+   "country": "Germany"
+  },
+  {
+   "id": "sparkassen",
+   "name": "Sparkassen",
+   "sector": "bank",
+   "country": "Germany"
+  },
+  {
+   "id": "bpce",
+   "name": "BPCE",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "credit-mutuel",
+   "name": "Credit Mutuel",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "la-banque-postale",
+   "name": "La Banque Postale",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "natixis",
+   "name": "Natixis",
+   "sector": "bank",
+   "country": "France"
+  },
+  {
+   "id": "banco-bpm",
+   "name": "Banco BPM",
+   "sector": "bank",
+   "country": "Italy"
+  },
+  {
+   "id": "mediobanca",
+   "name": "Mediobanca",
+   "sector": "bank",
+   "country": "Italy"
+  },
+  {
+   "id": "poste-italiane",
+   "name": "Poste Italiane",
+   "sector": "bank",
+   "country": "Italy"
+  },
+  {
+   "id": "vtb-bank",
+   "name": "VTB Bank",
+   "sector": "bank",
+   "country": "Russia"
+  },
+  {
+   "id": "gazprombank",
+   "name": "Gazprombank",
+   "sector": "bank",
+   "country": "Russia"
+  },
+  {
+   "id": "tinkoff-t-bank",
+   "name": "Tinkoff T-Bank",
+   "sector": "bank",
+   "country": "Russia"
+  },
+  {
+   "id": "alfa-bank",
+   "name": "Alfa-Bank",
+   "sector": "bank",
+   "country": "Russia"
+  },
+  {
+   "id": "ctbc-bank",
+   "name": "CTBC Bank",
+   "sector": "bank",
+   "country": "Taiwan"
+  },
+  {
+   "id": "cathay-financial",
+   "name": "Cathay Financial",
+   "sector": "bank",
+   "country": "Taiwan"
+  },
+  {
+   "id": "e-sun-bank",
+   "name": "E.SUN Bank",
+   "sector": "bank",
+   "country": "Taiwan"
+  },
+  {
+   "id": "fubon-financial",
+   "name": "Fubon Financial",
+   "sector": "bank",
+   "country": "Taiwan"
+  },
+  {
+   "id": "taishin-financial",
+   "name": "Taishin Financial",
+   "sector": "bank",
+   "country": "Taiwan"
+  },
+  {
+   "id": "hang-seng-bank",
+   "name": "Hang Seng Bank",
+   "sector": "bank",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "bank-of-east-asia",
+   "name": "Bank of East Asia",
+   "sector": "bank",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "za-bank",
+   "name": "ZA Bank",
+   "sector": "bank",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "bidv",
+   "name": "BIDV",
+   "sector": "bank",
+   "country": "Vietnam"
+  },
+  {
+   "id": "vietinbank",
+   "name": "VietinBank",
+   "sector": "bank",
+   "country": "Vietnam"
+  },
+  {
+   "id": "techcombank",
+   "name": "Techcombank",
+   "sector": "bank",
+   "country": "Vietnam"
+  },
+  {
+   "id": "mb-bank",
+   "name": "MB Bank",
+   "sector": "bank",
+   "country": "Vietnam"
+  },
+  {
+   "id": "bpi",
+   "name": "BPI",
+   "sector": "bank",
+   "country": "Philippines"
+  },
+  {
+   "id": "metrobank",
+   "name": "Metrobank",
+   "sector": "bank",
+   "country": "Philippines"
+  },
+  {
+   "id": "landbank-of-the-philippines",
+   "name": "Landbank of the Philippines",
+   "sector": "bank",
+   "country": "Philippines"
+  },
+  {
+   "id": "national-bank-of-pakistan",
+   "name": "National Bank of Pakistan",
+   "sector": "bank",
+   "country": "Pakistan"
+  },
+  {
+   "id": "united-bank-limited",
+   "name": "United Bank Limited",
+   "sector": "bank",
+   "country": "Pakistan"
+  },
+  {
+   "id": "mcb-bank",
+   "name": "MCB Bank",
+   "sector": "bank",
+   "country": "Pakistan"
+  },
+  {
+   "id": "islami-bank-bangladesh",
+   "name": "Islami Bank Bangladesh",
+   "sector": "bank",
+   "country": "Bangladesh"
+  },
+  {
+   "id": "sonali-bank",
+   "name": "Sonali Bank",
+   "sector": "bank",
+   "country": "Bangladesh"
+  },
+  {
+   "id": "bank-of-ceylon",
+   "name": "Bank of Ceylon",
+   "sector": "bank",
+   "country": "Sri Lanka"
+  },
+  {
+   "id": "commercial-bank-of-ceylon",
+   "name": "Commercial Bank of Ceylon",
+   "sector": "bank",
+   "country": "Sri Lanka"
+  },
+  {
+   "id": "riyad-bank",
+   "name": "Riyad Bank",
+   "sector": "bank",
+   "country": "Saudi Arabia"
+  },
+  {
+   "id": "banque-saudi-fransi",
+   "name": "Banque Saudi Fransi",
+   "sector": "bank",
+   "country": "Saudi Arabia"
+  },
+  {
+   "id": "abu-dhabi-commercial-bank",
+   "name": "Abu Dhabi Commercial Bank",
+   "sector": "bank",
+   "country": "UAE"
+  },
+  {
+   "id": "mashreq",
+   "name": "Mashreq",
+   "sector": "bank",
+   "country": "UAE"
+  },
+  {
+   "id": "dubai-islamic-bank",
+   "name": "Dubai Islamic Bank",
+   "sector": "bank",
+   "country": "UAE"
+  },
+  {
+   "id": "commercial-bank-of-qatar",
+   "name": "Commercial Bank of Qatar",
+   "sector": "bank",
+   "country": "Qatar"
+  },
+  {
+   "id": "doha-bank",
+   "name": "Doha Bank",
+   "sector": "bank",
+   "country": "Qatar"
+  },
+  {
+   "id": "national-bank-of-kuwait",
+   "name": "National Bank of Kuwait",
+   "sector": "bank",
+   "country": "Kuwait"
+  },
+  {
+   "id": "national-bank-of-egypt",
+   "name": "National Bank of Egypt",
+   "sector": "bank",
+   "country": "Egypt"
+  },
+  {
+   "id": "banque-misr",
+   "name": "Banque Misr",
+   "sector": "bank",
+   "country": "Egypt"
+  },
+  {
+   "id": "first-bank-of-nigeria",
+   "name": "First Bank of Nigeria",
+   "sector": "bank",
+   "country": "Nigeria"
+  },
+  {
+   "id": "united-bank-for-africa",
+   "name": "United Bank for Africa",
+   "sector": "bank",
+   "country": "Nigeria"
+  },
+  {
+   "id": "gtbank",
+   "name": "GTBank",
+   "sector": "bank",
+   "country": "Nigeria"
+  },
+  {
+   "id": "gcb-bank",
+   "name": "GCB Bank",
+   "sector": "bank",
+   "country": "Ghana"
+  },
+  {
+   "id": "kcb-group",
+   "name": "KCB Group",
+   "sector": "bank",
+   "country": "Kenya"
+  },
+  {
+   "id": "co-operative-bank-of-kenya",
+   "name": "Co-operative Bank of Kenya",
+   "sector": "bank",
+   "country": "Kenya"
+  },
+  {
+   "id": "commercial-bank-of-ethiopia",
+   "name": "Commercial Bank of Ethiopia",
+   "sector": "bank",
+   "country": "Ethiopia"
+  },
+  {
+   "id": "banco-de-credito-del-peru",
+   "name": "Banco de Credito del Peru",
+   "sector": "bank",
+   "country": "Peru"
+  },
+  {
+   "id": "interbank",
+   "name": "Interbank",
+   "sector": "bank",
+   "country": "Peru"
+  },
+  {
+   "id": "banco-santander-chile",
+   "name": "Banco Santander Chile",
+   "sector": "bank",
+   "country": "Chile"
+  },
+  {
+   "id": "banco-estado",
+   "name": "Banco Estado",
+   "sector": "bank",
+   "country": "Chile"
+  },
+  {
+   "id": "davivienda",
+   "name": "Davivienda",
+   "sector": "bank",
+   "country": "Colombia"
+  },
+  {
+   "id": "banco-de-bogota",
+   "name": "Banco de Bogota",
+   "sector": "bank",
+   "country": "Colombia"
+  },
+  {
+   "id": "banco-nacion",
+   "name": "Banco Nacion",
+   "sector": "bank",
+   "country": "Argentina"
+  },
+  {
+   "id": "banco-macro",
+   "name": "Banco Macro",
+   "sector": "bank",
+   "country": "Argentina"
+  },
+  {
+   "id": "banamex",
+   "name": "Banamex",
+   "sector": "bank",
+   "country": "Mexico"
+  },
+  {
+   "id": "santander-mexico",
+   "name": "Santander Mexico",
+   "sector": "bank",
+   "country": "Mexico"
+  },
+  {
+   "id": "banco-azteca",
+   "name": "Banco Azteca",
+   "sector": "bank",
+   "country": "Mexico"
+  },
+  {
+   "id": "caixa-economica-federal",
+   "name": "Caixa Economica Federal",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "btg-pactual",
+   "name": "BTG Pactual",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "banco-inter",
+   "name": "Banco Inter",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "santander-brasil",
+   "name": "Santander Brasil",
+   "sector": "bank",
+   "country": "Brazil"
+  },
+  {
+   "id": "santander-bank-polska",
+   "name": "Santander Bank Polska",
+   "sector": "bank",
+   "country": "Poland"
+  },
+  {
+   "id": "mbank",
+   "name": "mBank",
+   "sector": "bank",
+   "country": "Poland"
+  },
+  {
+   "id": "ing-bank-slaski",
+   "name": "ING Bank Slaski",
+   "sector": "bank",
+   "country": "Poland"
+  },
+  {
+   "id": "ziraat-bankasi",
+   "name": "Ziraat Bankasi",
+   "sector": "bank",
+   "country": "Turkey"
+  },
+  {
+   "id": "akbank",
+   "name": "Akbank",
+   "sector": "bank",
+   "country": "Turkey"
+  },
+  {
+   "id": "yapi-kredi",
+   "name": "Yapi Kredi",
+   "sector": "bank",
+   "country": "Turkey"
+  },
+  {
+   "id": "halkbank",
+   "name": "Halkbank",
+   "sector": "bank",
+   "country": "Turkey"
+  },
+  {
+   "id": "national-bank-of-greece",
+   "name": "National Bank of Greece",
+   "sector": "bank",
+   "country": "Greece"
+  },
+  {
+   "id": "piraeus-bank",
+   "name": "Piraeus Bank",
+   "sector": "bank",
+   "country": "Greece"
+  },
+  {
+   "id": "alpha-bank",
+   "name": "Alpha Bank",
+   "sector": "bank",
+   "country": "Greece"
+  },
+  {
+   "id": "eurobank",
+   "name": "Eurobank",
+   "sector": "bank",
+   "country": "Greece"
+  },
+  {
+   "id": "ceska-sporitelna",
+   "name": "Ceska sporitelna",
+   "sector": "bank",
+   "country": "Czechia"
+  },
+  {
+   "id": "csob",
+   "name": "CSOB",
+   "sector": "bank",
+   "country": "Czechia"
+  },
+  {
+   "id": "banca-transilvania",
+   "name": "Banca Transilvania",
+   "sector": "bank",
+   "country": "Romania"
+  },
+  {
+   "id": "bcr",
+   "name": "BCR",
+   "sector": "bank",
+   "country": "Romania"
+  },
+  {
+   "id": "privatbank",
+   "name": "PrivatBank",
+   "sector": "bank",
+   "country": "Ukraine"
+  },
+  {
+   "id": "halyk-bank",
+   "name": "Halyk Bank",
+   "sector": "bank",
+   "country": "Kazakhstan"
+  },
+  {
+   "id": "kaspi-kz",
+   "name": "Kaspi.kz",
+   "sector": "bank",
+   "country": "Kazakhstan"
+  },
+  {
+   "id": "bank-rakyat-indonesia",
+   "name": "Bank Rakyat Indonesia",
+   "sector": "bank",
+   "country": "Indonesia"
+  },
+  {
+   "id": "bank-negara-indonesia",
+   "name": "Bank Negara Indonesia",
+   "sector": "bank",
+   "country": "Indonesia"
+  },
+  {
+   "id": "kasikornbank",
+   "name": "Kasikornbank",
+   "sector": "bank",
+   "country": "Thailand"
+  },
+  {
+   "id": "krungthai-bank",
+   "name": "Krungthai Bank",
+   "sector": "bank",
+   "country": "Thailand"
+  },
+  {
+   "id": "macquarie-group",
+   "name": "Macquarie Group",
+   "sector": "bank",
+   "country": "Australia"
+  },
+  {
+   "id": "suncorp",
+   "name": "Suncorp",
+   "sector": "bank",
+   "country": "Australia"
+  },
+  {
+   "id": "national-bank-of-canada",
+   "name": "National Bank of Canada",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "desjardins",
+   "name": "Desjardins",
+   "sector": "bank",
+   "country": "Canada"
+  },
+  {
+   "id": "northern-trust",
+   "name": "Northern Trust",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "american-express-bank",
+   "name": "American Express Bank",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "ally",
+   "name": "Ally",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "silvergate-capital",
+   "name": "Silvergate Capital",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "dalian-commodity-exchange",
+   "name": "Dalian Commodity Exchange",
+   "sector": "market_infra",
+   "country": "China"
+  },
+  {
+   "id": "zhengzhou-commodity-exchange",
+   "name": "Zhengzhou Commodity Exchange",
+   "sector": "market_infra",
+   "country": "China"
+  },
+  {
+   "id": "china-securities-depository-and-clearing",
+   "name": "China Securities Depository and Clearing",
+   "sector": "market_infra",
+   "country": "China"
+  },
+  {
+   "id": "shanghai-clearing-house",
+   "name": "Shanghai Clearing House",
+   "sector": "market_infra",
+   "country": "China"
+  },
+  {
+   "id": "tokyo-stock-exchange",
+   "name": "Tokyo Stock Exchange",
+   "sector": "market_infra",
+   "country": "Japan"
+  },
+  {
+   "id": "osaka-exchange",
+   "name": "Osaka Exchange",
+   "sector": "market_infra",
+   "country": "Japan"
+  },
+  {
+   "id": "japan-securities-depository-center",
+   "name": "Japan Securities Depository Center",
+   "sector": "market_infra",
+   "country": "Japan"
+  },
+  {
+   "id": "boj-net",
+   "name": "BOJ-NET",
+   "sector": "market_infra",
+   "country": "Japan"
+  },
+  {
+   "id": "nigerian-exchange-group",
+   "name": "Nigerian Exchange Group",
+   "sector": "market_infra",
+   "country": "Nigeria"
+  },
+  {
+   "id": "nairobi-securities-exchange",
+   "name": "Nairobi Securities Exchange",
+   "sector": "market_infra",
+   "country": "Kenya"
+  },
+  {
+   "id": "egyptian-exchange",
+   "name": "Egyptian Exchange",
+   "sector": "market_infra",
+   "country": "Egypt"
+  },
+  {
+   "id": "tel-aviv-stock-exchange",
+   "name": "Tel Aviv Stock Exchange",
+   "sector": "market_infra",
+   "country": "Israel"
+  },
+  {
+   "id": "bolsas-y-mercados-argentinos",
+   "name": "Bolsas y Mercados Argentinos",
+   "sector": "market_infra",
+   "country": "Argentina"
+  },
+  {
+   "id": "bolsa-de-santiago",
+   "name": "Bolsa de Santiago",
+   "sector": "market_infra",
+   "country": "Chile"
+  },
+  {
+   "id": "bolsa-de-valores-de-colombia",
+   "name": "Bolsa de Valores de Colombia",
+   "sector": "market_infra",
+   "country": "Colombia"
+  },
+  {
+   "id": "philippine-stock-exchange",
+   "name": "Philippine Stock Exchange",
+   "sector": "market_infra",
+   "country": "Philippines"
+  },
+  {
+   "id": "ho-chi-minh-stock-exchange",
+   "name": "Ho Chi Minh Stock Exchange",
+   "sector": "market_infra",
+   "country": "Vietnam"
+  },
+  {
+   "id": "pakistan-stock-exchange",
+   "name": "Pakistan Stock Exchange",
+   "sector": "market_infra",
+   "country": "Pakistan"
+  },
+  {
+   "id": "dhaka-stock-exchange",
+   "name": "Dhaka Stock Exchange",
+   "sector": "market_infra",
+   "country": "Bangladesh"
+  },
+  {
+   "id": "colombo-stock-exchange",
+   "name": "Colombo Stock Exchange",
+   "sector": "market_infra",
+   "country": "Sri Lanka"
+  },
+  {
+   "id": "qatar-stock-exchange",
+   "name": "Qatar Stock Exchange",
+   "sector": "market_infra",
+   "country": "Qatar"
+  },
+  {
+   "id": "boursa-kuwait",
+   "name": "Boursa Kuwait",
+   "sector": "market_infra",
+   "country": "Kuwait"
+  },
+  {
+   "id": "casablanca-stock-exchange",
+   "name": "Casablanca Stock Exchange",
+   "sector": "market_infra",
+   "country": "Morocco"
+  },
+  {
+   "id": "athens-exchange",
+   "name": "Athens Exchange",
+   "sector": "market_infra",
+   "country": "Greece"
+  },
+  {
+   "id": "budapest-stock-exchange",
+   "name": "Budapest Stock Exchange",
+   "sector": "market_infra",
+   "country": "Hungary"
+  },
+  {
+   "id": "prague-stock-exchange",
+   "name": "Prague Stock Exchange",
+   "sector": "market_infra",
+   "country": "Czechia"
+  },
+  {
+   "id": "euronext-dublin",
+   "name": "Euronext Dublin",
+   "sector": "market_infra",
+   "country": "Ireland"
+  },
+  {
+   "id": "euronext-lisbon",
+   "name": "Euronext Lisbon",
+   "sector": "market_infra",
+   "country": "Portugal"
+  },
+  {
+   "id": "wiener-boerse",
+   "name": "Wiener Boerse",
+   "sector": "market_infra",
+   "country": "Austria"
+  },
+  {
+   "id": "astana-international-exchange",
+   "name": "Astana International Exchange",
+   "sector": "market_infra",
+   "country": "Kazakhstan"
+  },
+  {
+   "id": "abu-dhabi-global-market",
+   "name": "Abu Dhabi Global Market",
+   "sector": "market_infra",
+   "country": "UAE"
+  },
+  {
+   "id": "taiwan-depository-and-clearing",
+   "name": "Taiwan Depository and Clearing",
+   "sector": "market_infra",
+   "country": "Taiwan"
+  },
+  {
+   "id": "eurex",
+   "name": "Eurex",
+   "sector": "market_infra",
+   "country": "Germany"
+  },
+  {
+   "id": "ficc",
+   "name": "FICC",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "nscc",
+   "name": "NSCC",
+   "sector": "market_infra",
+   "country": "US"
+  },
+  {
+   "id": "target-instant-payment-settlement",
+   "name": "TIPS (Eurosystem)",
+   "sector": "market_infra",
+   "country": "Euro area"
+  },
+  {
+   "id": "elo",
+   "name": "Elo",
+   "sector": "payments",
+   "country": "Brazil"
+  },
+  {
+   "id": "hipercard",
+   "name": "Hipercard",
+   "sector": "payments",
+   "country": "Brazil"
+  },
+  {
+   "id": "picpay",
+   "name": "PicPay",
+   "sector": "payments",
+   "country": "Brazil"
+  },
+  {
+   "id": "pagseguro",
+   "name": "PagSeguro",
+   "sector": "payments",
+   "country": "Brazil"
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "sector": "payments",
+   "country": "Brazil"
+  },
+  {
+   "id": "spei",
+   "name": "SPEI",
+   "sector": "payments",
+   "country": "Mexico"
+  },
+  {
+   "id": "codi",
+   "name": "CoDi",
+   "sector": "payments",
+   "country": "Mexico"
+  },
+  {
+   "id": "qris",
+   "name": "QRIS",
+   "sector": "payments",
+   "country": "Indonesia"
+  },
+  {
+   "id": "gopay",
+   "name": "GoPay",
+   "sector": "payments",
+   "country": "Indonesia"
+  },
+  {
+   "id": "ovo",
+   "name": "OVO",
+   "sector": "payments",
+   "country": "Indonesia"
+  },
+  {
+   "id": "dana",
+   "name": "Dana",
+   "sector": "payments",
+   "country": "Indonesia"
+  },
+  {
+   "id": "promptpay",
+   "name": "PromptPay",
+   "sector": "payments",
+   "country": "Thailand"
+  },
+  {
+   "id": "paynow",
+   "name": "PayNow",
+   "sector": "payments",
+   "country": "Singapore"
+  },
+  {
+   "id": "nets",
+   "name": "NETS",
+   "sector": "payments",
+   "country": "Singapore"
+  },
+  {
+   "id": "fast",
+   "name": "FAST",
+   "sector": "payments",
+   "country": "Singapore"
+  },
+  {
+   "id": "duitnow",
+   "name": "DuitNow",
+   "sector": "payments",
+   "country": "Malaysia"
+  },
+  {
+   "id": "touch-n-go",
+   "name": "Touch n Go",
+   "sector": "payments",
+   "country": "Malaysia"
+  },
+  {
+   "id": "maya",
+   "name": "Maya",
+   "sector": "payments",
+   "country": "Philippines"
+  },
+  {
+   "id": "instapay",
+   "name": "InstaPay",
+   "sector": "payments",
+   "country": "Philippines"
+  },
+  {
+   "id": "napas",
+   "name": "Napas",
+   "sector": "payments",
+   "country": "Vietnam"
+  },
+  {
+   "id": "momo",
+   "name": "MoMo",
+   "sector": "payments",
+   "country": "Vietnam"
+  },
+  {
+   "id": "tenpay",
+   "name": "Tenpay",
+   "sector": "payments",
+   "country": "China"
+  },
+  {
+   "id": "lakala",
+   "name": "Lakala",
+   "sector": "payments",
+   "country": "China"
+  },
+  {
+   "id": "kakao-pay",
+   "name": "Kakao Pay",
+   "sector": "payments",
+   "country": "South Korea"
+  },
+  {
+   "id": "toss",
+   "name": "Toss",
+   "sector": "payments",
+   "country": "South Korea"
+  },
+  {
+   "id": "naver-pay",
+   "name": "Naver Pay",
+   "sector": "payments",
+   "country": "South Korea"
+  },
+  {
+   "id": "paypay",
+   "name": "PayPay",
+   "sector": "payments",
+   "country": "Japan"
+  },
+  {
+   "id": "rakuten-pay",
+   "name": "Rakuten Pay",
+   "sector": "payments",
+   "country": "Japan"
+  },
+  {
+   "id": "zengin",
+   "name": "Zengin",
+   "sector": "payments",
+   "country": "Japan"
+  },
+  {
+   "id": "npp-australia",
+   "name": "NPP Australia",
+   "sector": "payments",
+   "country": "Australia"
+  },
+  {
+   "id": "afterpay",
+   "name": "Afterpay",
+   "sector": "payments",
+   "country": "Australia"
+  },
+  {
+   "id": "tyro",
+   "name": "Tyro",
+   "sector": "payments",
+   "country": "Australia"
+  },
+  {
+   "id": "interac",
+   "name": "Interac",
+   "sector": "payments",
+   "country": "Canada"
+  },
+  {
+   "id": "payments-canada",
+   "name": "Payments Canada",
+   "sector": "payments",
+   "country": "Canada"
+  },
+  {
+   "id": "shopify-payments",
+   "name": "Shopify Payments",
+   "sector": "payments",
+   "country": "Canada"
+  },
+  {
+   "id": "bacs",
+   "name": "Bacs",
+   "sector": "payments",
+   "country": "UK"
+  },
+  {
+   "id": "pay-uk",
+   "name": "Pay.UK",
+   "sector": "payments",
+   "country": "UK"
+  },
+  {
+   "id": "epi-wero",
+   "name": "EPI Wero",
+   "sector": "payments",
+   "country": "Euro area"
+  },
+  {
+   "id": "target2-securities",
+   "name": "TARGET2-Securities",
+   "sector": "payments",
+   "country": "Euro area"
+  },
+  {
+   "id": "eba-clearing",
+   "name": "EBA Clearing",
+   "sector": "payments",
+   "country": "Euro area"
+  },
+  {
+   "id": "paystack",
+   "name": "Paystack",
+   "sector": "payments",
+   "country": "Nigeria"
+  },
+  {
+   "id": "interswitch",
+   "name": "Interswitch",
+   "sector": "payments",
+   "country": "Nigeria"
+  },
+  {
+   "id": "nibss",
+   "name": "NIBSS",
+   "sector": "payments",
+   "country": "Nigeria"
+  },
+  {
+   "id": "payshap",
+   "name": "PayShap",
+   "sector": "payments",
+   "country": "South Africa"
+  },
+  {
+   "id": "yoco",
+   "name": "Yoco",
+   "sector": "payments",
+   "country": "South Africa"
+  },
+  {
+   "id": "mtn-momo",
+   "name": "MTN MoMo",
+   "sector": "payments",
+   "country": "Ghana"
+  },
+  {
+   "id": "ghipss",
+   "name": "GhIPSS",
+   "sector": "payments",
+   "country": "Ghana"
+  },
+  {
+   "id": "fawry",
+   "name": "Fawry",
+   "sector": "payments",
+   "country": "Egypt"
+  },
+  {
+   "id": "instapay-egypt",
+   "name": "InstaPay Egypt",
+   "sector": "payments",
+   "country": "Egypt"
+  },
+  {
+   "id": "mada",
+   "name": "Mada",
+   "sector": "payments",
+   "country": "Saudi Arabia"
+  },
+  {
+   "id": "sarie",
+   "name": "SARIE",
+   "sector": "payments",
+   "country": "Saudi Arabia"
+  },
+  {
+   "id": "aani",
+   "name": "Aani",
+   "sector": "payments",
+   "country": "UAE"
+  },
+  {
+   "id": "tabby",
+   "name": "Tabby",
+   "sector": "payments",
+   "country": "UAE"
+  },
+  {
+   "id": "papara",
+   "name": "Papara",
+   "sector": "payments",
+   "country": "Turkey"
+  },
+  {
+   "id": "fast-turkey",
+   "name": "FAST Turkey",
+   "sector": "payments",
+   "country": "Turkey"
+  },
+  {
+   "id": "mir",
+   "name": "Mir",
+   "sector": "payments",
+   "country": "Russia"
+  },
+  {
+   "id": "sbp",
+   "name": "SBP",
+   "sector": "payments",
+   "country": "Russia"
+  },
+  {
+   "id": "raast",
+   "name": "Raast",
+   "sector": "payments",
+   "country": "Pakistan"
+  },
+  {
+   "id": "jazzcash",
+   "name": "JazzCash",
+   "sector": "payments",
+   "country": "Pakistan"
+  },
+  {
+   "id": "easypaisa",
+   "name": "Easypaisa",
+   "sector": "payments",
+   "country": "Pakistan"
+  },
+  {
+   "id": "bkash",
+   "name": "bKash",
+   "sector": "payments",
+   "country": "Bangladesh"
+  },
+  {
+   "id": "nagad",
+   "name": "Nagad",
+   "sector": "payments",
+   "country": "Bangladesh"
+  },
+  {
+   "id": "ual",
+   "name": "Ualá",
+   "sector": "payments",
+   "country": "Argentina"
+  },
+  {
+   "id": "modo",
+   "name": "Modo",
+   "sector": "payments",
+   "country": "Argentina"
+  },
+  {
+   "id": "nequi",
+   "name": "Nequi",
+   "sector": "payments",
+   "country": "Colombia"
+  },
+  {
+   "id": "bre-b",
+   "name": "Bre-B",
+   "sector": "payments",
+   "country": "Colombia"
+  },
+  {
+   "id": "yape",
+   "name": "Yape",
+   "sector": "payments",
+   "country": "Peru"
+  },
+  {
+   "id": "plin",
+   "name": "Plin",
+   "sector": "payments",
+   "country": "Peru"
+  },
+  {
+   "id": "bitbank",
+   "name": "bitbank",
+   "sector": "crypto_firm",
+   "country": "Japan"
+  },
+  {
+   "id": "sbi-vc-trade",
+   "name": "SBI VC Trade",
+   "sector": "crypto_firm",
+   "country": "Japan"
+  },
+  {
+   "id": "binance-japan",
+   "name": "Binance Japan",
+   "sector": "crypto_firm",
+   "country": "Japan"
+  },
+  {
+   "id": "coinone",
+   "name": "Coinone",
+   "sector": "crypto_firm",
+   "country": "South Korea"
+  },
+  {
+   "id": "korbit",
+   "name": "Korbit",
+   "sector": "crypto_firm",
+   "country": "South Korea"
+  },
+  {
+   "id": "coinhako",
+   "name": "Coinhako",
+   "sector": "crypto_firm",
+   "country": "Singapore"
+  },
+  {
+   "id": "independent-reserve",
+   "name": "Independent Reserve",
+   "sector": "crypto_firm",
+   "country": "Singapore"
+  },
+  {
+   "id": "swyftx",
+   "name": "Swyftx",
+   "sector": "crypto_firm",
+   "country": "Australia"
+  },
+  {
+   "id": "coinspot",
+   "name": "CoinSpot",
+   "sector": "crypto_firm",
+   "country": "Australia"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "sector": "crypto_firm",
+   "country": "UK"
+  },
+  {
+   "id": "zodia-custody",
+   "name": "Zodia Custody",
+   "sector": "crypto_firm",
+   "country": "UK"
+  },
+  {
+   "id": "bitcoin-suisse",
+   "name": "Bitcoin Suisse",
+   "sector": "crypto_firm",
+   "country": "Germany"
+  },
+  {
+   "id": "boerse-stuttgart-digital",
+   "name": "Boerse Stuttgart Digital",
+   "sector": "crypto_firm",
+   "country": "Germany"
+  },
+  {
+   "id": "sygnum",
+   "name": "Sygnum",
+   "sector": "crypto_firm",
+   "country": "Switzerland"
+  },
+  {
+   "id": "seba-bank",
+   "name": "SEBA Bank",
+   "sector": "crypto_firm",
+   "country": "Switzerland"
+  },
+  {
+   "id": "taurus",
+   "name": "Taurus",
+   "sector": "crypto_firm",
+   "country": "Switzerland"
+  },
+  {
+   "id": "btcturk",
+   "name": "BtcTurk",
+   "sector": "crypto_firm",
+   "country": "Turkey"
+  },
+  {
+   "id": "paribu",
+   "name": "Paribu",
+   "sector": "crypto_firm",
+   "country": "Turkey"
+  },
+  {
+   "id": "quidax",
+   "name": "Quidax",
+   "sector": "crypto_firm",
+   "country": "Nigeria"
+  },
+  {
+   "id": "busha",
+   "name": "Busha",
+   "sector": "crypto_firm",
+   "country": "Nigeria"
+  },
+  {
+   "id": "lemon-cash",
+   "name": "Lemon Cash",
+   "sector": "crypto_firm",
+   "country": "Argentina"
+  },
+  {
+   "id": "ripio",
+   "name": "Ripio",
+   "sector": "crypto_firm",
+   "country": "Argentina"
+  },
+  {
+   "id": "foxbit",
+   "name": "Foxbit",
+   "sector": "crypto_firm",
+   "country": "Brazil"
+  },
+  {
+   "id": "transfero",
+   "name": "Transfero",
+   "sector": "crypto_firm",
+   "country": "Brazil"
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "sector": "crypto_firm",
+   "country": "UAE"
+  },
+  {
+   "id": "bitoasis",
+   "name": "BitOasis",
+   "sector": "crypto_firm",
+   "country": "UAE"
+  },
+  {
+   "id": "hashkey",
+   "name": "HashKey",
+   "sector": "crypto_firm",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "osl",
+   "name": "OSL",
+   "sector": "crypto_firm",
+   "country": "Hong Kong"
+  },
+  {
+   "id": "uniswap-labs",
+   "name": "Uniswap Labs",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "chainlink-labs",
+   "name": "Chainlink Labs",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "lido",
+   "name": "Lido",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "aave-labs",
+   "name": "Aave Labs",
    "sector": "crypto_firm",
    "country": "US"
   }
