@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Risk ratings for onchain lending · Indenture</title>
-<meta name="description" content="Open, reproducible risk grades for lending markets on Aave, Morpho and Spark. Read from contracts every hour.">
+<title>Quantum readiness for onchain lending · Indenture</title>
+<meta name="description" content="Open quantum readiness grades for onchain lending: how much value is still exposed when a quantum computer breaks today's signatures. Loss grades for every market alongside.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -19,8 +19,8 @@
 <body>
 
 <header class="topbar">
-  <div class="brand"><a href="#/"><b>Indenture</b> <span>lending risk</span></a></div>
-  <nav class="nav" id="nav"><a href="#/">Earn</a><a href="#/ratings">Ratings</a><a href="#/vaults">Vaults</a><a href="#/exposure">Exposure</a><a href="#/stress">Stress</a><a href="#/quantum">Quantum</a><a href="#/compare">Compare</a><a href="#/alerts">Alerts</a><a href="#/protocols">Explore</a><a href="#/api">API</a><a href="#/methodology">Method</a></nav>
+  <div class="brand"><a href="#/"><b>Indenture</b> <span>quantum readiness</span></a></div>
+  <nav class="nav" id="nav"><a href="#/">Earn</a><a href="#/quantum">Quantum</a><a href="#/ratings">Loss grades</a><a href="#/vaults">Vaults</a><a href="#/exposure">Exposure</a><a href="#/stress">Stress</a><a href="#/compare">Compare</a><a href="#/alerts">Alerts</a><a href="#/protocols">Explore</a><a href="#/api">API</a><a href="#/methodology">Method</a></nav>
   <div class="topbar-meta mono" id="topbar-meta">loading</div>
   <button class="theme" id="theme" type="button" title="Toggle theme">◐</button>
 </header>
@@ -29,12 +29,13 @@
 
   <div id="view-home">
   <section class="hero">
-    <h1 class="page-title">Risk ratings for <em>onchain</em> lending</h1>
+    <h1 class="page-title">Quantum readiness for <em>onchain</em> lending</h1>
     <p class="lede">
-      Each grade measures one thing: the chance a lender loses more than 1% of principal within a year.
-      We read <span id="lede-count">…</span> markets holding <span id="lede-supply">…</span> across <span id="lede-chains">…</span> chains straight from their contracts,
-      show every input behind a grade, and leave a figure blank when we cannot source it.
+      Each quantum grade measures one thing: how much of a chain's value is still exposed on the day a quantum computer can break its signatures.
+      We cover <span id="lede-count">…</span> markets holding <span id="lede-supply">…</span> across <span id="lede-chains">…</span> chains, and show the evidence behind every stage.
+      The loss grade, the chance a lender loses more than 1% of principal within a year, sits beside it on every market.
     </p>
+    <div id="qhome"></div>
   </section>
 
   <section class="section" id="bench"></section>
@@ -80,7 +81,8 @@
             <th data-k="loanSymbol" class="t-left">Asset</th>
             <th data-k="collateralSymbol" class="t-left">Collateral</th>
             <th data-k="marketName" class="t-left">Market</th>
-            <th data-k="psl" class="t-left">Grade</th>
+            <th data-k="qgrade" class="t-left">Quantum</th>
+            <th data-k="psl" class="t-left">Loss grade</th>
             <th data-k="chain" class="t-left">Chain</th>
             <th data-k="supplyUsd" class="t-num sorted-desc">Supplied</th>
             <th data-k="borrowUsd" class="t-num">Borrowed</th>
@@ -113,7 +115,7 @@
     <span class="sep">|</span>
     <a href="https://github.com/Imdavid21/Tokos-DEX" rel="noopener">source</a>
     <span class="sep">|</span>
-    <a href="data/README.md" rel="noopener">methodology</a>
+    <a href="#/methodology">methodology</a>
   </footer>
 </main>
 

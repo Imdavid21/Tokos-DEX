@@ -17,7 +17,7 @@
     const bands = q.gradeBands.map((b) => `${b.grade} ${b.below == null ? "35% or more" : "under " + (b.below * 100) + "%"}`).join(", ");
     const sc = q.scenarios;
     return `${crumb}<h1 class="d-title">Quantum readiness</h1>
-    <p class="d-sub">Quantum Expected Loss: the share of a chain's value still exposed on the day a quantum computer can break its signatures, averaged over a published range of arrival dates. Shown beside the loss grades, never inside them.</p>
+    <p class="d-sub">Quantum expected loss: the share of a chain's value still exposed on the day a quantum computer can break its signatures, averaged over a published range of arrival dates. Shown beside the loss grades, never inside them.</p>
     <p class="d-sub"><b>${esc(q.version)}, ${esc(q.status)}.</b> ${esc(q.note)}</p>
     <div class="table-wrap"><table class="grid"><thead><tr><th class="t-left">Chain</th><th class="t-left">Grade</th><th class="t-num">QEL baseline</th><th class="t-num">Early</th><th class="t-num">Late</th><th class="t-num">Stage</th><th class="t-num">Path live in</th><th class="t-num">Supplied</th></tr></thead><tbody>${rows}</tbody></table></div>
     <section class="section"><h2 class="section-title">Markets</h2>
@@ -33,5 +33,12 @@
     <p class="d-sub">Arrival is lognormal. Baseline median ${sc.baseline.medianYears.toFixed(1)} years, fit to the Global Risk Institute 2025 survey. Early uses a 2030 median and late a 2042 median, both with the baseline spread.</p>
     <p class="d-sub">Stage scale: ${q.stageScale.map((s, i) => `${i} ${esc(s.toLowerCase())}`).join(", ")}. Hover a stage for its evidence. Evidence kinds: primary (the chain's own material), inherited (from its parent stack), default (nothing found, stage 0 assumed).</p>
     <p class="d-sub">Oracle signers, asset issuers and admin keys are not assessed. Not yet measured, so set to stated defaults: share of value with an exposed key (1), dormant floor (0), adoption half-life (3 years) and years per stage (1.5). Grades are therefore upper bounds. The data is <a class="row-link" href="data/latest/quantum.json">quantum.json</a>.</p></section>`;
+  };
+
+  // Home strip: headline numbers from the same file, shown under the hero.
+  window.quantumHome = function (st) {
+    const el = document.getElementById("qhome"); const q = st.quantum; if (!el || !q) return;
+    const L = q.layers, ev = q.chains.filter((c) => c.stageStatus === "primary" || c.stageStatus === "inherited").length;
+    el.innerHTML = `${tiles([{ label: "Weighted QEL", value: p(L.markets.qelBaseline), sub: "supply weighted, baseline arrival" }, { label: "Chains with sourced stage", value: `${ev} of ${q.chains.length}`, sub: "others assumed stage 0" }, { label: "Grade status", value: esc(q.status), sub: "upper bounds until inputs are measured" }])}<p class="d-sub"><a class="row-link" href="#/quantum">Open the quantum readiness tables</a></p>`;
   };
 })();

@@ -41,7 +41,9 @@ const ago = (iso) => {
 
 async function load() {
   const optional = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [ratingsFile, actionsFile, vaultsFile] = await Promise.all([optional("data/latest/ratings.json"), optional("data/latest/actions.json"), optional("data/latest/vaults.json")]);
+  const [ratingsFile, actionsFile, vaultsFile, quantumFile] = await Promise.all([optional("data/latest/ratings.json"), optional("data/latest/actions.json"), optional("data/latest/vaults.json"), optional("data/latest/quantum.json")]);
+  state.quantum = quantumFile;
+  const qByChain = new Map((quantumFile?.chains ?? []).map((c) => [c.chainId, c]));
   state.vaults = vaultsFile?.vaults ?? [];
   const [meta, markets, protocols, chains] = await Promise.all([
     fetch("data/meta.json").then((r) => r.json()),
@@ -55,6 +57,7 @@ async function load() {
   // Flatten the fields the table sorts and filters on.
   state.markets = markets.markets.map((m) => ({
     ...m,
+    qgrade: qByChain.get(m.chainId)?.grade ?? null,
     grade: state.rating.get(m.id)?.grade ?? null,
     psl: state.rating.get(m.id)?.psl ?? null,
     loanSymbol: m.loan?.symbol ?? "",
@@ -68,6 +71,7 @@ async function load() {
   renderApi(meta);
   buildFilters(protocols.protocols, chains.chains);
   applyFilters();
+  if (typeof window.quantumHome === "function") window.quantumHome(state);
 }
 
 function renderMeta(meta, markets, chains, protocols) {
@@ -191,7 +195,7 @@ function sortView() {
 function renderMarkets() {
   const rows = state.view.slice(0, state.shown);
   if (!rows.length) {
-    $("markets-body").innerHTML = `<tr><td colspan="11" class="t-left loading">No markets match.</td></tr>`;
+    $("markets-body").innerHTML = `<tr><td colspan="12" class="t-left loading">No markets match.</td></tr>`;
     $("more").hidden = true;
     return;
   }
@@ -207,6 +211,7 @@ function renderMarkets() {
         <td class="t-left sym"><a class="row-link" href="#/market/${encodeURIComponent(m.id)}">${esc(m.loanSymbol)}</a>${m.degenerate ? ' <span class="tag flag">flagged</span>' : ""}</td>
         <td class="t-left dim">${m.collateralSymbol ? `<a class="row-link" href="#/asset/${encodeURIComponent(m.collateralSymbol)}">${esc(m.collateralSymbol)}</a>` : '<span class="na">pooled</span>'}</td>
         <td class="t-left dim"><a class="row-link" href="#/protocol/${encodeURIComponent(m.protocol)}">${esc(m.protocolName)}</a></td>
+        <td class="t-left">${m.qgrade ? `<a class="grade ${m.qgrade === "Q-A" || m.qgrade === "Q-B" ? "ig" : m.qgrade === "Q-C" ? "sp" : "ds"} row-link" href="#/quantum" title="quantum expected loss, baseline arrival">${m.qgrade}</a>` : '<span class="grade nr">NR</span>'}</td>
         <td class="t-left">${gradeBadge(m.grade, m)}</td>
         <td class="t-left dim"><a class="row-link" href="#/chain/${m.chainId}">${esc(m.chain)}</a></td>
         <td>${usd(m.supplyUsd)}</td>
@@ -269,10 +274,10 @@ try {
   /* ignore */
 }
 
-$("markets-body").innerHTML = `<tr><td colspan="11" class="t-left loading">Loading…</td></tr>`;
+$("markets-body").innerHTML = `<tr><td colspan="12" class="t-left loading">Loading…</td></tr>`;
 load().then(() => route()).catch((e) => {
   console.error(e);
-  $("markets-body").innerHTML = `<tr><td colspan="11" class="t-left error">Could not load the data files: ${esc(e.message)}</td></tr>`;
+  $("markets-body").innerHTML = `<tr><td colspan="12" class="t-left error">Could not load the data files: ${esc(e.message)}</td></tr>`;
   $("topbar-meta").textContent = "data unavailable";
 });
 
@@ -418,7 +423,7 @@ function directoryView(kind) {
 }
 function setNav() {
   const hs = location.hash || "#/";
-  const sec = hs === "#/" || hs === "" ? "#/" : /^#\/(ratings|market)/.test(hs) ? "#/ratings" : /^#\/vaults/.test(hs) ? "#/vaults" : /^#\/stress/.test(hs) ? "#/stress" : /^#\/methodology/.test(hs) ? "#/methodology" : /^#\/quantum/.test(hs) ? "#/quantum" : "#/protocols";
+  const sec = hs === "#/" || hs === "" ? "#/" : /^#\/quantum/.test(hs) ? "#/quantum" : /^#\/(ratings|market)/.test(hs) ? "#/ratings" : /^#\/vaults/.test(hs) ? "#/vaults" : /^#\/stress/.test(hs) ? "#/stress" : /^#\/methodology/.test(hs) ? "#/methodology" : /^#\/quantum/.test(hs) ? "#/quantum" : "#/protocols";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === sec));
 }
 async function route() {
@@ -535,8 +540,10 @@ function wireRatings() {
 function methodologyView() {
   const f = state.ratingsFile;
   return `<div class="crumb"><a href="#/">Earn</a><span>/</span><span>Methodology</span></div>
-  <h1 class="d-title">Methodology</h1><p class="d-sub">${esc(f?.methodologyVersion ?? "indenture-psl-v1")}. How a grade is made and where it stops being reliable.</p>
+  <h1 class="d-title">Methodology</h1><p class="d-sub">Quantum readiness ${esc(state.quantum?.version ?? "qel-v0.1")} leads. Loss grades ${esc(f?.methodologyVersion ?? "indenture-psl-v1")} sit beside it. How a grade is made and where it stops being reliable.</p>
   <div class="prose">
+  <p><b>Quantum readiness.</b> Quantum expected loss is the share of a chain's value still exposed on the day a quantum computer can break its signatures, averaged over a published range of arrival dates. Exposure holds until a post-quantum path is live on the chain, then halves every adoption half-life toward a dormant floor. Markets, protocols and vaults take the grade of the chain they sit on. Oracle, issuer and admin key surfaces are not assessed yet. Grades run Q-A under 1% to Q-E at 35% or more. Every stage links to its source, and defaults are labeled. The full method and data are on the <a class="row-link" href="#/quantum">Quantum page</a>.</p>
+  <p><b>Loss grade.</b> The second grade is the credit view, described below.</p>
   <p><b>What a grade means.</b> PSL, the probability of significant loss, is the modeled chance that lenders lose more than 1% of principal within 365 days. Grades run from AAA to D by PSL band. Expected loss is PSL times loss given default. Risk adjusted APY is supply APY minus expected loss.</p>
   <p><b>How it is computed.</b> We simulate the collateral to loan price ratio with jumps and stress regimes, starting from the positions borrowers actually hold. A position is liquidated when it crosses LLTV, and lenders lose only when the collateral seized is worth less than the debt. Liquidators take only as much per day as the liquidation bonus pays for at the observed exit depth, so thin markets liquidate slowly. The same inputs always give the same grade.</p><p><b>Calibration.</b> Jump and stress frequencies are scaled once so the average grade sits between two records: bad debt Morpho markets actually realized, and a replay of last year&#39;s worst moves against today&#39;s positions. Both are published with every run on the Ratings page.</p>
   <p><b>Observed inputs.</b> LLTV, utilization, supply and available liquidity come from contract reads. Collateral to loan volatility is the larger of the last 90 days and the last year. Exit depth comes from a live aggregator quote. Borrower positions come from Morpho's Borrow events and each position's debt and collateral read on chain. Each rating marks every input observed, derived or assumed.</p><p><b>Collateral class.</b> A token we cannot name is classed by how it traded. One that stayed within 15% of its peak with under 12% volatility for a year is treated like a dollar or a wrapper, not a long-tail coin.</p>

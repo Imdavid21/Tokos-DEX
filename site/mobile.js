@@ -10,7 +10,7 @@
   const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
   const bar = document.createElement("nav");
   bar.className = "tabbar"; bar.setAttribute("aria-label", "Main");
-  bar.innerHTML = `<a href="#/" data-sec="#/">${svg("earn")}Earn</a><a href="#/ratings" data-sec="#/ratings">${svg("ratings")}Ratings</a><a href="#/vaults" data-sec="#/vaults">${svg("vaults")}Vaults</a><a href="#/stress" data-sec="#/stress">${svg("stress")}Stress</a><button type="button" id="more" aria-haspopup="dialog">${svg("more")}More</button>`;
+  bar.innerHTML = `<a href="#/" data-sec="#/">${svg("earn")}Earn</a><a href="#/quantum" data-sec="#/quantum">${svg("ratings")}Quantum</a><a href="#/ratings" data-sec="#/ratings">${svg("ratings")}Loss</a><a href="#/vaults" data-sec="#/vaults">${svg("vaults")}Vaults</a><a href="#/stress" data-sec="#/stress">${svg("stress")}Stress</a><button type="button" id="more" aria-haspopup="dialog">${svg("more")}More</button>`;
   document.body.appendChild(bar);
 
   const sheet = document.createElement("div");
@@ -38,7 +38,7 @@
 
   const mark = () => {
     const h = (location.hash || "#/").split("?")[0];
-    const sec = h === "#/" ? "#/" : /^#\/(ratings|market)/.test(h) ? "#/ratings" : /^#\/vaults/.test(h) ? "#/vaults" : /^#\/stress/.test(h) ? "#/stress" : "more";
+    const sec = h === "#/" ? "#/" : /^#\/quantum/.test(h) ? "#/quantum" : /^#\/(ratings|market)/.test(h) ? "#/ratings" : /^#\/vaults/.test(h) ? "#/vaults" : /^#\/stress/.test(h) ? "#/stress" : "more";
     bar.querySelectorAll("[data-sec]").forEach((a) => a.classList.toggle("on", a.dataset.sec === sec));
     document.getElementById("more").classList.toggle("on", sec === "more");
   };
