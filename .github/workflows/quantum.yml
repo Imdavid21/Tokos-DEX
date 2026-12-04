@@ -1,0 +1,43 @@
+name: Quantum
+
+# Rebuilds data/latest/quantum.json when the evidence or the build changes, without waiting for the hourly ingest.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/quantum/**"
+      - "scripts/build-quantum.mjs"
+      - "packages/ratings/src/quantum.ts"
+
+concurrency:
+  group: quantum
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Build rating engine
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix packages/ratings typescript@5.9 @types/node@24
+          packages/ratings/node_modules/.bin/tsc -p packages/ratings/tsconfig.build.json
+      - name: Build quantum readiness
+        run: node scripts/build-quantum.mjs
+      - name: Commit
+        run: |
+          git config user.name "tokos-ingest"
+          git config user.email "noreply@github.com"
+          git add data/latest/quantum.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "data: quantum readiness rebuild"
+          git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"

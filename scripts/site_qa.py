@@ -159,6 +159,14 @@ def main():
         check(all(c["chain"] in qtxt for c in qd["chains"][:5]), "quantum page lists chains")
         check(f"{qd['chains'][0]['qel']['baseline'] * 100:.1f}%" in qtxt, "quantum top chain QEL shown")
         check("upper bounds" in qtxt, "quantum page states assumptions")
+        L = qd["layers"]
+        check(L["protocols"][0]["protocolName"] in qtxt, "quantum page lists protocols")
+        check(sum(1 for r in pg.query_selector_all("#view-detail table")) >= 3, "quantum page has chain, protocol and vault tables")
+        check(all(c["grade"] in ("Q-A","Q-B","Q-C","Q-D","Q-E") for c in qd["chains"]), "quantum grades are valid")
+        bands = [(0.01,"Q-A"),(0.05,"Q-B"),(0.15,"Q-C"),(0.35,"Q-D"),(9,"Q-E")]
+        check(all(next(g for b,g in bands if c["qel"]["baseline"] < b) == c["grade"] for c in qd["chains"]), "quantum grade matches band for every chain")
+        check(all(c["qel"]["early"] >= c["qel"]["baseline"] >= c["qel"]["late"] for c in qd["chains"]), "early QEL above baseline above late")
+        check(all(c["stageStatus"] == "default" or c["stageSource"] for c in qd["chains"]), "every non-default stage carries a source link")
 
         # 8 phone width, no horizontal scroll
         m = ctx.new_page(); m.set_viewport_size({"width": 390, "height": 800})

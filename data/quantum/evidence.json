@@ -6,22 +6,152 @@
   "arrival": {
     "baseline": {
       "label": "Baseline, Global Risk Institute 2025 survey",
-      "fit": { "t1": 10, "p1": 0.385, "t2": 15, "p2": 0.605 },
+      "fit": {
+        "t1": 10,
+        "p1": 0.385,
+        "t2": 15,
+        "p2": 0.605
+      },
       "basis": "Lognormal through the midpoints of the survey ranges: 28 to 49% within 10 years, 51 to 70% within 15.",
       "source": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
     },
-    "early": { "label": "Early, median 2030", "medianYear": 2030, "basis": "Project Eleven optimistic date as the median, baseline sigma." },
-    "late": { "label": "Late, median 2042", "medianYear": 2042, "basis": "Project Eleven pessimistic date as the median, baseline sigma." }
+    "early": {
+      "label": "Early, median 2030",
+      "medianYear": 2030,
+      "basis": "Project Eleven optimistic date as the median, baseline sigma."
+    },
+    "late": {
+      "label": "Late, median 2042",
+      "medianYear": 2042,
+      "basis": "Project Eleven pessimistic date as the median, baseline sigma."
+    }
   },
   "defaults": {
-    "e0": { "value": 1, "status": "assumption", "basis": "Share of value whose key is exposed is not yet measured. Set to 1, so every grade is an upper bound." },
-    "dormant": { "value": 0, "status": "assumption", "basis": "Dormant floor not yet measured." },
-    "halfLifeYears": { "value": 3, "status": "assumption", "basis": "No per-chain migration history measured yet." },
-    "yearsPerStage": { "value": 1.5, "status": "assumption", "basis": "Stated default for spec to activation latency per remaining stage." },
-    "stage": { "value": 0, "status": "default", "basis": "No primary-source check done for this chain yet; treated as stage 0." }
+    "e0": {
+      "value": 1,
+      "status": "assumption",
+      "basis": "Share of value whose key is exposed is not yet measured. Set to 1, so every grade is an upper bound."
+    },
+    "dormant": {
+      "value": 0,
+      "status": "assumption",
+      "basis": "Dormant floor not yet measured."
+    },
+    "halfLifeYears": {
+      "value": 3,
+      "status": "assumption",
+      "basis": "No per-chain migration history measured yet."
+    },
+    "yearsPerStage": {
+      "value": 1.5,
+      "status": "assumption",
+      "basis": "Stated default for spec to activation latency per remaining stage."
+    },
+    "stage": {
+      "value": 0,
+      "status": "default",
+      "basis": "No primary-source check done for this chain yet; treated as stage 0."
+    }
   },
-  "stageScale": ["No plan", "Draft proposals", "Testnet or accepted spec", "Opt-in on mainnet", "Default", "Legacy sunset"],
+  "stageScale": [
+    "No plan",
+    "Draft proposals",
+    "Testnet or accepted spec",
+    "Opt-in on mainnet",
+    "Default",
+    "Legacy sunset"
+  ],
   "chains": {
-    "1": { "stage": 1, "status": "secondary", "basis": "Public roadmap work and draft proposals; no mainnet post-quantum signature path. Primary links pending.", "source": "https://claude.ai/artifact/TpGzrVJ3hbqo668UHFBANA" }
-  }
+    "1": {
+      "stage": 1,
+      "status": "primary",
+      "basis": "Dedicated Ethereum Foundation post-quantum team since January 2026, public roadmap and interop devnets. EIP-8141 account abstraction is a candidate for Hegota, not accepted. No post-quantum signature path on mainnet.",
+      "source": "https://pq.ethereum.org/",
+      "source2": "https://ethereum.org/roadmap/future-proofing/"
+    },
+    "10": {
+      "stage": 1,
+      "status": "primary",
+      "basis": "OP Labs published a Superchain post-quantum roadmap on 14 January 2026. The signature scheme is not yet decided.",
+      "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"
+    },
+    "8453": {
+      "stage": 1,
+      "status": "inherited",
+      "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Base specific plan checked.",
+      "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"
+    },
+    "130": {
+      "stage": 1,
+      "status": "inherited",
+      "basis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Unichain specific plan checked.",
+      "source": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"
+    },
+    "56": {
+      "stage": 2,
+      "status": "primary",
+      "basis": "BNB Chain published a migration report on 14 May 2026 after testing ML-DSA-44 transaction signatures and pqSTARK vote aggregation in a benchmark. No activation date or mainnet release.",
+      "source": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+    },
+    "43114": {
+      "stage": 1,
+      "status": "primary",
+      "basis": "Community ACP proposal AIP-QR-001 is open as a pull request on the Avalanche ACP repository. Not adopted.",
+      "source": "https://github.com/avalanche-foundation/ACPs/pull/278"
+    },
+    "146": {
+      "stage": 1,
+      "status": "primary",
+      "basis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
+      "source": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/"
+    },
+    "137": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "42161": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "59144": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "534352": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "999": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "100": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "747474": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    },
+    "9745": {
+      "status": "default",
+      "stage": 0,
+      "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited."
+    }
+  },
+  "evidenceDate": "2026-12-04",
+  "statusKey": {
+    "primary": "Stage from the chain's own published material",
+    "inherited": "Stage inherited from a parent stack's published plan",
+    "secondary": "Stage from secondary reporting, primary link pending",
+    "default": "No evidence found, stage 0 assumed"
+  },
+  "measuredSlot": "Add chains.<id>.measured.<param> = { value, source, method, measuredAt } for e0, dormant, halfLifeYears or yearsPerStage. The build refuses a measured value without all four fields."
 }

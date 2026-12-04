@@ -2,7 +2,7 @@
  "version": "qel-v0.1",
  "status": "provisional",
  "referenceDate": "2026-12-04",
- "generatedAt": "2026-12-04T06:22:15.258Z",
+ "generatedAt": "2026-12-04T06:27:37.636Z",
  "note": "Chain layer only. Parameters marked assumption are stated defaults, not measurements. Grades are upper bounds until E0, adoption half-life and per-chain latency are measured.",
  "scenarios": {
   "baseline": {
@@ -81,6 +81,2353 @@
    "below": null
   }
  ],
+ "layers": {
+  "markets": {
+   "count": 612,
+   "supplyUsd": 34248698434.96212,
+   "qelBaseline": 0.2301,
+   "supplyByGrade": {
+    "Q-D": 34248698434.96212
+   },
+   "rule": "A market takes its chain's QEL. Other surfaces are unassessed."
+  },
+  "protocols": [
+   {
+    "protocol": "aave-v3",
+    "protocolName": "Aave V3",
+    "supplyUsd": 24232931118.72496,
+    "markets": 173,
+    "chains": [
+     "Ethereum",
+     "Plasma",
+     "Arbitrum",
+     "Base",
+     "Avalanche",
+     "BNB Chain",
+     "Polygon",
+     "Gnosis",
+     "Optimism",
+     "Linea",
+     "Sonic",
+     "Scroll"
+    ],
+    "qel": {
+     "baseline": 0.231,
+     "early": 0.7464,
+     "late": 0.1613
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   },
+   {
+    "protocol": "morpho-blue",
+    "protocolName": "Morpho Blue",
+    "supplyUsd": 4644913559.896323,
+    "markets": 373,
+    "chains": [
+     "Base",
+     "Ethereum",
+     "Arbitrum",
+     "HyperEVM",
+     "Katana",
+     "Optimism",
+     "Polygon",
+     "Unichain"
+    ],
+    "qel": {
+     "baseline": 0.2292,
+     "early": 0.7447,
+     "late": 0.1599
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   },
+   {
+    "protocol": "spark",
+    "protocolName": "Spark Lend",
+    "supplyUsd": 4390780472.502284,
+    "markets": 16,
+    "chains": [
+     "Ethereum"
+    ],
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   },
+   {
+    "protocol": "compound-v3",
+    "protocolName": "Compound V3",
+    "supplyUsd": 623445545.309287,
+    "markets": 9,
+    "chains": [
+     "Ethereum",
+     "Arbitrum",
+     "Base",
+     "Optimism",
+     "Polygon"
+    ],
+    "qel": {
+     "baseline": 0.2292,
+     "early": 0.7447,
+     "late": 0.16
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   },
+   {
+    "protocol": "fluid",
+    "protocolName": "Fluid",
+    "supplyUsd": 300191656.64699435,
+    "markets": 6,
+    "chains": [
+     "Ethereum"
+    ],
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   },
+   {
+    "protocol": "euler-v2",
+    "protocolName": "Euler V2",
+    "supplyUsd": 56436081.88229207,
+    "markets": 35,
+    "chains": [
+     "Ethereum"
+    ],
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed"
+    }
+   }
+  ],
+  "vaults": [
+   {
+    "id": "vault:1:0x55555815a5595991c3a0ff119b59aef6c8b55555",
+    "name": "Adpend USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1612711435.8297844,
+    "curator": "0xf630D85a72628d73d7c7ffDf8fb4974c2b68a997",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x94643e86aa5e38ddac6c7791c1297f4e40cd96c1",
+    "name": "1337 USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 860216348.0906578,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xee8f4ec5672f09119b96ab6fb59c27e1b7e44b61",
+    "name": "Gauntlet USDC Prime",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 394631128.27509075,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xbeef010f9cb27031ad51e3333f9af9c6b1228183",
+    "name": "Steakhouse USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 98255628.08612597,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef047a543e45807105e51a8bbefcc5950fcfba",
+    "name": "Steakhouse USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 68894901.7663577,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+    "name": "Steakhouse USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 61779834.191947415,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xa0804346780b4c2e3be118ac957d1db82f9d7484",
+    "name": "Smokehouse USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 19674005.702687826,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x3014ed70b39be395e1a5eb8ab4c4b8a5378e6522",
+    "name": "Not Gauntlet",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 19079186.919210017,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xdd0f28e19c1780eb6396170735d45153d261490d",
+    "name": "Gauntlet USDC Prime",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 15972865.169781929,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xbeefe94c8ad530842bfe7d8b397938ffc1cb83b2",
+    "name": "Steakhouse Prime USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 11488242.193168363,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x974c8fbf4fd795f66b85b73ebc988a51f1a040a9",
+    "name": "Hakutora USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 11062273.953311604,
+    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeefff209270748ddd194831b3fa287a5386f5bc",
+    "name": "Smokehouse USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 10022877.533332381,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x31a5684983eee865d943a696aac155363ba024f9",
+    "name": "Vault Bridge WETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 9841283.65616431,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeefb9f61cc44895d8aec381373555a64191a9c4",
+    "name": "Vault Bridge USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 8172549.553616405,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x812b2c6ab3f4471c0e43d4bb61098a9211017427",
+    "name": "Vault Bridge WBTC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 7288201.494209109,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x0b6c8ef0de1be5ed1b59e6e7a67fb9442fb9e49c",
+    "name": "Duplicated Key",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 7245592.512439829,
+    "curator": "0x27DE5155c2407Bc0161e571b2086d0B700446D73",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x4ff4186188f8406917293a9e01a1ca16d3cf9e59",
+    "name": "SwissBorg Morpho USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 7060045.610334685,
+    "curator": "0xC684c6587712e5E7BDf9fD64415F23Bd2b05fAec",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xa8875aaebc4f830524e35d57f9772ffacbdd6c45",
+    "name": "Gauntlet USDC RWA",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 6462854.669080921,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x79fd640000f8563a866322483524a4b48f1ed702",
+    "name": "Gauntlet USDT Frontier",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 6202723.580407441,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef050ecd6a16c4e7bffbb52ebba7846c4b8cd4",
+    "name": "Steakhouse ETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 5408334.550958506,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xa71d08a159258553a5ac190d60fa919425ff02ea",
+    "name": "Hakutora USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 5174686.861386964,
+    "curator": "0x2413A57FBD695f6B13C1D8d7D30EE10fa61b1b02",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x43cd00de63485618a5ceebe0de364cd6cbeb26e7",
+    "name": "Metronome msETH Vault",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 4771957.880568042,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x2371e134e3455e0593363cbf89d3b6cf53740618",
+    "name": "Gauntlet WETH Prime",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 4769320.288629981,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x1265a81d42d513df40d0031f8f2e1346954d665a",
+    "name": "MEV Capital Elixir USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 4366697.687798521,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0xc3415c9231dad88f8146107372143f6dae042967",
+    "name": "frobUSDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 4044048.815455933,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x1401d1271c47648ac70cbcdfa3776d4a87ce006b",
+    "name": "Pangolins USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 3852948.9882480847,
+    "curator": "0x9855475778aa3B492C14E4E12ca0d44c253C9884",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x5b8b9fa8e4145ee06025f642cadb1b47e5f39f04",
+    "name": "OUSD Vault V1",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3700723.9357026317,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x8eb67a509616cd6a7c1b3c8c21d48ff57df3d458",
+    "name": "Gauntlet USDC Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3552652.2188689,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x8cb3649114051ca5119141a34c200d65dc0faa73",
+    "name": "Gauntlet USDT Prime",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3538641.7706919373,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x214b47c50057efaa7adc1b1c2608c3751cd77d78",
+    "name": "Apostro Resolv USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3389725.343434807,
+    "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x7bfa7c4f149e7415b73bdedfe609237e29cbf34a",
+    "name": "Spark USDC Vault",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 3324927.0084418035,
+    "curator": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x0963232eb842baf53e8e517691f81745c1f228a0",
+    "name": "Yearn USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3162898.53387806,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xf9bddd4a9b3a45f980e11fdde96e16364ddbec49",
+    "name": "Yearn OG USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3157059.9137743656,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x9b5e92fd227876b4c07a8c02367e2cb23c639dfa",
+    "name": "Clearstar Yield USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 3103223.210519105,
+    "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef47b9f76c9672b967a7b88d0afff245be13ad",
+    "name": "Safe x Steakhouse USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2949288.1756805424,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x9a8bc3b04b7f3d87cfc09ba407dced575f2d61d8",
+    "name": "MEV Capital wETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2918142.964008332,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xa0e430870c4604ccfc7b38ca7845b1ff653d0ff1",
+    "name": "Moonwell Flagship ETH",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 2759697.191587758,
+    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x2bb005127069a0f0325fb7370967e8a2b64fb77e",
+    "name": "Yearn WBTC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2657163.9031211236,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x500331c9ff24d9d11aee6b07734aa72343ea74a5",
+    "name": "Gauntlet DAI Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2613698.29466871,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x78b18e07dc43017fceaabad0751d6464c0f56b25",
+    "name": "Metronome msETH Vault",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2572906.7263991735,
+    "curator": "0xCE3187216B39ED222319D877956aC6b2eF1961E9",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:999:0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27",
+    "name": "Felix USDC",
+    "chainId": 999,
+    "chain": "HyperEVM",
+    "totalAssetsUsd": 2476134.0511877746,
+    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xc54b4e08c1dcc199fdd35c6b5ab589ffd3428a8d",
+    "name": "Vault Bridge USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2472489.276274751,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:999:0x808f72b6ff632fba005c88b49c2a76ab01cab545",
+    "name": "Felix USDC (Frontier)",
+    "chainId": 999,
+    "chain": "HyperEVM",
+    "totalAssetsUsd": 2322768.405349707,
+    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xc1256ae5ff1cf2719d4937adb3bbccab2e00a2ca",
+    "name": "Moonwell Flagship USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 2305219.3183272094,
+    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef0c18715acddc14a3123a608f491319f1c28c",
+    "name": "Safe x Smokehouse USDT",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 2304930.188223857,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xef417a2512c5a41f69ae4e021648b69a7cde5d03",
+    "name": "Yearn OG USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 2080519.1014663149,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xc582f04d8a82795aa2ff9c8bb4c1c889fe7b754e",
+    "name": "Gauntlet USDC Frontier",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1911075.9997754975,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xcddcdd18a16ed441f6cb10c3909e5e7ec2b9e8f3",
+    "name": "Apostro Resolv USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 1836230.5944623186,
+    "curator": "0xC91578e51BCE35844E345CC7F733b4bBf6721734",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeefce6c76c7d7a8066562fe9ff0e343a52dd92f",
+    "name": "Safe x Steakhouse USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1782525.2550293126,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xd63070114470f685b75b74d60eec7c1113d33a3d",
+    "name": " Usual Boosted USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1774627.4951824637,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:999:0xfc5126377f0efc0041c0969ef9ba903ce67d151e",
+    "name": "Felix USDT0",
+    "chainId": 999,
+    "chain": "HyperEVM",
+    "totalAssetsUsd": 1597913.6928807155,
+    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xe89371eaaac6d46d4c3ed23453241987916224fc",
+    "name": "Yearn OG WETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1555770.103211515,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xc0c5689e6f4d256e861f65465b691aeecc0deb12",
+    "name": "Gauntlet USDC Core",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 1535346.2349329798,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:999:0x2900abd73631b2f60747e687095537b673c06a76",
+    "name": "Felix HYPE",
+    "chainId": 999,
+    "chain": "HyperEVM",
+    "totalAssetsUsd": 1439258.5412450098,
+    "curator": "0x18e4961454B3E487B3f47c70b703684D894Ff979",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef390d2e65d6e43a67875106d4a48f700f2832",
+    "name": "Safe x Smokehouse USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1368305.73901256,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x4881ef0bf6d2365d3dd6499ccd7532bcdbce0658",
+    "name": "Gauntlet LRT Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1358668.6177016778,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xbeef086b8807dc5e5a1740c5e3a7c4c366ea6ab5",
+    "name": "Steakhouse EURC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 1290178.2291330893,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x581cc9a73ec7431723a4a80699b8f801205841f1",
+    "name": "OUSD Vault V1",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 1274742.8214552912,
+    "curator": "0x90D0f26025571295D18a6c041E47450B81886B51",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:999:0x08c00f8279dff5b0cb5a04d349e7d79708ceadf3",
+    "name": "Gauntlet USDC",
+    "chainId": 999,
+    "chain": "HyperEVM",
+    "totalAssetsUsd": 1218345.1328000138,
+    "curator": "0xe3ea927a0f41B4a84fA9900812E52F8BcB84f396",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x13f9e48e5240ba49f1f1838c81c6eb79c27fd467",
+    "name": "Jarvis jEUR",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 1195397.0396930038,
+    "curator": "0x334F27956Ee60237b2Fbca12B2d2cCe72d86b482",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x62fe596d59fb077c2df736df212e0affb522dc78",
+    "name": "Clearstar USDC Reactor",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1174723.067543223,
+    "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef96b330ef1fe7ebe41ece0bd4a41a94bc03dc",
+    "name": "Cronos USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1150076.4716873732,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x5c0c306aaa9f877de636f4d5822ca9f2e81563ba",
+    "name": "Steakhouse High Yield USDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 1037082.1119019664,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x132e6c9c33a62d7727cd359b1f51e5b566e485eb",
+    "name": "Resolv USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1030628.347884515,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x2ed10624315b74a78f11fabedaa1a228c198aefb",
+    "name": "Gauntlet EURC Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1026776.2935018343,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x701907283a57ff77e255c3f1aad790466b8ce4ef",
+    "name": "Index Coop hyETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 1012741.1760783602,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xbeefa7b88064feef0cee02aaebbd95d30df3878f",
+    "name": "Steakhouse High Yield USDC v1.1",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 845447.0564869136,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x543257ef2161176d7c8cd90ba65c2d4caef5a796",
+    "name": "Moonwell Frontier cbBTC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 829947.6800378789,
+    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xdef1fce2df6270fdf7e1214343bebbab8583d43d",
+    "name": "IMF USDS",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 819958.1800958075,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xf24608e0ccb972b0b0f4a6446a0bbf58c701a026",
+    "name": "Moonwell Flagship EURC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 742443.2350878251,
+    "curator": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:999:0xd19e3d00f8547f7d108abfd4bbb015486437b487",
+    "name": "MEV Capital HYPE",
+    "chainId": 999,
+    "chain": "HyperEVM",
+    "totalAssetsUsd": 733164.1072298713,
+    "curator": "0xb830B8B1A41c38603dBC6E4b562Ff599eDB415C4",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x443df5eee3196e9b2dd77cabd3ea76c3dee8f9b2",
+    "name": "Gauntlet WBTC Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 715977.6430180536,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x616a4e1db48e22028f6bbf20444cd3b8e3273738",
+    "name": "Seamless USDC Vault",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 697389.4564768788,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x749794e985af5a9a384b9cee6d88dab4ce1576a1",
+    "name": "MEV Capital USD0",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 678607.7641466188,
+    "curator": "0x38afC3aA2c76b4cA1F8e1DabA68e998e1F4782DB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xca7c196f00e04a5e1c71b91476d0d58f82499734",
+    "name": "Tanken USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 676893.3352521531,
+    "curator": "0x12393CCf9553Eb402fFEB43678565ea5727cEcF6",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x9b7cca326004967f9d2b7cf5f2328d82cf65b302",
+    "name": "August AUSD",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 673375.3730281378,
+    "curator": "0x7AE0c0A7800466A6738e8a41DFC0CDd854aBF017",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0xa60643c90a542a95026c0f1dbdb0615ff42019cf",
+    "name": "MEV Capital USDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 651873.7358521197,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x76b2406d29f1a2be4db638abbd5c7cab2ee2d8fe",
+    "name": "Vaultik USDC",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 641913.7417952531,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x62578b2c9676e951c476d77406f8914e5446b661",
+    "name": "Hybrid Tandem Propulsion USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 614876.1968497798,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x777791c4d6dc2ce140d00d2828a7c93503c67777",
+    "name": "Hyperithm USDC Apex",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 596747.2609678967,
+    "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xbeefe1372c0a384acecbe8a0adf3c94c389f6704",
+    "name": "Safe x Steakhouse USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 526605.6156174642,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x6859b34a9379122d25a9fa46f0882d434fee36c3",
+    "name": "Metronome msUSD Vault",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 507896.70813553745,
+    "curator": "0xCE3187216B39ED222319D877956aC6b2eF1961E9",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x6b13c060f13af1fdb319f52315bbbf3fb1d88844",
+    "name": "Gauntlet WETH Core",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 488950.15606382047,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x7c574174da4b2be3f705c6244b4bfa0815a8b3ed",
+    "name": "Gauntlet USDC Prime",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 469839.4289087808,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:137:0x781fb7f6d845e3be129289833b04d43aa8558c42",
+    "name": "Compound USDC",
+    "chainId": 137,
+    "chain": "Polygon",
+    "totalAssetsUsd": 455815.27321291156,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:10:0xc30ce6a5758786e0f640cc5f881dd96e9a1c5c59",
+    "name": "Gauntlet USDC Prime",
+    "chainId": 10,
+    "chain": "Optimism",
+    "totalAssetsUsd": 453261.18812931475,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x78fc2c2ed1a4cdb5402365934ae5648adad094d0",
+    "name": "Re7 WETH",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 450364.8417835796,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xbeef346d7099865208ff331e4f648f4154ddaa05",
+    "name": "Waterline Reservoir USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 440719.5823133666,
+    "curator": "0xC5fA35a7DA6798211d4AcD6b1D36F2f3E8c6dBdB",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x23479229e52ab6aad312d0b03df9f33b46753b5e",
+    "name": "Extrafi XLend USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 433064.0144637974,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x786977528b0265c5c5bc9544ac56c863c03e34d1",
+    "name": "Longtail Strategy USDS",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 371342.8698826591,
+    "curator": "0x4533f3b2012CCc8786CC19A489b373b6C4FCA751",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xc080f56504e0278828a403269db945f6c6d6e014",
+    "name": "Gauntlet eUSD Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 343313.65418579645,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x5b56f90340dbaa6a8693dadb141d620f0e154fe6",
+    "name": "Avantgarde USDC Core",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 343060.8189771026,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0x5435bc53f2c61298167cdb11cdf0db2bfa259ca0",
+    "name": "UltraYield USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 341960.16687074443,
+    "curator": "0x0000000000000000000000000000000000000000",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x7e97fa6893871a2751b5fe961978dccb2c201e65",
+    "name": "Gauntlet USDC Core",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 338732.02880369895,
+    "curator": "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:42161:0x4b6f1c9e5d470b97181786b26da0d0945a7cf027",
+    "name": "Hyperithm USDC Apex",
+    "chainId": 42161,
+    "chain": "Arbitrum",
+    "totalAssetsUsd": 294172.7461012071,
+    "curator": "0x75178137D3B4B9A0F771E0e149b00fB8167BA325",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0xf29ce940178c8794802fb48a6c1b2edddac96431",
+    "name": "Lulo USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 283638.50526708056,
+    "curator": "0x3E7b25304a7002E6EaF65B10717d0594Ed2247ED",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:747474:0x61d4f9d3797ba4da152238c53a6f93fb665c3c1d",
+    "name": "Steakhouse Prime USDC",
+    "chainId": 747474,
+    "chain": "Katana",
+    "totalAssetsUsd": 281699.1690617457,
+    "curator": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "qel": {
+     "baseline": 0.2993,
+     "early": 0.8342,
+     "late": 0.2127
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:8453:0xe74c499fa461af1844fca84204490877787ced56",
+    "name": "Yield Clearstar USDC",
+    "chainId": 8453,
+    "chain": "Base",
+    "totalAssetsUsd": 277973.11013132153,
+    "curator": "0x72882eb5D27C7088DFA6DDE941DD42e5d184F0ef",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   },
+   {
+    "id": "vault:1:0x4f2ba48faf0ba42c4e4b7871d3861418c83ae568",
+    "name": "SovaBase USDC",
+    "chainId": 1,
+    "chain": "Ethereum",
+    "totalAssetsUsd": 252701.07431261195,
+    "curator": "0xBa6c285A341b90ec79eBa265c5E7E1Cf7246649a",
+    "qel": {
+     "baseline": 0.2262,
+     "early": 0.7409,
+     "late": 0.1577
+    },
+    "grade": "Q-D",
+    "surfaces": {
+     "chain": "assessed",
+     "oracle": "unassessed",
+     "collateralIssuer": "unassessed",
+     "loanIssuer": "unassessed",
+     "admin": "unassessed",
+     "curatorKey": "unassessed"
+    }
+   }
+  ]
+ },
  "chains": [
   {
    "chainId": 1,
@@ -88,9 +2435,10 @@
    "supplyUsd": 28906000000,
    "borrowUsd": 13106600000,
    "stage": 1,
-   "stageStatus": "secondary",
-   "stageBasis": "Public roadmap work and draft proposals; no mainnet post-quantum signature path. Primary links pending.",
-   "stageSource": "https://claude.ai/artifact/TpGzrVJ3hbqo668UHFBANA",
+   "stageStatus": "primary",
+   "stageBasis": "Dedicated Ethereum Foundation post-quantum team since January 2026, public roadmap and interop devnets. EIP-8141 account abstraction is a candidate for Hegota, not accepted. No post-quantum signature path on mainnet.",
+   "stageSource": "https://pq.ethereum.org/",
+   "stageSource2": "https://ethereum.org/roadmap/future-proofing/",
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -118,15 +2466,16 @@
    "chain": "Base",
    "supplyUsd": 2739550000,
    "borrowUsd": 2060420000,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "inherited",
+   "stageBasis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Base specific plan checked.",
+   "stageSource": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
     "halfLifeYears": 3,
-    "availYears": 4.5
+    "availYears": 3
    },
    "assumptions": [
     "e0",
@@ -135,14 +2484,14 @@
     "yearsPerStage"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.2262,
+    "early": 0.7409,
+    "late": 0.1577
    },
    "grade": "Q-D",
    "gradeEarly": "Q-E",
    "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "evidenceCoverage": 0.2
   },
   {
    "chainId": 9745,
@@ -151,8 +2500,9 @@
    "borrowUsd": 401053000,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -182,8 +2532,9 @@
    "borrowUsd": 421859000,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -211,15 +2562,16 @@
    "chain": "Avalanche",
    "supplyUsd": 314150000,
    "borrowUsd": 112724000,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "primary",
+   "stageBasis": "Community ACP proposal AIP-QR-001 is open as a pull request on the Avalanche ACP repository. Not adopted.",
+   "stageSource": "https://github.com/avalanche-foundation/ACPs/pull/278",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
     "halfLifeYears": 3,
-    "availYears": 4.5
+    "availYears": 3
    },
    "assumptions": [
     "e0",
@@ -228,29 +2580,30 @@
     "yearsPerStage"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.2262,
+    "early": 0.7409,
+    "late": 0.1577
    },
    "grade": "Q-D",
    "gradeEarly": "Q-E",
    "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "evidenceCoverage": 0.2
   },
   {
    "chainId": 56,
    "chain": "BNB Chain",
    "supplyUsd": 224919000,
    "borrowUsd": 65353800,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 2,
+   "stageStatus": "primary",
+   "stageBasis": "BNB Chain published a migration report on 14 May 2026 after testing ML-DSA-44 transaction signatures and pqSTARK vote aggregation in a benchmark. No activation date or mainnet release.",
+   "stageSource": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
     "halfLifeYears": 3,
-    "availYears": 4.5
+    "availYears": 1.5
    },
    "assumptions": [
     "e0",
@@ -259,14 +2612,14 @@
     "yearsPerStage"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.1629,
+    "early": 0.5978,
+    "late": 0.1127
    },
    "grade": "Q-D",
    "gradeEarly": "Q-E",
-   "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "gradeLate": "Q-C",
+   "evidenceCoverage": 0.2
   },
   {
    "chainId": 137,
@@ -275,8 +2628,9 @@
    "borrowUsd": 53406300,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -304,15 +2658,16 @@
    "chain": "Optimism",
    "supplyUsd": 58872100,
    "borrowUsd": 26091400,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "primary",
+   "stageBasis": "OP Labs published a Superchain post-quantum roadmap on 14 January 2026. The signature scheme is not yet decided.",
+   "stageSource": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
     "halfLifeYears": 3,
-    "availYears": 4.5
+    "availYears": 3
    },
    "assumptions": [
     "e0",
@@ -321,14 +2676,14 @@
     "yearsPerStage"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.2262,
+    "early": 0.7409,
+    "late": 0.1577
    },
    "grade": "Q-D",
    "gradeEarly": "Q-E",
    "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "evidenceCoverage": 0.2
   },
   {
    "chainId": 100,
@@ -337,8 +2692,9 @@
    "borrowUsd": 13184000,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -368,8 +2724,9 @@
    "borrowUsd": 42268300,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -399,8 +2756,9 @@
    "borrowUsd": 8910620,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -430,8 +2788,9 @@
    "borrowUsd": 3558230,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -459,15 +2818,16 @@
    "chain": "Sonic",
    "supplyUsd": 3726110,
    "borrowUsd": 1121560,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "primary",
+   "stageBasis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
+   "stageSource": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
     "halfLifeYears": 3,
-    "availYears": 4.5
+    "availYears": 3
    },
    "assumptions": [
     "e0",
@@ -476,14 +2836,14 @@
     "yearsPerStage"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.2262,
+    "early": 0.7409,
+    "late": 0.1577
    },
    "grade": "Q-D",
    "gradeEarly": "Q-E",
    "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "evidenceCoverage": 0.2
   },
   {
    "chainId": 534352,
@@ -492,8 +2852,9 @@
    "borrowUsd": 218751,
    "stage": 0,
    "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
+   "stageBasis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "stageSource": null,
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
@@ -521,15 +2882,16 @@
    "chain": "Unichain",
    "supplyUsd": 504088,
    "borrowUsd": 428143,
-   "stage": 0,
-   "stageStatus": "default",
-   "stageBasis": "No primary-source check done for this chain yet; treated as stage 0.",
-   "stageSource": null,
+   "stage": 1,
+   "stageStatus": "inherited",
+   "stageBasis": "OP Stack chain. The Superchain roadmap says OP Stack chains inherit a common plan. No Unichain specific plan checked.",
+   "stageSource": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+   "stageSource2": null,
    "params": {
     "e0": 1,
     "dormant": 0,
     "halfLifeYears": 3,
-    "availYears": 4.5
+    "availYears": 3
    },
    "assumptions": [
     "e0",
@@ -538,14 +2900,14 @@
     "yearsPerStage"
    ],
    "qel": {
-    "baseline": 0.2993,
-    "early": 0.8342,
-    "late": 0.2127
+    "baseline": 0.2262,
+    "early": 0.7409,
+    "late": 0.1577
    },
    "grade": "Q-D",
    "gradeEarly": "Q-E",
    "gradeLate": "Q-D",
-   "evidenceCoverage": 0
+   "evidenceCoverage": 0.2
   }
  ]
 }
