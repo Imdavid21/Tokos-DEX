@@ -11,3 +11,4 @@ test-results
 *.log
 .vercel
 
+__pycache__/
