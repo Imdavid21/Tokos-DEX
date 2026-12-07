@@ -185,8 +185,12 @@
     const tv = Object.values(byStage).reduce((a, b) => a + b, 0) || 1;
     return Object.keys(byStage).sort().map((s) => `<div class="prow"><div><span>Stage ${s}, ${esc((Q.stageScale[s] || "").toLowerCase())}</span><b>${((byStage[s] / tv) * 100).toFixed(1)}%</b></div><div class="prog"><i style="width:${((byStage[s] / tv) * 100).toFixed(1)}%"></i></div><small>${money(byStage[s])}</small></div>`).join("") + '<p class="mini">Share of tracked asset value by the migration stage of its weakest chain.</p>';
   };
-  const topHTML = () => assets().map((e) => ({ e, x: (val(e) || 0) * e.qel[state.scn] })).sort((a, b) => b.x - a.x).slice(0, 5)
-    .map(({ e, x }) => `<a class="lrow" href="${U.entity(e.id)}"><span class="mark">${esc((e.symbol || e.name).slice(0, 3))}</span><span class="lname"><b>${esc(e.name)}</b><small>${esc(MKIND[e.market.kind])} ${money(val(e))}, ${(e.qel[state.scn] * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b>${grade(e.grade)}</span></a>`).join("");
+  const topHTML = () => {
+    const by = {};
+    Q.entities.forEach((e) => { const v = e.rated && e.qel ? val(e) : null; if (!v) return; const r = (by[e.sector] ||= { n: 0, value: 0, x: 0 }); r.n++; r.value += v; r.x += v * e.qel[state.scn]; });
+    return Q.sectors.filter((s) => by[s.id]).map((s) => ({ s, ...by[s.id] })).sort((a, b) => b.x - a.x).slice(0, 3)
+      .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded, ${money(value)} tracked, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("");
+  };
   const KEYS = { name: (e) => e.name.toLowerCase(), grade: (e) => e.grade ?? "~", qel: (e) => e.qel?.[state.scn] ?? 9, value: (e) => val(e) ?? -1, exposed: (e) => (e.qel && val(e) ? val(e) * e.qel[state.scn] : -1), stage: (e) => e.stage ?? -1, stageStatus: (e) => e.stageStatus };
   const filtered = () => {
     const needle = state.q.trim().toLowerCase();
@@ -228,7 +232,7 @@
     <div class="trio">
       <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
       <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
-      <div class="panel"><div class="ph"><h3>Most value exposed</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
+      <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
     </div>
     <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. These three scenarios are the ones every entity is scored against.</p>${heroChart()}
     <h2 id="list">Browse and filter</h2>
