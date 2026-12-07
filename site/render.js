@@ -211,10 +211,10 @@
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
         const w1 = weighted(state.scn);
     return [
-      ["Graded entities", `${rated} of ${ents.length}`, `${ents.length - rated} awaiting evidence`, "", U.home],
-      ["Value tracked", money(w1.value), "assets, live", "live", U.sector("asset")],
-      ["Value exposed", money(w1.exposed), `${scnName(state.scn).toLowerCase()} arrival, rate times value`, "", U.sector("asset")],
-    ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span title="${esc(TIPS[t] ?? "")}">${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
+      [`${rated}`, "graded entities", "Entities with a reviewed public document on their post-quantum migration."],
+      [money(w1.value), "asset value tracked, live", TIPS["Value tracked"]],
+      [money(w1.exposed), "value exposed, baseline", TIPS["Value exposed"]],
+    ].map(([n, t, tip]) => `<div class="stat" title="${esc(tip)}"><b>${n}</b><span>${t}</span></div>`).join("");
   };
   const evmixHTML = () => {
     const base = Q.entities.filter((e) => e.sector !== "asset"), n = (k) => base.filter((e) => e.stageStatus === k).length;
@@ -262,6 +262,16 @@
     return { rows, more: xs.length > n, count: `${Math.min(xs.length, n)} of ${xs.length} matching` };
   };
   const sortAttr = (k) => (k === state.sort ? ` aria-sort="${state.dir > 0 ? "ascending" : "descending"}"` : "");
+  const sqHTML = () => {
+    const H = 22, blocks = Q.sectors.map((sec) => {
+      const xs = Q.entities.filter((e) => e.sector === sec.id).sort((a, b) => (b.rated - a.rated) || ((val(b) ?? 0) - (val(a) ?? 0)) || a.name.localeCompare(b.name));
+      return { sec, xs, cols: Math.max(2, Math.ceil(xs.length / H)) };
+    }).filter((b) => b.xs.length);
+    const cell = (e) => `<i data-id="${esc(e.id)}" class="${e.rated ? "g" + e.grade.slice(-1) : "nr"}"></i>`;
+    return `<div class="sqcard" aria-label="Every tracked entity as a square, grouped by sector"><div class="sqleg"><span><i class="gC"></i>Graded</span><span><i class="nr"></i>Not rated</span></div>
+      <div class="sqgrid" role="img" aria-label="${Q.entities.length} entities in ${blocks.length} sectors, ${Q.entities.filter((e) => e.rated).length} graded">${blocks.map((b, k) => `<div class="sqb" style="flex:${b.cols};--k:${k}"><div class="sqc" style="--n:${b.cols}">${b.xs.map(cell).join("")}</div><span>${esc(b.sec.label.replace("Market infrastructure", "Markets").replace("Central banks", "Central").replace("Crypto firms", "Crypto").replace("Blockchains", "Chains"))}</span></div>`).join("")}</div>
+      <p class="sqhint">Point at a square to read it. Click to open it.</p></div>`;
+  };
   const homeHTML = () => {
     const ents = Q.entities;
     const sectorCards = Q.sectors.map((s) => `<a class="card ${state.sector === s.id ? "on" : ""}" href="${U.sector(s.id)}">${esc(s.label)} <span>${s.count}</span></a>`).join("");
@@ -271,13 +281,12 @@
     const sel = (v, cur) => (String(v) === String(cur) ? " selected" : "");
     const r = rowsPart();
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
-    return `<section class="hero"><canvas class="swarm" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
+    return `<section class="hero"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
-        <p class="hero-lede">Letter grades for how soon banks, payment networks, chains and assets can survive a quantum computer.</p>
-        <a class="cta" href="${U.home}" data-scroll="list">See the grades</a>
-      </div></div></section>
-    <div class="tiles" id="tiles">${tilesHTML()}</div>
-    <p class="finding">${findingText()}</p>
+        <a class="cta" href="${U.home}" data-scroll="list">Browse all ${ents.length} grades</a>
+        <div class="stats" id="tiles">${tilesHTML()}</div>
+        <p class="hero-note">${findingText()} Data of ${dateLabel(Q.referenceDate)}.</p>
+      </div>${sqHTML()}</section>
     <div class="trio">
       <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
       <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>

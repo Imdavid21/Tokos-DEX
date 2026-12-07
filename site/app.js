@@ -43,71 +43,6 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
-  // Hero poster in the colours of the Cyberpunk 2077 key art: acid yellow, black type with a cyan edge, a red and black wall on the right.
-  // Ordered lanes of dotted laser beams, each with a firing packet, run into the wall and flash it. Decorative only.
-  let swarmRaf = 0, swarmBound = false;
-  const swarm = () => {
-    cancelAnimationFrame(swarmRaf);
-    const cv = document.querySelector(".swarm");
-    if (!cv) return;
-    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, wx = 0, bow = 0, lanes = [], bars = [], rects = [], lastT = 0;
-    const hs = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
-    const wallX = (y) => { const k = (y - h / 2) / (h * 0.6); return wx - (1 - Math.min(1, k * k)) * bow; };
-    const textRects = () => {
-      const h1 = document.querySelector(".hero h1"); if (!h1) return [];
-      const r = document.createRange(); r.selectNodeContents(h1); const o = cv.getBoundingClientRect();
-      return [...r.getClientRects()].map((q) => ({ l: q.left - o.left, t: q.top - o.top, r: q.right - o.left, b: q.bottom - o.top })).filter((q) => q.r - q.l > 4);
-    };
-    const nearText = (x, y) => { let d = 1e9; for (const q of rects) d = Math.min(d, Math.hypot(Math.max(q.l - x, 0, x - q.r), Math.max(q.t - y, 0, y - q.b))); return d; };
-    const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wx = w * (w < 700 ? 0.8 : 0.78); bow = h * 0.1; rects = textRects();
-      const n = Math.max(6, Math.round(h / 36));
-      lanes = Array.from({ length: n }, (_, i) => ({ i, y: h * 0.09 + (h * 0.82) * i / (n - 1), v: 260 + 110 * hs(i, 1), gap: 260 + hs(i, 2) * 420, off: hs(i, 3) * 900, hit: 0 }));
-      bars = Array.from({ length: w < 700 ? 8 : 18 }, (_, i) => ({ x: wx + hs(i, 1) * (w - wx), y0: hs(i, 2) * h * 2, len: 30 + hs(i, 3) * 80, v: 40 + hs(i, 4) * 90, wd: 2 + Math.floor(hs(i, 5) * 2) }));
-    };
-    const frame = (ts) => {
-      if (!cv.isConnected) return;
-      const t = ts / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t; cx.clearRect(0, 0, w, h); cx.lineCap = "round";
-      // wall: black to red, with a quietly glitching edge
-      const gr = cx.createLinearGradient(wx - bow, 0, w, 0); gr.addColorStop(0, "#0a0004"); gr.addColorStop(0.45, "#58001a"); gr.addColorStop(1, "#e0002f");
-      const fl = Math.floor(t * 3);
-      for (let y = 0; y < h; y += 6) {
-        const ex = wallX(y + 3) + (hs(y, fl) - 0.5) * (hs(y, 7) > 0.8 ? 10 : 2);
-        cx.fillStyle = gr; cx.fillRect(ex, y, w - ex + 2, 6);
-        if (hs(y, fl + 3) > 0.7) { cx.fillStyle = "rgba(0,229,255,.9)"; cx.fillRect(ex - 2, y, 2, 6); }
-      }
-      for (const b of bars) { const y = ((t * b.v + b.y0) % (h + b.len)) - b.len; if (b.x < wallX(y) + 8) continue; cx.fillStyle = "rgba(255,70,110,.55)"; cx.fillRect(b.x, y, b.wd, b.len); }
-      // laser lanes
-      for (const L of lanes) {
-        L.hit *= Math.pow(0.02, dt);
-        const ex = wallX(L.y) - 4, step = 36;
-        cx.setLineDash([1.5, 12]); cx.lineWidth = 2; cx.lineDashOffset = -t * L.v * 0.35;
-        for (let x = 0; x < ex; x += step) {
-          const xm = x + step / 2, veil = 0.1 + 0.9 * Math.min(1, nearText(xm, L.y) / 30), fade = Math.min(1, xm / (w * 0.08)); const a = veil * fade;
-          cx.strokeStyle = `rgba(0,229,255,${a * 0.6})`; cx.beginPath(); cx.moveTo(x, L.y + 2); cx.lineTo(Math.min(ex, x + step), L.y + 2); cx.stroke();
-          cx.strokeStyle = `rgba(10,10,10,${a * 0.6})`; cx.beginPath(); cx.moveTo(x, L.y); cx.lineTo(Math.min(ex, x + step), L.y); cx.stroke();
-        }
-        cx.setLineDash([]);
-        const cyc = ex + L.gap, sp = (t * L.v + L.off) % cyc; // the firing packet: a short solid bolt with a cyan edge
-        if (sp <= ex) { const veil = 0.12 + 0.88 * Math.min(1, nearText(sp, L.y) / 30), tl = Math.min(sp, 110); cx.lineWidth = 3.2; cx.strokeStyle = `rgba(0,229,255,${veil})`; cx.beginPath(); cx.moveTo(sp - tl, L.y + 2); cx.lineTo(sp, L.y + 2); cx.stroke(); cx.strokeStyle = `rgba(10,10,10,${veil})`; cx.beginPath(); cx.moveTo(sp - tl, L.y); cx.lineTo(sp, L.y); cx.stroke(); L.fired = false; }
-        else if (!L.fired) { L.fired = true; L.hit = 1; }
-        if (L.hit > 0.04) { const e = wallX(L.y); cx.fillStyle = `rgba(255,255,255,${L.hit})`; cx.fillRect(e - 10, L.y - 2, 60 * L.hit + 14, 4); cx.fillStyle = `rgba(0,229,255,${L.hit * 0.9})`; cx.fillRect(e - 10, L.y + 2, 40 * L.hit + 10, 2); cx.fillStyle = `rgba(255,0,60,${L.hit * 0.8})`; cx.fillRect(e, L.y - 5, 90 * L.hit, 10); }
-      }
-      if (!still && !document.hidden) swarmRaf = requestAnimationFrame(frame);
-    };
-    size();
-    if (document.fonts) document.fonts.ready.then(() => { rects = textRects(); });
-    if (still) { frame(9000); return; }
-    swarmRaf = requestAnimationFrame(frame);
-    if (!swarmBound) {
-      swarmBound = true; let rt;
-      window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(swarm, 150); });
-      document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(swarmRaf); else swarm(); });
-    }
-  };
 
   // Interactive quantum chart: scrub the year, pick a migration stage.
   const qBind = () => {
@@ -153,6 +88,22 @@
   const scrolled = () => bar.toggleAttribute("data-scrolled", window.scrollY > 24);
   scrolled(); window.addEventListener("scroll", scrolled, { passive: true });
   const $ = (id) => document.getElementById(id);
+
+  // Hero square grid: one square per entity, grouped by sector. Point to read, click to open.
+  const heroBind = () => {
+    const g = document.querySelector(".sqgrid"); if (!g) return;
+    let tip = document.getElementById("sqtip"); if (!tip) { tip = document.createElement("div"); tip.id = "sqtip"; tip.hidden = true; document.body.appendChild(tip); }
+    const at = (ev) => ev.target.closest("i[data-id]");
+    g.addEventListener("pointermove", (ev) => { const q = at(ev); if (!q) { tip.hidden = true; return; } const e = window.IR.ctx.Q.byId.get(q.dataset.id); if (!e) return; tip.innerHTML = `<b>${e.name.replace(/</g, "")}</b><span>${e.rated ? e.grade : "Not rated"}${e.rated ? ", " + (e.qel.baseline * 100).toFixed(1) + "% expected loss" : ""}</span>`; tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, ev.clientX - w / 2)) + "px"; tip.style.top = ev.clientY - tip.offsetHeight - 14 + "px"; });
+    g.addEventListener("pointerleave", () => { tip.hidden = true; });
+    g.addEventListener("click", (ev) => { const q = at(ev); if (!q) return; const a = document.createElement("a"); a.href = window.IR.U.entity(q.dataset.id); document.body.appendChild(a); a.click(); a.remove(); });
+  };
+  // Quiet reveal on scroll, only where JavaScript runs and motion is allowed.
+  const reveal = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".qlab,.trio,.table-wrap").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("rv"); io.observe(el); } });
+  };
 
   // Home and sector pages
   const homeBind = () => {
@@ -248,7 +199,7 @@
     if (rt.name === "home" || rt.name === "sector") { if (R.exists(rt)) homeBind(); }
     else if (rt.name === "entity") entityBind(rt.id);
     else if (rt.name === "roadmap") roadmapBind();
-    head(rt); swarm();
+    head(rt); heroBind(); reveal();
     if (!o.keepScroll && !(o.first && pre === location.pathname)) window.scrollTo(0, 0);
   };
   document.addEventListener("click", (ev) => {

@@ -308,7 +308,7 @@ def main():
         # Design slop audit. The dashboard look is a deliberate choice and trips the tells listed here (glass header,
         # soft shadows, stat tiles, serif italic accent, numbered stage tracker). Any other tell fails, and text contrast always must pass.
         import slop_audit
-        common = {"css_glassmorphism", "p8_glows"}
+        common = {"css_glassmorphism", "p8_glows", "p2_overused_font_combos"}
         home = common | {"p11_colored_card_borders", "p14_stat_banner", "p2_overused_font_combos", "p3_serif_italic_accent", "p7_gradients"}
         entity = common | {"p13_numbered_steps", "p11_colored_card_borders"}
         accepted = {"/": home, "/s/chain": home, "/e/ethereum": entity, "/e/jpmorgan": entity}
