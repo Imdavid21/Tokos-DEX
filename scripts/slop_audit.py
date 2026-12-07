@@ -63,7 +63,7 @@ def bucket(n):
     return "heavy" if n >= 4 else "mild" if n >= 2 else "clean"
 
 
-def run(page, base, targets=("", "#/s/chain", "#/e/ethereum", "#/e/jpmorgan", "#/changes", "#/roadmap", "#/method")):
+def run(page, base, targets=("", "s/chain", "e/ethereum", "e/jpmorgan", "changes", "roadmap", "method", "hacks", "agents")):
     results = []
     for theme in ("light", "dark"):
         for t in targets:
@@ -74,13 +74,13 @@ def run(page, base, targets=("", "#/s/chain", "#/e/ethereum", "#/e/jpmorgan", "#
             hits, raw = audit(page)
             if theme == "dark":  # permanent dark means dark by default, not an available toggle
                 hits = [h for h in hits if h != "p5_permanent_dark"]
-            results.append((theme, t or "#/", hits, raw.get("p6_detail")))
+            results.append((theme, "/" + t, hits, raw.get("p6_detail")))
     return results
 
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(__file__))
-    import site_qa as qa  # noqa: E402  (serves site/ with data/)
+    import site_qa as qa  # noqa: E402  (builds the site and serves it)
     from playwright.sync_api import sync_playwright
     srv, base = qa.serve()
     bad = 0

@@ -185,6 +185,39 @@ try {
   console.log(`tracker: ${rows.filter((r) => r.entity).length}/${rows.length} rows matched to entities`);
 } catch { /* no tracker file yet */ }
 
+// Hacks (DefiLlama, from the public release of ChatGPT on): totals per chain and per crypto firm for entity pages.
+// Chains match on DefiLlama's chain name, firms on their exact name. Context only, never moves a grade.
+let hacks = null;
+try {
+  const h = JSON.parse(fs.readFileSync(path.join(root, "data/hacks/hacks.json"), "utf8"));
+  const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const chainAlias = { "BNB Chain": "BSC", Binance: "BSC" };
+  const chainBy = new Map();
+  for (const e of entities) if (e.sector === "chain") { if (e.llama) chainBy.set(norm(e.llama), e); if (!chainBy.has(norm(e.name))) chainBy.set(norm(e.name), e); }
+  const firmBy = new Map(entities.filter((e) => e.sector === "crypto_firm").map((e) => [norm(e.name), e]));
+  const by = {}, links = {};
+  for (const x of h.incidents) {
+    const ids = new Set();
+    for (const c of x.chains) { const e = chainBy.get(norm(chainAlias[c] ?? c)); if (e) ids.add(e.id); }
+    const f = ["CEX", "Wallet", "Payments"].includes(x.target) ? firmBy.get(norm(x.name)) ?? firmBy.get(norm(x.name.replace(/\b(CEX|exchange)\b/gi, ""))) : null;
+    if (f) ids.add(f.id);
+    if (ids.size) links[x.id] = [...ids];
+    for (const id of ids) {
+      const s = (by[id] ??= { n: 0, usd: 0, last: null, top: [] });
+      s.n++; s.usd += x.amountUsd ?? 0; if (!s.last || x.date > s.last) s.last = x.date; s.top.push(x);
+    }
+  }
+  for (const s of Object.values(by)) {
+    s.usd = Math.round(s.usd);
+    s.top = s.top.sort((a, b) => (b.amountUsd ?? 0) - (a.amountUsd ?? 0)).slice(0, 3).map((x) => ({ id: x.id, name: x.name, date: x.date, usd: x.amountUsd }));
+  }
+  hacks = {
+    source: h.source, url: h.url, since: h.since, sinceLabel: h.sinceLabel, syncedAt: h.syncedAt, count: h.count,
+    usd: Math.round(h.incidents.reduce((a, x) => a + (x.amountUsd ?? 0), 0)), byEntity: by, links,
+  };
+  console.log(`hacks: ${h.count} incidents, ${Object.keys(by).length} entities with at least one`);
+} catch { /* no hacks file yet */ }
+
 // Change log: compare with the previous build and carry earlier entries forward.
 const prevFile = process.env.PREV_FILE ?? path.join(root, "data/latest/quantum.json");
 let prev = null;
@@ -215,7 +248,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, tracker,
+  sectors, entities, tracker, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

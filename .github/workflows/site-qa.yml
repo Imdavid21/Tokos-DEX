@@ -1,15 +1,15 @@
 name: Site QA
 
-# Drives the static site in Chromium and checks every page against values recomputed from the committed JSON,
-# including an independent QEL integration. Runs when the site or its checks change.
+# Builds the site as Vercel does, drives it in Chromium with and without JavaScript, and checks every page, the crawler
+# files and the JSON API against values recomputed from the committed JSON, including an independent QEL integration.
 
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["site/**", "data/**", "scripts/site_qa.py", "vercel.json"]
+    paths: ["site/**", "data/**", "lib/**", "scripts/site_qa.py", "scripts/slop_audit.py", "scripts/build-pages.mjs", "vercel.json"]
   push:
     branches: [main]
-    paths: ["site/**", "data/**", "scripts/site_qa.py", "vercel.json"]
+    paths: ["site/**", "data/**", "lib/**", "scripts/site_qa.py", "scripts/slop_audit.py", "scripts/build-pages.mjs", "vercel.json"]
 
 permissions:
   contents: read
@@ -17,9 +17,13 @@ permissions:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

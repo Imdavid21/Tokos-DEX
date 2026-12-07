@@ -196,3 +196,14 @@ td small.kind{display:block;color:var(--muted-2);font:11px var(--font-sans)}
 .gC{color:#0e0f0c}:root[data-theme="light"] .gA,:root[data-theme="light"] .gB{background:#2a7d3e}
 .links a,.src a,.textlink{color:var(--accent-ink)}
 .tag.orange{background:var(--accent-ink);color:#fff}:root[data-theme="dark"] .tag.orange{color:#0e0f0c}
+/* Answer first paragraph, citation, code, hacks list */
+.answer{color:var(--text);max-width:74ch;font-size:16.5px;line-height:1.55;margin-bottom:18px}
+.cite{font-size:13px}.cite .src a{word-break:break-all}
+code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);padding:2px 7px;border-radius:6px;word-break:break-all}
+.hhead,.hrow>summary{display:grid;grid-template-columns:minmax(0,5fr) 96px minmax(0,3fr) 104px;gap:18px;align-items:center}
+.hhead span:last-child,.hamt{text-align:right}
+.hrow{border-bottom:1px solid var(--border)}.hrow:last-child{border-bottom:0}.hrow[hidden]{display:none}
+.hrow>summary{padding:12px 0;cursor:pointer;list-style:none}.hrow>summary::-webkit-details-marker{display:none}.hrow>summary:hover .rname b{text-decoration:underline}
+.hdate{font:12px var(--font-mono);color:var(--muted)}.hch{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hamt{font:500 13px var(--font-mono)}
+.hrow .rdet a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.hhead{display:none}.hrow>summary{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.hrow .hch{display:none}.hrow .hdate{grid-column:1;order:3}}

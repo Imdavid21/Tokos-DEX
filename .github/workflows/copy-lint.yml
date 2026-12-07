@@ -1,9 +1,9 @@
 name: copy lint
 on:
   push:
-    paths: ["site/**", "docs/copy-guide.md", "scripts/copy-lint.mjs", "scripts/extract-copy.mjs"]
+    paths: ["site/**", "lib/**", "api/**", "scripts/build-pages.mjs", "docs/copy-guide.md", "scripts/copy-lint.mjs", "scripts/extract-copy.mjs"]
   pull_request:
-    paths: ["site/**", "docs/copy-guide.md", "scripts/copy-lint.mjs", "scripts/extract-copy.mjs"]
+    paths: ["site/**", "lib/**", "api/**", "scripts/build-pages.mjs", "docs/copy-guide.md", "scripts/copy-lint.mjs", "scripts/extract-copy.mjs"]
 jobs:
   lint:
     runs-on: ubuntu-latest

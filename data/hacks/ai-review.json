@@ -1,0 +1,65 @@
+{
+ "reviewedAt": "2026-12-07",
+ "method": "Every incident whose DefiLlama name, technique or description mentions AI is read by hand and given one kind. The kind rests on DefiLlama's description alone. A tag is not proof that AI caused or enabled a loss.",
+ "kinds": {
+  "attacker": "AI used by the attacker",
+  "code": "AI written code blamed",
+  "pretext": "AI used as a pretext",
+  "branded": "AI branded project",
+  "unreviewed": "Mentions AI, not reviewed yet"
+ },
+ "items": {
+  "zerion-wallet-2026-04-14": {
+   "kind": "attacker",
+   "note": "DefiLlama says Lazarus hackers used AI assisted social engineering over weeks to compromise employee credentials."
+  },
+  "moonwell-lending-2026-02-15": {
+   "kind": "code",
+   "note": "DefiLlama says AI generated code misconfigured the cbETH oracle."
+  },
+  "unlock-protocol-2026-12-01": {
+   "kind": "pretext",
+   "note": "DefiLlama says the attacker passed a DAO proposal presented as an AI and automation initiative."
+  },
+  "gonka-ai-2026-11-18": {
+   "kind": "branded",
+   "note": "An AI project. DefiLlama describes a bridge key replacement, with no role for AI in the attack."
+  },
+  "alpscon-ai-trade-hub-2026-10-19": {
+   "kind": "branded",
+   "note": "An AI branded project. DefiLlama describes a share accounting bug."
+  },
+  "bankr-2026-07-25": {
+   "kind": "branded",
+   "note": "An AI wallet. DefiLlama describes a takeover of its X account."
+  },
+  "superfortune-ai-2026-05-27": {
+   "kind": "branded",
+   "note": "An AI branded project. DefiLlama describes a lookalike address in a multisig transfer."
+  },
+  "dexmax-ai-2025-11-20": {
+   "kind": "branded",
+   "note": "An AI branded token. DefiLlama describes users tricked into extra approvals."
+  },
+  "corepound-2025-09-23": {
+   "kind": "branded",
+   "note": "Marketed as an AI yield aggregator. DefiLlama describes a team rug pull."
+  },
+  "irys-ai-2025-05-20": {
+   "kind": "branded",
+   "note": "An AI branded token. DefiLlama describes a backdoor admin function."
+  },
+  "ipc-ai-2025-01-07": {
+   "kind": "branded",
+   "note": "An AI branded token. DefiLlama describes a flash loan attack on its burn logic."
+  },
+  "geniusai-2024-05-05": {
+   "kind": "branded",
+   "note": "An AI branded token. DefiLlama describes a Discord breach that exposed a deployer key."
+  },
+  "harvest-keeper-2023-03-19": {
+   "kind": "branded",
+   "note": "Marketed as an AI based platform. DefiLlama describes a team rug pull."
+  }
+ }
+}

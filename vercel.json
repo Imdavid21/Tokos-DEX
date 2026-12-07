@@ -1,9 +1,28 @@
 {
   "framework": null,
   "installCommand": "echo skip",
-  "buildCommand": "rm -rf site/data && cp -r data site/data",
-  "outputDirectory": "site",
+  "buildCommand": "node scripts/build-pages.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "functions": {
+    "api/mcp.js": { "includeFiles": "{data/latest,data/hacks,site,lib}/**", "maxDuration": 30 },
+    "api/v1/search.js": { "includeFiles": "{data/latest,data/hacks,site,lib}/**", "maxDuration": 10 }
+  },
   "headers": [
-    { "source": "/data/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+    { "source": "/data/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
+    {
+      "source": "/api/v1/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(llms.txt|llms-full.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
   ]
 }

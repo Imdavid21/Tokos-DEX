@@ -1,6 +1,7 @@
 name: Quantum
 
 # Rebuilds data/latest/quantum.json when the registry, evidence or engine changes, and every six hours from the live feeds.
+# Also refreshes the roadmap tracker and the hacks database. A push of the result redeploys the site on Vercel.
 
 on:
   workflow_dispatch:
@@ -9,7 +10,9 @@ on:
   push:
     paths:
       - "data/quantum/**"
+      - "data/hacks/ai-review.json"
       - "scripts/build-quantum.mjs"
+      - "scripts/sync-hacks.mjs"
       - "packages/qel/src/**"
 
 concurrency:
@@ -36,13 +39,15 @@ jobs:
         run: node scripts/sync-universe.mjs || echo "Feed sync failed, keeping the last universe."
       - name: Sync roadmap tracker
         run: node scripts/sync-tracker.mjs || echo "Tracker sync failed, keeping the last copy."
+      - name: Sync hacks since ChatGPT
+        run: node scripts/sync-hacks.mjs || echo "Hacks sync failed, keeping the last copy."
       - name: Build grades
         run: node scripts/build-quantum.mjs
       - name: Commit
         run: |
           git config user.name "indenture-build"
           git config user.email "noreply@github.com"
-          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json
+          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "data: quantum readiness rebuild"
           git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true

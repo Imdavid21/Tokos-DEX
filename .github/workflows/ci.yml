@@ -19,6 +19,10 @@ jobs:
         run: packages/qel/node_modules/.bin/tsc -p packages/qel/tsconfig.build.json
       - name: Unit tests
         run: cd packages/qel && node_modules/.bin/vitest run
+      - name: MCP server and search API
+        run: node scripts/mcp-smoke.mjs
+      - name: Pages build
+        run: node scripts/build-pages.mjs --out "$RUNNER_TEMP/dist"
       - name: Grades rebuild matches the committed file
         run: |
           REFERENCE_DATE=$(node -p "require('./data/latest/quantum.json').referenceDate") node scripts/build-quantum.mjs

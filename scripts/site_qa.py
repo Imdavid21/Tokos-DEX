@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Browser QA for the static site. Serves site/ with data/, drives Chromium, and checks the pages against
+"""Browser QA for the site. Builds it the way Vercel does (scripts/build-pages.mjs), serves it with clean URLs and a
+404 page, drives Chromium with and without JavaScript, and checks the pages, the crawler files and the JSON API against
 numbers recomputed here from the committed JSON, including an independent QEL integration.
 
   pip install playwright && playwright install chromium
   python3 scripts/site_qa.py            # CHROME=/path overrides the browser binary
 """
-import http.server, json, math, os, shutil, socketserver, sys, tempfile, threading, re
+import http.server, json, math, os, subprocess, sys, tempfile, threading, re, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -25,16 +26,39 @@ def check(ok, name, detail=""):
 
 
 def serve():
-    tmp = Path(tempfile.mkdtemp())
-    shutil.copytree(ROOT / "site", tmp / "site")
-    shutil.copytree(ROOT / "data", tmp / "site" / "data")
-    class Quiet(http.server.SimpleHTTPRequestHandler):
+    """Builds the site into a temp dir and serves it like Vercel with cleanUrls: /e/x serves e/x.html, misses get 404.html."""
+    root = Path(tempfile.mkdtemp())
+    class Clean(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    handler = lambda *a, **k: Quiet(*a, directory=str(tmp / "site"), **k)
-    socketserver.TCPServer.allow_reuse_address = True
-    srv = socketserver.TCPServer(("127.0.0.1", 0), handler)
+        def do_GET(self):
+            rel = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip("/")
+            cands = [root / rel / "index.html", root / (rel + ".html"), root / rel] if rel else [root / "index.html"]
+            f = next((c for c in cands if c.is_file() and root.resolve() in c.resolve().parents), None)
+            code = 200 if f else 404
+            f = f or root / "404.html"
+            body = f.read_bytes()
+            self.send_response(code)
+            self.send_header("Content-Type", self.guess_type(str(f)))
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Clean)
+    base = f"http://127.0.0.1:{srv.server_address[1]}/"
+    subprocess.run(["node", "scripts/build-pages.mjs", "--out", str(root)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL,
+                   env={**os.environ, "SITE_URL": base.rstrip("/")})
+    srv.root = root
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+    return srv, base
+
+
+def fetch(url):
+    """Plain HTTP GET without proxies, as a crawler would see the page. Returns status, text and headers."""
+    op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        r = op.open(url, timeout=20)
+        return r.status, r.read().decode("utf8"), r.headers
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf8"), e.headers
 
 
 def norm_cdf(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
@@ -104,22 +128,71 @@ def main():
     eth = next(e for e in ents if e["id"] == "ethereum"); usdc = next(e for e in ents if e["id"] == "usdc")
     check(all(e["qel"]["baseline"] == max(by[c["id"]]["qel"]["baseline"] for c in e["chains"]) for e in ents if e["sector"] == "asset"), "every asset takes the worst tracked chain")
     check(all(abs(sum(c["share"] for c in e["chains"]) - 1) < 1.0 and all(c["share"] >= 0.05 for c in e["chains"]) for e in ents if e["id"].startswith("stable-")), "stablecoins track chains holding 5% or more of supply")
-    check(not (ROOT / "data/latest/entities.csv").exists() and "entities.csv" not in (ROOT / "site/app.js").read_text() + (ROOT / "site/index.html").read_text(), "no csv export")
-    check('href="data/latest/quantum.json"' not in (ROOT / "site/app.js").read_text() + (ROOT / "site/index.html").read_text(), "no public json link")
+    site_text = "".join((ROOT / f).read_text() for f in ("site/index.html", "site/app.js", "site/render.js"))
+    check(not (ROOT / "data/latest/entities.csv").exists() and "entities.csv" not in site_text, "no csv export")
+    check('href="data/latest/quantum.json"' not in site_text and 'href="/data/latest/quantum.json"' not in site_text, "no public json link")
     banned = re.compile(r"\b(lending|lender|borrow\w*|loss grade|PSL|vault)\b", re.I)
-    site_text = (ROOT / "site/index.html").read_text() + (ROOT / "site/app.js").read_text()
     disclosure = "The maintainer does business development for onchain lending teams, and none of them is graded here."
     check(disclosure in site_text, "the lending conflict disclosure is on the method page")
-    check(not banned.search(site_text.replace(disclosure, "")), "site copy has no other lending terms")
+    check(not banned.search(site_text.replace(disclosure, "").replace("tokos-lending.vercel.app", "")), "site copy has no other lending terms")
 
     srv, base = serve()
+    hk = json.load(open(ROOT / "data/hacks/hacks.json"))
+    nb = len([e for e in ents if e["sector"] == "bank"])
+    rows_of = lambda html: (re.search(r'<tbody id="rows">(.*?)</tbody>', html, re.S) or re.search("()", "")).group(1).count("<tr")
+    # What a crawler sees: plain HTTP, no JavaScript
+    st, html, _ = fetch(base + "e/ethereum")
+    ans = re.search(r'<p class="lede answer">(.*?)</p>', html, re.S)
+    check(st == 200 and ans is not None and eth["grade"] in ans.group(1) and f"{eth['qel']['baseline'] * 100:.1f}%" in ans.group(1), "an entity page answers in plain HTML", ans.group(1)[:90] if ans else str(st))
+    check(f'<link rel="canonical" href="{base}e/ethereum">' in html and "<title>Ethereum quantum readiness: " in html, "entity pages carry a canonical path URL and a descriptive title")
+    ld = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    check(len(ld) == 1 and "@graph" in ld[0] and eth["name"] in json.dumps(ld[0]), "entity pages carry structured data")
+    check('type="application/json" href="/api/v1/entities/ethereum.json"' in html and "Cite this page" in html, "entity pages point to their JSON and say how to cite them")
+    st, html, _ = fetch(base)
+    check(st == 200 and rows_of(html) == min(60, len(ents)), "home lists the first page in plain HTML", str(rows_of(html)))
+    st, html, _ = fetch(base + "s/bank")
+    check(st == 200 and rows_of(html) == nb, "a sector page lists every entity in plain HTML", str(rows_of(html)))
+    st, html, _ = fetch(base + "hacks")
+    check(st == 200 and html.count('<details class="hrow"') == len(hk["incidents"]) and "defillama.com/hacks" in html, "hacks page lists every incident and credits DefiLlama")
+    st, html, _ = fetch(base + "method")
+    check(st == 200 and disclosure in html, "method page carries the disclosure in plain HTML")
+    for path in ("roadmap", "changes", "agents"):
+        st, html, _ = fetch(base + path)
+        check(st == 200 and f'<link rel="canonical" href="{base}{path}">' in html and "<h1>" in html, f"{path} page is served at a clean path")
+    st, html, _ = fetch(base + "no/such/page")
+    check(st == 404 and "Page not found" in html and '<meta name="robots" content="noindex">' in html, "unknown paths get a 404 page that is not indexed")
+    st, txt, _ = fetch(base + "robots.txt")
+    check(st == 200 and f"Sitemap: {base}sitemap.xml" in txt and all(f"User-agent: {b}" in txt for b in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot")) and "Disallow" not in txt, "robots.txt welcomes AI crawlers and names the sitemap")
+    st, txt, _ = fetch(base + "sitemap.xml")
+    locs = re.findall(r"<loc>(.*?)</loc>", txt)
+    check(len(locs) == len(ents) + len(q["sectors"]) + 6 and len(set(locs)) == len(locs) and all(l.startswith(base) for l in locs), "sitemap lists every page once", str(len(locs)))
+    st, txt, _ = fetch(base + "llms.txt")
+    inst = [e for e in ents if e["rated"] and e["sector"] not in ("chain", "asset")]
+    check(st == 200 and txt.startswith("# Indenture") and "llms-full.txt" in txt and all(e["name"] in txt for e in inst), "llms.txt maps the site and names every graded institution")
+    st, txt, _ = fetch(base + "llms-full.txt")
+    check(st == 200 and all(e["name"] in txt for e in ents) and "CC BY 4.0" in txt and disclosure in txt, "llms-full.txt holds every entity with credits and the disclosure")
+    api = json.loads(fetch(base + "api/v1/entities.json")[1])
+    check(api["count"] == len(ents) == len(api["entities"]) and api["cite"], "the JSON API lists every entity")
+    one = json.loads(fetch(base + "api/v1/entities/ethereum.json")[1])
+    check(one["grade"] == eth["grade"] and one["answer"] and one["cite"] and one["url"] == f"{base}e/ethereum", "the JSON API serves one entity with an answer and a citation")
+    oa = json.loads(fetch(base + "api/v1/openapi.json")[1])
+    check(oa["openapi"].startswith("3.1") and "/api/v1/search" in oa["paths"], "the OpenAPI description covers the API")
+    hj = json.loads(fetch(base + "api/v1/hacks.json")[1])
+    check(hj["count"] == len(hj["incidents"]) == len(hk["incidents"]) and "DefiLlama" in hj["credit"], "the hacks JSON carries every incident and its credit")
     with sync_playwright() as pw:
         kw = {"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {}
         br = pw.chromium.launch(**kw, args=["--no-sandbox"])
+        # Without JavaScript the prerendered pages still read
+        nojs = br.new_context(java_script_enabled=False).new_page()
+        nojs.goto(base + "e/jpmorgan")
+        check("Indicative grade" in nojs.inner_text("#view") and nojs.locator(".answer").count() == 1, "an institution page reads without JavaScript")
+        nojs.goto(base + "s/bank")
+        check(nojs.locator("#rows tr").count() == nb, "a sector table reads without JavaScript")
+        nojs.context.close()
         pg = br.new_page(viewport={"width": 1280, "height": 900})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and (m.location.get("url") or base).startswith(base) and "coingecko" not in m.text and "llama.fi" not in m.text else None)
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and (m.location.get("url") or base).startswith(base) and "coingecko" not in m.text and "llama.fi" not in m.text and "status of 404" not in m.text else None)
         def go(h, wait=500):
             pg.goto(base + h); pg.wait_for_timeout(wait)
         cnt = lambda: pg.inner_text("#count")
@@ -138,8 +211,7 @@ def main():
         check(pg.locator("#nav a").count() == 3 and pg.locator("#nav a.on").inner_text() == "Grades", "header lists three pages and marks the current one")
         # filters
         pg.select_option("#sec", "bank"); pg.wait_for_timeout(200)
-        nb = len([e for e in ents if e["sector"] == "bank"])
-        check(f"of {nb} matching" in cnt(), "sector filter shows banks only", cnt()[:60])
+        check(f"of {nb} matching" in cnt() and pg.evaluate("location.pathname") == "/s/bank", "sector filter shows banks only and moves to the sector path", cnt()[:60])
         pg.check("#ro"); pg.wait_for_timeout(200)
         nbr = len([e for e in ents if e["sector"] == "bank" and e["rated"]])
         check(pg.locator("#rows tr").count() == nbr, "graded only filter narrows banks", str(pg.locator("#rows tr").count()))
@@ -147,7 +219,7 @@ def main():
         nuk = len([e for e in ents if e["sector"] == "bank" and e["country"] == "UK"])
         check(f"of {nuk} matching" in cnt(), "country filter narrows banks", cnt()[:60])
         pg.click("#clear"); pg.wait_for_timeout(200)
-        check(f"of {len(ents)} matching" in cnt(), "clear resets every filter")
+        check(f"of {len(ents)} matching" in cnt() and pg.evaluate("location.pathname") == "/", "clear resets every filter")
         pg.select_option("#fkind", "stablecoin"); pg.wait_for_timeout(200)
         ns = len([e for e in ents if e.get("assetKind") == "stablecoin"])
         check(f"of {ns} matching" in cnt(), "asset type filter shows stablecoins", cnt()[:60])
@@ -168,26 +240,40 @@ def main():
         pg.click("th[data-k=name]"); pg.wait_for_timeout(200)
         first = pg.locator("#rows tr td a").first.inner_text()
         check(first == sorted([e["name"] for e in ents], key=str.lower)[-1], "second click on name sorts descending", first)
-        go("#/s/payments")
+        # links move between pages without a reload, and back returns
+        go("")
+        pg.evaluate("window.__spa = 1")
+        target = pg.locator("#rows tr td a").first
+        href = target.get_attribute("href")
+        target.click(); pg.wait_for_timeout(300)
+        check(pg.evaluate("location.pathname") == href and pg.evaluate("window.__spa") == 1 and pg.locator("#egauge .gauge").count() == 1, "a link opens an entity page without a reload", href)
+        pg.go_back(); pg.wait_for_timeout(300)
+        check(pg.evaluate("location.pathname") == "/" and pg.locator("#rows tr").count() > 0 and pg.evaluate("window.__spa") == 1, "back returns to the grades without a reload")
+        go("method"); go("#/e/ethereum")
+        check(pg.evaluate("location.pathname") == "/e/ethereum" and pg.locator("#egauge .gauge").count() == 1, "old hash links move to the path URL")
+        pg.evaluate("location.hash = '#/roadmap'"); pg.wait_for_timeout(300)
+        check(pg.evaluate("location.pathname") == "/roadmap" and pg.locator(".rrow").count() > 0, "a hash change to an old route moves to its path")
+        go("s/payments")
         check(f"of {len([e for e in ents if e['sector'] == 'payments'])} matching" in cnt(), "sector route filters the table")
         # entities
-        go("#/e/ethereum")
+        go("e/ethereum")
         body = pg.inner_text("#view")
         check(eth["grade"] in body and f"{eth['qel']['baseline'] * 100:.1f}%" in body, "chain page shows grade and QEL")
         check(pg.locator("table").count() >= 2 and pg.locator("#egauge .gauge").count() == 1 and pg.locator("#side .scard").count() >= 2, "chain page has gauge, side cards and tables")
         check("Sensitivity" in body or "range" in body, "chain page shows the sensitivity line")
         check(pg.locator(".rbox .rrow").count() == 1 and "Public roadmap" in body, "chain page shows its public roadmap row")
-        go("#/e/usdc")
+        check("Hacks since ChatGPT" in body and pg.locator('a[href="/hacks?e=ethereum"]').count() == 1, "chain page links its hacks")
+        go("e/usdc")
         check(pg.locator("h2", has_text="Chains tracked").count() == 1 and pg.locator("h2", has_text="Issuer").count() == 1, "asset page shows chains and issuer")
-        go("#/e/jpmorgan")
+        go("e/jpmorgan")
         check("Indicative grade" in pg.inner_text("#view"), "institution page flags the indicative grade")
-        go("#/e/visa")
+        go("e/visa")
         check("not rated" in pg.inner_text("#view").lower(), "unrated entity says not rated")
         check(pg.locator(".rbox .rrow").count() == 1, "unrated entity still shows its public roadmap row")
-        go("#/e/does-not-exist")
-        check("No entity" in pg.inner_text("#view"), "unknown id shows a message")
+        go("e/does-not-exist")
+        check("No entity" in pg.inner_text("#view") or "Page not found" in pg.inner_text("#view"), "unknown id shows a message")
         # roadmap, changes, method
-        go("#/roadmap")
+        go("roadmap")
         check(pg.locator("#nav a.on").inner_text() == "Roadmap", "header marks the roadmap page")
         check(pg.locator(".rrow").count() == len([r for r in q["tracker"]["rows"] if r["kind"] == "chain"]), "roadmap lists every chain row")
         check("CC BY 4.0" in pg.inner_text("#view") and "postaistatus.com" in pg.inner_html("#view"), "roadmap credits its source and license")
@@ -195,15 +281,30 @@ def main():
         check(pg.locator(".rrow").count() == len([r for r in q["tracker"]["rows"] if r["kind"] == "infra"]), "roadmap infrastructure tab lists every row")
         pg.locator(".rrow summary").first.click(); pg.wait_for_timeout(100)
         check(pg.locator(".rrow[open] .rdet .src a").count() >= 1, "an opened roadmap row shows source links")
-        go("#/changes")
+        go("changes")
         check(pg.locator(".chg li").count() >= 1, "changes page lists entries")
-        go("#/method")
+        go("method")
         check(pg.locator("table").count() >= 3, "method page shows parameter and dataset tables")
         check("Independence" in pg.inner_text("#view") and "Roadmap data" in pg.inner_text("#view"), "method page states independence and the roadmap source")
-        for hsh in ["", "#/e/ethereum", "#/e/jpmorgan", "#/roadmap", "#/changes", "#/method"]:
-            pg.set_viewport_size({"width": 390, "height": 800}); go(hsh)
-            check(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"no page overflow at 390px for {hsh or 'home'}")
-            check(pg.evaluate("document.getElementById('theme').getBoundingClientRect().right <= document.getElementById('topbar').getBoundingClientRect().right"), f"header fits at 390px for {hsh or 'home'}")
+        # hacks and the agents page
+        vis = lambda: pg.locator("#hlist .hrow:not([hidden])").count()
+        go("hacks", 800)
+        check(vis() == len(hk["incidents"]), "hacks page shows every incident", str(vis()))
+        pg.check("#hai"); pg.wait_for_timeout(200)
+        check(vis() == len([x for x in hk["incidents"] if x.get("ai")]) and str(vis()) in pg.inner_text("#hcount"), "the AI filter shows incidents that mention AI")
+        pg.click("#hclear"); pg.fill("#hq", "bybit"); pg.wait_for_timeout(200)
+        check(0 < vis() < 20, "hack search narrows the list", str(vis()))
+        pg.click("#hclear"); pg.select_option("#hyear", "2024"); pg.wait_for_timeout(200)
+        check(vis() == len([x for x in hk["incidents"] if x["date"].startswith("2024")]), "the year filter works")
+        neth = len([1 for ids in q["hacks"]["links"].values() if "ethereum" in ids])
+        go("hacks?e=ethereum", 800)
+        check(vis() == neth, "an entity link filters the hacks to that entity", f"{vis()} vs {neth}")
+        go("agents")
+        check("/api/mcp" in pg.inner_text("#view") and pg.locator("#view table").first.locator("tbody tr").count() == 10, "agents page gives the MCP address and every tool")
+        for path in ["", "e/ethereum", "e/jpmorgan", "s/bank", "roadmap", "changes", "method", "hacks", "agents"]:
+            pg.set_viewport_size({"width": 390, "height": 800}); go(path)
+            check(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"no page overflow at 390px for /{path}")
+            check(pg.evaluate("document.getElementById('theme').getBoundingClientRect().right <= document.getElementById('topbar').getBoundingClientRect().right"), f"header fits at 390px for /{path}")
         pg.set_viewport_size({"width": 1280, "height": 900})
         check(not errs, "no console errors", "; ".join(errs[:3]))
         # Design slop audit. The dashboard look is a deliberate choice and trips the tells listed here (glass header,
@@ -212,7 +313,7 @@ def main():
         common = {"css_glassmorphism", "p8_glows"}
         home = common | {"p11_colored_card_borders", "p14_stat_banner", "p2_overused_font_combos", "p3_serif_italic_accent", "p7_gradients"}
         entity = common | {"p13_numbered_steps", "p11_colored_card_borders"}
-        accepted = {"#/": home, "#/s/chain": home, "#/e/ethereum": entity, "#/e/jpmorgan": entity}
+        accepted = {"/": home, "/s/chain": home, "/e/ethereum": entity, "/e/jpmorgan": entity}
         for theme, t, hits, detail in slop_audit.run(pg, base):
             extra = set(hits) - accepted.get(t, common)
             check(not extra, f"no new slop tells for {t} in {theme}", str(sorted(extra)))

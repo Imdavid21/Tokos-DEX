@@ -7,6 +7,9 @@
     "build:qel": "npm --prefix packages/qel install --no-audit --no-fund && npm --prefix packages/qel run build",
     "test": "npm --prefix packages/qel test",
     "build:data": "node scripts/build-quantum.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "sync:hacks": "node scripts/sync-hacks.mjs",
+    "test:mcp": "node scripts/mcp-smoke.mjs",
     "lint:copy": "node scripts/copy-lint.mjs"
   }
 }

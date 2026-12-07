@@ -24,23 +24,31 @@ Quantum expected loss, QEL = integral of E(t) f(t) dt.
 - `data/quantum/registry.json`: 424 chains synced from DefiLlama, 5 curated assets, 655 institutions with stage evidence and sources.
 - `data/quantum/evidence.json`: scenarios, parameters, stage scales, status key.
 - `packages/qel`: the engine (`src/index.ts`), 6 vitest tests.
-- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (about 1,480 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. `scripts/sync-tracker.mjs` copies the postAIstatus.com roadmap (CC BY 4.0, credit it) into `data/quantum/tracker.json`. The tracker feeds `#/roadmap` and an entity panel, never a grade. No JSON or CSV downloads are offered.
-- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/` (also `#/s/<sector>`, which filters the home table), `#/e/<id>`, `#/roadmap`, `#/changes`, `#/method`.
-- `vercel.json`: build copies `data/` into `site/data`, output directory `site`, install skipped, CORS on `/data/*`.
-- `scripts/site_qa.py`: about 110 browser checks including an independent QEL integration, the slop audit and a header fit check at 390px. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.
-- `.github/workflows`: `quantum.yml` rebuilds data on registry changes and commits it, `ci.yml` runs engine tests, `site-qa.yml`, `copy-lint.yml`.
+- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (about 1,480 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. `scripts/sync-tracker.mjs` copies the postAIstatus.com roadmap (CC BY 4.0, credit it) into `data/quantum/tracker.json`. The tracker feeds `/roadmap` and an entity panel, never a grade.
+- `data/hacks/`: `scripts/sync-hacks.mjs` writes every DefiLlama hack since 30 November 2022 (ChatGPT's public release) into `hacks.json`, about 970 incidents. Incidents that mention AI are reviewed by hand in `ai-review.json` and given one kind (attacker, code, pretext, branded). The build links incidents to chains by name and to crypto firms only for CEX, wallet and payments targets. Context only, never a grade input.
+- `site/`: no framework. `index.html` is the page template, `render.js` renders every view as strings in Node and the browser (`window.IR`), `app.js` binds events, live feeds and routing. Path routes: `/`, `/s/<sector>` (all rows of a sector), `/e/<id>`, `/roadmap`, `/changes`, `/method`, `/hacks`, `/agents`. The first six re-render client side with pushState; hacks, agents and 404 stay as served. Old `/#/...` links are moved to the path on load and on hash change.
+- `scripts/build-pages.mjs`: writes `dist/` (or `--out DIR`): one prerendered HTML page per route (about 1,500) with title, description, canonical, Open Graph and JSON-LD, plus `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` and the static JSON API in `api/v1/` with `openapi.json`. The canonical origin is `SITE_URL`, else `VERCEL_PROJECT_PRODUCTION_URL`, so a custom domain is picked up on its own.
+- `lib/indenture.js`: text and JSON views of entities, method, roadmap and hacks, plus search, shared by the build and the functions.
+- `api/mcp.js`: remote MCP server, streamable HTTP, stateless, JSON responses, ten read only tools (search and fetch in the shape ChatGPT expects, get_grade, list_entities, compare_entities, get_method, get_roadmap, search_hacks, hack_stats, recent_changes). `api/v1/search.js`: REST search. Both CommonJS, no dependencies.
+- `vercel.json`: build `node scripts/build-pages.mjs`, output `dist`, install skipped, `cleanUrls`, function `includeFiles` for the data, CORS on `/data/*` and `/api/v1/*`, plain text type on the llms files. Do not add `trailingSlash`, it would redirect POSTs to `/api/mcp`.
+- `scripts/site_qa.py`: about 155 checks. It builds the site, serves it with clean URLs and a 404, checks what a crawler sees over plain HTTP and with JavaScript off, then drives Chromium: an independent QEL integration, filters, client side navigation, old hash links, hacks filters, the slop audit and a header fit check at 390px. `scripts/mcp-smoke.mjs` drives the MCP server and search in process. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md` on the site, the renderer, the MCP text and the llms files.
+- `.github/workflows`: `quantum.yml` syncs the feeds and hacks every six hours, rebuilds data and commits it, `ci.yml` runs engine tests, the MCP smoke test, the pages build and the rebuild check, `site-qa.yml`, `copy-lint.yml`.
+- No download buttons for JSON or CSV in the UI, as the user asked. Machine access lives on `/agents`, the API and the MCP server.
 
 ## Commands
 
 ```
 npx tsc -p packages/qel/tsconfig.build.json     # build engine into packages/qel/dist
+node scripts/sync-hacks.mjs                     # refresh the hacks database from DefiLlama
 node scripts/build-quantum.mjs                  # rebuild data
+node scripts/build-pages.mjs                    # write the site into dist/
 cd packages/qel && npx vitest run               # engine tests
+node scripts/mcp-smoke.mjs                      # MCP server and search API, no network
 node scripts/copy-lint.mjs                      # copy rules, must be 0 errors
-python3 scripts/site_qa.py                      # needs playwright and chromium
+CHROME=/opt/pw-browsers/chromium python3 scripts/site_qa.py   # needs playwright; CHROME only in the sandbox
 ```
 
-Run lint and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#more`, `#tiles`, `#gcard`, `.cards .card`, `#sec`, `#fgrade`, `#fev`, `#fstage`, `#fkind`, `#fcountry`, `#ro`, `#q`, `#count`, `#clear`, `#egauge`, `#side .scard`, `#nav`, `#rmtabs`, `.rrow`, `.chg li`, `th[data-k=name]`).
+Run lint, the smoke test and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#more`, `#tiles`, `#gcard`, `.cards .card`, `#sec`, `#fgrade`, `#fev`, `#fstage`, `#fkind`, `#fcountry`, `#ro`, `#q`, `#count`, `#clear`, `#egauge`, `#side .scard`, `#nav`, `#rmtabs`, `.rrow`, `.chg li`, `th[data-k=name]`, `.answer`, `#hlist .hrow`, `#hq`, `#hclass`, `#hyear`, `#hai`, `#hclear`, `#hcount`). A new AI incident from the sync shows as unreviewed until it is added to `data/hacks/ai-review.json`.
 
 ## Design system
 
@@ -64,8 +72,10 @@ A dashboard in the manner of credit score apps, restored on request from commit 
 - `npm install` is broken in the authoring sandbox. The engine builds with `npx tsc` and has no `@types/node`. CI installs `typescript@5.9` and `vitest@4` with `--no-save`.
 - The proxy blocks tag pushes. Use commit 246d50b16 as the pre-pivot snapshot.
 - The `quantum.yml` bot commits `data/latest` after pushes. Pull with rebase before pushing, and discard a rebuild that only changes `generatedAt`.
-- The sandbox shell cannot reach the live site. Check deploys with the Vercel tools, and fetch the data file through the Vercel web fetch tool.
-- The site fetches `data/latest/quantum.json` relative to its root, so the Vercel build must copy `data/` into `site/data`.
+- Confirm deploys with the Vercel tools by full commit sha. The sandbox shell can curl the live site through the proxy, which is the quickest way to test the pages, the API and the MCP server after a deploy.
+- The site fetches `/data/latest/quantum.json` from its root, so the build copies `data/` into `dist/data`.
+- The Python Playwright in the sandbox expects a newer Chromium than is installed. Pass `CHROME=/opt/pw-browsers/chromium`.
+- The production domain contains the word lending, so the QA lending term check strips the hostname first. A custom domain would end that and help authority.
 - Fonts load from Google Fonts. Screenshots taken offline show fallback fonts.
 
 ## Open work
@@ -77,3 +87,5 @@ A dashboard in the manner of credit score apps, restored on request from commit 
 5. Grades cluster in Q-C. Consider finer resolution or scenario based grades, and say so in the method page.
 6. Mobile polish: entity chart axis text is small on phones.
 7. The Docs plan artifact (05eda440-9463-4a39-8083-2f15d3936e57) still describes the pre-build plan. Update it to match what was built.
+8. Distribution for AI answers, user actions: custom domain, Bing Webmaster Tools with IndexNow and Google Search Console with the sitemap, a data license (CC BY 4.0 suggested), listing the MCP server in the MCP Registry and the Claude and ChatGPT directories, a dataset with a DOI on Zenodo or Hugging Face, a short methodology paper, and outreach to the sources that AI answers already cite on quantum and finance.
+9. Extend the hacks database to AI enabled incidents outside crypto, such as deepfake fraud at banks, only from primary or court sources.
