@@ -223,7 +223,6 @@
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
     return `<section class="hero"><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
-        <p class="lede">How much of a bank, payment network, asset or blockchain is still exposed on the day a quantum computer can break today's signatures. Every grade links to its evidence, and an entity with no reviewed evidence gets no grade.</p>
         <button type="button" class="herosearch" id="herosearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search ${ents.length} banks, chains, assets and more</span></button>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
@@ -233,7 +232,6 @@
       <div class="panel"><div class="ph"><h3>Most value exposed</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
     </div>
     <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. These three scenarios are the ones every entity is scored against.</p>${heroChart()}
-    <div class="notice">${new Set(ents.filter((e) => e.rated).map((e) => e.grade)).size === 1 ? `Every graded entity lands in ${ents.find((e) => e.rated).grade} today` : "Most graded entities land in one band today"}, so read the expected loss, the migration stage and the evidence together. Institutions are graded from public statements only and say nothing about internal systems.</div>
     <h2 id="list">Browse and filter</h2>
     <div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="${U.home}">All <span>${ents.length}</span></a>${sectorCards}</div>
     <div class="filters">
@@ -359,8 +357,8 @@
   const changesHTML = () => {
     const by = {}; (Q.changes ?? []).forEach((c) => (by[c.date] = by[c.date] || []).push(c));
     return `<h1>Changes</h1>
-      <p class="lede">Every build compares itself with the last one. Stage, evidence and grade changes and new entities appear here. Market values move all day and are not logged.</p>
-      ${Object.keys(by).sort().reverse().map((d) => `<div class="panel chgbox"><div class="ph"><h3>${esc(d)}</h3></div><ul class="chg">${by[d].map(chgRow).join("")}</ul></div>`).join("") || '<p class="empty">No changes logged yet.</p>'}`;
+      <p class="lede">Every build compares itself with the last one and logs the date. Stage, evidence and grade changes and new entities appear here. Market values move all day and are not logged.</p>
+      ${Object.keys(by).sort().reverse().map((d) => `<div class="panel chgbox"><div class="ph"><h3><time datetime="${esc(d)}">${dateLabel(d)}</time></h3><span class="dim">${by[d].length} ${by[d].length === 1 ? "change" : "changes"}</span></div><ul class="chg">${by[d].map(chgRow).join("")}</ul></div>`).join("") || '<p class="empty">No changes logged yet.</p>'}`;
   };
 
   // Method

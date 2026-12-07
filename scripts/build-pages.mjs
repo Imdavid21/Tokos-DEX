@@ -84,8 +84,7 @@ const page = (rt) => {
     .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${a(m.description)}">`)
     .replace(/<link rel="canonical" href="[^"]*">\n?/, () => (canonical ? `<link rel="canonical" href="${a(canonical)}">\n` : ""))
     .replace("<!--head-->", () => head)
-    .replace(/<main class="wrap" id="view" aria-live="polite">[\s\S]*?<\/main>/, () => `<main class="wrap" id="view" aria-live="polite"${missing ? "" : ` data-path="${a(p)}"`}>${body}</main>`)
-    .replace(/<span id="foot-meta">[^<]*<\/span>/, () => `<span id="foot-meta">${a(R.footMeta())}</span>`);
+    .replace(/<main class="wrap" id="view" aria-live="polite">[\s\S]*?<\/main>/, () => `<main class="wrap" id="view" aria-live="polite"${missing ? "" : ` data-path="${a(p)}"`}>${body}</main>`);
   if (on) h = h.replace(`data-r="${on}">`, () => `data-r="${on}" class="on">`);
   write(fileOf(rt), h);
 };

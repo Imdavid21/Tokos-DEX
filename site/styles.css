@@ -206,3 +206,4 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 .hdate{font:12px var(--font-mono);color:var(--muted)}.hch{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hamt{font:500 13px var(--font-mono)}
 .hrow .rdet a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.hhead{display:none}.hrow>summary{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.hrow .hch{display:none}.hrow .hdate{grid-column:1;order:3}}
+.sub,.sec-sub,.wrap>.lede,.lede{max-width:none}

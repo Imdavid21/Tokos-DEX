@@ -30,7 +30,6 @@
     pill.className = "live " + (ok.length === FEEDS.length ? "on" : ok.length ? "part" : "off");
     pill.innerHTML = `<i></i><b>${ok.length ? "Live" : "Snapshot"}</b><small>${ok.length ? ago(last) : "build data"}</small>`;
     pill.title = FEEDS.map(([id]) => `${labels[id]}: ${status[id]?.ok ? "ok, " + ago(status[id].at) : "unavailable"}`).join("\n");
-    document.getElementById("foot-meta").textContent = `${R.footMeta()} Feeds: ${FEEDS.map(([id]) => `${labels[id]} ${status[id]?.ok ? "ok" : "off"}`).join(", ")}.`;
     if (onLive) onLive();
   };
 
@@ -159,8 +158,11 @@
     if (url.hash && url.pathname === location.pathname) return;
     if (!R.isSpa(R.parse(url.pathname))) return;
     ev.preventDefault();
+    const homeish = (p) => ["home", "sector"].includes(R.parse(p).name);
+    const stay = homeish(location.pathname) && homeish(url.pathname);
     if (url.pathname !== location.pathname) history.pushState(null, "", url.pathname);
-    route();
+    route({ keepScroll: stay });
+    if (stay) document.getElementById("list")?.scrollIntoView({ block: "start" });
   });
   window.addEventListener("popstate", () => (R.isSpa(R.parse(location.pathname)) ? route() : location.reload()));
   // Links from the old hash routes, such as /#/e/ethereum, land on the same page at its path.
