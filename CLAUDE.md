@@ -24,10 +24,10 @@ Quantum expected loss, QEL = integral of E(t) f(t) dt.
 - `data/quantum/registry.json`: 424 chains synced from DefiLlama, 5 curated assets, 655 institutions with stage evidence and sources.
 - `data/quantum/evidence.json`: scenarios, parameters, stage scales, status key.
 - `packages/qel`: the engine (`src/index.ts`), 6 vitest tests.
-- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (1484 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. `scripts/sync-tracker.mjs` copies the postAIstatus.com roadmap (CC BY 4.0, credit it) into `data/quantum/tracker.json`. The tracker feeds `#/roadmap` and an entity panel, never a grade. No JSON or CSV downloads are offered.
-- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/`, `#/s/<sector>`, `#/all`, `#/e/<id>`, `#/changes`, `#/roadmap`, `#/method`.
+- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (about 1,480 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. `scripts/sync-tracker.mjs` copies the postAIstatus.com roadmap (CC BY 4.0, credit it) into `data/quantum/tracker.json`. The tracker feeds `#/roadmap` and an entity panel, never a grade. No JSON or CSV downloads are offered.
+- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/` (also `#/s/<sector>`, which filters the home table), `#/e/<id>`, `#/roadmap`, `#/changes`, `#/method`.
 - `vercel.json`: build copies `data/` into `site/data`, output directory `site`, install skipped, CORS on `/data/*`.
-- `scripts/site_qa.py`: about 100 browser checks including an independent QEL integration and the slop audit. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.
+- `scripts/site_qa.py`: about 110 browser checks including an independent QEL integration, the slop audit and a header fit check at 390px. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.
 - `.github/workflows`: `quantum.yml` rebuilds data on registry changes and commits it, `ci.yml` runs engine tests, `site-qa.yml`, `copy-lint.yml`.
 
 ## Commands
@@ -40,15 +40,15 @@ node scripts/copy-lint.mjs                      # copy rules, must be 0 errors
 python3 scripts/site_qa.py                      # needs playwright and chromium
 ```
 
-Run lint and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#lb tr`, `#kfbody`, `#mpbody`, `[data-f]` facets, `#ro`, `#q`, `#count`, `#etabs`, `#pal`, `th[data-k=name]`).
+Run lint and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#more`, `#tiles`, `#gcard`, `.cards .card`, `#sec`, `#fgrade`, `#fev`, `#fstage`, `#fkind`, `#fcountry`, `#ro`, `#q`, `#count`, `#clear`, `#egauge`, `#side .scard`, `#nav`, `#rmtabs`, `.rrow`, `.chg li`, `th[data-k=name]`).
 
 ## Design system
 
-A data terminal in the manner of ethbeat.org and rwa.xyz, checked against the AI design slop list by `scripts/slop_audit.py` (16 tells, run inside `site_qa.py`, must stay at 0 or 1 per page in both themes).
-- Warm paper `#f2f1ec` and warm ink `#0e0f0c`, light default, toggle stored in localStorage `theme`. One accent, orange `#c2410c`. Pill grades use soft fills with dark text for contrast.
-- IBM Plex Sans and IBM Plex Mono for numbers. No serif accent word, no Inter, no purple.
-- Left sidebar grouped by taxonomy with counts, Ctrl K search palette, ruled key figure lists, tabbed entity pages, facet filters with counts, a band rail instead of a gauge, a Changes log computed by the build.
-- Flat surfaces and hairline borders only. No gradients, glass blur, glows, colored card borders, stat banner rows, numbered step sequences or icon feature cards.
+A dashboard in the manner of credit score apps, restored on request from commit 98b1ab2 and extended with the Roadmap and Changes pages. The ethbeat.org and rwa.xyz terminal look is in d290cc2 and a8cc748 if it is wanted back.
+- Warm paper `#f2f1ec` and warm ink `#0e0f0c`, light default, toggle stored in localStorage `theme`. One accent, orange: `#ea580c` for fills and `--accent-ink` (`#c2410c` in light) for text, so links pass contrast.
+- IBM Plex Sans and IBM Plex Mono for numbers, Instrument Serif italic for the one hero accent word. No Inter, no purple.
+- Floating glass header with three pages, halftone hero, gauge card with a needle, four tiles, evidence donut, ranked table with filters, entity pages with a gauge, side cards, the exposure chart and a stage tracker, a Roadmap page (postAIstatus.com data, CC BY 4.0) and a Changes page computed by the build.
+- This look trips some tells in `scripts/slop_audit.py` on purpose: glass header, soft shadows, stat tiles, serif italic accent, gradients, a colored notice border and the numbered stage tracker. `site_qa.py` lists them as accepted per page, so any new tell and any text contrast failure still fails QA. Home scores 7 of 16 tells, entity pages 3 or 4, other pages 2.
 - Never use eyebrow headers (small tracked uppercase labels). No dashes in copy, no exclamation marks, sentence case.
 
 ## User preferences
@@ -71,8 +71,8 @@ A data terminal in the manner of ethbeat.org and rwa.xyz, checked against the AI
 ## Open work
 
 1. Primary sources for entities that rest on press reports: Citi, Santander, Coinbase, Circle, Bitcoin, Arbitrum.
-2. Review the 16 unrated institutions (Goldman Sachs, Bank of America, Wells Fargo, Morgan Stanley, Barclays, Deutsche Bank, BNP Paribas, UBS, Standard Chartered, BBVA, Visa, CME, Nasdaq, LSEG, Tether, Binance). Grade only with evidence.
-3. More chains: XRP Ledger, Algorand, Aptos, Tron.
+2. Review the unrated institutions (about 640, from Goldman Sachs, Bank of America, Wells Fargo, Morgan Stanley, Barclays, Deutsche Bank, BNP Paribas, UBS, Standard Chartered, BBVA, Visa, CME, Nasdaq, LSEG, Tether and Binance down). A December 2026 search found no primary programme page for those named. The Nasdaq paper returned a 503, Visa's February 2026 page is research only, BBVA is a Quantum Safe Financial Forum founding member only. Roadmap tracker rows give leads. Grade only with evidence. BIS is graded from Project Leap.
+3. Institution names and countries were added in bulk from general knowledge. Check them against a list source. Add the architecture based tier (documented technical facts only, its own label, half weight) and a news signals feed if wanted.
 4. Measure the dormant floor instead of assuming it. Add TLS posture scanning for institutions if network access allows.
 5. Grades cluster in Q-C. Consider finer resolution or scenario based grades, and say so in the method page.
 6. Mobile polish: entity chart axis text is small on phones.

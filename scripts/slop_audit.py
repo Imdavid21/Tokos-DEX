@@ -30,7 +30,7 @@ JS = r"""
   out.p4_vibecode_purple = purple;
   out.p5_permanent_dark = document.documentElement.dataset.theme === "dark" && !localStorage.getItem("theme");
   let low = 0; const lows = [];
-  all.forEach((el) => { const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1); if (!own) return; const cs = getComputedStyle(el), fg = rgba(cs.color), bg = bgOf(el); if (!fg) return; const f = blend(fg, bg), a = lum(f) + 0.05, b = lum(bg) + 0.05, ratio = Math.max(a, b) / Math.min(a, b); const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700); if (ratio < (big ? 3 : 4.5)) { low++; if (lows.length < 5) lows.push(`${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 24)}" ${ratio.toFixed(2)}`); } });
+  all.forEach((el) => { const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1); if (!own) return; const cs = getComputedStyle(el), fg = rgba(cs.color), bg = bgOf(el); if (!fg) return; const f = blend(fg, bg), a = lum(f) + 0.05, b = lum(bg) + 0.05, ratio = Math.max(a, b) / Math.min(a, b); const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700); if (ratio < (big ? 3 : 4.5)) { low++; if (lows.length < (window.__slopDetail || 5)) lows.push(`${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 24)}" ${ratio.toFixed(2)}`); } });
   out.p6_low_contrast = low > 0; out.p6_detail = lows;
   out.p7_gradients = all.filter((el) => /gradient/.test(getComputedStyle(el).backgroundImage)).length >= 3;
   out.p8_glows = all.some((el) => { const s = getComputedStyle(el).boxShadow; if (!s || s === "none") return false; return [...s.matchAll(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)].some((m) => { const c = rgba(m[1]); return +m[4] >= 18 && c && c.a > 0.08; }); });
@@ -70,6 +70,7 @@ def run(page, base, targets=("", "#/s/chain", "#/e/ethereum", "#/e/jpmorgan", "#
             page.goto(base + t)
             page.wait_for_timeout(700)
             page.evaluate(f"document.documentElement.dataset.theme = '{theme}'")
+            page.wait_for_timeout(450)  # let color transitions settle before reading computed colors
             hits, raw = audit(page)
             if theme == "dark":  # permanent dark means dark by default, not an available toggle
                 hits = [h for h in hits if h != "p5_permanent_dark"]

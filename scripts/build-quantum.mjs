@@ -206,7 +206,7 @@ if (prev) {
     fresh.push({ date: today, kind: "added", id: null, name: null, text: `${added.length} entities added: ${SECTORS.filter(([id]) => by[id]).map(([id, l]) => `${by[id]} ${l.toLowerCase()}`).join(", ")}.` });
   } else added.forEach((e) => fresh.push({ date: today, kind: "added", id: e.id, name: e.name, text: `${e.name} added to ${SECTORS.find(([id]) => id === e.sector)[1].toLowerCase()}.` }));
   const removed = [...pm.keys()].filter((id) => !cur.has(id));
-  if (removed.length) fresh.push({ date: today, kind: "removed", id: null, name: null, text: `${removed.length} entities left the universe: ${removed.slice(0, 6).join(", ")}${removed.length > 6 ? " and more" : ""}.` });
+  if (removed.length) fresh.push({ date: today, kind: "removed", id: null, name: null, text: `${removed.length === 1 ? "1 entity left" : `${removed.length} entities left`} the universe: ${removed.slice(0, 6).join(", ")}${removed.length > 6 ? " and more" : ""}.` });
   changes.unshift(...fresh);
 }
 const out = {
