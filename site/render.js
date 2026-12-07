@@ -216,7 +216,7 @@
       const ex = v != null && e.qel ? money(v * q) : '<span class="dim">n/a</span>';
       return `<tr><td class="l who"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></td><td class="l">${grade(g)}</td><td>${exp}</td><td>${vc}</td><td class="hide-s">${ex}</td><td class="l hide-s">${pips}</td><td class="l hide-s"><span class="ev ${KIND[e.stageStatus] ?? ""}"><i></i>${esc(e.stageStatus)}</span></td></tr>`;
     }).join("") || '<tr><td class="l" colspan="7">No entity matches. Clear the search or the filters.</td></tr>';
-    return { rows, more: xs.length > n, count: `${Math.min(xs.length, n)} of ${xs.length} matching entities shown, ${Q.entities.length} tracked. On the loss bar each grade band takes an equal width. Stage runs 0 to 5 on a scale that differs for chains and institutions, see the method page.` };
+    return { rows, more: xs.length > n, count: `${Math.min(xs.length, n)} of ${xs.length} matching` };
   };
   const sortAttr = (k) => (k === state.sort ? ` aria-sort="${state.dir > 0 ? "ascending" : "descending"}"` : "");
   const homeHTML = () => {
@@ -254,7 +254,7 @@
     </div>
     <div class="table-wrap"><table id="tbl"><thead><tr>${th("name", "Entity", "l sortable")}${th("grade", "Grade", "l sortable")}${th("qel", "Expected loss", "sortable")}${th("value", "Value, live", "sortable")}${th("exposed", "Value exposed", "sortable hide-s")}${th("stage", "Migration stage", "l hide-s sortable")}${th("stageStatus", "Evidence", "l hide-s sortable")}</tr></thead><tbody id="rows">${r.rows}</tbody></table></div>
     <div class="more"><button type="button" class="pillbtn" id="more"${r.more ? "" : " hidden"}>Show more</button></div>
-    <p class="note-s" id="count">${r.count}</p>`;
+    <p class="note-s" id="count" hidden>${r.count}</p>`;
   };
 
   // Entity

@@ -193,7 +193,7 @@ def main():
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and (m.location.get("url") or base).startswith(base) and "coingecko" not in m.text and "llama.fi" not in m.text and "status of 404" not in m.text else None)
         def go(h, wait=500):
             pg.goto(base + h); pg.wait_for_timeout(wait)
-        cnt = lambda: pg.inner_text("#count")
+        cnt = lambda: pg.text_content("#count")
         go("", 1200)
         nrows = pg.locator("#rows tr").count()
         check(nrows == min(60, len(ents)), "home lists the first page of entities", str(nrows))
