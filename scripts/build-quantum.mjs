@@ -167,6 +167,24 @@ const SECTORS = [
 const entities = [...chains, ...assets, ...insts];
 const sectors = SECTORS.map(([id, label]) => { const xs = entities.filter((e) => e.sector === id); return { id, label, count: xs.length, rated: xs.filter((e) => e.rated).length }; });
 
+// Roadmap tracker (postAIstatus.com, CC BY 4.0): third party rows matched to our entities by name. Never moves a grade.
+let tracker = null;
+try {
+  const t = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/tracker.json"), "utf8"));
+  const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const alias = { hyperliquid: "hyperevm", xrpl: "xrpl" };
+  const byName = new Map();
+  for (const e of entities) if (e.sector !== "asset") { const k = norm(e.name); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); }
+  const rows = t.rows.map((r) => {
+    const want = r.kind === "chain" ? (e) => e.sector === "chain" : (e) => e.sector !== "chain";
+    const direct = entities.find((e) => e.id === alias[r.id] && want(e));
+    const hit = direct ?? (byName.get(norm(r.name)) ?? []).find(want);
+    return { ...r, entity: hit?.id ?? null };
+  });
+  tracker = { ...t, rows };
+  console.log(`tracker: ${rows.filter((r) => r.entity).length}/${rows.length} rows matched to entities`);
+} catch { /* no tracker file yet */ }
+
 // Change log: compare with the previous build and carry earlier entries forward.
 const prevFile = process.env.PREV_FILE ?? path.join(root, "data/latest/quantum.json");
 let prev = null;
@@ -197,7 +215,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities,
+  sectors, entities, tracker,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

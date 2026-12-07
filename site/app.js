@@ -138,7 +138,7 @@
   const buildNav = () => {
     const sec = (id) => Q.sectors.find((s) => s.id === id);
     const item = (r, href, label, n) => `<a href="${href}" data-r="${r}">${esc(label)}${n != null ? `<em>${n}</em>` : ""}</a>`;
-    document.getElementById("nav").innerHTML = `<div class="ng">Latest</div>${item("home", "#/", "Overview")}${item("changes", "#/changes", "Changes", Math.min(Q.changes?.length ?? 0, 99))}
+    document.getElementById("nav").innerHTML = `<div class="ng">Latest</div>${item("home", "#/", "Overview")}${item("changes", "#/changes", "Changes", Math.min(Q.changes?.length ?? 0, 99))}${Q.tracker ? item("roadmap", "#/roadmap", "Roadmap", Q.tracker.rows.length) : ""}
       <div class="ng">Onchain</div>${["chain", "asset"].map((id) => item("s/" + id, "#/s/" + id, sec(id).label, sec(id).count)).join("")}
       <div class="ng">Institutions</div>${["bank", "payments", "market_infra", "central_bank", "crypto_firm"].map((id) => item("s/" + id, "#/s/" + id, sec(id).label, sec(id).count)).join("")}
       <div class="ng">Reference</div>${item("all", "#/all", "All entities", Q.entities.length)}${item("method", "#/method", "Method and sources")}`;
@@ -338,6 +338,7 @@
       }
       return `<div class="cols rev"><section class="panel"><div class="ph"><h2>Key figures</h2>${seg("Arrival scenario", state.scn, "data-k")}</div><div id="kfig">${kfig()}</div></section>
         <section class="panel"><div class="ph"><h2>Quantum adversary model</h2></div>${rail(e.qel[state.scn])}<p class="note-s" style="margin-top:0">${scnName(state.scn)} arrival: ${(e.qel[state.scn] * 100).toFixed(1)}% expected loss.</p>${advers}</section></div>
+        ${(() => { const r = Q.tracker?.rows.find((x) => x.entity === e.id); return r ? `<section class="sec"><div class="sechead"><h2>Public roadmap</h2><a href="#/roadmap">All roadmaps</a></div><div class="rbox">${roadRow(r).replace("<details", "<details open")}</div><p class="sub">From ${esc(Q.tracker.source)} (${esc(Q.tracker.license)}), checked ${esc(Q.tracker.checked)}. Shown for context. It does not set this grade.</p></section>` : ""; })()}
         <section class="sec"><div class="sechead"><h2>Risk dimensions</h2></div>${risk}</section>
         <figure class="figure"><div class="legend"><span><i style="background:var(--arrive-a);border:1px solid var(--arrive)"></i>Chance of arrival in each year</span><span><i style="background:var(--expo)"></i>Share still exposed</span><span><i style="background:var(--loss-a)"></i>Expected loss</span></div><div id="chart">${entityChart(e, state.scn)}</div>
         <figcaption>Expected loss is the red area as a share of the grey area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early.</figcaption></figure>`;
@@ -353,6 +354,38 @@
     document.getElementById("panel").innerHTML = panels(); bind();
     document.querySelectorAll("#etabs button").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.t; document.querySelectorAll("#etabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b))); document.getElementById("panel").innerHTML = panels(); bind(); }));
     onLive = () => { const el = document.getElementById("kfig"); if (el) el.innerHTML = kfig(); };
+  };
+
+  // Roadmap: third party tracker rows (postAIstatus.com, CC BY 4.0). Context only, never moves a grade.
+  const T0 = Date.UTC(2026, 0, 1), T1 = Date.UTC(2030, 0, 1);
+  const ST = { live: ["Live", "ok"], in_progress: ["In progress", "warn"], planned: ["Planned", ""], research: ["Research", ""], no_public_plan: ["No public plan", ""], not_established: ["Unconfirmed", ""] };
+  const tpos = (ms) => Math.max(0, Math.min(100, ((ms - T0) / (T1 - T0)) * 100));
+  const trackOf = (r) => {
+    const now = tpos(new Date(Q.referenceDate + "T00:00:00Z").getTime());
+    const tgt = r.date ? tpos(new Date(r.date + "T00:00:00Z").getTime()) : null;
+    const done = r.status === "live";
+    return `<div class="track" aria-hidden="true">${[0, 25, 50, 75].map((x) => `<i style="left:${x}%"></i>`).join("")}<i class="now" style="left:${now}%"></i>${tgt != null && !done ? `<b style="left:${Math.min(now, tgt)}%;width:${Math.abs(tgt - now)}%"></b>` : ""}${tgt != null ? `<em style="left:${tgt}%"></em>` : ""}</div>`;
+  };
+  const roadDetail = (r) => `<div class="rdet"><p>${esc(r.now)}</p>${r.next ? `<p><b>${r.kind === "chain" ? "Still missing." : "Next."}</b> ${esc(r.next)}</p>` : ""}${r.protects ? `<p><b>Covers.</b> ${esc(r.protects.toLowerCase())}${r.control ? `. <b>Who can stop it.</b> ${esc(r.control.toLowerCase())}` : ""}</p>` : ""}<p class="src">${links(r.links)}</p></div>`;
+  const roadRow = (r) => { const [lab, cls] = ST[r.status] ?? [r.status, ""]; const e = r.entity && Q.byId.get(r.entity);
+    return `<details class="rrow"><summary><span class="rname">${e ? `<a href="#/e/${esc(e.id)}">${esc(r.name)}</a>` : esc(r.name)}<small>${esc(r.headline)}</small></span>${trackOf(r)}<span class="rdate">${esc(r.dateLabel ?? "No date")}</span>${chip(lab, cls)}</summary>${roadDetail(r)}</details>`; };
+  const roadmapView = () => {
+    onLive = null;
+    const T = Q.tracker; if (!T) { view.innerHTML = '<p class="empty">The roadmap is not available in this build.</p>'; return; }
+    let tab = "chain";
+    const draw = () => {
+      const rows = T.rows.filter((r) => r.kind === tab);
+      const rank = (r) => (r.status === "live" ? 0 : r.date ? 1 : 2);
+      rows.sort((a, b) => rank(a) - rank(b) || (a.date ?? "9").localeCompare(b.date ?? "9") || a.name.localeCompare(b.name));
+      const live = rows.filter((r) => r.status === "live").length;
+      document.getElementById("rmbody").innerHTML = `<p class="sub">${rows.length} ${tab === "chain" ? "chains" : "companies and protocols"}, ${live} with post-quantum live in some form. The bar runs from the build date to the date each team has published. Rows link to our entity page when we track it.</p>
+        <div class="rhead"><span>${tab === "chain" ? "Chain" : "Company"}</span><span class="ryears"><b>2026</b><b>2027</b><b>2028</b><b>2029</b></span><span>Date</span><span>Status</span></div>${rows.map(roadRow).join("")}`;
+    };
+    view.innerHTML = `<div class="pagehead"><h1>Roadmap</h1><p class="lede">What each chain and infrastructure provider says is live and when the rest is planned. This is a third party tracker shown for context. It never changes a grade here, which moves only on a document we have reviewed.</p></div>
+      <div class="tabs" role="tablist" id="rmtabs"><button role="tab" data-t="chain" aria-selected="true">Chains</button><button role="tab" data-t="infra" aria-selected="false">Infrastructure</button></div><div id="rmbody"></div>
+      <p class="sub">Data from <a class="textlink" href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a> by ${esc(T.author)}, licensed ${esc(T.license)}, checked ${esc(T.checked)}. Rows are the author's summaries with their own source links, and may be wrong.</p>`;
+    draw();
+    document.querySelectorAll("#rmtabs button").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.t; document.querySelectorAll("#rmtabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b))); draw(); }));
   };
 
   // Changes
@@ -386,8 +419,10 @@
     <h2 style="margin-top:26px">Live feeds and coverage</h2>
     <p class="sub">The page reads three public feeds in your browser: DefiLlama chains for TVL, CoinGecko for token market caps and DefiLlama stablecoins for supply. Chains and tokens refresh every 90 seconds and stablecoins every 10 minutes. A feed that fails keeps the last good value and the sidebar shows Snapshot.</p>
     <p class="sub">The grades rebuild every six hours from the same feeds. They also age with the clock, because arrival years are counted from the build date. A stage changes only when a person reviews a new public document, so feeds move values and never move a stage. The Changes page logs every stage, evidence and grade change between builds.</p>
-    <p class="sub">The chain list is every chain DefiLlama tracks with at least $100,000 of TVL, ${n("chain")} today. A chain with no reviewed evidence is held at stage 0. Assets are each chain's own token plus the largest USD stablecoins. A stablecoin is tracked on every chain holding 5% or more of its supply and skipped when graded chains hold under half. Tokens with no published supply per chain are not tracked yet.</p>
+    <p class="sub">The chain list is every chain DefiLlama tracks, ${n("chain")} today. A chain with no reviewed evidence is held at stage 0. Assets are each chain's own token plus the largest USD stablecoins. A stablecoin is tracked on every chain holding 5% or more of its supply and skipped when graded chains hold under half. Tokens with no published supply per chain are not tracked yet.</p>
     <p class="sub">Institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms, ${n("bank") + n("payments") + n("market_infra") + n("central_bank") + n("crypto_firm")} in all. A listing is not a finding. Each stays unrated until someone reviews a public document on its migration plan.</p>
+    <h2 style="margin-top:26px">Roadmap data</h2>
+    <p class="sub">The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker by Adithya, licensed CC BY 4.0, which we copy every six hours. Its rows are one person's summary with source links and can be wrong. They give context and review leads. They never set a stage or a grade here.</p>
     <h2 style="margin-top:26px">Parameters and sources</h2>
     <p class="sub">Kind says how solid each input is. Structural follows from how the system works, measured comes from dated data, proxy is measured on an analog, assumption is stated and not measured.</p>
     <div class="table-wrap"><table><thead><tr><th class="l">Input</th><th class="l">Kind</th><th>Value</th><th>Range</th><th class="l">Basis</th><th class="l">Sources</th></tr></thead><tbody>${prow}</tbody></table></div>
@@ -433,6 +468,7 @@
     if (a === "e" && b) entityView(decodeURIComponent(b));
     else if (a === "method") methodView();
     else if (a === "changes") changesView();
+    else if (a === "roadmap") roadmapView();
     else if (a === "all") listView("");
     else if (a === "s" && b && SECTOR[b]) listView(b);
     else homeView();

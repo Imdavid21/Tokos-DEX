@@ -24,8 +24,8 @@ Quantum expected loss, QEL = integral of E(t) f(t) dt.
 - `data/quantum/registry.json`: 424 chains synced from DefiLlama, 5 curated assets, 655 institutions with stage evidence and sources.
 - `data/quantum/evidence.json`: scenarios, parameters, stage scales, status key.
 - `packages/qel`: the engine (`src/index.ts`), 6 vitest tests.
-- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (1484 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. No JSON or CSV downloads are offered.
-- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/`, `#/s/<sector>`, `#/all`, `#/e/<id>`, `#/changes`, `#/method`.
+- `scripts/build-quantum.mjs`: writes `data/latest/quantum.json` (1484 entities). `scripts/sync-universe.mjs` refreshes `data/quantum/universe.json` from DefiLlama and CoinGecko. `scripts/sync-tracker.mjs` copies the postAIstatus.com roadmap (CC BY 4.0, credit it) into `data/quantum/tracker.json`. The tracker feeds `#/roadmap` and an entity panel, never a grade. No JSON or CSV downloads are offered.
+- `site/`: static site, no framework. `index.html`, `styles.css`, `app.js` with hash routes `#/`, `#/s/<sector>`, `#/all`, `#/e/<id>`, `#/changes`, `#/roadmap`, `#/method`.
 - `vercel.json`: build copies `data/` into `site/data`, output directory `site`, install skipped, CORS on `/data/*`.
 - `scripts/site_qa.py`: about 100 browser checks including an independent QEL integration and the slop audit. `scripts/copy-lint.mjs` enforces `docs/copy-guide.md`.
 - `.github/workflows`: `quantum.yml` rebuilds data on registry changes and commits it, `ci.yml` runs engine tests, `site-qa.yml`, `copy-lint.yml`.
