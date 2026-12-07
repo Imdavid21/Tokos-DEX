@@ -1,0 +1,13 @@
+/* Hero island styles. The Magic UI utility classes are rewritten as pq- classes. */
+.hero-react{position:absolute;inset:0;pointer-events:none;z-index:0}
+.pq-scene{position:absolute;inset:0;--pq-wall:22%}
+.pq-beam{position:absolute;top:0;left:0;pointer-events:none;transform:translateZ(0)}
+.pq-gpu{transform:translateZ(0)}
+.pq-bb{position:absolute;inset:0;border-radius:inherit;border:var(--border-beam-width,1px) solid transparent;pointer-events:none;-webkit-mask-clip:padding-box,border-box;mask-clip:padding-box,border-box;-webkit-mask-composite:intersect;mask-composite:intersect;-webkit-mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000);mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)}
+.pq-bb-beam{position:absolute;aspect-ratio:1/1;background:linear-gradient(to left,var(--color-from),var(--color-to),transparent)}
+.pq-wall{position:absolute;top:0;right:0;bottom:0;width:var(--pq-wall);clip-path:polygon(6% 0.0%, 3% 3.8%, 3% 7.7%, 6% 11.5%, 0% 15.4%, 4.5% 19.2%, 1.5% 23.1%, 0% 26.9%, 1.5% 30.8%, 0% 34.6%, 3% 38.5%, 4.5% 42.3%, 1.5% 46.2%, 4.5% 50.0%, 6% 53.8%, 0% 57.7%, 6% 61.5%, 1.5% 65.4%, 0% 69.2%, 1.5% 73.1%, 4.5% 76.9%, 3% 80.8%, 1.5% 84.6%, 4.5% 88.5%, 1.5% 92.3%, 0% 96.2%, 1.5% 100.0%, 100% 100%, 100% 0)}
+.pq-agents{position:absolute;left:62%;top:12%;bottom:12%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.pq-chip{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fcee09;border:2px solid #0a0a0a;color:#0a0a0a;box-shadow:2px 2px 0 #00e5ff}
+.pq-shield{position:absolute;right:calc(var(--pq-wall) - 2%);top:50%;width:54px;height:54px;margin-top:-27px;display:grid;place-items:center;border-radius:16px;background:#0a0a0a;color:#00e5ff;box-shadow:0 0 0 4px #fcee09,3px 3px 0 4px #00e5ff}
+@media (max-width:899px){.pq-scene{--pq-wall:20%}.pq-agents{left:56%}.pq-chip{width:28px;height:28px;border-radius:9px}.pq-chip svg{width:14px;height:14px}.pq-shield{width:40px;height:40px;margin-top:-20px;border-radius:12px}}
+@media (max-width:639px){.pq-agents,.pq-beam{display:none}}

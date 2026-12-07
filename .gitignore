@@ -12,3 +12,4 @@ test-results
 .vercel
 
 __pycache__/
+hero/node_modules
