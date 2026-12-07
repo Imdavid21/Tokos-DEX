@@ -230,14 +230,14 @@ Reader: a DeFi native who lends or allocates onchain capital and wants to know w
 - I19. "Ingest" is internal. Say "the next data update" on screen.
 - I20. "Archetype" is internal. Say "asset class" on screen unless in method docs.
 - I21. One name per concept across the site.
-- I22. Brand name is Indenture. Never "Lending" as a brand.
+- I22. Brand name is PQAI. Never "Lending" as a brand.
 
 ## J. Headings and titles
 - J1. Sentence case. [lint]
 - J2. Name the content, not the feeling.
 - J3. Four words or fewer for section titles.
 - J4. Page titles lead with the entity: "WBTC / USDC".
-- J5. Browser titles read "Entity | Indenture".
+- J5. Browser titles read "Entity | PQAI".
 - J6. No colons in headings unless it separates a name from a type.
 - J7. No headings that end in a period.
 - J8. No question headings unless D4 holds.

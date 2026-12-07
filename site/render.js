@@ -1,4 +1,4 @@
-/* Indenture renderer. Pure HTML builders shared by the browser (app.js) and the static page build
+/* PQAI renderer. Pure HTML builders shared by the browser (app.js) and the static page build
    (scripts/build-pages.mjs), so a reader that runs no JavaScript, such as an AI crawler, gets the page a person sees.
    Nothing in this file touches the DOM. */
 (function (root, make) {
@@ -150,7 +150,7 @@
   const EVID = { primary: "the entity's own published documents", inherited: "its parent stack's published plan", secondary: "secondary reporting, with a primary link pending", default: "no evidence found, so stage 0 is assumed" };
   const worstChain = (e) => (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean).sort((a, b) => b.qel.baseline - a.qel.baseline)[0];
   const answer = (e) => {
-    if (!e.rated) return `${e.name} has no Indenture grade. No public document on its post-quantum migration has been reviewed yet, and that is not a finding that no programme exists.`;
+    if (!e.rated) return `${e.name} has no PQAI grade. No public document on its post-quantum migration has been reviewed yet, and that is not a finding that no programme exists.`;
     const sc = Q.scenarios.baseline, scale = scaleOf(e);
     const head = e.stage >= 3 ? `${e.name} has a post-quantum path live and is graded ${e.grade}.` : `${e.name} is not quantum safe yet and is graded ${e.grade}.`;
     const loss = `Under the baseline arrival scenario, median ${yr(sc.medianYears)}, its quantum expected loss is ${(e.qel.baseline * 100).toFixed(1)}% of value.`;
@@ -159,7 +159,7 @@
     return `${head} ${loss} ${stage} Early arrival makes it ${e.gradeEarly} and late arrival ${e.gradeLate}.`;
   };
   const entityUrl = (e) => `${ctx.site}${U.entity(e.id)}`;
-  const cite = (e) => `Indenture, ${e.name} quantum readiness, ${e.rated ? `${e.grade} at ${(e.qel.baseline * 100).toFixed(1)}% baseline expected loss` : "not rated"}, model ${Q.version}, data of ${dateLabel(Q.referenceDate)}. ${entityUrl(e)}`;
+  const cite = (e) => `PQAI, ${e.name} quantum readiness, ${e.rated ? `${e.grade} at ${(e.qel.baseline * 100).toFixed(1)}% baseline expected loss` : "not rated"}, model ${Q.version}, data of ${dateLabel(Q.referenceDate)}. ${entityUrl(e)}`;
 
   // Home
 
@@ -479,7 +479,7 @@
   const agentsHTML = () => {
     const site = ctx.site, eth = Q.byId.get("ethereum");
     return `<h1>API and MCP</h1>
-    <p class="lede">Indenture is built to be read by people and by software. Assistants can connect over MCP and any program can read the JSON API. Both are free, need no key and serve the same data as these pages.</p>
+    <p class="lede">PQAI is built to be read by people and by software. Assistants can connect over MCP and any program can read the JSON API. Both are free, need no key and serve the same data as these pages.</p>
     <h2>Connect an assistant</h2>
     <p class="sub">MCP server: <code>${esc(site)}/api/mcp</code></p>
     <p class="sub">In Claude, open Settings, then Connectors, add a custom connector and paste the address. In ChatGPT, turn on developer mode and add the address as a connector. Any client that speaks MCP over streamable HTTP can use it, and the search and fetch tools follow the shape ChatGPT expects for research.</p>
@@ -490,7 +490,7 @@
     <h2>Files for crawlers and models</h2>
     <p class="sub"><span class="src"><a href="/llms.txt">llms.txt</a></span> is a short guide to the site for language models. <span class="src"><a href="/llms-full.txt">llms-full.txt</a></span> holds every grade and its evidence as plain text. <span class="src"><a href="/sitemap.xml">sitemap.xml</a></span> lists every page, and robots.txt welcomes AI crawlers.</p>
     <h2>Cite a grade</h2>
-    <p class="sub">Name the entity, the grade, the model version and the data date, and link the entity page. For example: ${eth ? esc(cite(eth)) : "Indenture, entity, grade, model, date, link."}</p>
+    <p class="sub">Name the entity, the grade, the model version and the data date, and link the entity page. For example: ${eth ? esc(cite(eth)) : "PQAI, entity, grade, model, date, link."}</p>
     <h2>Third party data</h2>
     <p class="sub">Roadmap rows come from postAIstatus.com under CC BY 4.0 and carry that credit in every response. Hacks come from DefiLlama. Market values come from DefiLlama and CoinGecko. Grades rest only on documents reviewed here.</p>`;
   };
@@ -528,8 +528,8 @@
   const navOn = (rt) => (rt.name === "method" || rt.name === "roadmap" ? rt.name : ["home", "sector", "entity"].includes(rt.name) ? "home" : "");
   const firstSentences = (s, n) => s.split(/(?<=\.)\s+/).slice(0, n).join(" ");
   const meta = (rt) => {
-    const n = Q.entities.length, site = "Indenture";
-    if (rt.name === "home") return { title: "Indenture: quantum readiness for finance and crypto", description: `Quantum readiness grades for ${n} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains, with every grade linked to its evidence.` };
+    const n = Q.entities.length, site = "PQAI";
+    if (rt.name === "home") return { title: "PQAI: quantum readiness for finance and crypto", description: `Quantum readiness grades for ${n} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains, with every grade linked to its evidence.` };
     if (rt.name === "sector" && SECTOR[rt.id] != null) { const s = Q.sectors.find((x) => x.id === rt.id); return { title: `${s.label}: quantum readiness grades · ${site}`, description: `${s.count} ${s.label.toLowerCase()} tracked for quantum readiness and ${s.rated} graded, each with its expected loss, migration stage and evidence.` }; }
     if (rt.name === "entity" && Q.byId.has(rt.id)) { const e = Q.byId.get(rt.id); return { title: `${e.name} quantum readiness: ${e.rated ? e.grade : "not rated"} · ${site}`, description: firstSentences(answer(e), 2) }; }
     if (rt.name === "roadmap") return { title: `Post-quantum roadmaps for chains and infrastructure · ${site}`, description: "What each blockchain and infrastructure provider says is live for post-quantum security and when the rest is planned, from the postAIstatus.com tracker." };

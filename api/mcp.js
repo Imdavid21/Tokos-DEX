@@ -1,4 +1,4 @@
-// Indenture MCP server: stateless, streamable HTTP with plain JSON responses, read only, no key.
+// PQAI MCP server: stateless, streamable HTTP with plain JSON responses, read only, no key.
 // search and fetch follow the shape ChatGPT research connectors expect. The other tools mirror the site:
 // grades, lists, comparisons, the method, roadmaps, hacks since ChatGPT and the change log.
 const lib = require("../lib/indenture.js");
@@ -7,7 +7,7 @@ const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const SECTORS = ["chain", "asset", "bank", "payments", "market_infra", "central_bank", "crypto_firm"];
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const INSTRUCTIONS = [
-  "Indenture grades quantum readiness for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.",
+  "PQAI grades quantum readiness for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.",
   "A grade from Q-A (best) to Q-E (worst) bands the quantum expected loss: the share of value still exposed when a quantum computer can break today's signatures, averaged over arrival scenarios.",
   "Every graded entity is Q-C today, so compare expected loss and migration stage inside the band.",
   "Not rated means no public evidence has been reviewed yet. It is not a finding that no programme exists. Institution grades are indicative.",
@@ -17,7 +17,7 @@ const INSTRUCTIONS = [
 
 const str = (description, extra) => ({ type: "string", description, ...extra });
 const TOOLS = [
-  { name: "search", title: "Search Indenture", description: "Search quantum readiness grades for banks, blockchains, assets, payment networks, exchanges and central banks, plus the method pages and crypto hacks since ChatGPT. Returns ids to pass to fetch.", inputSchema: { type: "object", properties: { query: str("Words to search for, such as a name, symbol, country or topic") }, required: ["query"] } },
+  { name: "search", title: "Search PQAI", description: "Search quantum readiness grades for banks, blockchains, assets, payment networks, exchanges and central banks, plus the method pages and crypto hacks since ChatGPT. Returns ids to pass to fetch.", inputSchema: { type: "object", properties: { query: str("Words to search for, such as a name, symbol, country or topic") }, required: ["query"] } },
   { name: "fetch", title: "Fetch a result", description: "Full text of one search result by id: a grade with its evidence, sources and a citation, a method page or a hack.", inputSchema: { type: "object", properties: { id: str("An id from search, such as entity:ethereum, page:method or hack:<id>") }, required: ["id"] } },
   { name: "get_grade", title: "Get a quantum readiness grade", description: "One entity's grade, expected loss under the early, baseline and late scenarios, migration stage, evidence, sources, roadmap, hacks and a citation.", inputSchema: { type: "object", properties: { entity: str("Entity id, name or symbol, such as ethereum, JPMorgan Chase or USDC") }, required: ["entity"] } },
   { name: "list_entities", title: "List entities", description: "Entities filtered by sector, country, grade, evidence, stage or text, sorted and paged.", inputSchema: { type: "object", properties: {
@@ -30,7 +30,7 @@ const TOOLS = [
   { name: "get_method", title: "Get the method", description: "The quantum expected loss model: formula, arrival scenarios, grade bands, stage scales, evidence statuses and every parameter with its kind, range and sources.", inputSchema: { type: "object", properties: {} } },
   { name: "get_roadmap", title: "Get post-quantum roadmaps", description: "Published post-quantum roadmaps for chains and infrastructure from postAIstatus.com (CC BY 4.0, credit required). Context only.", inputSchema: { type: "object", properties: { entity: str("Name or id to filter on"), kind: str("chain or infra", { enum: ["chain", "infra"] }), status: str("Status", { enum: ["live", "in_progress", "planned", "research", "no_public_plan", "not_established"] }) } } },
   { name: "search_hacks", title: "Search hacks since ChatGPT", description: "Crypto hacks and exploits DefiLlama recorded since the public release of ChatGPT on 30 November 2022, filtered by text, chain, entity, type, dates, size or AI mention.", inputSchema: { type: "object", properties: {
-    query: str("Text in the name, technique, type or description"), chain: str("Chain name as DefiLlama writes it, such as Ethereum or BSC"), entity: str("An Indenture entity id or name, such as ethereum or Bybit"),
+    query: str("Text in the name, technique, type or description"), chain: str("Chain name as DefiLlama writes it, such as Ethereum or BSC"), entity: str("An PQAI entity id or name, such as ethereum or Bybit"),
     classification: str("Attack type or technique, such as Key Compromise"), since: str("Earliest date, YYYY-MM-DD"), until: str("Latest date, YYYY-MM-DD"),
     min_usd: { type: "number", minimum: 0, description: "Smallest reported loss in USD" }, ai: { type: "boolean", description: "Only incidents whose text mentions AI" },
     sort: str("date or amount", { enum: ["date", "amount"] }), limit: { type: "integer", minimum: 1, maximum: 100, default: 20 } } } },
@@ -93,7 +93,7 @@ const rpc = (m) => {
   switch (m.method) {
     case "initialize": {
       const v = m.params?.protocolVersion;
-      return ok({ protocolVersion: VERSIONS.includes(v) ? v : VERSIONS[0], capabilities: { tools: { listChanged: false } }, serverInfo: { name: "indenture", title: "Indenture quantum readiness", version: lib.data().Q.version, websiteUrl: lib.url("/agents") }, instructions: INSTRUCTIONS });
+      return ok({ protocolVersion: VERSIONS.includes(v) ? v : VERSIONS[0], capabilities: { tools: { listChanged: false } }, serverInfo: { name: "pqai", title: "PQAI quantum readiness", version: lib.data().Q.version, websiteUrl: lib.url("/agents") }, instructions: INSTRUCTIONS });
     }
     case "ping": return ok({});
     case "tools/list": return ok({ tools: TOOLS });

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Indenture grades quantum readiness for finance and crypto. Read `README.md` and `data/README.md` first.
+PQAI grades quantum readiness for finance and crypto. Read `README.md` and `data/README.md` first.
 
 Rules:
 - Never fabricate evidence. A stage needs a public document with a link. No evidence means no grade for institutions and stage 0 with status default for chains.

@@ -1,4 +1,4 @@
-/* Indenture: quantum readiness for finance and crypto. Browser glue: live feeds, events and routing.
+/* PQAI: quantum readiness for finance and crypto. Browser glue: live feeds, events and routing.
    Pages are drawn by render.js, the same code the build uses to write the static HTML, so the first paint
    matches what crawlers read. Grades come from the committed build, market values from live public feeds. */
 (() => {

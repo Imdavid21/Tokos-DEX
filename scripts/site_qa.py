@@ -166,7 +166,7 @@ def main():
     check(len(locs) == len(ents) + len(q["sectors"]) + 6 and len(set(locs)) == len(locs) and all(l.startswith(base) for l in locs), "sitemap lists every page once", str(len(locs)))
     st, txt, _ = fetch(base + "llms.txt")
     inst = [e for e in ents if e["rated"] and e["sector"] not in ("chain", "asset")]
-    check(st == 200 and txt.startswith("# Indenture") and "llms-full.txt" in txt and all(e["name"] in txt for e in inst), "llms.txt maps the site and names every graded institution")
+    check(st == 200 and txt.startswith("# PQAI") and "llms-full.txt" in txt and all(e["name"] in txt for e in inst), "llms.txt maps the site and names every graded institution")
     st, txt, _ = fetch(base + "llms-full.txt")
     check(st == 200 and all(e["name"] in txt for e in ents) and "CC BY 4.0" in txt, "llms-full.txt holds every entity with credits")
     api = json.loads(fetch(base + "api/v1/entities.json")[1])

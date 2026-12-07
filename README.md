@@ -1,8 +1,8 @@
-# Indenture
+# PQAI
 
 Open quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Each grade links to the evidence behind it, and an entity with no reviewed evidence gets no grade.
 
-Live site: https://tokos-lending.vercel.app
+Live site: https://pqai.uddalak.xyz
 
 ## What a grade means
 

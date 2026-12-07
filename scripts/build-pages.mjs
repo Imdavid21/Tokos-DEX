@@ -2,7 +2,7 @@
 // route, and what machines read: robots.txt, sitemap.xml, llms.txt, llms-full.txt and the JSON API under /api/v1.
 // Pages are drawn by site/render.js, the code the browser runs, so a crawler that runs no JavaScript reads what a
 // person sees. Vercel runs this as the build command. Run scripts/build-quantum.mjs first when the data changes.
-// SITE_URL overrides the canonical origin; on Vercel it comes from VERCEL_PROJECT_PRODUCTION_URL.
+// SITE_URL overrides the canonical origin, which defaults to https://pqai.uddalak.xyz.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -27,9 +27,9 @@ const write = (rel, body) => { const p = path.join(OUT, rel); fs.mkdirSync(path.
 const json = (rel, obj) => write(rel, JSON.stringify(obj) + "\n");
 
 // Structured data
-const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Indenture", url: `${SITE}/` };
+const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "PQAI", url: `${SITE}/` };
 const DATASET = {
-  "@type": "Dataset", "@id": `${SITE}/#dataset`, name: "Indenture quantum readiness grades", url: `${SITE}/`,
+  "@type": "Dataset", "@id": `${SITE}/#dataset`, name: "PQAI quantum readiness grades", url: `${SITE}/`,
   description: `Quantum readiness grades and quantum expected loss for ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains, with the migration stage, evidence and sources behind each.`,
   creator: { "@id": ORG["@id"] }, publisher: { "@id": ORG["@id"] }, isAccessibleForFree: true, dateModified: Q.referenceDate, version: Q.version,
   keywords: ["quantum readiness", "post-quantum cryptography", "PQC migration", "quantum expected loss", "Q-Day", "blockchain quantum risk", "bank quantum readiness"],
@@ -44,7 +44,7 @@ const jsonldFor = (rt) => {
   const m = R.meta(rt), u = `${SITE}${R.pathOf(rt)}`;
   const web = (type, extra) => ({ "@type": type, "@id": u, url: u, name: m.title, description: m.description, inLanguage: "en", dateModified: Q.referenceDate, isPartOf: { "@id": `${SITE}/#site` }, publisher: { "@id": ORG["@id"] }, ...extra });
   switch (rt.name) {
-    case "home": return graph(ORG, { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "Indenture", description: m.description, publisher: { "@id": ORG["@id"] }, inLanguage: "en" }, DATASET);
+    case "home": return graph(ORG, { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "PQAI", description: m.description, publisher: { "@id": ORG["@id"] }, inLanguage: "en" }, DATASET);
     case "sector": { const s = Q.sectors.find((x) => x.id === rt.id); return graph(web("CollectionPage", { about: { "@id": DATASET["@id"] } }), crumbs([["Grades", "/"], [s.label, R.pathOf(rt)]])); }
     case "entity": {
       const e = Q.byId.get(rt.id);
@@ -72,7 +72,7 @@ const page = (rt) => {
   const missing = rt.name === "missing", p = R.pathOf(rt), m = R.meta(rt), body = R.render(rt), canonical = missing ? null : `${SITE}${p}`;
   const alt = rt.name === "entity" ? `/api/v1/entities/${rt.id}.json` : rt.name === "home" ? "/api/v1/index.json" : rt.name === "hacks" ? "/api/v1/hacks.json" : null;
   const head = [
-    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Indenture">',
+    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="PQAI">',
     `<meta property="og:title" content="${a(m.title)}">`, `<meta property="og:description" content="${a(m.description)}">`,
     canonical ? `<meta property="og:url" content="${a(canonical)}">` : "", '<meta name="twitter:card" content="summary">',
     missing ? '<meta name="robots" content="noindex">' : "", alt ? `<link rel="alternate" type="application/json" href="${alt}">` : "",
@@ -97,7 +97,7 @@ page({ name: "missing" });
 Object.assign(R.ctx.state, { sector: "", full: false, shown: R.PAGE });
 
 // Crawlers
-write("robots.txt", `# Indenture welcomes search engines and AI crawlers. Every page is plain HTML that reads without JavaScript.
+write("robots.txt", `# PQAI welcomes search engines and AI crawlers. Every page is plain HTML that reads without JavaScript.
 # Guide for language models: ${SITE}/llms.txt  API and MCP: ${SITE}/agents
 
 User-agent: *
@@ -132,14 +132,14 @@ const inst = Q.entities.filter((e) => INST.has(e.sector));
 const gradedInst = inst.filter((e) => e.rated), sourcedChains = Q.entities.filter((e) => e.sector === "chain" && e.stageStatus !== "default");
 const bigAssets = Q.entities.filter((e) => e.sector === "asset" && e.rated).sort((x, y) => (y.market?.value ?? 0) - (x.market?.value ?? 0)).slice(0, 25);
 const ratedN = Q.entities.filter((e) => e.rated).length;
-const intro = `> Indenture grades quantum readiness for finance and crypto: ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. A grade bands the quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures, averaged over published arrival scenarios. Every grade links to its evidence, and an institution with no reviewed evidence is not rated.`;
+const intro = `> PQAI grades quantum readiness for finance and crypto: ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. A grade bands the quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures, averaged over published arrival scenarios. Every grade links to its evidence, and an institution with no reviewed evidence is not rated.`;
 const facts = [
   `Data as of ${Q.referenceDate}. Model ${Q.version}, ${Q.status}. ${ratedN} entities graded, ${Q.entities.length - ratedN} not rated.`,
   "Grades run from Q-A (under 1% expected loss) to Q-E (35% or more). Every graded entity is Q-C today, so compare expected loss and migration stage inside the band.",
   "Not rated means no public document on the entity's post-quantum migration has been reviewed. It is not a finding that no programme exists.",
-  `Cite as: Indenture, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}, followed by the entity page URL. Example: ${R.cite(Q.byId.get("ethereum") ?? Q.entities[0])}`,
+  `Cite as: PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}, followed by the entity page URL. Example: ${R.cite(Q.byId.get("ethereum") ?? Q.entities[0])}`,
 ];
-write("llms.txt", [`# Indenture`, "", intro, "", ...facts, "",
+write("llms.txt", [`# PQAI`, "", intro, "", ...facts, "",
   "## Start here", "",
   `- [Method and sources](${lib.url(R.U.method)}): the model, every parameter with its kind and sources, limits and independence`,
   `- [API and MCP](${lib.url(R.U.agents)}): JSON API under /api/v1 and an MCP server at ${SITE}/api/mcp, free and keyless`,
@@ -158,7 +158,7 @@ write("llms.txt", [`# Indenture`, "", intro, "", ...facts, "",
 
 const compact = (e) => `- ${e.name}${e.country ? ` (${e.country})` : ""}: ${e.rated ? `${e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage}, ${e.stageStatus}` : "not rated"}. ${lib.url(R.U.entity(e.id))}`;
 const bySector = (id, pred = () => true) => Q.entities.filter((e) => e.sector === id && pred(e));
-const full = [`# Indenture: quantum readiness grades in full`, "", intro, "", ...facts, "", lib.methodText(), ""];
+const full = [`# PQAI: quantum readiness grades in full`, "", intro, "", ...facts, "", lib.methodText(), ""];
 for (const s of Q.sectors) {
   const xs = bySector(s.id), deep = xs.filter((e) => e.rated && e.stageStatus !== "default"), rest = xs.filter((e) => !deep.includes(e));
   full.push(`# ${s.label}`, "", `${s.count} tracked, ${s.rated} graded. Page: ${lib.url(R.U.sector(s.id))}`, "");
@@ -171,9 +171,9 @@ full.push("# Changes", "", ...(Q.changes ?? []).map((c) => `- ${c.date} ${c.kind
 write("llms-full.txt", full.join("\n"));
 
 // JSON API
-const CITE = `Indenture, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}. <entity page URL>`;
+const CITE = `PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}. <entity page URL>`;
 json("api/v1/index.json", {
-  name: "Indenture", description: intro.slice(2), site: `${SITE}/`, version: Q.version, status: Q.status, referenceDate: Q.referenceDate, generatedAt: Q.generatedAt,
+  name: "PQAI", description: intro.slice(2), site: `${SITE}/`, version: Q.version, status: Q.status, referenceDate: Q.referenceDate, generatedAt: Q.generatedAt,
   entities: Q.entities.length, rated: ratedN, cite: CITE,
   endpoints: Object.fromEntries(R.API_ROUTES.map(([p, d]) => [p, d])), mcp: `${SITE}/api/mcp`, llms: `${SITE}/llms.txt`, llmsFull: `${SITE}/llms-full.txt`, docs: lib.url(R.U.agents),
   rules: lib.methodJSON().rules, credits: Object.values(lib.CREDITS),
@@ -188,7 +188,7 @@ const ok = (ref, description) => ({ 200: { description, content: { "application/
 const get = (operationId, summary, ref, parameters) => ({ get: { operationId, summary, ...(parameters ? { parameters } : {}), responses: ok(ref, summary) } });
 json("api/v1/openapi.json", {
   openapi: "3.1.0",
-  info: { title: "Indenture API", version: Q.version, description: "Quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Read only, free, no key. Cite the entity page URL, the grade, the model version and the data date. Every graded entity is Q-C today. Not rated means no reviewed evidence, not no programme.", contact: { url: lib.url(R.U.agents) } },
+  info: { title: "PQAI API", version: Q.version, description: "Quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Read only, free, no key. Cite the entity page URL, the grade, the model version and the data date. Every graded entity is Q-C today. Not rated means no reviewed evidence, not no programme.", contact: { url: lib.url(R.U.agents) } },
   servers: [{ url: SITE }],
   paths: {
     "/api/v1/index.json": get("getIndex", "What is available, the data date and how to cite it", "Any"),
