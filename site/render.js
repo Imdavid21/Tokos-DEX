@@ -160,7 +160,6 @@
   };
   const entityUrl = (e) => `${ctx.site}${U.entity(e.id)}`;
   const cite = (e) => `Indenture, ${e.name} quantum readiness, ${e.rated ? `${e.grade} at ${(e.qel.baseline * 100).toFixed(1)}% baseline expected loss` : "not rated"}, model ${Q.version}, data of ${dateLabel(Q.referenceDate)}. ${entityUrl(e)}`;
-  const citeBox = (e) => `<h2>Cite this page</h2><p class="sub cite">${esc(cite(e).replace(/ \S+$/, ""))} <span class="src"><a href="${esc(entityUrl(e))}">${esc(entityUrl(e))}</a></span></p>`;
 
   // Home
 
@@ -292,7 +291,7 @@
     if (!e.rated) {
       return `${crumbFor(e)}<div class="ehead"><div><h1>${esc(e.name)}</h1><p>${esc(sub)}</p></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
-      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan. Evidence can be submitted through the source repository.</p>${roadBox(e)}${hackBox(e)}${citeBox(e)}`;
+      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan. Evidence can be submitted through the source repository.</p>${roadBox(e)}${hackBox(e)}`;
     }
     const sc = Q.scenarios;
     const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
@@ -317,7 +316,7 @@
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
       ${roadBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
-      <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}${citeBox(e)}`;
+      <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
   };
 
   // Roadmap: third party tracker rows (postAIstatus.com, CC BY 4.0). Context only, never moves a grade.
@@ -352,7 +351,7 @@
     return `<h1>Roadmap</h1>
       <p class="lede">What each chain and infrastructure provider says is live and when the rest is planned. This is a third party tracker shown for context. It never changes a grade here, which moves only on a document we have reviewed.</p>
       <div class="seg" role="group" aria-label="Roadmap group" id="rmtabs"><button type="button" data-t="chain" aria-pressed="true">Chains</button><button type="button" data-t="infra" aria-pressed="false">Infrastructure</button></div><div id="rmbody">${rmbodyHTML("chain")}</div>
-      <p class="sub">Data from <span class="src"><a href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a></span> by ${esc(T.author)}, licensed ${esc(T.license)}, checked ${esc(T.checked)}. Rows are the author's summaries with their own source links, and may be wrong.</p>`;
+      <p class="sub">Data from <span class="src"><a href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a></span> under ${esc(T.license)}.</p>`;
   };
 
   // Changes: every build compares itself with the last one
@@ -387,7 +386,7 @@
     <p class="sub">The chain list is every chain DefiLlama tracks, ${n("chain")} today. A chain with no reviewed evidence is held at stage 0. Assets are each chain's own token plus the largest USD stablecoins. A stablecoin is tracked on every chain holding 5% or more of its supply and skipped when graded chains hold under half. Tokens with no published supply per chain are not tracked yet.</p>
     <p class="sub">Institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms, ${n("bank") + n("payments") + n("market_infra") + n("central_bank") + n("crypto_firm")} in all. A listing is not a finding. Each stays unrated until someone reviews a public document on its migration plan.</p>
     <h2>Roadmap data, hacks and the change log</h2>
-    <p class="sub">The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker by Adithya, licensed CC BY 4.0, which we copy every six hours. Its rows are one person's summary with source links and can be wrong. They give context and review leads. They never set a stage or a grade here.</p>
+    <p class="sub">The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker, licensed CC BY 4.0, which we copy every six hours. Its rows give context and review leads and never set a stage or a grade here.</p>
     <p class="sub">The <span class="src"><a href="${U.hacks}">hacks page</a></span> lists every hack and exploit DefiLlama records since the public release of ChatGPT, with each mention of AI read by hand. It gives context on how keys and code fail today and is never a grade input.</p>
     <p class="sub">The <span class="src"><a href="${U.changes}">Changes page</a></span> logs every stage, evidence and grade change and every new entity, computed by each build against the last one.</p>
     <h2>Parameters and sources</h2>
@@ -400,7 +399,7 @@
     <h2>Machine access</h2>
     <p class="sub">Every page here is plain HTML that reads without JavaScript. Assistants and programs can use the <span class="src"><a href="${U.agents}">API and MCP server</a></span>, which serve the same data and say how to cite it.</p>
     <h2>Independence</h2>
-    <p class="sub">No entity pays for a grade or a change to one. The maintainer does business development for onchain lending teams, and none of them is graded here. Any entity with a commercial tie to the maintainer will carry a disclosure next to its grade.</p>`;
+    <p class="sub">No entity pays for a grade or a change to one.</p>`;
   };
 
   // Hacks since ChatGPT (DefiLlama). Rendered by the build; the browser only filters the rows.

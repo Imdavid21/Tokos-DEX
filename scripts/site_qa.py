@@ -132,9 +132,7 @@ def main():
     check(not (ROOT / "data/latest/entities.csv").exists() and "entities.csv" not in site_text, "no csv export")
     check('href="data/latest/quantum.json"' not in site_text and 'href="/data/latest/quantum.json"' not in site_text, "no public json link")
     banned = re.compile(r"\b(lending|lender|borrow\w*|loss grade|PSL|vault)\b", re.I)
-    disclosure = "The maintainer does business development for onchain lending teams, and none of them is graded here."
-    check(disclosure in site_text, "the lending conflict disclosure is on the method page")
-    check(not banned.search(site_text.replace(disclosure, "").replace("tokos-lending.vercel.app", "")), "site copy has no other lending terms")
+    check(not banned.search(site_text.replace("tokos-lending.vercel.app", "")), "site copy has no other lending terms")
 
     srv, base = serve()
     hk = json.load(open(ROOT / "data/hacks/hacks.json"))
@@ -147,7 +145,7 @@ def main():
     check(f'<link rel="canonical" href="{base}e/ethereum">' in html and "<title>Ethereum quantum readiness: " in html, "entity pages carry a canonical path URL and a descriptive title")
     ld = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
     check(len(ld) == 1 and "@graph" in ld[0] and eth["name"] in json.dumps(ld[0]), "entity pages carry structured data")
-    check('type="application/json" href="/api/v1/entities/ethereum.json"' in html and "Cite this page" in html, "entity pages point to their JSON and say how to cite them")
+    check('type="application/json" href="/api/v1/entities/ethereum.json"' in html, "entity pages point to their JSON")
     st, html, _ = fetch(base)
     check(st == 200 and rows_of(html) == min(60, len(ents)), "home lists the first page in plain HTML", str(rows_of(html)))
     st, html, _ = fetch(base + "s/bank")
@@ -155,7 +153,7 @@ def main():
     st, html, _ = fetch(base + "hacks")
     check(st == 200 and html.count('<details class="hrow"') == len(hk["incidents"]) and "defillama.com/hacks" in html, "hacks page lists every incident and credits DefiLlama")
     st, html, _ = fetch(base + "method")
-    check(st == 200 and disclosure in html, "method page carries the disclosure in plain HTML")
+    check(st == 200, "method page is served in plain HTML")
     for path in ("roadmap", "changes", "agents"):
         st, html, _ = fetch(base + path)
         check(st == 200 and f'<link rel="canonical" href="{base}{path}">' in html and "<h1>" in html, f"{path} page is served at a clean path")
@@ -170,7 +168,7 @@ def main():
     inst = [e for e in ents if e["rated"] and e["sector"] not in ("chain", "asset")]
     check(st == 200 and txt.startswith("# Indenture") and "llms-full.txt" in txt and all(e["name"] in txt for e in inst), "llms.txt maps the site and names every graded institution")
     st, txt, _ = fetch(base + "llms-full.txt")
-    check(st == 200 and all(e["name"] in txt for e in ents) and "CC BY 4.0" in txt and disclosure in txt, "llms-full.txt holds every entity with credits and the disclosure")
+    check(st == 200 and all(e["name"] in txt for e in ents) and "CC BY 4.0" in txt, "llms-full.txt holds every entity with credits")
     api = json.loads(fetch(base + "api/v1/entities.json")[1])
     check(api["count"] == len(ents) == len(api["entities"]) and api["cite"], "the JSON API lists every entity")
     one = json.loads(fetch(base + "api/v1/entities/ethereum.json")[1])

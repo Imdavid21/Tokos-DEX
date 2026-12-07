@@ -65,7 +65,7 @@ A dashboard in the manner of credit score apps, restored on request from commit 
 - Always deploy to production on Vercel after pushing. Work on main only.
 - Never fabricate data or sources. Every stage needs a public document with a link.
 - The user deletes branches in the GitHub UI.
-- The user does business development for onchain lending teams such as 1delta. None are graded here, and the method page says so. Keep that disclosure.
+- The user asked to remove the lending disclosure, the public Source link in the footer and the postAIstatus caveat sentence. A short CC BY 4.0 credit to postAIstatus.com stays because the license requires attribution.
 
 ## Gotchas
 
