@@ -48,7 +48,7 @@ node scripts/copy-lint.mjs                      # copy rules, must be 0 errors
 CHROME=/opt/pw-browsers/chromium python3 scripts/site_qa.py   # needs playwright; CHROME only in the sandbox
 ```
 
-Run lint, the smoke test and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#more`, `#tiles`, `#gcard`, `.cards .card`, `#sec`, `#fgrade`, `#fev`, `#fstage`, `#fkind`, `#fcountry`, `#ro`, `#q`, `#count`, `#clear`, `#egauge`, `#side .scard`, `#nav`, `#rmtabs`, `.rrow`, `.chg li`, `th[data-k=name]`, `.answer`, `#hlist .hrow`, `#hq`, `#hclass`, `#hyear`, `#hai`, `#hclear`, `#hcount`). A new AI incident from the sync shows as unreviewed until it is added to `data/hacks/ai-review.json`.
+Run lint, the smoke test and QA before every push. If you change the DOM, update the selectors in `site_qa.py` (`#rows tr`, `#more`, `#tiles`, `.cards .card`, `#sec`, `#fgrade`, `#fev`, `#fstage`, `#fkind`, `#fcountry`, `#ro`, `#q`, `#count`, `#clear`, `#egauge`, `#side .scard`, `#nav`, `#rmtabs`, `.rrow`, `.chg li`, `th[data-k=name]`, `.answer`, `#hlist .hrow`, `#hq`, `#hclass`, `#hyear`, `#hai`, `#hclear`, `#hcount`). A new AI incident from the sync shows as unreviewed until it is added to `data/hacks/ai-review.json`.
 
 ## Design system
 

@@ -64,13 +64,8 @@
       document.querySelectorAll(".cards .card").forEach((c) => c.classList.toggle("on", c.getAttribute("href") === (state.sector ? R.U.sector(state.sector) : R.U.home)));
       document.querySelectorAll("[data-s]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === state.scn)));
     };
-    const bindGcard = () => {
-      document.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => { state.scn = b.dataset.g; top(); syncControls(); draw(); }));
-      $("refresh").addEventListener("click", async (ev) => { ev.target.disabled = true; ev.target.textContent = "Refreshing"; await refreshAll(); const b = $("refresh"); if (b) { b.disabled = false; b.textContent = "Refresh live feeds"; } });
-    };
     const top = () => {
-      $("gcard").innerHTML = R.gcardHTML(); $("tiles").innerHTML = R.tilesHTML(); $("evmix").innerHTML = R.evmixHTML(); $("bystage").innerHTML = R.bystageHTML(); $("top").innerHTML = R.topHTML();
-      bindGcard();
+      $("tiles").innerHTML = R.tilesHTML(); $("evmix").innerHTML = R.evmixHTML(); $("bystage").innerHTML = R.bystageHTML(); $("top").innerHTML = R.topHTML();
     };
     const draw = () => {
       const r = R.rowsPart();
@@ -78,7 +73,7 @@
       document.querySelectorAll("#tbl th.sortable").forEach((th) => (th.dataset.k === state.sort ? th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
     };
     const toSector = (s) => { state.sector = s; state.full = !!s; state.shown = PAGE; const p = s ? R.U.sector(s) : R.U.home; if (p !== location.pathname) history.replaceState(null, "", p); head(R.parse(p)); };
-    bindGcard(); syncControls();
+    syncControls();
     document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }));
     onLive = () => { if ($("rows")) { top(); draw(); } };
     const bind = (id, key) => $(id).addEventListener("change", (ev) => { state[key] = ev.target.value; state.shown = PAGE; draw(); });

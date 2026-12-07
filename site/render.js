@@ -163,13 +163,7 @@
   const citeBox = (e) => `<h2>Cite this page</h2><p class="sub cite">${esc(cite(e).replace(/ \S+$/, ""))} <span class="src"><a href="${esc(entityUrl(e))}">${esc(entityUrl(e))}</a></span></p>`;
 
   // Home
-  const gcardHTML = () => {
-    const w = weighted(state.scn), g = gradeOf(w.q);
-    return `<div class="gh"><h2>Market view</h2>${seg("Scenario", state.scn, "data-g")}</div>${gauge(w.q, false)}
-        <div class="gnum"><b>${(w.q * 100).toFixed(1)}%</b><span>${grade(g)}</span></div>
-        <p class="gsub">Value weighted expected loss across ${w.n} assets, ${scnName(state.scn).toLowerCase()} arrival.</p>
-        <button type="button" class="blackbtn" id="refresh">Refresh live feeds</button>`;
-  };
+
   const tilesHTML = () => {
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
     const chains = ents.filter((e) => e.sector === "chain"), sourcedChains = chains.filter((e) => e.stageStatus !== "default").length;
@@ -232,8 +226,7 @@
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
         <p class="lede">How much of a bank, payment network, asset or blockchain is still exposed on the day a quantum computer can break today's signatures. Every grade links to its evidence, and an entity with no reviewed evidence gets no grade.</p>
         <button type="button" class="herosearch" id="herosearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search ${ents.length} banks, chains, assets and more</span></button>
-      </div>
-      <div class="gauge-card" id="gcard">${gcardHTML()}</div></div></section>
+      </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
     <div class="trio">
       <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
@@ -555,7 +548,7 @@
   return {
     ctx, PAGE, U, SECTOR,
     setData, setHacks, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
-    homeHTML, gcardHTML, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
+    homeHTML, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
     answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };
 });

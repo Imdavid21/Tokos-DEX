@@ -203,11 +203,7 @@ def main():
         pg.click("#more"); pg.wait_for_timeout(200)
         check(pg.locator("#rows tr").count() == min(120, len(ents)), "show more adds a page")
         check(str(len([e for e in ents if e["rated"]])) in pg.inner_text("#tiles"), "tiles show the graded count")
-        check(pg.locator("#gcard .gauge").count() == 1 and "%" in pg.inner_text("#gcard"), "gauge card shows a weighted expected loss")
         check(pg.locator(".cards .card").count() == len(q["sectors"]) + 1, "one card per sector plus all")
-        pg.click("#gcard [data-g=late]"); pg.wait_for_timeout(200)
-        check(pg.locator("#gcard [data-g=late]").get_attribute("aria-pressed") == "true", "gauge scenario toggle works")
-        pg.click("#gcard [data-g=baseline]")
         check(pg.locator("#nav a").count() == 3 and pg.locator("#nav a.on").inner_text() == "Grades", "header lists three pages and marks the current one")
         # filters
         pg.select_option("#sec", "bank"); pg.wait_for_timeout(200)

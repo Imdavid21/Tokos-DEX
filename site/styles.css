@@ -106,8 +106,8 @@ td:not(.l):not(.wrap-cell){font-family:var(--font-mono);font-size:13px}
 @media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
 /* hero with gauge card */
 .hero{position:relative;padding:56px 0 36px}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
-.hero h1{max-width:12ch}.hero .lede{margin:0;max-width:52ch}
+.hero-grid{position:relative;z-index:1;max-width:820px}
+.hero h1{max-width:16ch}.hero .lede{margin:0;max-width:52ch}
 .gauge-card{position:relative;background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 9%,var(--surface)) 0%,var(--surface) 55%);border:1px solid var(--border);border-radius:28px;padding:22px 22px 24px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35);text-align:center}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;text-align:left}.gh h2{margin:0;font-size:17px}
 .gh .seg{margin:0}.gh .seg button{padding:6px 12px;font-size:12px}
