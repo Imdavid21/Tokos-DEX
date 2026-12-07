@@ -215,5 +215,5 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 
 .big .grade.nr{min-width:0;height:30px;font:500 13px var(--font-sans);padding:0 14px;align-self:flex-start}
 
-.portfolio{color:var(--muted-2);font:12px var(--font-mono);padding:6px 4px;white-space:nowrap}.portfolio::before{content:"\2190";margin-right:5px}.portfolio:hover{color:var(--text)}
-@media (max-width:760px){.portfolio{display:none}}
+.brandwrap{display:flex;align-items:baseline;gap:10px}.by{color:var(--muted-2);font:12px var(--font-mono);white-space:nowrap}.by:hover{color:var(--text)}
+@media (max-width:760px){.by{display:none}}
