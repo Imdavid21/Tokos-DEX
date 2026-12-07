@@ -43,16 +43,17 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
-  // Hero swarm: dense formations of agents fly in ordered lanes, funnel toward a charged firewall and break on it in shockwaves.
-  // The headline is the obstacle: lanes dim behind its lines. Glow is additive in dark mode. Decorative only.
+  // Hero poster, after the Cyberpunk 2077 key art: acid yellow, black type with a cyan edge, a red glitching Blackwall on the right,
+  // a skyline at the bottom. Rogue AI agents fly in lanes, linked into a mesh, and break against the wall. Decorative only.
   let swarmRaf = 0, swarmBound = false;
   const swarm = () => {
     cancelAnimationFrame(swarmRaf);
     const cv = document.querySelector(".swarm");
     if (!cv) return;
-    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, wx = 0, bow = 0, lanes = [], wall = [], rects = [], waves = [], lastT = 0, charge = 0;
-    const wallX = (y) => { const k = (y - h / 2) / (h * 0.46); return wx - (1 - Math.min(1, k * k)) * bow; };
+    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, hud = R.hudStats();
+    let w = 0, h = 0, wx = 0, bow = 0, lanes = [], bars = [], city = [], rects = [], bits = [], lastT = 0;
+    const hs = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const wallX = (y) => { const k = (y - h / 2) / (h * 0.6); return wx - (1 - Math.min(1, k * k)) * bow; };
     const textRects = () => {
       const h1 = document.querySelector(".hero h1"); if (!h1) return [];
       const r = document.createRange(); r.selectNodeContents(h1); const o = cv.getBoundingClientRect();
@@ -62,49 +63,66 @@
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wx = w * (w < 700 ? 0.86 : 0.8); bow = h * 0.16; rects = textRects();
-      const n = Math.max(10, Math.round(h / 17)), gap = w < 700 ? 70 : 54;
-      lanes = Array.from({ length: n }, (_, i) => ({ i, y: h * 0.06 + (h * 0.88) * i / (n - 1), v: 70 + 34 * Math.sin(i * 0.5), gap, off: (i * 23) % gap, hit: 0, ring: -9, hy: h / 2 }));
-      wall = [];
-      for (let y = h * 0.04; y < h * 0.96; y += 7) for (let c = 0; c < 5; c++) wall.push({ x: wallX(y) + c * 5.5, y, c });
+      wx = w * (w < 700 ? 0.82 : 0.74); bow = h * 0.12; rects = textRects();
+      const n = Math.max(9, Math.round(h / 21)), gap = w < 700 ? 76 : 62;
+      lanes = Array.from({ length: n }, (_, i) => ({ i, y: h * 0.08 + (h * 0.8) * i / (n - 1), v: 66 + 30 * Math.sin(i * 0.55), gap, off: (i * 31) % gap, hit: 0, hy: h / 2, ring: -9, pos: [] }));
+      bars = Array.from({ length: w < 700 ? 18 : 46 }, (_, i) => ({ x: wx - bow + hs(i, 1) * (w - wx + bow), y0: hs(i, 2) * h * 2, len: 24 + hs(i, 3) * 90, v: 40 + hs(i, 4) * 110, wd: 2 + Math.floor(hs(i, 5) * 3), c: hs(i, 6) }));
+      city = []; for (let L = 0; L < 2; L++) { let x = -10; while (x < w) { const bw = 14 + hs(x, L) * 30, bh = 26 + hs(x, L + 5) * (L ? 60 : 90); city.push({ x, bw, bh, L }); x += bw + 2 + hs(x, 9) * 8; } }
     };
+    const chev = (x, y, sz, col, dx, dy) => { cx.fillStyle = col; cx.beginPath(); cx.moveTo(x + sz + dx, y + dy); cx.lineTo(x - sz * 0.8 + dx, y - sz * 0.72 + dy); cx.lineTo(x - sz * 0.3 + dx, y + dy); cx.lineTo(x - sz * 0.8 + dx, y + sz * 0.72 + dy); cx.closePath(); cx.fill(); };
+    const ACT = ["probing", "harvesting", "forging", "retrying"];
     const frame = (ts) => {
       if (!cv.isConnected) return;
       const t = ts / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t;
-      const dark = document.documentElement.dataset.theme === "dark", col = dark ? "255,150,98" : "214,104,56", hot = dark ? "255,226,196" : "176,82,43", cool = dark ? "255,120,140" : "205,70,84", k = dark ? 1 : 0.85;
-      cx.clearRect(0, 0, w, h); cx.globalCompositeOperation = dark ? "lighter" : "source-over"; cx.lineCap = "round";
-      charge *= Math.pow(0.3, dt);
-      // wall bloom: a vertical field behind the lattice that brightens with the combined impact charge
-      const bR = h * 0.56, bg = cx.createRadialGradient(wx - bow * 0.6, h / 2, 0, wx - bow * 0.6, h / 2, bR), ba = (0.1 + charge * 0.14) * k; bg.addColorStop(0, `rgba(${col},${ba})`); bg.addColorStop(1, `rgba(${col},0)`);
-      cx.fillStyle = bg; cx.fillRect(wx - bow * 0.6 - bR, 0, bR * 2, h);
+      cx.clearRect(0, 0, w, h);
+      // skyline
+      for (const b of city) { cx.fillStyle = b.L ? "rgba(0,0,0,.06)" : "rgba(0,0,0,.1)"; cx.fillRect(b.x, h - b.bh, b.bw, b.bh); }
+      // the Blackwall
+      const gr = cx.createLinearGradient(wx - bow, 0, w, 0); gr.addColorStop(0, "#0b0004"); gr.addColorStop(0.5, "#4d0014"); gr.addColorStop(1, "#d4002f");
+      const fl = Math.floor(t * 4);
+      for (let y = 0; y < h; y += 6) {
+        const ex = wallX(y + 3) + (hs(y, fl) - 0.5) * (hs(y, 7) > 0.72 ? 12 : 3);
+        cx.fillStyle = gr; cx.fillRect(ex, y, w - ex + 2, 6);
+        if (hs(y, fl + 3) > 0.62) { cx.fillStyle = "rgba(0,229,255,.85)"; cx.fillRect(ex - 2, y, 2, 6); }
+      }
+      for (const b of bars) { // data rain inside the wall
+        const y = ((t * b.v + b.y0) % (h + b.len)) - b.len;
+        if (b.x < wallX(y) + 6) continue;
+        cx.fillStyle = b.c > 0.8 ? "rgba(0,229,255,.55)" : b.c > 0.35 ? "rgba(255,60,100,.75)" : "rgba(10,0,4,.7)"; cx.fillRect(b.x, y, b.wd, b.len);
+      }
+      for (let g = 0; g < 5; g++) { const gy = hs(g, fl) * h, gx = wallX(gy) + 6 + hs(g, fl + 9) * 40; cx.fillStyle = g % 2 ? "rgba(0,229,255,.5)" : "rgba(255,255,255,.35)"; cx.fillRect(gx, gy, 20 + hs(g, fl + 2) * 70, 2 + hs(g, fl + 5) * 4); }
+      cx.font = '11px "IBM Plex Mono", ui-monospace, monospace'; cx.textBaseline = "middle"; cx.fillStyle = "rgba(255,255,255,.9)";
+      if (w >= 700) { cx.fillText("blackwall", wx + 22, 24); cx.fillStyle = "rgba(255,255,255,.65)"; cx.fillText(`baseline median ${hud.median}`, wx + 22, 42); }
+      // agents
       for (const L of lanes) {
-        L.hit *= Math.pow(0.03, dt);
-        const C = wallX(L.y) + 40, n = Math.max(2, Math.floor(C / L.gap));
+        L.hit *= Math.pow(0.02, dt); L.pos = [];
+        const C = wallX(L.y) + 50, n = Math.max(2, Math.floor(C / L.gap));
         for (let j = 0; j < n; j++) {
-          const pos = (t * L.v + L.off + j * L.gap) % C, x = pos - 30, f = Math.max(0, Math.min(1, x / wx));
-          const y = h / 2 + (L.y - h / 2) * (1 - 0.24 * f * f * (3 - 2 * f)) + 3.5 * Math.sin(x * 0.012 + L.i * 0.9 + t * 1.1);
-          const hx = wallX(y) - 4, rem = hx - x;
-          if (rem < 0) { if (t - L.ring > 0.55) { L.ring = t; L.hy = y; charge = Math.min(1, charge + 0.06); } L.hit = 1; continue; }
-          const fade = Math.min(1, Math.max(0, (x + 30) / (w * 0.1)), rem / 18), veil = 0.1 + 0.9 * Math.min(1, nearText(x, y) / 26);
-          const a = fade * veil, heat = f * f, r = 1.3 + (L.i % 3) * 0.5 + heat * 0.9, tail = 30 + heat * 34;
-          const g = cx.createLinearGradient(x - tail, y, x, y); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${heat > 0.5 ? hot : col},${a * 0.7 * k})`);
-          cx.strokeStyle = g; cx.lineWidth = r; cx.beginPath(); cx.moveTo(x - tail, y); cx.lineTo(x, y); cx.stroke();
-          if (dark) { const gl = cx.createRadialGradient(x, y, 0, x, y, r * 6); gl.addColorStop(0, `rgba(${col},${a * 0.45})`); gl.addColorStop(1, `rgba(${col},0)`); cx.fillStyle = gl; cx.beginPath(); cx.arc(x, y, r * 6, 0, 6.2832); cx.fill(); }
-          cx.fillStyle = `rgba(${heat > 0.4 ? hot : col},${a * k})`; cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill();
+          const pos = (t * L.v + L.off + j * L.gap) % C, x = pos - 40, f = Math.max(0, Math.min(1, x / wx));
+          const y = h / 2 + (L.y - h / 2) * (1 - 0.2 * f * f * (3 - 2 * f)) + 3 * Math.sin(x * 0.012 + L.i * 0.9 + t * 1.2);
+          const hx = wallX(y) - 6;
+          if (x > hx) { if (t - L.ring > 0.5) { L.ring = t; L.hy = y; for (let q = 0; q < 7; q++) bits.push({ x: hx, y, vx: -(30 + hs(q, L.i) * 110), vy: (hs(q, L.i + 4) - 0.5) * 90, l: 1, c: q % 3 }); } L.hit = 1; continue; }
+          const fade = Math.min(1, Math.max(0, (x + 40) / (w * 0.1)), (hx - x) / 16), veil = 0.14 + 0.86 * Math.min(1, nearText(x, y) / 26), a = fade * veil;
+          L.pos.push({ x, y, a, j });
+          cx.globalAlpha = a;
+          const tail = 26 + f * 40; cx.strokeStyle = "rgba(10,10,10,.55)"; cx.lineWidth = 1.4; cx.setLineDash([5, 4]); cx.beginPath(); cx.moveTo(x - tail, y); cx.lineTo(x - 8, y); cx.stroke(); cx.setLineDash([]);
+          const sz = 4.6 + (L.i % 3) * 1.1; chev(x, y, sz, "#00d6e8", -1.6, 1.6); chev(x, y, sz, "#0a0a0a", 0, 0);
+          if (L.i % 4 === 0 && j === 1) { // a tagged agent: target brackets and its state
+            cx.strokeStyle = "#0a0a0a"; cx.lineWidth = 1.2; cx.beginPath();
+            for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const bx = x + sx * 13, by = y + sy * 10; cx.moveTo(bx, by - sy * 5); cx.lineTo(bx, by); cx.lineTo(bx - sx * 5, by); }
+            cx.stroke(); cx.fillStyle = "#0a0a0a"; cx.fillText(`a-${1000 + ((L.i * 37 + 11) % 8999)} ${ACT[(L.i / 4 + Math.floor(t / 2)) % 4 | 0]}`, x + 19, y - 14);
+          }
+          cx.globalAlpha = 1;
         }
-        const age = t - L.ring;
-        if (age >= 0 && age < 1.1) { // shockwave: two rings and a fan of short sparks
-          const q = age / 1.1, cxp = wallX(L.hy) + 10;
-          cx.strokeStyle = `rgba(${hot},${(1 - q) * 0.7 * k})`; cx.lineWidth = 1.3; cx.beginPath(); cx.arc(cxp, L.hy, 6 + q * 46, -1.25, 1.25); cx.stroke();
-          cx.strokeStyle = `rgba(${cool},${(1 - q) * 0.45 * k})`; cx.beginPath(); cx.arc(cxp, L.hy, 3 + q * 28, -1.25, 1.25); cx.stroke();
-          for (let s = -3; s <= 3; s++) { const an = s * 0.38, d0 = 8 + q * 30, d1 = d0 + 7 * (1 - q); cx.strokeStyle = `rgba(${col},${(1 - q) * 0.8 * k})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(cxp - 8 + Math.cos(an) * d0, L.hy + Math.sin(an) * d0); cx.lineTo(cxp - 8 + Math.cos(an) * d1, L.hy + Math.sin(an) * d1); cx.stroke(); }
+        for (let q = 0; q < L.pos.length; q++) { // mesh: each agent links to the nearest one in the next lane
+          const A = L.pos[q], nx = lanes[L.i + 1]; if (!nx) break; let best = null, bd = 46;
+          for (const B of nx.pos || []) { const d = Math.abs(B.x - A.x); if (d < bd) { bd = d; best = B; } }
+          if (best) { cx.strokeStyle = `rgba(10,10,10,${0.2 * Math.min(A.a, best.a)})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x, A.y); cx.lineTo(best.x, best.y); cx.stroke(); }
         }
+        if (L.hit > 0.04) { const ex = wallX(L.hy); cx.fillStyle = `rgba(0,229,255,${L.hit * 0.8})`; cx.fillRect(ex - 14, L.hy + 1, 80 * L.hit + 20, 4); cx.fillStyle = `rgba(255,255,255,${L.hit})`; cx.fillRect(ex - 12, L.hy - 3, 70 * L.hit + 16, 5); cx.fillStyle = `rgba(255,0,60,${L.hit * 0.9})`; cx.fillRect(ex - 4, L.hy - 6, 110 * L.hit, 11); }
       }
-      for (const d of wall) {
-        let glow = 0; for (const L of lanes) { const dy = (d.y - L.y) / 13; if (dy > -2.6 && dy < 2.6) glow = Math.max(glow, L.hit * Math.exp(-dy * dy)); }
-        const sweep = 0.5 + 0.5 * Math.sin(d.y * 0.045 - t * 2.2 + d.c * 0.5), a = 0.2 + 0.22 * sweep + charge * 0.2 + glow * 0.7, r = 1.2 + (d.c === 2 ? 0.5 : 0) + glow * 1.7;
-        cx.fillStyle = `rgba(${glow > 0.35 ? hot : col},${Math.min(1, a) * k})`; cx.beginPath(); cx.arc(d.x, d.y, r, 0, 6.2832); cx.fill();
-      }
+      bits = bits.filter((b) => (b.l -= dt * 1.6) > 0);
+      for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; cx.fillStyle = b.c === 0 ? `rgba(0,214,232,${b.l})` : b.c === 1 ? `rgba(10,10,10,${b.l})` : `rgba(255,0,60,${b.l})`; cx.fillRect(b.x, b.y, 2 + b.c * 1.5, 2 + (b.c % 2) * 2); }
       if (!still && !document.hidden) swarmRaf = requestAnimationFrame(frame);
     };
     size();

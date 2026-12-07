@@ -90,15 +90,15 @@
     { when: "Nov 2024", at: 2024.87, h: 0.26, text: "NIST draft IR 8547 sets 2030 to deprecate and 2035 to disallow RSA and elliptic curve signatures.", href: "https://csrc.nist.gov/pubs/ir/8547/ipd" },
     { when: "May 2025", at: 2025.37, h: 0.4, text: "Gidney estimates RSA-2048 could fall to under one million noisy qubits in under a week.", href: "https://arxiv.org/abs/2505.15917" },
   ];
-  const qdim = () => (ctx.small ? { w: 420, h: 250, fs: 13 } : { w: 640, h: 250, fs: 12 });
-  const QBACK = 3, qX = (t, d) => 40 + ((t + QBACK) / (QSPAN + QBACK)) * (d.w - 40 - 14), qY = (v, d) => 24 + (1 - v) * (d.h - 24 - 30);
+  const qdim = () => (ctx.small ? { w: 420, h: 338, pb: 224, fs: 13 } : { w: 640, h: 312, pb: 220, fs: 12 });
+  const QBACK = 3, qX = (t, d) => 40 + ((t + QBACK) / (QSPAN + QBACK)) * (d.w - 40 - 22), qY = (v, d) => 24 + (1 - v) * (d.pb - 24);
   const qYear = (y) => y + 1 - REF; // end of year y, in years from the reference date
   const qParams = (stage) => { const P = Q.parameters; return { e0: P.e0.value, dormant: P.dormant.value, halfLifeYears: P.halfLifeYears.value, availYears: Math.max(0, 3 - stage) * P.yearsPerStage.value }; };
   const SC_IDS = ["early", "baseline", "late"], SC_COL = { early: "var(--loss)", baseline: "var(--arrive)", late: "var(--expo)" };
   const qCursor = () => {
-    const d = qdim(), y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y), x = qX(t, d);
+    const d = qdim(), y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y), x = qX(t, d), right = x > d.w - 80;
     const dots = SC_IDS.map((k) => `<circle cx="${x.toFixed(1)}" cy="${qY(cdf(t, Q.scenarios[k]), d).toFixed(1)}" r="4.5" fill="${SC_COL[k]}" stroke="var(--surface)" stroke-width="2"/>`).join("");
-    return `<g id="qcur"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${d.h - 30}" stroke="var(--text)" stroke-opacity=".45"/>${dots}<text x="${Math.min(x + 6, d.w - 60).toFixed(1)}" y="${d.h - 36}" font-size="${d.fs}" fill="var(--text)" font-weight="600" class="lbl">${y}</text></g>`;
+    return `<g id="qcur"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${d.pb}" stroke="var(--text)" stroke-opacity=".45"/>${dots}<text x="${(right ? x - 6 : x + 6).toFixed(1)}" y="${d.pb - 6}" text-anchor="${right ? "end" : "start"}" font-size="${d.fs}" fill="var(--text)" font-weight="600" class="lbl">${y}</text></g>`;
   };
   const qRead = () => {
     const y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y);
@@ -111,20 +111,26 @@
     return `<p class="qhead">An entity at stage ${st}${st === 3 ? " or later" : ""}, ${esc((Q.stageScale[st] || "").toLowerCase())}</p><div class="qres"><span class="grade ${gcls(gradeOf(x))}">${gradeOf(x)}</span><span><b>${(x * 100).toFixed(1)}%</b> expected loss in the baseline scenario. Its post-quantum path is ${when}.</span></div>`;
   };
   const qlabHTML = () => {
-    const d = qdim(), st = state.qs, p = qParams(st);
+    const d = qdim(), st = state.qs, p = qParams(st), x0 = qX(0, d);
     let grid = "";
-    for (let y = 2025; y <= REF + QSPAN; y += 5) { const x = qX(y - REF, d); grid += `<line x1="${x}" x2="${x}" y1="24" y2="${d.h - 30}" stroke="var(--line)"/><text x="${x}" y="${d.h - 10}" text-anchor="middle" font-size="${d.fs}" fill="var(--dim)">${y}</text>`; }
-    [0, 0.5, 1].forEach((v) => (grid += `<line x1="40" x2="${d.w - 14}" y1="${qY(v, d)}" y2="${qY(v, d)}" stroke="var(--line)" ${v ? 'stroke-dasharray="3 4"' : ""}/><text x="32" y="${qY(v, d) + 4}" text-anchor="end" font-size="${d.fs}" fill="var(--dim)">${v * 100}%</text>`));
-    const x0 = qX(0, d), past = `<rect x="40" y="24" width="${(x0 - 40).toFixed(1)}" height="${d.h - 54}" fill="var(--fill-2)" opacity=".55"/><line x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="24" y2="${d.h - 30}" stroke="var(--muted-2)"/><text x="${(x0 + 5).toFixed(1)}" y="${d.h - 36}" font-size="${d.fs - 1}" fill="var(--muted)" class="lbl">today</text>`;
-    const marks = QMILE.map((m, i) => { const x = qX(m.at - REF, d), yb = qY(0, d), yt = qY(m.h, d); return `<a class="qmk" href="${m.href}" data-i="${i}" rel="noopener" aria-label="${esc(m.when + ": " + m.text)}"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yb}" y2="${yt.toFixed(1)}" stroke="var(--ok)" stroke-opacity=".6"/><circle cx="${x.toFixed(1)}" cy="${yt.toFixed(1)}" r="5.5" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${yt.toFixed(1)}" r="14" fill="transparent"/></a>`; }).join("");
-    const curve = (fn) => { const a = []; for (let t = 0.05; t <= QSPAN; t += 0.25) a.push(`${a.length ? "L" : "M"}${qX(t, d).toFixed(1)} ${qY(fn(t), d).toFixed(1)}`); return a.join(""); };
-    const curves = SC_IDS.map((k) => `<path d="${curve((t) => cdf(t, Q.scenarios[k]))}" fill="none" stroke="${SC_COL[k]}" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
-    const expLine = `<path d="${curve((t) => expo(t, p))}" fill="none" stroke="var(--ok)" stroke-width="2.4" stroke-dasharray="6 4"/>`;
-    const mile = [[2030, ctx.small ? "Deprecate" : "NIST deprecates"], [2035, ctx.small ? "Disallow" : "NIST disallows"]].map(([y, l]) => { const x = qX(y - REF, d); return `<line x1="${x}" x2="${x}" y1="24" y2="${d.h - 30}" stroke="var(--ok)" stroke-opacity=".5" stroke-dasharray="2 4"/>${ctx.small ? "" : `<text x="${x + 5}" y="36" font-size="${d.fs - 1}" fill="var(--muted)" class="lbl">${l}</text>`}`; }).join("");
-    const svg = `<svg class="qsvg" viewBox="0 0 ${d.w} ${d.h}" tabindex="0" role="slider" aria-label="Year" aria-valuemin="${Math.ceil(REF)}" aria-valuemax="${Math.floor(REF) + QSPAN - 1}" aria-valuenow="${state.qy}">${past}${grid}${mile}${curves}${expLine}${marks}${qCursor()}</svg>`;
-    const leg = SC_IDS.map((k) => `<span><i style="background:${SC_COL[k]}"></i>${scnName(k)}</span>`).join("") + '<span><i class="dash"></i>Exposed share at the chosen stage</span>';
+    for (let y = 2025; y <= REF + QSPAN; y += 5) { const x = qX(y - REF, d); grid += `<line x1="${x}" x2="${x}" y1="24" y2="${d.pb}" stroke="var(--line)"/><text x="${x}" y="${d.pb + 17}" text-anchor="middle" font-size="${d.fs}" fill="var(--dim)">${y}</text>`; }
+    [0, 0.5, 1].forEach((v) => (grid += `<line x1="40" x2="${d.w - 22}" y1="${qY(v, d)}" y2="${qY(v, d)}" stroke="var(--line)" ${v ? 'stroke-dasharray="3 4"' : ""}/><text x="32" y="${qY(v, d) + 4}" text-anchor="end" font-size="${d.fs}" fill="var(--dim)">${v * 100}%</text>`));
+    const past = `<rect x="40" y="24" width="${(x0 - 40).toFixed(1)}" height="${d.pb - 24}" fill="var(--fill-2)" opacity=".55"/><line x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="24" y2="${d.pb}" stroke="var(--muted-2)"/><text x="${(x0 + 5).toFixed(1)}" y="${d.pb - 6}" font-size="${d.fs - 1}" fill="var(--muted)" class="lbl">today</text>`;
+    const path = (fn) => { const a = []; for (let t = 0.05; t <= QSPAN; t += 0.25) a.push(`${a.length ? "L" : "M"}${qX(t, d).toFixed(1)} ${qY(fn(t), d).toFixed(1)}`); return a.join(""); };
+    const curves = SC_IDS.map((k) => `<path d="${path((t) => cdf(t, Q.scenarios[k]))}" fill="none" stroke="${SC_COL[k]}" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
+    const eline = path((t) => expo(t, p));
+    const exposure = `<path d="${eline}L${qX(QSPAN, d).toFixed(1)} ${qY(0, d)}L${qX(0.05, d).toFixed(1)} ${qY(0, d)}Z" fill="var(--ok)" opacity=".16"/><path d="${eline}" fill="none" stroke="var(--ok)" stroke-width="2.4"/>`;
+    let live = "";
+    if (p.availYears > 0) { const x = qX(p.availYears, d), right = x > d.w - 150; live = `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${d.pb}" stroke="var(--ok)" stroke-dasharray="3 4"/><text x="${(right ? x - 6 : x + 6).toFixed(1)}" y="36" text-anchor="${right ? "end" : "start"}" font-size="${d.fs - 1}" fill="var(--ok)" font-weight="600" class="lbl">path live ${Math.floor(REF + p.availYears + 0.99)}</text>`; }
+    // milestone strip below the axis, three rows so labels never collide
+    const row = (r) => d.pb + 40 + r * 17;
+    const pins = [[0, QMILE[0].at, 0, "FIPS 203, 204, 205"], [1, QMILE[1].at, 1, ctx.small ? "IR 8547" : "IR 8547 draft"], [1, 2030, ctx.small ? 3 : 1, ctx.small ? "deprecate" : "deprecate", ctx.small], [1, 2035, ctx.small ? 3 : 1, ctx.small ? "disallow" : "disallow"], [2, QMILE[2].at, 2, "Gidney, RSA-2048"]];
+    const guides = [2030, 2035].map((y) => `<line x1="${qX(y - REF, d).toFixed(1)}" x2="${qX(y - REF, d).toFixed(1)}" y1="24" y2="${row(ctx.small ? 3 : 1)}" stroke="var(--muted-2)" stroke-opacity=".6" stroke-dasharray="2 4"/>`).join("");
+    const marks = pins.map(([i, at, r, label, left]) => { const x = qX(at - REF, d), y = row(r); return `<a class="qmk" href="${QMILE[i].href}" data-i="${i}" rel="noopener" aria-label="${esc(QMILE[i].when + ": " + QMILE[i].text)}"><circle cx="${x.toFixed(1)}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><text x="${(left ? x - 11 : x + 11).toFixed(1)}" y="${y + 4}" text-anchor="${left ? "end" : "start"}" font-size="${d.fs - 1}" fill="var(--muted)">${esc(label)}</text><circle cx="${x.toFixed(1)}" cy="${y}" r="13" fill="transparent"/></a>`; }).join("");
+    const svg = `<svg class="qsvg" viewBox="0 0 ${d.w} ${d.h}" tabindex="0" role="slider" aria-label="Year" aria-valuemin="${Math.ceil(REF)}" aria-valuemax="${Math.floor(REF) + QSPAN - 1}" aria-valuenow="${state.qy}">${past}${grid}${guides}${exposure}${curves}${live}${marks}${qCursor()}</svg>`;
+    const leg = '<span class="lgt">Chance it has arrived</span>' + SC_IDS.map((k) => `<span><i style="background:${SC_COL[k]}"></i>${scnName(k)}</span>`).join("") + '<span class="lgt gap">Value still exposed</span><span><i class="area"></i>At the chosen stage</span>';
     const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}"${s === st ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${s === 3 ? "3+" : s}</button>`).join("");
-    return `<div class="qmain"><div class="legend">${leg}</div>${svg}<div class="qtip" id="qtip" hidden></div><p class="qhint">Drag across the chart or use the arrow keys to move the year. Hover a marker for its source.</p></div>
+    return `<div class="qmain"><div class="legend">${leg}</div>${svg}<div class="qtip" id="qtip" hidden></div><p class="qhint">Drag across the chart or use the arrow keys to move the year. The dots under the axis are public milestones, hover one for its source.</p></div>
       <div class="qside"><div id="qread">${qRead()}</div><div class="qpick"><p class="qhead">Pick a migration stage</p><div class="seg qseg" role="group" aria-label="Migration stage">${seg}</div><div id="qgrade">${qGrade()}</div></div></div>`;
   };
   const hudStats = () => ({ median: yr(Q.scenarios.baseline.medianYears), p35: Math.round(cdf(qYear(2035), Q.scenarios.baseline) * 100), early: yr(Q.scenarios.early.medianYears) });

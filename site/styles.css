@@ -110,7 +110,9 @@ td:not(.l):not(.wrap-cell){font-family:var(--font-mono);font-size:13px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verdigris) 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 @media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
 /* hero with gauge card */
-.hero{position:relative;padding:56px 0 36px;min-height:330px}
+.hero{position:relative;padding:64px 40px 44px;min-height:340px;margin-top:6px;background:#fcee09;color:#0a0a0a;border-radius:28px;overflow:hidden}
+.hero h1{color:#0a0a0a;text-shadow:2px 2px 0 rgba(0,222,240,.9)}
+@media (max-width:640px){.hero{padding:44px 20px 30px;border-radius:22px}}
 .hero .swarm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-grid{position:relative;z-index:1;max-width:820px}
 .hero h1{max-width:16ch}.hero .lede{margin:0;max-width:none}
@@ -232,5 +234,8 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 @media (prefers-reduced-motion:reduce){.qbar u{transition:none}}
 
 .qmain{position:relative}.qmk{cursor:pointer}.qmk:hover circle:first-of-type,.qmk:focus circle:first-of-type{fill:var(--ok)}.qmk:focus{outline:none}
-.qtip{position:absolute;z-index:3;width:min(270px,80%);padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border-strong);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:var(--muted);pointer-events:none}
+.qtip{position:absolute;z-index:3;width:min(230px,80%);padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border-strong);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:var(--muted);pointer-events:none}
 .qtip[hidden]{display:none}.qtip b{font:600 12px var(--font-mono);color:var(--accent-ink)}.qtip em{font-style:normal;font-size:12px;color:var(--muted-2)}
+
+.legend .lgt{color:var(--text);font-weight:500}.legend .gap{margin-left:10px}.legend i.area{background:rgba(63,134,84,.3);border:1.5px solid var(--ok);box-sizing:border-box}
+@media (max-width:640px){.qlab .legend{gap:6px 12px;font-size:12px}}
