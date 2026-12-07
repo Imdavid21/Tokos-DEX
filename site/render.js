@@ -228,8 +228,7 @@
     const sel = (v, cur) => (String(v) === String(cur) ? " selected" : "");
     const r = rowsPart();
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
-    return `<section class="hero"><canvas class="halftone" aria-hidden="true"></canvas>
-      <div class="hero-grid"><div class="hero-copy">
+    return `<section class="hero"><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
         <p class="lede">How much of a bank, payment network, asset or blockchain is still exposed on the day a quantum computer can break today's signatures. Every grade links to its evidence, and an entity with no reviewed evidence gets no grade.</p>
         <button type="button" class="herosearch" id="herosearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search ${ents.length} banks, chains, assets and more</span></button>

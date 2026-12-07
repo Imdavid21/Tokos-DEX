@@ -44,28 +44,6 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
-  // Halftone field: orange dots follow the baseline arrival curve, dense on the curve and thinning above it.
-  const halftone = () => {
-    const cv = document.querySelector(".halftone");
-    if (!cv || !Q) return;
-    const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2), SPAN = 34;
-    cv.width = w * dpr; cv.height = h * dpr;
-    const c = cv.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, w, h);
-    const rgb = getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "234,88,12";
-    const sc = Q.scenarios.baseline; let peak = 0; for (let t = 0.1; t < SPAN; t += 0.1) peak = Math.max(peak, R.f(t, sc.medianYears, sc.sigma));
-    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const cell = w < 700 ? 7 : 8;
-    for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
-      const t = (x / w) * SPAN, yc = h * (1 - 0.1 - 0.72 * (R.f(t, sc.medianYears, sc.sigma) / peak));
-      const dy = (yc - y) / h;
-      const v = Math.min(1, dy >= 0 ? Math.exp(-((dy / 0.07) ** 2)) + Math.exp(-dy / 0.12) * 0.3 : Math.exp(-((dy / 0.26) ** 2)) * 0.9);
-      if (rnd() > v * 1.05) continue;
-      const r = cell * 0.5 * (0.28 + 0.72 * v) * (0.7 + rnd() * 0.5);
-      c.fillStyle = `rgba(${rgb},${0.3 + 0.6 * v})`; c.beginPath(); c.arc(x + cell / 2, y + cell / 2, r, 0, 6.2832); c.fill();
-    }
-  };
-  let ht; window.addEventListener("resize", () => { clearTimeout(ht); ht = setTimeout(halftone, 120); });
-
   // Theme and header
   const themeBtn = document.getElementById("theme"), bar = document.getElementById("topbar");
   themeBtn.addEventListener("click", () => {
@@ -73,7 +51,6 @@
     document.documentElement.dataset.theme = next;
     document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#0e0f0c" : "#f2f1ec");
     try { localStorage.setItem("theme", next); } catch { /* storage can be unavailable */ }
-    halftone();
   });
   const scrolled = () => bar.toggleAttribute("data-scrolled", window.scrollY > 24);
   scrolled(); window.addEventListener("scroll", scrolled, { passive: true });
@@ -101,7 +78,7 @@
       document.querySelectorAll("#tbl th.sortable").forEach((th) => (th.dataset.k === state.sort ? th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
     };
     const toSector = (s) => { state.sector = s; state.full = !!s; state.shown = PAGE; const p = s ? R.U.sector(s) : R.U.home; if (p !== location.pathname) history.replaceState(null, "", p); head(R.parse(p)); };
-    bindGcard(); syncControls(); halftone();
+    bindGcard(); syncControls();
     document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }));
     onLive = () => { if ($("rows")) { top(); draw(); } };
     const bind = (id, key) => $(id).addEventListener("change", (ev) => { state[key] = ev.target.value; state.shown = PAGE; draw(); });
