@@ -6,7 +6,7 @@ Context for Claude Code. Read this first, then `README.md`, `data/README.md` and
 
 PQAI grades quantum readiness for finance and crypto: banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. It pivoted from onchain lending ratings in December 2026. The lending code is gone and lives only in git history at commit 246d50b16. Do not bring lending scoring back.
 
-Live site: https://pqai.uddalak.xyz (Vercel project `tokos-lending`, id prj_UWo0V3EDu7oCi8lHGZXHOjiMujOL, team team_Q4SrNl6fDwgNhEGc1rOCyNuo). Repo: Imdavid21/Tokos-DEX. Main auto deploys to production.
+Live site: https://pqai.uddalak.xyz (Vercel project `pqai` (renamed from tokos-lending, which still serves), id prj_UWo0V3EDu7oCi8lHGZXHOjiMujOL, team team_Q4SrNl6fDwgNhEGc1rOCyNuo). Repo: Imdavid21/Tokos-DEX. Main auto deploys to production.
 
 ## How a grade works
 
