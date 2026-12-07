@@ -43,88 +43,66 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
-  // Hero scene in the site palette: soft terracotta Blackwall on the right with glitching data rain, a faint skyline at the bottom.
-  // AI agents, drawn as hexagon nodes, fly in lanes linked into a mesh and break against the wall. Decorative only.
+  // Hero scene in the manner of Anthropic's illustration language: a calm cream field, thin ink line work, clay, olive and sky accents.
+  // AI agents are small radial sparks that follow soft curves to a tall gate (the firewall) and dissolve into dots against it.
   let swarmRaf = 0, swarmBound = false;
   const swarm = () => {
     cancelAnimationFrame(swarmRaf);
     const cv = document.querySelector(".swarm");
     if (!cv) return;
     const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, wx = 0, bow = 0, lanes = [], bars = [], city = [], rects = [], bits = [], lastT = 0;
+    let w = 0, h = 0, gx = 0, gy = 0, gR = 0, gH = 0, agents = [], ripples = [], rects = [], charge = 0, lastT = 0;
     const hs = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
-    const wallX = (y) => { const k = (y - h / 2) / (h * 0.6); return wx - (1 - Math.min(1, k * k)) * bow; };
     const textRects = () => {
       const h1 = document.querySelector(".hero h1"); if (!h1) return [];
       const r = document.createRange(); r.selectNodeContents(h1); const o = cv.getBoundingClientRect();
       return [...r.getClientRects()].map((q) => ({ l: q.left - o.left, t: q.top - o.top, r: q.right - o.left, b: q.bottom - o.top })).filter((q) => q.r - q.l > 4);
     };
     const nearText = (x, y) => { let d = 1e9; for (const q of rects) d = Math.min(d, Math.hypot(Math.max(q.l - x, 0, x - q.r), Math.max(q.t - y, 0, y - q.b))); return d; };
+    const gateLeft = (y) => { const dy = Math.abs(y - gy), flat = gH / 2 - gR; return dy <= flat ? gx - gR : gx - Math.sqrt(Math.max(0, gR * gR - (dy - flat) ** 2)); };
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wx = w * (w < 700 ? 0.82 : 0.74); bow = h * 0.12; rects = textRects();
-      const n = Math.max(9, Math.round(h / 21)), gap = w < 700 ? 76 : 62;
-      lanes = Array.from({ length: n }, (_, i) => ({ i, y: h * 0.08 + (h * 0.8) * i / (n - 1), v: 66 + 30 * Math.sin(i * 0.55), gap, off: (i * 31) % gap, hit: 0, hy: h / 2, ring: -9, pos: [] }));
-      bars = Array.from({ length: w < 700 ? 18 : 46 }, (_, i) => ({ x: wx - bow + hs(i, 1) * (w - wx + bow), y0: hs(i, 2) * h * 2, len: 24 + hs(i, 3) * 90, v: 40 + hs(i, 4) * 110, wd: 2 + Math.floor(hs(i, 5) * 3), c: hs(i, 6) }));
-      city = []; for (let L = 0; L < 2; L++) { let x = -10; while (x < w) { const bw = 14 + hs(x, L) * 30, bh = 26 + hs(x, L + 5) * (L ? 60 : 90); city.push({ x, bw, bh, L }); x += bw + 2 + hs(x, 9) * 8; } }
+      gx = w * (w < 700 ? 0.84 : 0.78); gy = h / 2; gR = Math.min(w * 0.05, 64); gH = h * 0.86; rects = textRects();
+      const n = w < 700 ? 30 : Math.min(90, Math.round(w / 20));
+      agents = Array.from({ length: n }, (_, i) => ({ y0: h * (0.08 + 0.84 * hs(i, 1)), ty: gy + (hs(i, 2) - 0.5) * gH * 0.86, T: 7 + hs(i, 3) * 6, ph: hs(i, 4), wob: hs(i, 5) * 6.28, r: 4.6 + hs(i, 6) * 3.2, lens: [0, 1, 2, 3, 4, 5, 6, 7].map((k) => hs(i, 10 + k)), rot: hs(i, 7) * 6.28, spin: (hs(i, 8) - 0.5) * 0.9, c: hs(i, 9) < 0.72 ? 0 : hs(i, 9) < 0.86 ? 1 : 2, done: -1 }));
     };
     const cs = getComputedStyle(document.documentElement);
     const rgbOf = (v, d) => { const m = cs.getPropertyValue(v).trim().replace("#", ""); const x = m.length === 3 ? m.replace(/./g, "$&$&") : m; return /^[0-9a-f]{6}$/i.test(x) ? [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16)).join(",") : d; };
-    let INK = "52,49,43", ACC = "223,138,91", EMB = "180,71,75", SUR = "250,249,246";
-    const hexa = (x, y, r) => { cx.beginPath(); for (let q = 0; q < 6; q++) { const an = q * 1.0472 + 0.5236; q ? cx.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r) : cx.moveTo(x + Math.cos(an) * r, y + Math.sin(an) * r); } cx.closePath(); };
-    const ACT = ["probing", "harvesting", "forging", "retrying"];
+    const pill = (inset) => { const r = gR - inset, top = gy - gH / 2 + gR, bot = gy + gH / 2 - gR; cx.beginPath(); cx.arc(gx, top, r, Math.PI, 0); cx.arc(gx, bot, r, 0, Math.PI); cx.closePath(); };
+    const bez = (a, b, c, d, u) => { const v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; };
+    const spark = (x, y, r, rot, lens, col, a) => { cx.strokeStyle = `rgba(${col},${a})`; cx.lineWidth = 1.5; cx.lineCap = "round"; cx.beginPath(); for (let k = 0; k < 8; k++) { const an = rot + (k * Math.PI) / 4, l = r * (0.55 + 0.45 * lens[k]); cx.moveTo(x + Math.cos(an) * r * 0.26, y + Math.sin(an) * r * 0.26); cx.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); } cx.stroke(); };
     const frame = (ts) => {
       if (!cv.isConnected) return;
-      const t = ts / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t;
-      cx.clearRect(0, 0, w, h); INK = rgbOf("--text", INK); ACC = rgbOf("--accent", ACC); EMB = rgbOf("--ember", EMB); SUR = rgbOf("--surface", SUR);
-      // skyline
-      for (const b of city) { cx.fillStyle = b.L ? `rgba(${INK},.035)` : `rgba(${INK},.06)`; cx.fillRect(b.x, h - b.bh, b.bw, b.bh); }
-      // the Blackwall
-      const gr = cx.createLinearGradient(wx - bow, 0, w, 0); gr.addColorStop(0, `rgba(${ACC},.1)`); gr.addColorStop(0.5, `rgba(${ACC},.36)`); gr.addColorStop(1, `rgba(${EMB},.55)`);
-      const fl = Math.floor(t * 4);
-      for (let y = 0; y < h; y += 6) {
-        const ex = wallX(y + 3) + (hs(y, fl) - 0.5) * (hs(y, 7) > 0.72 ? 12 : 3);
-        cx.fillStyle = gr; cx.fillRect(ex, y, w - ex + 2, 6);
-        if (hs(y, fl + 3) > 0.62) { cx.fillStyle = `rgba(${ACC},.9)`; cx.fillRect(ex - 2, y, 2, 6); }
-      }
-      for (const b of bars) { // data rain inside the wall
-        const y = ((t * b.v + b.y0) % (h + b.len)) - b.len;
-        if (b.x < wallX(y) + 6) continue;
-        cx.fillStyle = b.c > 0.8 ? `rgba(${INK},.16)` : b.c > 0.35 ? `rgba(${EMB},.4)` : `rgba(${ACC},.5)`; cx.fillRect(b.x, y, b.wd, b.len);
-      }
-      for (let g = 0; g < 5; g++) { const gy = hs(g, fl) * h, gx = wallX(gy) + 6 + hs(g, fl + 9) * 40; cx.fillStyle = g % 2 ? `rgba(${ACC},.5)` : `rgba(${INK},.14)`; cx.fillRect(gx, gy, 20 + hs(g, fl + 2) * 70, 2 + hs(g, fl + 5) * 4); }
-      cx.font = '11px "IBM Plex Mono", ui-monospace, monospace'; cx.textBaseline = "middle";
+      const t = ts / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t; charge *= Math.pow(0.25, dt);
+      const INK = rgbOf("--text", "52,49,43"), CLAY = "217,119,87", OLIVE = "120,140,93", SKY = "106,155,204", COL = [CLAY, OLIVE, SKY];
+      cx.clearRect(0, 0, w, h);
+      // the gate: a tall rounded doorway with a quiet lattice that brightens when agents arrive
+      pill(0); cx.fillStyle = `rgba(${CLAY},${0.05 + charge * 0.1})`; cx.fill();
+      cx.save(); pill(0); cx.clip();
+      cx.strokeStyle = `rgba(${INK},.09)`; cx.lineWidth = 1; cx.beginPath(); for (let x = gx - gR; x <= gx + gR; x += 9) { cx.moveTo(x, gy - gH / 2); cx.lineTo(x, gy + gH / 2); } for (let y = gy - gH / 2; y <= gy + gH / 2; y += 9) { cx.moveTo(gx - gR, y); cx.lineTo(gx + gR, y); } cx.stroke();
+      const sy = gy - gH / 2 + ((t * 55) % (gH + 120)) - 60, sg = cx.createLinearGradient(0, sy - 50, 0, sy + 50); sg.addColorStop(0, `rgba(${CLAY},0)`); sg.addColorStop(0.5, `rgba(${CLAY},${0.16 + charge * 0.12})`); sg.addColorStop(1, `rgba(${CLAY},0)`); cx.fillStyle = sg; cx.fillRect(gx - gR, sy - 50, gR * 2, 100);
+      cx.restore();
+      pill(0); cx.strokeStyle = `rgba(${INK},.55)`; cx.lineWidth = 1.5; cx.stroke();
+      pill(7); cx.strokeStyle = `rgba(${INK},.28)`; cx.lineWidth = 1; cx.setLineDash([3, 6]); cx.stroke(); cx.setLineDash([]);
       // agents
-      for (const L of lanes) {
-        L.hit *= Math.pow(0.02, dt); L.pos = [];
-        const C = wallX(L.y) + 50, n = Math.max(2, Math.floor(C / L.gap));
-        for (let j = 0; j < n; j++) {
-          const pos = (t * L.v + L.off + j * L.gap) % C, x = pos - 40, f = Math.max(0, Math.min(1, x / wx));
-          const y = h / 2 + (L.y - h / 2) * (1 - 0.2 * f * f * (3 - 2 * f)) + 3 * Math.sin(x * 0.012 + L.i * 0.9 + t * 1.2);
-          const hx = wallX(y) - 6;
-          if (x > hx) { if (t - L.ring > 0.5) { L.ring = t; L.hy = y; for (let q = 0; q < 7; q++) bits.push({ x: hx, y, vx: -(30 + hs(q, L.i) * 110), vy: (hs(q, L.i + 4) - 0.5) * 90, l: 1, c: q % 3 }); } L.hit = 1; continue; }
-          const fade = Math.min(1, Math.max(0, (x + 40) / (w * 0.1)), (hx - x) / 16), veil = 0.14 + 0.86 * Math.min(1, nearText(x, y) / 26), a = fade * veil;
-          L.pos.push({ x, y, a, j });
-          cx.globalAlpha = a;
-          const tail = 26 + f * 40; cx.strokeStyle = `rgba(${INK},.3)`; cx.lineWidth = 1.3; cx.setLineDash([4, 5]); cx.beginPath(); cx.moveTo(x - tail, y); cx.lineTo(x - 8, y); cx.stroke(); cx.setLineDash([]);
-          const sz = 4.2 + (L.i % 3) * 1; hexa(x, y, sz); cx.fillStyle = `rgba(${SUR},.95)`; cx.fill(); cx.strokeStyle = `rgba(${ACC},1)`; cx.lineWidth = 1.5; cx.stroke(); cx.fillStyle = `rgba(${INK},.85)`; cx.beginPath(); cx.arc(x, y, 1.4, 0, 6.2832); cx.fill();
-          if (L.i % 4 === 0 && j === 1 && w >= 700 && nearText(x, y) > 70) { // a tagged agent: target brackets and its state
-            cx.strokeStyle = `rgba(${INK},.8)`; cx.lineWidth = 1.2; cx.beginPath();
-            for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const bx = x + sx * 13, by = y + sy * 10; cx.moveTo(bx, by - sy * 5); cx.lineTo(bx, by); cx.lineTo(bx - sx * 5, by); }
-            cx.stroke(); cx.fillStyle = `rgba(${INK},.85)`; cx.fillText(`a-${1000 + ((L.i * 37 + 11) % 8999)} ${ACT[(L.i / 4 + Math.floor(t / 2)) % 4 | 0]}`, x + 19, y - 14);
-          }
-          cx.globalAlpha = 1;
+      for (const A of agents) {
+        const u = ((t / A.T + A.ph) % 1), fly = 0.86;
+        const ex = gateLeft(A.ty) - 8, P = (q) => [bez(-24, w * 0.28, w * 0.52, ex, q), bez(A.y0, A.y0 + Math.sin(A.wob + t * 0.25) * 42, A.ty + (A.y0 - A.ty) * 0.25 + Math.cos(A.wob) * 26, A.ty, q)];
+        const col = COL[A.c];
+        if (u < fly) {
+          const q = u / fly, e = q * q * (3 - 2 * q) * 0.35 + q * 0.65, [x, y] = P(e), veil = 0.12 + 0.88 * Math.min(1, nearText(x, y) / 28), a = Math.min(1, (x + 24) / (w * 0.07)) * veil;
+          let px = x, py = y; for (let k = 1; k <= 9; k++) { const [tx, ty] = P(Math.max(0, e - k * 0.012)); cx.strokeStyle = `rgba(${col},${a * 0.5 * (1 - k / 9)})`; cx.lineWidth = 1.5 * (1 - k / 11); cx.lineCap = "round"; cx.beginPath(); cx.moveTo(px, py); cx.lineTo(tx, ty); cx.stroke(); px = tx; py = ty; }
+          spark(x, y, A.r, A.rot + t * A.spin, A.lens, col, a * 0.95);
+          A.done = -1;
+        } else {
+          const d = (u - fly) / (1 - fly), [x, y] = P(1); // contact: ripple once, then four dots drift back and fade
+          if (A.done !== Math.floor(t / A.T + A.ph)) { A.done = Math.floor(t / A.T + A.ph); ripples.push({ x, y, t0: t }); charge = Math.min(1, charge + 0.05); }
+          for (let k = 0; k < 4; k++) { const an = Math.PI + (k - 1.5) * 0.55; cx.fillStyle = `rgba(${col},${(1 - d) * 0.8})`; cx.beginPath(); cx.arc(x + Math.cos(an) * d * 26, y + Math.sin(an) * d * 26, 1.7 * (1 - d * 0.5), 0, 6.2832); cx.fill(); }
         }
-        for (let q = 0; q < L.pos.length; q++) { // mesh: each agent links to the nearest one in the next lane
-          const A = L.pos[q], nx = lanes[L.i + 1]; if (!nx) break; let best = null, bd = 46;
-          for (const B of nx.pos || []) { const d = Math.abs(B.x - A.x); if (d < bd) { bd = d; best = B; } }
-          if (best) { cx.strokeStyle = `rgba(${INK},${0.16 * Math.min(A.a, best.a)})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x, A.y); cx.lineTo(best.x, best.y); cx.stroke(); }
-        }
-        if (L.hit > 0.04) { const ex = wallX(L.hy); cx.fillStyle = `rgba(${ACC},${L.hit * 0.7})`; cx.fillRect(ex - 14, L.hy + 1, 80 * L.hit + 20, 4); cx.fillStyle = `rgba(${SUR},${L.hit * 0.9})`; cx.fillRect(ex - 12, L.hy - 3, 70 * L.hit + 16, 5); cx.fillStyle = `rgba(${EMB},${L.hit * 0.55})`; cx.fillRect(ex - 4, L.hy - 6, 110 * L.hit, 11); }
       }
-      bits = bits.filter((b) => (b.l -= dt * 1.6) > 0);
-      for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; cx.fillStyle = b.c === 0 ? `rgba(${ACC},${b.l})` : b.c === 1 ? `rgba(${INK},${b.l * 0.7})` : `rgba(${EMB},${b.l})`; cx.fillRect(b.x, b.y, 2 + b.c * 1.5, 2 + (b.c % 2) * 2); }
+      ripples = ripples.filter((r) => t - r.t0 < 1);
+      for (const r of ripples) { const q = t - r.t0; cx.strokeStyle = `rgba(${CLAY},${(1 - q) * 0.7})`; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(r.x, r.y, 5 + q * 30, Math.PI - 1.1, Math.PI + 1.1); cx.stroke(); cx.strokeStyle = `rgba(${INK},${(1 - q) * 0.25})`; cx.beginPath(); cx.arc(r.x, r.y, 3 + q * 18, Math.PI - 1.1, Math.PI + 1.1); cx.stroke(); }
       if (!still && !document.hidden) swarmRaf = requestAnimationFrame(frame);
     };
     size();
