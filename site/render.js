@@ -178,21 +178,21 @@
     const base = Q.entities.filter((e) => e.sector !== "asset"), n = (k) => base.filter((e) => e.stageStatus === k).length;
     const parts = [["primary", "var(--verdigris)"], ["inherited", "var(--amber)"], ["secondary", "var(--accent)"], ["default", "var(--ember)"], ["unrated", "var(--muted-2)"]].map(([k, color]) => ({ k, color, n: n(k) }));
     const srcd = n("primary") + n("inherited");
-    return `<div class="donutbox">${donut(parts, `${Math.round((srcd / base.length) * 100)}%`, "sourced")}<ul class="leg">${parts.map((p) => `<li><i style="background:${p.color}"></i>${p.k}<b>${p.n}</b></li>`).join("")}</ul></div><p class="mini">Chains, banks, payments, market infrastructure, central banks and crypto firms. Assets inherit from their chains.</p>`;
+    return `<div class="donutbox">${donut(parts, `${Math.round((srcd / base.length) * 100)}%`, "sourced")}<ul class="leg">${parts.map((p) => `<li><i style="background:${p.color}"></i>${p.k}<b>${p.n}</b></li>`).join("")}</ul></div>`;
   };
   const bystageHTML = () => {
     const byStage = {}; assets().forEach((e) => { const v = val(e); if (v > 0) byStage[e.stage] = (byStage[e.stage] || 0) + v; });
     const tv = Object.values(byStage).reduce((a, b) => a + b, 0) || 1;
-    return Object.keys(byStage).sort().map((s) => `<div class="prow"><div><span>Stage ${s}, ${esc((Q.stageScale[s] || "").toLowerCase())}</span><b>${((byStage[s] / tv) * 100).toFixed(1)}%</b></div><div class="prog"><i style="width:${((byStage[s] / tv) * 100).toFixed(1)}%"></i></div><small>${money(byStage[s])}</small></div>`).join("") + '<p class="mini">Share of tracked asset value by the migration stage of its weakest chain.</p>';
+    return Object.keys(byStage).sort().map((s) => `<div class="prow"><div><span>Stage ${s}, ${esc((Q.stageScale[s] || "").toLowerCase())}</span><b>${((byStage[s] / tv) * 100).toFixed(1)}%</b></div><div class="prog"><i style="width:${((byStage[s] / tv) * 100).toFixed(1)}%"></i></div><small>${money(byStage[s])}</small></div>`).join("");
   };
   const topHTML = () => {
     const by = {};
     Q.entities.forEach((e) => { const v = e.rated && e.qel ? val(e) : null; if (!v) return; const r = (by[e.sector] ||= { n: 0, value: 0, x: 0 }); r.n++; r.value += v; r.x += v * e.qel[state.scn]; });
     const ranked = Q.sectors.filter((s) => by[s.id]).map((s) => ({ s, ...by[s.id] })).sort((a, b) => b.x - a.x).slice(0, 3);
     const bare = Q.sectors.filter((s) => !by[s.id]).sort((a, b) => b.count - a.count).slice(0, 3 - ranked.length)
-      .map((s) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${s.count} tracked, ${s.rated} graded, no market value</small></span></a>`).join("");
+      .map((s) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${s.rated} of ${s.count} graded</small></span></a>`).join("");
     return ranked
-      .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded, ${money(value)} tracked, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("") + bare;
+      .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("") + bare;
   };
   const KEYS = { name: (e) => e.name.toLowerCase(), grade: (e) => e.grade ?? "~", qel: (e) => e.qel?.[state.scn] ?? 9, value: (e) => val(e) ?? -1, exposed: (e) => (e.qel && val(e) ? val(e) * e.qel[state.scn] : -1), stage: (e) => e.stage ?? -1, stageStatus: (e) => e.stageStatus };
   const filtered = () => {
