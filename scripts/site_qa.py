@@ -204,7 +204,7 @@ def main():
         check(pg.locator(".cards .card").count() == len(q["sectors"]) + 1, "one card per sector plus all")
         check(pg.locator("#nav a").count() == 3 and pg.locator("#nav a.on").inner_text() == "Grades", "header lists three pages and marks the current one")
         # filters
-        pg.select_option("#sec", "bank"); pg.wait_for_timeout(200)
+        pg.click('.cards .card[href="/s/bank"]'); pg.wait_for_timeout(200)
         check(f"of {nb} matching" in cnt() and pg.evaluate("location.pathname") == "/s/bank", "sector filter shows banks only and moves to the sector path", cnt()[:60])
         pg.check("#ro"); pg.wait_for_timeout(200)
         nbr = len([e for e in ents if e["sector"] == "bank" and e["rated"]])

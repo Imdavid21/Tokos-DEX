@@ -231,7 +231,6 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 @media (max-width:860px){.qlab{grid-template-columns:1fr}.qmile{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.qbar u{transition:none}}
 
-:root[data-theme="dark"] .hero h1{text-shadow:-1px 0 rgba(90,215,255,.3),1px 0 rgba(255,148,96,.3)}
-.hero h1 em{display:inline-block;animation:glitch 7s steps(1) infinite}
-@keyframes glitch{0%,91%,95%,100%{transform:none}92%{transform:translate(-2px,1px) skewX(-6deg)}93%{transform:translate(3px,-1px)}94%{transform:translate(-1px,0) skewX(4deg)}}
-@media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+.qmain{position:relative}.qmk{cursor:pointer}.qmk:hover circle:first-of-type,.qmk:focus circle:first-of-type{fill:var(--ok)}.qmk:focus{outline:none}
+.qtip{position:absolute;z-index:3;width:min(270px,80%);padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border-strong);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:var(--muted);pointer-events:none}
+.qtip[hidden]{display:none}.qtip b{font:600 12px var(--font-mono);color:var(--accent-ink)}.qtip em{font-style:normal;font-size:12px;color:var(--muted-2)}
