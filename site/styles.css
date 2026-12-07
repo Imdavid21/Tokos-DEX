@@ -207,3 +207,4 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 .hrow .rdet a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.hhead{display:none}.hrow>summary{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.hrow .hch{display:none}.hrow .hdate{grid-column:1;order:3}}
 
+.big .grade.nr{min-width:0;height:30px;font:500 13px var(--font-sans);padding:0 14px;align-self:flex-start}

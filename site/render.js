@@ -289,7 +289,7 @@
     if (!e.rated) {
       return `${crumbFor(e)}<div class="ehead"><div><h1>${esc(e.name)}</h1><p>${esc(sub)}</p></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
-      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan. Evidence can be submitted through the source repository.</p>${roadBox(e)}${hackBox(e)}`;
+      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan.</p>${roadBox(e)}${hackBox(e)}`;
     }
     const sc = Q.scenarios;
     const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
