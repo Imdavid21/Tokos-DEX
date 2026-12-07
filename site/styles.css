@@ -230,3 +230,8 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 .qmile li{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.45}.qmile b{font:600 12px var(--font-mono);color:var(--accent-ink)}.qmile a{color:var(--muted)}.qmile a:hover{color:var(--text);text-decoration:underline}
 @media (max-width:860px){.qlab{grid-template-columns:1fr}.qmile{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.qbar u{transition:none}}
+
+:root[data-theme="dark"] .hero h1{text-shadow:-1px 0 rgba(90,215,255,.3),1px 0 rgba(255,148,96,.3)}
+.hero h1 em{display:inline-block;animation:glitch 7s steps(1) infinite}
+@keyframes glitch{0%,91%,95%,100%{transform:none}92%{transform:translate(-2px,1px) skewX(-6deg)}93%{transform:translate(3px,-1px)}94%{transform:translate(-1px,0) skewX(4deg)}}
+@media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}

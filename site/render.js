@@ -127,6 +127,7 @@
       <div class="qside"><div id="qread">${qRead()}</div><div class="qpick"><p class="qhead">Pick a migration stage</p><div class="seg qseg" role="group" aria-label="Migration stage">${seg}</div><div id="qgrade">${qGrade()}</div></div></div>
       <ul class="qmile">${mil}</ul>`;
   };
+  const hudStats = () => ({ median: yr(Q.scenarios.baseline.medianYears), p35: Math.round(cdf(qYear(2035), Q.scenarios.baseline) * 100), early: yr(Q.scenarios.early.medianYears) });
   const qClamp = (y) => Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), y));
   const qYearAt = (frac) => { const d = qdim(), t = ((frac * d.w - 40) / (d.w - 40 - 14)) * QSPAN; return Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), Math.round(REF + t - 1))); };
 
@@ -585,7 +586,7 @@
   return {
     ctx, PAGE, U, SECTOR,
     setData, setHacks, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
-    homeHTML, qClamp, qlabHTML, qCursor, qRead, qGrade, qYearAt, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
+    homeHTML, hudStats, qClamp, qlabHTML, qCursor, qRead, qGrade, qYearAt, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
     answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };
 });
