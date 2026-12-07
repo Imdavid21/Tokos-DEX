@@ -43,6 +43,63 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
+  // Hero swarm: a cloud of agents streams at a dotted firewall. Most are turned back in a spark, a few are absorbed. Decorative only.
+  let swarmRaf = 0, swarmBound = false;
+  const swarm = () => {
+    cancelAnimationFrame(swarmRaf);
+    const cv = document.querySelector(".swarm");
+    if (!cv) return;
+    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, wall = [], P = [], sparks = [], t0 = 0, vis = true;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // The firewall: a tall shield-like arc of dots, bowed toward the incoming swarm.
+      wall = [];
+      for (let y = h * 0.07; y < h * 0.93; y += 8) for (let c = 0; c < 4; c++) wall.push({ x: wallX(y) + c * 7, y, c, ph: Math.random() * 6.28, hit: 0 });
+      P = Array.from({ length: w < 700 ? 110 : 260 }, () => spawn(true));
+    };
+    const wallX = (y) => { const k = (y - h / 2) / (h * 0.43); return w * (w < 700 ? 0.86 : 0.8) - (1 - Math.min(1, k * k)) * h * 0.14; };
+    const spawn = (anywhere) => ({ x: anywhere ? rnd(0, w * 0.7) : rnd(-30, 0), y: rnd(h * 0.04, h * 0.96), vx: rnd(0.8, 2.1), vy: rnd(-0.25, 0.25), r: rnd(1.4, 3), back: 0, life: 1 });
+    const rgb = () => getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "223,138,91";
+    const frame = (ts) => {
+      if (!cv.isConnected) return;
+      if (!t0) t0 = ts; const tt = (ts - t0) / 1000, col = rgb();
+      cx.clearRect(0, 0, w, h);
+      for (const d of wall) { // wall dots shimmer and flare where hit
+        d.hit *= 0.92; const a = 0.38 + 0.14 * Math.sin(tt * 1.4 + d.ph) + d.hit * 0.7;
+        cx.fillStyle = `rgba(${col},${Math.min(0.95, a)})`; cx.beginPath(); cx.arc(d.x, d.y, 1.5 + d.hit * 1.8 + (d.c === 1 ? 0.5 : 0), 0, 6.2832); cx.fill();
+      }
+      for (const p of P) {
+        const wx = wallX(p.y);
+        if (!p.back) {
+          p.vy += rnd(-0.06, 0.06) + (h / 2 - p.y) * 0.00012; p.x += p.vx; p.y += p.vy;
+          if (p.x >= wx - 2) { // impact
+            for (const d of wall) if (Math.abs(d.y - p.y) < 14) d.hit = Math.min(1, d.hit + 0.5);
+            for (let i = 0; i < 4; i++) sparks.push({ x: p.x, y: p.y, vx: rnd(-2.2, -0.3), vy: rnd(-1.6, 1.6), l: 1 });
+            if (Math.random() < 0.18) { p.life = 0; } else { p.back = 1; p.vx = -rnd(0.5, 1.6); p.vy = rnd(-1.2, 1.2); }
+          }
+        } else { p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.life -= 0.012; }
+        const a = Math.max(0, p.life) * 1 * Math.min(1, 0.35 + p.x / (w * 0.35));
+        cx.fillStyle = `rgba(${col},${a})`; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill();
+        if (!p.back) { cx.strokeStyle = `rgba(${col},${a * 0.35})`; cx.lineWidth = p.r * 0.8; cx.beginPath(); cx.moveTo(p.x - p.vx * 7, p.y - p.vy * 7); cx.lineTo(p.x, p.y); cx.stroke(); }
+        if (p.life <= 0 || p.x < -40) Object.assign(p, spawn(false));
+      }
+      sparks = sparks.filter((s) => (s.l -= 0.05) > 0);
+      for (const s of sparks) { s.x += s.vx; s.y += s.vy; cx.fillStyle = `rgba(${col},${s.l * 0.8})`; cx.fillRect(s.x, s.y, 1.6, 1.6); }
+      if (!still && vis) swarmRaf = requestAnimationFrame(frame);
+    };
+    size();
+    if (still) { for (let i = 0; i < 40; i++) { for (const p of P) { p.x += p.vx * 3; } } frame(0); return; }
+    swarmRaf = requestAnimationFrame(frame);
+    if (!swarmBound) {
+      swarmBound = true; let rt;
+      window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(swarm, 150); });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(swarmRaf); else swarm(); });
+    }
+  };
+
   // Theme and header
   const themeBtn = document.getElementById("theme"), bar = document.getElementById("topbar");
   themeBtn.addEventListener("click", () => {
@@ -146,7 +203,7 @@
     if (rt.name === "home" || rt.name === "sector") { if (R.exists(rt)) homeBind(); }
     else if (rt.name === "entity") entityBind(rt.id);
     else if (rt.name === "roadmap") roadmapBind();
-    head(rt);
+    head(rt); swarm();
     if (!o.keepScroll && !(o.first && pre === location.pathname)) window.scrollTo(0, 0);
   };
   document.addEventListener("click", (ev) => {
