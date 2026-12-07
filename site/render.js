@@ -9,7 +9,7 @@
   const ctx = {
     Q: null, H: null, small: false, site: "",
     live: { chains: null, coins: null, stable: null },
-    state: { q: "", sector: "", full: false, ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "", scn: "baseline", sort: "value", dir: -1, shown: 60 },
+    state: { q: "", sector: "", full: false, ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "", scn: "baseline", qs: 1, qy: 2035, sort: "value", dir: -1, shown: 60 },
   };
   const state = ctx.state, live = ctx.live;
   const PAGE = 60, SCN = ["early", "baseline", "late"], SECTOR = {};
@@ -80,21 +80,55 @@
   const line = (a) => a.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("");
   const area = (a) => `${line(a)}L${a[a.length - 1][0].toFixed(1)} ${Y(0)}L${a[0][0].toFixed(1)} ${Y(0)}Z`;
 
-  // Home figure: when a capable quantum computer arrives, three scenarios
-  const heroChart = () => {
-    W = ctx.small ? 420 : 720; H = 300; AF = ctx.small ? 14 : 12;
-    const sc = Q.scenarios, ids = ["early", "baseline", "late"];
-    const peak = Math.max(...ids.map((k) => { let m = 0; for (let t = 0.1; t <= SPAN; t += 0.25) m = Math.max(m, f(t, sc[k].medianYears, sc[k].sigma)); return m; }));
-    const H0 = (t, k) => Y((f(t, sc[k].medianYears, sc[k].sigma) / peak) * 0.94);
-    const col = { early: "var(--loss)", baseline: "var(--arrive)", late: "var(--expo)" };
-    const name = { early: "Early", baseline: "Baseline", late: "Late" };
-    const paths = ids.map((k) => { const a = pts((t) => H0(t, k)); return `<path d="${area(a)}" fill="${col[k]}" opacity="${k === "baseline" ? 0.16 : 0.07}"/><path class="draw" pathLength="1" d="${line(a)}" fill="none" stroke="${col[k]}" stroke-width="2.6" stroke-linejoin="round"/>`; }).join("");
-    const marks = ids.map((k) => { const x = X(sc[k].medianYears); return `<line class="fade" x1="${x}" x2="${x}" y1="${Y(0)}" y2="${T + 4}" stroke="${col[k]}" stroke-dasharray="3 4" opacity=".8"/>`; }).join("");
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chance a capable quantum computer arrives in each year, for three scenarios. Medians: early ${yr(sc.early.medianYears)}, baseline ${yr(sc.baseline.medianYears)}, late ${yr(sc.late.medianYears)}.">${axes(false)}${paths}${marks}</svg>`;
-    W = 720; H = 300; AF = 12;
-    const leg = ids.map((k) => `<span><i style="background:${col[k]}"></i>${name[k]}, median ${yr(sc[k].medianYears)}</span>`).join("");
-    return `<figure class="figure"><div class="legend">${leg}</div>${svg}<figcaption>When a capable quantum computer could arrive. Each curve is one scenario and the dashed line marks its median year. The baseline follows a 2025 expert survey.</figcaption></figure>`;
+  // Home figure: an interactive model. Cumulative odds a capable quantum computer exists by each year, for three scenarios,
+  // against the exposed share of an entity at a chosen migration stage. Milestones link to public documents.
+  const erf = (x) => { const a = Math.abs(x), t = 1 / (1 + 0.3275911 * a), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a); return x < 0 ? -y : y; };
+  const cdf = (t, sc) => (t <= 0 ? 0 : 0.5 * (1 + erf((Math.log(t) - Math.log(sc.medianYears)) / (sc.sigma * Math.SQRT2))));
+  const QSPAN = 30, QSTAGES = [0, 1, 2, 3];
+  const QMILE = [
+    { when: "Aug 2024", text: "NIST publishes the first post-quantum standards, FIPS 203, 204 and 205.", href: "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" },
+    { when: "Nov 2024", text: "NIST draft IR 8547 sets 2030 to deprecate and 2035 to disallow RSA and elliptic curve signatures.", href: "https://csrc.nist.gov/pubs/ir/8547/ipd" },
+    { when: "May 2025", text: "Gidney estimates RSA-2048 could fall to under one million noisy qubits in under a week.", href: "https://arxiv.org/abs/2505.15917" },
+  ];
+  const qdim = () => (ctx.small ? { w: 420, h: 250, fs: 13 } : { w: 640, h: 250, fs: 12 });
+  const qX = (t, d) => 40 + (t / QSPAN) * (d.w - 40 - 14), qY = (v, d) => 24 + (1 - v) * (d.h - 24 - 30);
+  const qYear = (y) => y + 1 - REF; // end of year y, in years from the reference date
+  const qParams = (stage) => { const P = Q.parameters; return { e0: P.e0.value, dormant: P.dormant.value, halfLifeYears: P.halfLifeYears.value, availYears: Math.max(0, 3 - stage) * P.yearsPerStage.value }; };
+  const SC_IDS = ["early", "baseline", "late"], SC_COL = { early: "var(--loss)", baseline: "var(--arrive)", late: "var(--expo)" };
+  const qCursor = () => {
+    const d = qdim(), y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y), x = qX(t, d);
+    const dots = SC_IDS.map((k) => `<circle cx="${x.toFixed(1)}" cy="${qY(cdf(t, Q.scenarios[k]), d).toFixed(1)}" r="4.5" fill="${SC_COL[k]}" stroke="var(--surface)" stroke-width="2"/>`).join("");
+    return `<g id="qcur"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${d.h - 30}" stroke="var(--text)" stroke-opacity=".45"/>${dots}<text x="${Math.min(x + 6, d.w - 60).toFixed(1)}" y="${d.h - 36}" font-size="${d.fs}" fill="var(--text)" font-weight="600" class="lbl">${y}</text></g>`;
   };
+  const qRead = () => {
+    const y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y);
+    const rows = SC_IDS.map((k) => { const v = cdf(t, Q.scenarios[k]); return `<div class="qrow"><i style="background:${SC_COL[k]}"></i><span>${scnName(k)}, median ${yr(Q.scenarios[k].medianYears)}</span><b>${(v * 100).toFixed(0)}%</b><div class="qbar"><u style="width:${(v * 100).toFixed(1)}%;background:${SC_COL[k]}"></u></div></div>`; }).join("");
+    return `<p class="qhead">Chance a capable quantum computer exists by the end of <b>${y}</b></p>${rows}`;
+  };
+  const qGrade = () => {
+    const st = state.qs, p = qParams(st), x = simP(p, Q.scenarios.baseline), live = Math.floor(REF + p.availYears + 0.99);
+    const when = p.availYears === 0 ? "already live" : `live around ${live}`;
+    return `<p class="qhead">An entity at stage ${st}${st === 3 ? " or later" : ""}, ${esc((Q.stageScale[st] || "").toLowerCase())}</p><div class="qres"><span class="grade ${gcls(gradeOf(x))}">${gradeOf(x)}</span><span><b>${(x * 100).toFixed(1)}%</b> expected loss in the baseline scenario. Its post-quantum path is ${when}.</span></div>`;
+  };
+  const qlabHTML = () => {
+    const d = qdim(), st = state.qs, p = qParams(st);
+    let grid = "";
+    for (let y = 2030; y <= REF + QSPAN; y += 5) { const x = qX(y - REF, d); grid += `<line x1="${x}" x2="${x}" y1="24" y2="${d.h - 30}" stroke="var(--line)"/><text x="${x}" y="${d.h - 10}" text-anchor="middle" font-size="${d.fs}" fill="var(--dim)">${y}</text>`; }
+    [0, 0.5, 1].forEach((v) => (grid += `<line x1="40" x2="${d.w - 14}" y1="${qY(v, d)}" y2="${qY(v, d)}" stroke="var(--line)" ${v ? 'stroke-dasharray="3 4"' : ""}/><text x="32" y="${qY(v, d) + 4}" text-anchor="end" font-size="${d.fs}" fill="var(--dim)">${v * 100}%</text>`));
+    const curve = (fn) => { const a = []; for (let t = 0.05; t <= QSPAN; t += 0.25) a.push(`${a.length ? "L" : "M"}${qX(t, d).toFixed(1)} ${qY(fn(t), d).toFixed(1)}`); return a.join(""); };
+    const curves = SC_IDS.map((k) => `<path d="${curve((t) => cdf(t, Q.scenarios[k]))}" fill="none" stroke="${SC_COL[k]}" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
+    const expLine = `<path d="${curve((t) => expo(t, p))}" fill="none" stroke="var(--ok)" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    const mile = [[2030, ctx.small ? "Deprecate" : "NIST deprecates"], [2035, ctx.small ? "Disallow" : "NIST disallows"]].map(([y, l]) => { const x = qX(y - REF, d); return `<line x1="${x}" x2="${x}" y1="24" y2="${d.h - 30}" stroke="var(--ok)" stroke-opacity=".5" stroke-dasharray="2 4"/><text x="${x + 5}" y="36" font-size="${d.fs - 2}" fill="var(--muted)" class="lbl">${l}</text>`; }).join("");
+    const svg = `<svg class="qsvg" viewBox="0 0 ${d.w} ${d.h}" tabindex="0" role="slider" aria-label="Year" aria-valuemin="${Math.ceil(REF)}" aria-valuemax="${Math.floor(REF) + QSPAN - 1}" aria-valuenow="${state.qy}">${grid}${mile}${curves}${expLine}${qCursor()}</svg>`;
+    const leg = SC_IDS.map((k) => `<span><i style="background:${SC_COL[k]}"></i>${scnName(k)}</span>`).join("") + '<span><i class="dash"></i>Exposed share at the chosen stage</span>';
+    const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}"${s === st ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${s === 3 ? "3+" : s}</button>`).join("");
+    const mil = QMILE.map((m) => `<li><b>${m.when}</b><a href="${m.href}" rel="noopener">${esc(m.text)}</a></li>`).join("");
+    return `<div class="qmain"><div class="legend">${leg}</div>${svg}<p class="qhint">Drag across the chart or use the arrow keys to move the year.</p></div>
+      <div class="qside"><div id="qread">${qRead()}</div><div class="qpick"><p class="qhead">Pick a migration stage</p><div class="seg qseg" role="group" aria-label="Migration stage">${seg}</div><div id="qgrade">${qGrade()}</div></div></div>
+      <ul class="qmile">${mil}</ul>`;
+  };
+  const qClamp = (y) => Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), y));
+  const qYearAt = (frac) => { const d = qdim(), t = ((frac * d.w - 40) / (d.w - 40 - 14)) * QSPAN; return Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), Math.round(REF + t - 1))); };
 
   // Entity figure: arrival shape, exposed share, and the part that becomes expected loss
   const simP = (p, sc) => { let q = 0; for (let t = 0.0125; t < 150; t += 0.025) q += expo(t, p) * f(t, sc.medianYears, sc.sigma) * 0.025; return q; };
@@ -237,7 +271,7 @@
       <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
       <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
     </div>
-    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. These three scenarios are the ones every entity is scored against.</p>${heroChart()}
+    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. Move the year to read the odds, then pick a migration stage to see the grade it earns.</p><div class="qlab" id="qlab">${qlabHTML()}</div>
     <h2 id="list">Browse and filter</h2>
     <div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="${U.home}">All <span>${ents.length}</span></a>${sectorCards}</div>
     <div class="filters">
@@ -551,7 +585,7 @@
   return {
     ctx, PAGE, U, SECTOR,
     setData, setHacks, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
-    homeHTML, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
+    homeHTML, qClamp, qlabHTML, qCursor, qRead, qGrade, qYearAt, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
     answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };
 });

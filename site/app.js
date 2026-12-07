@@ -108,6 +108,25 @@
     }
   };
 
+  // Interactive quantum chart: scrub the year, pick a migration stage.
+  const qBind = () => {
+    const box = document.getElementById("qlab"); if (!box) return;
+    const setYear = (y) => {
+      y = R.qClamp(y); if (y === state.qy) return; state.qy = y;
+      const svg = box.querySelector(".qsvg"); svg.querySelector("#qcur").outerHTML = R.qCursor(); svg.setAttribute("aria-valuenow", y);
+      document.getElementById("qread").innerHTML = R.qRead();
+    };
+    let drag = false;
+    box.addEventListener("pointerdown", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv) return; drag = true; if (ev.pointerType === "mouse") sv.setPointerCapture?.(ev.pointerId); const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
+    box.addEventListener("pointermove", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || (ev.pointerType !== "mouse" && !drag)) return; const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
+    window.addEventListener("pointerup", () => { drag = false; });
+    box.addEventListener("keydown", (ev) => { if (!ev.target.closest(".qsvg") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) return; ev.preventDefault(); setYear({ ArrowLeft: state.qy - 1, ArrowRight: state.qy + 1, Home: 0, End: 9999 }[ev.key]); });
+    box.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-qs]"); if (!b) return; state.qs = +b.dataset.qs;
+      box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qs="${state.qs}"]`).focus();
+    });
+  };
+
   // Theme and header
   const themeBtn = document.getElementById("theme"), bar = document.getElementById("topbar");
   themeBtn.addEventListener("click", () => {
@@ -122,6 +141,7 @@
 
   // Home and sector pages
   const homeBind = () => {
+    qBind();
     const set = (id, v) => { $(id).value = v; };
     const syncControls = () => {
       set("q", state.q); set("fgrade", state.grade); set("fev", state.evidence); set("fstage", state.stage); set("fkind", state.kind); set("fcountry", state.country); set("sec", state.sector); $("ro").checked = state.ratedOnly;
