@@ -6,18 +6,18 @@
   --rc:20px;--r:10px;--accent:#df8a5b;
 }
 :root[data-theme="light"]{
-  --accent-ink:#b0522b;--bg:#f5f3ee;--surface:#fbfaf7;--surface-2:#ebe8e1;
+  --accent-ink:#b0522b;--bg:#ffffff;--surface:#faf9f6;--surface-2:#efede8;
   --text:#34312b;--text-soft:#45423a;--muted:#625f56;--muted-2:#6a675d;
   --border:rgba(52,49,43,.1);--border-strong:rgba(52,49,43,.24);--fill:rgba(52,49,43,.035);--fill-2:rgba(52,49,43,.06);
   --verdigris:#3f8654;--amber:#966618;--ember:#b4474b;
-  --glass:rgba(251,250,247,.84);--glass-line:rgba(52,49,43,.08);--on-grade:#fff;
+  --glass:rgba(255,255,255,.85);--glass-line:rgba(52,49,43,.08);--on-grade:#fff;
 }
 :root[data-theme="dark"]{
-  --accent-ink:#eba67f;--bg:#1a1815;--surface:#22201c;--surface-2:#2d2b26;
+  --accent-ink:#eba67f;--bg:#000000;--surface:#0f0e0d;--surface-2:#1e1c1a;
   --text:#ece9e2;--text-soft:#d8d4cb;--muted:#aaa69b;--muted-2:#96928a;
-  --border:#34312b;--border-strong:#52504a;--fill:rgba(236,233,226,.04);--fill-2:rgba(236,233,226,.08);
+  --border:#2a2825;--border-strong:#4a4844;--fill:rgba(236,233,226,.04);--fill-2:rgba(236,233,226,.08);
   --verdigris:#82c698;--amber:#e3bb70;--ember:#e8898d;
-  --glass:rgba(34,32,28,.78);--glass-line:rgba(255,255,255,.07);--on-grade:#1a1815;
+  --glass:rgba(15,14,13,.8);--glass-line:rgba(255,255,255,.07);--on-grade:#000000;
 }
 :root{--panel:var(--surface);--ink:var(--text);--dim:var(--muted);--line:var(--border);--soft:var(--fill-2);
   --arrive:var(--text);--arrive-a:var(--fill-2);--expo:var(--accent);--loss:var(--ember);--ok:var(--verdigris);--focus:var(--accent);
@@ -194,7 +194,7 @@ td small.kind{display:block;color:var(--muted-2);font:11px var(--font-sans)}
 .chip.ok{color:color-mix(in srgb,var(--verdigris) 72%,var(--text))}.chip.warn{color:color-mix(in srgb,var(--amber) 62%,var(--text))}.chip.bad{color:color-mix(in srgb,var(--ember) 72%,var(--text))}
 .gC{color:var(--on-grade)}:root[data-theme="light"] .gA,:root[data-theme="light"] .gB{background:#3f8654}
 .links a,.src a,.textlink{color:var(--accent-ink)}
-.tag.orange{background:var(--accent-ink);color:#fff}:root[data-theme="dark"] .tag.orange{color:#1a1815}
+.tag.orange{background:var(--accent-ink);color:#fff}:root[data-theme="dark"] .tag.orange{color:#000000}
 /* Answer first paragraph, citation, code, hacks list */
 .answer{color:var(--text);font-size:16.5px;line-height:1.55;margin-bottom:18px}
 .cite{font-size:13px}.cite .src a{word-break:break-all}
