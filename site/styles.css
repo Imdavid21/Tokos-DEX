@@ -3,21 +3,21 @@
   --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --font-serif:"Instrument Serif",Georgia,serif;
-  --rc:20px;--r:10px;--accent:#2563eb;
+  --rc:20px;--r:10px;--accent:#5b9bd0;
 }
 :root[data-theme="light"]{
-  --accent-ink:#1d4ed8;--bg:#fafafa;--surface:#ffffff;--surface-2:#f4f4f5;
-  --text:#09090b;--text-soft:#27272a;--muted:#52525b;--muted-2:#60606a;
-  --border:rgba(9,9,11,.1);--border-strong:rgba(9,9,11,.26);--fill:rgba(9,9,11,.035);--fill-2:rgba(9,9,11,.06);
-  --verdigris:#15803d;--amber:#b45309;--ember:#dc2626;
-  --glass:rgba(255,255,255,.82);--glass-line:rgba(9,9,11,.09);--on-grade:#fff;
+  --accent-ink:#2f6f9f;--bg:#f4f6f8;--surface:#fbfcfd;--surface-2:#e9edf1;
+  --text:#2b3340;--text-soft:#3d4757;--muted:#5f6b7b;--muted-2:#66727f;
+  --border:rgba(43,51,64,.1);--border-strong:rgba(43,51,64,.24);--fill:rgba(43,51,64,.035);--fill-2:rgba(43,51,64,.06);
+  --verdigris:#3b8561;--amber:#966618;--ember:#b4474d;
+  --glass:rgba(251,252,253,.84);--glass-line:rgba(43,51,64,.08);--on-grade:#fff;
 }
 :root[data-theme="dark"]{
-  --accent-ink:#60a5fa;--bg:#09090b;--surface:#111113;--surface-2:#1c1c20;
-  --text:#fafafa;--text-soft:#e4e4e7;--muted:#a1a1aa;--muted-2:#8e8e98;
-  --border:#27272a;--border-strong:#454550;--fill:rgba(250,250,250,.04);--fill-2:rgba(250,250,250,.08);
-  --verdigris:#4ade80;--amber:#fbbf24;--ember:#f87171;
-  --glass:rgba(17,17,19,.78);--glass-line:rgba(255,255,255,.08);--on-grade:#09090b;
+  --accent-ink:#8cbbe0;--bg:#14181d;--surface:#1b2027;--surface-2:#262c35;
+  --text:#e6e9ee;--text-soft:#d0d5dc;--muted:#a2abb8;--muted-2:#8f99a7;
+  --border:#2b323c;--border-strong:#475060;--fill:rgba(230,233,238,.04);--fill-2:rgba(230,233,238,.08);
+  --verdigris:#7cc9a0;--amber:#e3bb70;--ember:#e8898d;
+  --glass:rgba(27,32,39,.78);--glass-line:rgba(255,255,255,.07);--on-grade:#14181d;
 }
 :root{--panel:var(--surface);--ink:var(--text);--dim:var(--muted);--line:var(--border);--soft:var(--fill-2);
   --arrive:var(--text);--arrive-a:var(--fill-2);--expo:var(--accent);--loss:var(--ember);--ok:var(--verdigris);--focus:var(--accent);
@@ -128,7 +128,7 @@ td:not(.l):not(.wrap-cell){font-family:var(--font-mono);font-size:13px}
 .tile b{display:block;font:500 30px var(--font-mono);letter-spacing:-.025em;margin:12px 0 2px}.tile small{display:block;color:var(--muted-2);font:12px var(--font-mono);margin-bottom:10px}
 .go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);flex:none;transition:background .2s,color .2s}.go:hover{background:var(--text);color:var(--bg)}
 .tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;background:var(--fill-2);color:var(--text)}
-.tag.lime{background:#c8f169;color:#1f2a05}.tag.orange{background:color-mix(in srgb,var(--accent) 88%,#000 0%);color:#fff}
+.tag.lime{background:#d6eadd;color:#1f4a35}.tag.orange{background:color-mix(in srgb,var(--accent) 88%,#000 0%);color:#fff}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--rc);padding:18px 20px}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.ph h3{margin:0;font-size:15px}
@@ -192,9 +192,9 @@ td small.kind{display:block;color:var(--muted-2);font:11px var(--font-sans)}
 
 /* Contrast: chip text and grade pill text meet 4.5 to 1 in both themes */
 .chip.ok{color:color-mix(in srgb,var(--verdigris) 72%,var(--text))}.chip.warn{color:color-mix(in srgb,var(--amber) 62%,var(--text))}.chip.bad{color:color-mix(in srgb,var(--ember) 72%,var(--text))}
-.gC{color:var(--on-grade)}:root[data-theme="light"] .gA,:root[data-theme="light"] .gB{background:#15803d}
+.gC{color:var(--on-grade)}:root[data-theme="light"] .gA,:root[data-theme="light"] .gB{background:#3b8561}
 .links a,.src a,.textlink{color:var(--accent-ink)}
-.tag.orange{background:var(--accent-ink);color:#fff}:root[data-theme="dark"] .tag.orange{color:#09090b}
+.tag.orange{background:var(--accent-ink);color:#fff}:root[data-theme="dark"] .tag.orange{color:#14181d}
 /* Answer first paragraph, citation, code, hacks list */
 .answer{color:var(--text);font-size:16.5px;line-height:1.55;margin-bottom:18px}
 .cite{font-size:13px}.cite .src a{word-break:break-all}

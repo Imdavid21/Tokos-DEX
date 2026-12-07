@@ -48,7 +48,7 @@
   themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#09090b" : "#fafafa");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#14181d" : "#f4f6f8");
     try { localStorage.setItem("theme", next); } catch { /* storage can be unavailable */ }
   });
   const scrolled = () => bar.toggleAttribute("data-scrolled", window.scrollY > 24);
