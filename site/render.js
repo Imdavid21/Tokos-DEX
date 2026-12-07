@@ -270,7 +270,7 @@
     const sel = (v, cur) => (String(v) === String(cur) ? " selected" : "");
     const r = rowsPart();
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
-    return `<section class="hero"><div class="hero-react" aria-hidden="true"></div><div class="hero-grid"><div class="hero-copy">
+    return `<section class="hero"><canvas class="swarm" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
