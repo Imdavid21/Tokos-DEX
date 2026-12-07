@@ -78,7 +78,6 @@
     const bind = (id, key) => $(id).addEventListener("change", (ev) => { state[key] = ev.target.value; state.shown = PAGE; draw(); });
     bind("fgrade", "grade"); bind("fev", "evidence"); bind("fstage", "stage"); bind("fkind", "kind"); bind("fcountry", "country");
     $("sec").addEventListener("change", (ev) => { toSector(ev.target.value); syncControls(); draw(); });
-    $("herosearch").addEventListener("click", () => { $("list").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("q").focus({ preventScroll: true }), 350); });
     $("q").addEventListener("input", (ev) => { state.q = ev.target.value; state.shown = PAGE; draw(); });
     $("ro").addEventListener("change", (ev) => { state.ratedOnly = ev.target.checked; state.shown = PAGE; draw(); });
     $("clear").addEventListener("click", () => { Object.assign(state, { q: "", ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "" }); toSector(""); syncControls(); draw(); });
