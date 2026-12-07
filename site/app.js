@@ -43,14 +43,14 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
-  // Hero poster, after the Cyberpunk 2077 key art: acid yellow, black type with a cyan edge, a red glitching Blackwall on the right,
-  // a skyline at the bottom. Rogue AI agents fly in lanes, linked into a mesh, and break against the wall. Decorative only.
+  // Hero scene in the site palette: soft terracotta Blackwall on the right with glitching data rain, a faint skyline at the bottom.
+  // AI agents, drawn as hexagon nodes, fly in lanes linked into a mesh and break against the wall. Decorative only.
   let swarmRaf = 0, swarmBound = false;
   const swarm = () => {
     cancelAnimationFrame(swarmRaf);
     const cv = document.querySelector(".swarm");
     if (!cv) return;
-    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, hud = R.hudStats();
+    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, wx = 0, bow = 0, lanes = [], bars = [], city = [], rects = [], bits = [], lastT = 0;
     const hs = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
     const wallX = (y) => { const k = (y - h / 2) / (h * 0.6); return wx - (1 - Math.min(1, k * k)) * bow; };
@@ -69,30 +69,32 @@
       bars = Array.from({ length: w < 700 ? 18 : 46 }, (_, i) => ({ x: wx - bow + hs(i, 1) * (w - wx + bow), y0: hs(i, 2) * h * 2, len: 24 + hs(i, 3) * 90, v: 40 + hs(i, 4) * 110, wd: 2 + Math.floor(hs(i, 5) * 3), c: hs(i, 6) }));
       city = []; for (let L = 0; L < 2; L++) { let x = -10; while (x < w) { const bw = 14 + hs(x, L) * 30, bh = 26 + hs(x, L + 5) * (L ? 60 : 90); city.push({ x, bw, bh, L }); x += bw + 2 + hs(x, 9) * 8; } }
     };
-    const chev = (x, y, sz, col, dx, dy) => { cx.fillStyle = col; cx.beginPath(); cx.moveTo(x + sz + dx, y + dy); cx.lineTo(x - sz * 0.8 + dx, y - sz * 0.72 + dy); cx.lineTo(x - sz * 0.3 + dx, y + dy); cx.lineTo(x - sz * 0.8 + dx, y + sz * 0.72 + dy); cx.closePath(); cx.fill(); };
+    const cs = getComputedStyle(document.documentElement);
+    const rgbOf = (v, d) => { const m = cs.getPropertyValue(v).trim().replace("#", ""); const x = m.length === 3 ? m.replace(/./g, "$&$&") : m; return /^[0-9a-f]{6}$/i.test(x) ? [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16)).join(",") : d; };
+    let INK = "52,49,43", ACC = "223,138,91", EMB = "180,71,75", SUR = "250,249,246";
+    const hexa = (x, y, r) => { cx.beginPath(); for (let q = 0; q < 6; q++) { const an = q * 1.0472 + 0.5236; q ? cx.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r) : cx.moveTo(x + Math.cos(an) * r, y + Math.sin(an) * r); } cx.closePath(); };
     const ACT = ["probing", "harvesting", "forging", "retrying"];
     const frame = (ts) => {
       if (!cv.isConnected) return;
       const t = ts / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t;
-      cx.clearRect(0, 0, w, h);
+      cx.clearRect(0, 0, w, h); INK = rgbOf("--text", INK); ACC = rgbOf("--accent", ACC); EMB = rgbOf("--ember", EMB); SUR = rgbOf("--surface", SUR);
       // skyline
-      for (const b of city) { cx.fillStyle = b.L ? "rgba(0,0,0,.06)" : "rgba(0,0,0,.1)"; cx.fillRect(b.x, h - b.bh, b.bw, b.bh); }
+      for (const b of city) { cx.fillStyle = b.L ? `rgba(${INK},.035)` : `rgba(${INK},.06)`; cx.fillRect(b.x, h - b.bh, b.bw, b.bh); }
       // the Blackwall
-      const gr = cx.createLinearGradient(wx - bow, 0, w, 0); gr.addColorStop(0, "#0b0004"); gr.addColorStop(0.5, "#4d0014"); gr.addColorStop(1, "#d4002f");
+      const gr = cx.createLinearGradient(wx - bow, 0, w, 0); gr.addColorStop(0, `rgba(${ACC},.1)`); gr.addColorStop(0.5, `rgba(${ACC},.36)`); gr.addColorStop(1, `rgba(${EMB},.55)`);
       const fl = Math.floor(t * 4);
       for (let y = 0; y < h; y += 6) {
         const ex = wallX(y + 3) + (hs(y, fl) - 0.5) * (hs(y, 7) > 0.72 ? 12 : 3);
         cx.fillStyle = gr; cx.fillRect(ex, y, w - ex + 2, 6);
-        if (hs(y, fl + 3) > 0.62) { cx.fillStyle = "rgba(0,229,255,.85)"; cx.fillRect(ex - 2, y, 2, 6); }
+        if (hs(y, fl + 3) > 0.62) { cx.fillStyle = `rgba(${ACC},.9)`; cx.fillRect(ex - 2, y, 2, 6); }
       }
       for (const b of bars) { // data rain inside the wall
         const y = ((t * b.v + b.y0) % (h + b.len)) - b.len;
         if (b.x < wallX(y) + 6) continue;
-        cx.fillStyle = b.c > 0.8 ? "rgba(0,229,255,.55)" : b.c > 0.35 ? "rgba(255,60,100,.75)" : "rgba(10,0,4,.7)"; cx.fillRect(b.x, y, b.wd, b.len);
+        cx.fillStyle = b.c > 0.8 ? `rgba(${INK},.16)` : b.c > 0.35 ? `rgba(${EMB},.4)` : `rgba(${ACC},.5)`; cx.fillRect(b.x, y, b.wd, b.len);
       }
-      for (let g = 0; g < 5; g++) { const gy = hs(g, fl) * h, gx = wallX(gy) + 6 + hs(g, fl + 9) * 40; cx.fillStyle = g % 2 ? "rgba(0,229,255,.5)" : "rgba(255,255,255,.35)"; cx.fillRect(gx, gy, 20 + hs(g, fl + 2) * 70, 2 + hs(g, fl + 5) * 4); }
-      cx.font = '11px "IBM Plex Mono", ui-monospace, monospace'; cx.textBaseline = "middle"; cx.fillStyle = "rgba(255,255,255,.9)";
-      if (w >= 700) { cx.fillText("blackwall", wx + 22, 24); cx.fillStyle = "rgba(255,255,255,.65)"; cx.fillText(`baseline median ${hud.median}`, wx + 22, 42); }
+      for (let g = 0; g < 5; g++) { const gy = hs(g, fl) * h, gx = wallX(gy) + 6 + hs(g, fl + 9) * 40; cx.fillStyle = g % 2 ? `rgba(${ACC},.5)` : `rgba(${INK},.14)`; cx.fillRect(gx, gy, 20 + hs(g, fl + 2) * 70, 2 + hs(g, fl + 5) * 4); }
+      cx.font = '11px "IBM Plex Mono", ui-monospace, monospace'; cx.textBaseline = "middle";
       // agents
       for (const L of lanes) {
         L.hit *= Math.pow(0.02, dt); L.pos = [];
@@ -105,24 +107,24 @@
           const fade = Math.min(1, Math.max(0, (x + 40) / (w * 0.1)), (hx - x) / 16), veil = 0.14 + 0.86 * Math.min(1, nearText(x, y) / 26), a = fade * veil;
           L.pos.push({ x, y, a, j });
           cx.globalAlpha = a;
-          const tail = 26 + f * 40; cx.strokeStyle = "rgba(10,10,10,.55)"; cx.lineWidth = 1.4; cx.setLineDash([5, 4]); cx.beginPath(); cx.moveTo(x - tail, y); cx.lineTo(x - 8, y); cx.stroke(); cx.setLineDash([]);
-          const sz = 4.6 + (L.i % 3) * 1.1; chev(x, y, sz, "#00d6e8", -1.6, 1.6); chev(x, y, sz, "#0a0a0a", 0, 0);
-          if (L.i % 4 === 0 && j === 1) { // a tagged agent: target brackets and its state
-            cx.strokeStyle = "#0a0a0a"; cx.lineWidth = 1.2; cx.beginPath();
+          const tail = 26 + f * 40; cx.strokeStyle = `rgba(${INK},.3)`; cx.lineWidth = 1.3; cx.setLineDash([4, 5]); cx.beginPath(); cx.moveTo(x - tail, y); cx.lineTo(x - 8, y); cx.stroke(); cx.setLineDash([]);
+          const sz = 4.2 + (L.i % 3) * 1; hexa(x, y, sz); cx.fillStyle = `rgba(${SUR},.95)`; cx.fill(); cx.strokeStyle = `rgba(${ACC},1)`; cx.lineWidth = 1.5; cx.stroke(); cx.fillStyle = `rgba(${INK},.85)`; cx.beginPath(); cx.arc(x, y, 1.4, 0, 6.2832); cx.fill();
+          if (L.i % 4 === 0 && j === 1 && w >= 700 && nearText(x, y) > 70) { // a tagged agent: target brackets and its state
+            cx.strokeStyle = `rgba(${INK},.8)`; cx.lineWidth = 1.2; cx.beginPath();
             for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const bx = x + sx * 13, by = y + sy * 10; cx.moveTo(bx, by - sy * 5); cx.lineTo(bx, by); cx.lineTo(bx - sx * 5, by); }
-            cx.stroke(); cx.fillStyle = "#0a0a0a"; cx.fillText(`a-${1000 + ((L.i * 37 + 11) % 8999)} ${ACT[(L.i / 4 + Math.floor(t / 2)) % 4 | 0]}`, x + 19, y - 14);
+            cx.stroke(); cx.fillStyle = `rgba(${INK},.85)`; cx.fillText(`a-${1000 + ((L.i * 37 + 11) % 8999)} ${ACT[(L.i / 4 + Math.floor(t / 2)) % 4 | 0]}`, x + 19, y - 14);
           }
           cx.globalAlpha = 1;
         }
         for (let q = 0; q < L.pos.length; q++) { // mesh: each agent links to the nearest one in the next lane
           const A = L.pos[q], nx = lanes[L.i + 1]; if (!nx) break; let best = null, bd = 46;
           for (const B of nx.pos || []) { const d = Math.abs(B.x - A.x); if (d < bd) { bd = d; best = B; } }
-          if (best) { cx.strokeStyle = `rgba(10,10,10,${0.2 * Math.min(A.a, best.a)})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x, A.y); cx.lineTo(best.x, best.y); cx.stroke(); }
+          if (best) { cx.strokeStyle = `rgba(${INK},${0.16 * Math.min(A.a, best.a)})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(A.x, A.y); cx.lineTo(best.x, best.y); cx.stroke(); }
         }
-        if (L.hit > 0.04) { const ex = wallX(L.hy); cx.fillStyle = `rgba(0,229,255,${L.hit * 0.8})`; cx.fillRect(ex - 14, L.hy + 1, 80 * L.hit + 20, 4); cx.fillStyle = `rgba(255,255,255,${L.hit})`; cx.fillRect(ex - 12, L.hy - 3, 70 * L.hit + 16, 5); cx.fillStyle = `rgba(255,0,60,${L.hit * 0.9})`; cx.fillRect(ex - 4, L.hy - 6, 110 * L.hit, 11); }
+        if (L.hit > 0.04) { const ex = wallX(L.hy); cx.fillStyle = `rgba(${ACC},${L.hit * 0.7})`; cx.fillRect(ex - 14, L.hy + 1, 80 * L.hit + 20, 4); cx.fillStyle = `rgba(${SUR},${L.hit * 0.9})`; cx.fillRect(ex - 12, L.hy - 3, 70 * L.hit + 16, 5); cx.fillStyle = `rgba(${EMB},${L.hit * 0.55})`; cx.fillRect(ex - 4, L.hy - 6, 110 * L.hit, 11); }
       }
       bits = bits.filter((b) => (b.l -= dt * 1.6) > 0);
-      for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; cx.fillStyle = b.c === 0 ? `rgba(0,214,232,${b.l})` : b.c === 1 ? `rgba(10,10,10,${b.l})` : `rgba(255,0,60,${b.l})`; cx.fillRect(b.x, b.y, 2 + b.c * 1.5, 2 + (b.c % 2) * 2); }
+      for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; cx.fillStyle = b.c === 0 ? `rgba(${ACC},${b.l})` : b.c === 1 ? `rgba(${INK},${b.l * 0.7})` : `rgba(${EMB},${b.l})`; cx.fillRect(b.x, b.y, 2 + b.c * 1.5, 2 + (b.c % 2) * 2); }
       if (!still && !document.hidden) swarmRaf = requestAnimationFrame(frame);
     };
     size();
