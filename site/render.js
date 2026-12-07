@@ -90,7 +90,7 @@
     { when: "Nov 2024", at: 2024.87, h: 0.26, text: "NIST draft IR 8547 sets 2030 to deprecate and 2035 to disallow RSA and elliptic curve signatures.", href: "https://csrc.nist.gov/pubs/ir/8547/ipd" },
     { when: "May 2025", at: 2025.37, h: 0.4, text: "Gidney estimates RSA-2048 could fall to under one million noisy qubits in under a week.", href: "https://arxiv.org/abs/2505.15917" },
   ];
-  const qdim = () => (ctx.small ? { w: 420, h: 338, pb: 224, fs: 13 } : { w: 640, h: 312, pb: 220, fs: 12 });
+  const qdim = () => (ctx.small ? { w: 420, h: 338, pb: 224, fs: 14 } : { w: 640, h: 360, pb: 262, fs: 12.5 });
   const QBACK = 3, qX = (t, d) => 40 + ((t + QBACK) / (QSPAN + QBACK)) * (d.w - 40 - 22), qY = (v, d) => 24 + (1 - v) * (d.pb - 24);
   const qYear = (y) => y + 1 - REF; // end of year y, in years from the reference date
   const qParams = (stage) => { const P = Q.parameters; return { e0: P.e0.value, dormant: P.dormant.value, halfLifeYears: P.halfLifeYears.value, availYears: Math.max(0, 3 - stage) * P.yearsPerStage.value }; };
@@ -205,16 +205,16 @@
 
   // Home
 
+  const TIPS = { "Graded entities": "Entities with a reviewed public document on their post-quantum migration.", "Value tracked": "Live market value of the assets PQAI grades.", "Value exposed": "Value times quantum expected loss, in the selected arrival scenario." };
+  const findingText = () => { const gs = [...new Set(Q.entities.filter((e) => e.rated).map((e) => e.grade))]; return gs.length === 1 ? `Every graded entity is ${gs[0]} today.` : `Graded entities span ${gs.sort().join(", ")}.`; };
   const tilesHTML = () => {
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
-    const chains = ents.filter((e) => e.sector === "chain"), sourcedChains = chains.filter((e) => e.stageStatus !== "default").length;
-    const w1 = weighted(state.scn);
+        const w1 = weighted(state.scn);
     return [
       ["Graded entities", `${rated} of ${ents.length}`, `${ents.length - rated} awaiting evidence`, "", U.home],
       ["Value tracked", money(w1.value), "assets, live", "live", U.sector("asset")],
       ["Value exposed", money(w1.exposed), `${scnName(state.scn).toLowerCase()} arrival, rate times value`, "", U.sector("asset")],
-      ["Chains with a sourced stage", `${sourcedChains} of ${chains.length}`, "others held at stage 0", sourcedChains < chains.length / 2 ? "low" : "", U.sector("chain")],
-    ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span>${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
+    ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span title="${esc(TIPS[t] ?? "")}">${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
   };
   const evmixHTML = () => {
     const base = Q.entities.filter((e) => e.sector !== "asset"), n = (k) => base.filter((e) => e.stageStatus === k).length;
@@ -247,7 +247,7 @@
   const shownN = () => (state.full ? Infinity : state.shown);
   const rowsPart = () => {
     const key = KEYS[state.sort];
-    const xs = filtered().sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : a.name.localeCompare(b.name)) * (x === y ? 1 : state.dir); });
+    const xs = filtered().sort((a, b) => { const x = key(a), y = key(b); if (a.rated !== b.rated) return a.rated ? -1 : 1; return (x < y ? -1 : x > y ? 1 : a.name.localeCompare(b.name)) * (x === y ? 1 : state.dir); });
     const n = shownN();
     const rows = xs.slice(0, n).map((e) => {
       const sub = [sectorName(e), e.assetKind, e.symbol, e.country].filter(Boolean).join(", ");
@@ -256,8 +256,9 @@
       const pips = e.stage == null ? '<span class="dim">n/a</span>' : `<span class="pips" title="Stage ${e.stage} of 5">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i <= e.stage ? "f" : ""}"></i>`).join("")}</span>`;
       const vc = v == null ? '<span class="dim">n/a</span>' : `${money(v)}<small class="kind">${MKIND[e.market.kind]}</small>`;
       const ex = v != null && e.qel ? money(v * q) : '<span class="dim">n/a</span>';
-      return `<tr><td class="l who"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></td><td class="l">${grade(g)}</td><td>${exp}</td><td>${vc}</td><td class="hide-s">${ex}</td><td class="l hide-s">${pips}</td><td class="l hide-s"><span class="ev ${KIND[e.stageStatus] ?? ""}"><i></i>${esc(e.stageStatus)}</span></td></tr>`;
-    }).join("") || '<tr><td class="l" colspan="7">No entity matches. Clear the search or the filters.</td></tr>';
+      if (!e.rated) return `<tr class="nr-row" data-href="${U.entity(e.id)}"><td class="l who"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></td><td class="l">${grade(null)}</td><td class="l dim" colspan="5">No reviewed evidence yet</td></tr>`;
+      return `<tr data-href="${U.entity(e.id)}"><td class="l who"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></td><td class="l">${grade(g)}</td><td>${exp}</td><td>${vc}</td><td class="hide-s">${ex}</td><td class="l hide-s">${pips}</td><td class="l hide-s"><span class="ev ${KIND[e.stageStatus] ?? ""}"><i></i>${esc(e.stageStatus)}</span></td></tr>`;
+    }).join("") || '<tr><td class="l" colspan="7">No entity matches. <button type="button" class="ghost" data-reset>Reset filters</button></td></tr>';
     return { rows, more: xs.length > n, count: `${Math.min(xs.length, n)} of ${xs.length} matching` };
   };
   const sortAttr = (k) => (k === state.sort ? ` aria-sort="${state.dir > 0 ? "ascending" : "descending"}"` : "");
@@ -272,8 +273,11 @@
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
     return `<section class="hero"><canvas class="swarm" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
+        <p class="hero-lede">Letter grades for how soon banks, payment networks, chains and assets can survive a quantum computer.</p>
+        <a class="cta" href="${U.home}" data-scroll="list">See the grades</a>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
+    <p class="finding">${findingText()}</p>
     <div class="trio">
       <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
       <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
