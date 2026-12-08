@@ -14,9 +14,28 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-08T02:01:53.886Z",
- "count": 971,
+ "syncedAt": "2026-12-08T18:29:04.550Z",
+ "count": 976,
  "incidents": [
+  {
+   "id": "mstfinance-2026-12-07",
+   "date": "2026-12-07",
+   "name": "MSTFinance",
+   "classification": "Protocol Logic",
+   "technique": "Swap Logic Flaw",
+   "amountUsd": 2600000,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 7, 2026, MSTFinance experienced an exploit on BNB Chain involving its subscription mechanism and the MST/USDT liquidity pool on PancakeSwap. A flash-loan-funded transaction triggered the subscription process, altering the pool's token balances and reserves and enabling subsequent swaps at distorted prices. Security researchers initially estimated approximately $2.6 million in losses, although the final amount remains unconfirmed",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
   {
    "id": "dory-2026-12-06",
    "date": "2026-12-06",
@@ -32,6 +51,61 @@
    "target": "DeFi Protocol",
    "language": "Solidity",
    "description": "On December 6, 2026, an attacker exploited Dory on Arbitrum, transferring DORY tokens from approximately 2,250 user wallets and minting an additional 1 million unbacked DORY through the rewards distributor. The attacker consolidated the tokens and sold them through Uniswap, obtaining approximately $2.31 million USDC. The specific vulnerability that enabled the unauthorized wallet transfers and token minting remains undisclosed",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "hegic-2026-12-06",
+   "date": "2026-12-06",
+   "name": "Hegic",
+   "classification": "Key Compromise",
+   "technique": "Private Key Compromised",
+   "amountUsd": 1880000,
+   "returnedUsd": null,
+   "chains": [
+    "Arbitrum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 6, 2026, an attacker compromised the private key associated with Hegic's operational administrator, manager.hegic.eth. The attacker used the account's existing administrative privileges to grant control of Hegic's OperationalTreasury and CoverPool contracts to a malicious contract, then invoked privileged functions to withdraw approximately $1.88M from protocol-controlled funds on Arbitrum. The stolen stablecoins were subsequently transferred to Ethereum and converted into DAI. Hegic confirmed the operational key compromise, stated that its main treasury address remained secure, and announced plans to compensate affected Stake'n'Cover participants and token holders",
+   "source": null,
+   "defillamaId": "128",
+   "ai": null
+  },
+  {
+   "id": "iota-evm-2026-12-06",
+   "date": "2026-12-06",
+   "name": "IOTA EVM",
+   "classification": null,
+   "technique": null,
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "IOTA EVM"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "On December 6, 2026, IOTA EVM experienced a security incident involving cross-chain USDT transfers, with an estimated financial impact of approximately $300K. IOTA paused IOTA EVM and coordinated with bridge partners to suspend cross-chain messaging in both directions while investigating the issue. The team stated that user funds on IOTA L1 and IOTA EVM were unaffected. The underlying vulnerability, affected bridge route, and whether any funds were stolen remain unconfirmed",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "bebop-2026-12-05",
+   "date": "2026-12-05",
+   "name": "Bebop",
+   "classification": "Input Validation",
+   "technique": "Signature Verification Flaw",
+   "amountUsd": 5300000,
+   "returnedUsd": null,
+   "chains": [],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 5, 2026, an attacker exploited a flaw in Bebop's settlement contract signature-validation mechanism, enabling unauthorized transfers of approximately $5.3 million in assets belonging to two market makers. Bebop stated that ordinary user wallets and approvals were not exposed and that Bebop Options, RFQA, and bopAMM were unaffected. The team suspended all services within 20 minutes of the first report and coordinated with affected market makers and SEAL 911. Approximately $5.24 million of the stolen funds was subsequently frozen, although no completed recovery has been confirmed",
    "source": null,
    "defillamaId": null,
    "ai": null
@@ -288,6 +362,25 @@
    "ai": null
   },
   {
+   "id": "superfluid-2026-11-26",
+   "date": "2026-11-26",
+   "name": "Superfluid",
+   "classification": "Social Engineering",
+   "technique": "Impersonation Scam",
+   "amountUsd": 950000,
+   "returnedUsd": null,
+   "chains": [
+    "Optimism"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "An attacker used social engineering through a GitHub issue to obtain Superfluid's approval for registering a malicious Super App factory on Optimism on November 20, 2026. The attacker subsequently registered malicious applications that exploited weaknesses in protocol callback and balance validation, draining reserves backing nine Super Tokens starting November 26, with additional withdrawals on December 3–4. Approximately $950K was lost through reserve withdrawals and sales of unbacked tokens. Superfluid revoked the factory's registration permissions on December 4 and announced plans to strengthen callback balance checks and address affected token balances",
+   "source": null,
+   "defillamaId": "693",
+   "ai": null
+  },
+  {
    "id": "svt-2026-11-26",
    "date": "2026-11-26",
    "name": "SVT",
@@ -367,9 +460,9 @@
    "id": "chainflip-amm-2026-11-21",
    "date": "2026-11-21",
    "name": "Chainflip AMM",
-   "classification": "Key Compromise",
-   "technique": "Validator Key Compromised",
-   "amountUsd": 11960000,
+   "classification": "Frontend & Infrastructure",
+   "technique": "Key Leaked via Infrastructure",
+   "amountUsd": 12600000,
    "returnedUsd": null,
    "chains": [
     "Ethereum",
@@ -378,7 +471,7 @@
    "bridge": true,
    "target": "DeFi Protocol",
    "language": "Solidity",
-   "description": "An attacker exploited a vulnerability affecting Chainflip's aggregate validator signing system to authorize unauthorized withdrawals from its Bitcoin and Ethereum vaults. Approximately 122.86 BTC was stolen from the Bitcoin vault, followed by 520.22 ETH, 3.25M USDC and 758K USDT from the Ethereum vault, totaling approximately $12M. The Ethereum proceeds were converted to ETH and sent through Tornado Cash. Chainflip subsequently disclosed that it had identified the mechanism of signing-key exposure and implemented measures to prevent recurrence, but has not publicly detailed the technical root cause",
+   "description": "On November 21, 2026, Chainflip experienced an exploit affecting its Bitcoin and Ethereum vaults. According to Chainflip's investigation, the incident involved a vulnerability in the ZeroMQ networking library used for validator communications, which enabled unauthorized access to validator processes and the extraction of vault signing-key shares. The compromised signing authority was subsequently used to withdraw assets valued at approximately $12.6 million from the vaults. Chainflip paused network operations, rotated signing keys, deployed a software update addressing the vulnerability, and initiated recovery and security-hardening measures",
    "source": null,
    "defillamaId": "3853",
    "ai": null
