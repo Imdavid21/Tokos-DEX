@@ -114,10 +114,6 @@
     const y = qClamp(state.qy), k = state.qk, v = cdf(qYear(y), Q.scenarios[k]);
     return `<div class="qbig"><b>${(v * 100).toFixed(0)}%</b><span>chance a capable quantum computer exists by the end of ${y}</span><small>${scnName(k)} arrival, median ${yr(Q.scenarios[k].medianYears)}</small></div>`;
   };
-  const qGrade = () => {
-    const st = state.qs, x = simP(qParams(st), Q.scenarios.baseline), g = qNotch(x);
-    return `<div class="qres"><span class="grade ${gcls(g)}">${g}</span><span><b>${(x * 100).toFixed(1)}%</b> expected loss. ${esc(Q.stageScale[st] || "")}${st === 3 ? " or later" : ""}, baseline arrival.</span></div>`;
-  };
   const qlabHTML = () => {
     const d = qdim(), st = state.qs, p = qParams(st), x1 = d.w - d.r;
     let grid = "";
@@ -142,7 +138,7 @@
     const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}" aria-pressed="${s === st}">${s === 3 ? "3+" : s}</button>`).join("");
     return `<div class="qtop"><div id="qread">${qRead()}</div></div>
       <div class="qmain">${svg}<div class="qtip" id="qtip" hidden></div></div>
-      <div class="qfoot"><div class="qpick"><span class="qlbl" title="How far an entity has moved to post-quantum signatures: 0 no plan, 1 draft proposals, 2 testnet or accepted spec, 3 opt-in on mainnet. It sets when the green exposure starts to fall.">Migration stage</span><div class="qnums" role="group" aria-label="Migration stage">${seg}</div></div><div id="qgrade">${qGrade()}</div></div>`;
+      <div class="qfoot"><div class="qpick"><span class="qlbl" title="How far an entity has moved to post-quantum signatures: 0 no plan, 1 draft proposals, 2 testnet or accepted spec, 3 opt-in on mainnet. It sets when the green exposure starts to fall.">Migration stage</span><div class="qnums" role="group" aria-label="Migration stage">${seg}</div></div></div>`;
   };
   const hudStats = () => ({ median: yr(Q.scenarios.baseline.medianYears), p35: Math.round(cdf(qYear(2035), Q.scenarios.baseline) * 100), early: yr(Q.scenarios.early.medianYears) });
   const qTip = (i) => { const m = QMILE[i]; return `<b>${m.when}</b><a href="${m.href}" rel="noopener">${esc(m.text)}</a>`; };
@@ -665,7 +661,7 @@
   return {
     ctx, PAGE, U, SECTOR,
     setData, setHacks, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
-    homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qGrade, qYearAt, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
+    homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qYearAt, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
     answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };
 });
