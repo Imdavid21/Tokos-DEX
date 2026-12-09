@@ -1402,7 +1402,11 @@
    "domain": "maybank.com"
   },
   "cimb": {
-   "qid": null
+   "qid": "Q3045976",
+   "label": "CIMB",
+   "description": "Malaysian financial company",
+   "website": "http://www.cimb.com",
+   "domain": "cimb.com"
   },
   "public-bank-berhad": {
    "qid": "Q3046561",
@@ -2108,7 +2112,11 @@
    "domain": "uco.bank.in"
   },
   "bank-of-maharashtra": {
-   "qid": null
+   "qid": "Q2004304",
+   "label": "Bank of Maharashtra",
+   "description": "Indian public sector bank",
+   "website": "https://bankofmaharashtra.bank.in/",
+   "domain": "bankofmaharashtra.bank.in"
   },
   "idbi-bank": {
    "qid": "Q3633485",
@@ -2146,7 +2154,11 @@
    "domain": "idfcfirst.bank.in"
   },
   "bandhan-bank": {
-   "qid": null
+   "qid": "Q19882235",
+   "label": "Bandhan Bank",
+   "description": "Indian private sector bank",
+   "website": "https://www.bandhan.bank.in/",
+   "domain": "bandhan.bank.in"
   },
   "rbl-bank": {
    "qid": "Q74982656",
