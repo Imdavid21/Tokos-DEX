@@ -14,9 +14,28 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-08T18:29:04.550Z",
- "count": 976,
+ "syncedAt": "2026-12-09T04:04:37.526Z",
+ "count": 977,
  "incidents": [
+  {
+   "id": "dorkfi-2026-12-07",
+   "date": "2026-12-07",
+   "name": "DorkFi",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Key Leaked via Infrastructure",
+   "amountUsd": 9250,
+   "returnedUsd": null,
+   "chains": [
+    "Algorand"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "On December 7, 2026, DorkFi experienced a security incident involving unauthorized access to its off-chain infrastructure and price-feed operations. According to the team's investigation, an externally accessible administrative service was compromised, allowing an operational key to be used to publish inaccurate ALGO prices. The altered valuations enabled borrowing against overstated collateral in two Algorand lending pools, resulting in approximately $9,250 in reported losses. DorkFi paused its lending pools, restored the correct price feed, rotated affected keys, and announced plans to cover the resulting bad debt",
+   "source": null,
+   "defillamaId": "7531",
+   "ai": null
+  },
   {
    "id": "mstfinance-2026-12-07",
    "date": "2026-12-07",
