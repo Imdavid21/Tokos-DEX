@@ -136,6 +136,8 @@
     box.addEventListener("click", (ev) => {
       const mk = ev.target.closest(".qmk");
       if (mk && matchMedia("(hover: none)").matches && tip().dataset.i !== mk.dataset.i) { ev.preventDefault(); showTip(mk); return; } // touch: first tap shows, second opens
+      const k = ev.target.closest("[data-qk]");
+      if (k) { state.qk = k.dataset.qk; box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qk="${state.qk}"]`).focus(); return; }
       const b = ev.target.closest("[data-qs]"); if (!b) return; state.qs = +b.dataset.qs;
       box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qs="${state.qs}"]`).focus();
     });

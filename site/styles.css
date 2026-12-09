@@ -273,3 +273,17 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .etitle{display:flex;align-items:center;gap:16px}
 .infobox.wide{max-width:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 0;text-align:left}
 .infobox.wide div{border-right:0;border-bottom:1px solid var(--border)}
+.facts th{width:200px;color:var(--muted);font-weight:500;vertical-align:top}@media(max-width:640px){.facts th{width:110px}}
+.thumb img.fav{object-fit:contain;padding:4px;background:#fff}
+@media (max-width:860px){.qlab{grid-template-columns:1fr;padding:16px}}
+/* Quantum chart, one question at a time */
+.qlab,.qlab:is(*){display:block;padding:24px 26px}
+.qtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.qbig b{display:block;font:500 56px/1 var(--font-mono);letter-spacing:-.04em;color:var(--text)}
+.qbig span{display:block;margin-top:8px;font-size:15px;color:var(--text)}.qbig small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.qlab .qsvg{min-height:0}
+.qfoot{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding:16px 0 4px;border-top:1px solid var(--border);margin-top:8px}
+.qpick{display:flex;align-items:center;gap:12px}.qlbl{font-size:13px;color:var(--muted)}.qfoot .qres{flex:1 1 280px}
+.qlab .qmile{display:block;list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font-size:12px;line-height:1.6;color:var(--muted)}
+.qlab .qmile li{display:block}.qlab .qmile b{font:600 11px var(--font-mono);color:var(--muted);margin-right:6px}.qlab .qmile a{color:var(--muted)}.qlab .qmile a:hover{color:var(--text);text-decoration:underline}
+@media (max-width:640px){.qlab,.qlab:is(*){padding:16px}.qbig b{font-size:44px}}

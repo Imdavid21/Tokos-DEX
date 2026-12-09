@@ -56,7 +56,7 @@ const jsonldFor = (rt) => {
     }
     case "method": return graph(web("TechArticle", { headline: "How quantum readiness is graded", about: "Quantum expected loss", author: { "@id": ORG["@id"] } }));
     case "roadmap": return graph(web("CollectionPage", { isBasedOn: { "@type": "Dataset", name: "postAIstatus.com post-quantum tracker", url: Q.tracker?.url, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Person", name: Q.tracker?.author } } }));
-    case "hacks": return graph(web("WebPage", {}), { "@type": "Dataset", "@id": `${SITE}/hacks#dataset`, name: "Crypto hacks since ChatGPT", description: m.description, url: u, creator: { "@id": ORG["@id"] }, isAccessibleForFree: true, temporalCoverage: `${H?.since}/${H?.incidents[0]?.date}`, isBasedOn: { "@type": "Dataset", name: "DefiLlama hacks", url: "https://defillama.com/hacks" }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/v1/hacks.json` }] });
+    case "hacks": return graph(web("WebPage", {}), { "@type": "Dataset", "@id": `${SITE}/hacks#dataset`, name: "Crypto hacks database since AI", description: m.description, url: u, creator: { "@id": ORG["@id"] }, isAccessibleForFree: true, temporalCoverage: `${H?.since}/${H?.incidents[0]?.date}`, isBasedOn: { "@type": "Dataset", name: "DefiLlama hacks", url: "https://defillama.com/hacks" }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/v1/hacks.json` }] });
     case "agents": return graph(web("TechArticle", { headline: "API and MCP server" }));
     default: return graph(web("WebPage", {}));
   }
@@ -156,7 +156,7 @@ write("llms.txt", [`# PQAI`, "", intro, "", ...facts, "",
   "## Largest assets", "", ...bigAssets.map(line), "",
   "## Other pages", "",
   `- [Roadmap](${lib.url(R.U.roadmap)}): post-quantum roadmaps for chains and infrastructure, from postAIstatus.com under CC BY 4.0`,
-  `- [Hacks since ChatGPT](${lib.url(R.U.hacks)}): ${H ? `${H.count} crypto hacks and exploits since ${H.since}, from DefiLlama, with AI mentions reviewed by hand` : "crypto hacks since the public release of ChatGPT"}`,
+  `- [Hacks database since AI](${lib.url(R.U.hacks)}): ${H ? `${H.count} crypto hacks and exploits since ${H.since}, from DefiLlama, with AI mentions reviewed by hand` : "crypto hacks since the public release of ChatGPT"}`,
   `- [Changes](${lib.url(R.U.changes)}): every stage, evidence and grade change`, "",
   "## Optional", "",
   `- [All entities as JSON](${SITE}/api/v1/entities.json)`, `- [One entity as JSON](${SITE}/api/v1/entities/ethereum.json): swap in any id`,
@@ -171,7 +171,7 @@ for (const s of Q.sectors) {
   deep.forEach((e) => full.push(lib.entityText(e), ""));
   if (rest.length) full.push(`## ${s.label} ${s.id === "chain" || s.id === "asset" ? "held at stage 0, no evidence found" : "not rated yet"}`, "", ...rest.map(compact), "");
 }
-full.push("# Roadmaps", "", lib.roadmapText(), "", "# Hacks since ChatGPT", "", lib.hacksText(), "");
+full.push("# Roadmaps", "", lib.roadmapText(), "", "# Hacks database since AI", "", lib.hacksText(), "");
 if (H) full.push("## Largest incidents", "", ...[...H.incidents].sort((x, y) => (y.amountUsd ?? 0) - (x.amountUsd ?? 0)).slice(0, 60).map((x) => `- ${x.date} ${x.name}: ${R.money(x.amountUsd)}, ${x.classification ?? "unclassified"}${x.technique ? `, ${x.technique}` : ""}. ${x.chains.join(", ")}`), "");
 full.push("# Changes", "", ...(Q.changes ?? []).map((c) => `- ${c.date} ${c.kind}: ${c.text}`), "");
 write("llms-full.txt", full.join("\n"));
@@ -207,7 +207,7 @@ json("api/v1/openapi.json", {
       { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 50, default: 10 } }]),
     "/api/v1/method.json": get("getMethod", "Scenarios, parameters with kinds and sources, bands and stage scales", "Any"),
     "/api/v1/roadmap.json": get("getRoadmap", "Post-quantum roadmap rows from postAIstatus.com, CC BY 4.0", "Any"),
-    "/api/v1/hacks.json": get("getHacks", "Crypto hacks since ChatGPT, from DefiLlama", "Any"),
+    "/api/v1/hacks.json": get("getHacks", "Crypto hacks database since AI, from DefiLlama", "Any"),
     "/api/v1/changes.json": get("getChanges", "Stage, evidence and grade changes", "Any"),
   },
   components: { schemas: {

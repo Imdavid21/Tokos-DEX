@@ -9,7 +9,7 @@
   const ctx = {
     Q: null, H: null, small: false, site: "",
     live: { chains: null, coins: null, stable: null },
-    state: { q: "", sector: "", full: false, ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "", scn: "baseline", qs: 1, qy: 2035, sort: "value", dir: -1, shown: 60 },
+    state: { q: "", sector: "", full: false, ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "", scn: "baseline", qk: "baseline", qs: 1, qy: 2035, sort: "value", dir: -1, shown: 60 },
   };
   const state = ctx.state, live = ctx.live;
   const PAGE = 60, SCN = ["early", "baseline", "late"], SECTOR = {};
@@ -23,7 +23,7 @@
   const grade = (g) => (g ? `<span class="grade ${gcls(g)}">${esc(g)}</span>` : '<span class="grade nr">Not rated</span>');
   const fineOf = (e, k) => ({ early: e.gradeFineEarly ?? e.gradeEarly, baseline: e.gradeFine ?? e.grade, late: e.gradeFineLate ?? e.gradeLate })[k];
   const mono = (n) => esc(String(n ?? "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?");
-  const thumb = (e, big) => `<span class="thumb${big ? " big" : ""}" aria-hidden="true">${mono(e.name)}${e.logo ? `<img src="${esc(e.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+  const thumb = (e, big) => `<span class="thumb${big ? " big" : ""}" aria-hidden="true">${mono(e.name)}${e.logo ? `<img${e.logo.includes("/s2/favicons") ? ' class="fav"' : ""} src="${esc(e.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
   const GC = { A: "var(--gA)", B: "var(--gB)", C: "var(--gC)", D: "var(--gD)", E: "var(--gE)" };
   const money = (n) => (n == null ? "n/a" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${Math.round(n)}`);
   const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply" };
@@ -89,59 +89,60 @@
   // against the exposed share of an entity at a chosen migration stage. Milestones link to public documents.
   const erf = (x) => { const a = Math.abs(x), t = 1 / (1 + 0.3275911 * a), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a); return x < 0 ? -y : y; };
   const cdf = (t, sc) => (t <= 0 ? 0 : 0.5 * (1 + erf((Math.log(t) - Math.log(sc.medianYears)) / (sc.sigma * Math.SQRT2))));
-  const QSPAN = 30, QSTAGES = [0, 1, 2, 3];
+  const QSPAN = 28, QSTAGES = [0, 1, 2, 3];
   const QMILE = [
     { when: "Aug 2024", at: 2024.62, h: 0.12, text: "NIST publishes the first post-quantum standards, FIPS 203, 204 and 205.", href: "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" },
-    { when: "Nov 2024", at: 2024.87, h: 0.26, text: "NIST draft IR 8547 sets 2030 to deprecate and 2035 to disallow RSA and elliptic curve signatures.", href: "https://csrc.nist.gov/pubs/ir/8547/ipd" },
+    { when: "Nov 2024", at: 2024.87, h: 0.26, text: "NIST draft IR 8547 deprecates RSA and elliptic curve signatures in 2030 and disallows them in 2035, the dashed lines above.", href: "https://csrc.nist.gov/pubs/ir/8547/ipd" },
     { when: "May 2025", at: 2025.37, h: 0.4, text: "Gidney estimates RSA-2048 could fall to under one million noisy qubits in under a week.", href: "https://arxiv.org/abs/2505.15917" },
   ];
-  const qdim = () => (ctx.small ? { w: 420, h: 338, pb: 224, fs: 14 } : { w: 640, h: 360, pb: 262, fs: 12.5 });
-  const QBACK = 3, qX = (t, d) => 40 + ((t + QBACK) / (QSPAN + QBACK)) * (d.w - 40 - 22), qY = (v, d) => 24 + (1 - v) * (d.pb - 24);
+  // Plot starts today. Margins: left for the % axis, top for the policy year labels, bottom for the year axis.
+  const qdim = () => (ctx.small ? { w: 420, h: 300, l: 50, r: 14, top: 20, pb: 268, fs: 14 } : { w: 1060, h: 360, l: 44, r: 18, top: 34, pb: 330, fs: 12.5 });
+  const qX = (t, d) => d.l + (t / QSPAN) * (d.w - d.l - d.r), qY = (v, d) => d.top + (1 - v) * (d.pb - d.top);
   const qYear = (y) => y + 1 - REF; // end of year y, in years from the reference date
   const qParams = (stage) => { const P = Q.parameters; return { e0: P.e0.value, dormant: P.dormant.value, halfLifeYears: P.halfLifeYears.value, availYears: Math.max(0, 3 - stage) * P.yearsPerStage.value }; };
+  const qNotch = (q) => { const B = [0, 0.01, 0.05, 0.15, 0.35, 1]; for (let i = 0; i < 5; i++) if (q < B[i + 1] || i === 4) return gradeOf(q) + Math.min(3, 1 + Math.floor(((q - B[i]) / (B[i + 1] - B[i])) * 3)); };
   const SC_IDS = ["early", "baseline", "late"], SC_COL = { early: "var(--loss)", baseline: "var(--arrive)", late: "var(--expo)" };
   const qCursor = () => {
-    const d = qdim(), y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y), x = qX(t, d), right = x > d.w - 80;
-    const dots = SC_IDS.map((k) => `<circle cx="${x.toFixed(1)}" cy="${qY(cdf(t, Q.scenarios[k]), d).toFixed(1)}" r="4.5" fill="${SC_COL[k]}" stroke="var(--surface)" stroke-width="2"/>`).join("");
-    return `<g id="qcur"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${d.pb}" stroke="var(--text)" stroke-opacity=".45"/>${dots}<text x="${(right ? x - 6 : x + 6).toFixed(1)}" y="${d.pb - 6}" text-anchor="${right ? "end" : "start"}" font-size="${d.fs}" fill="var(--text)" font-weight="600" class="lbl">${y}</text></g>`;
+    const d = qdim(), y = qClamp(state.qy), t = qYear(y), x = qX(t, d);
+    const k = state.qk, dots = `<circle cx="${x.toFixed(1)}" cy="${qY(cdf(t, Q.scenarios[k]), d).toFixed(1)}" r="5.5" fill="${SC_COL[k]}" stroke="var(--surface)" stroke-width="2.5"/>`;
+    const lx = Math.max(d.l + 20, Math.min(d.w - d.r - 20, x));
+    let ticks = "";
+    for (let yy = Math.ceil(REF / 5) * 5; yy <= REF + QSPAN; yy += 5) { const tx = qX(yy - REF, d); if (Math.abs(tx - lx) > 42) ticks += `<text x="${tx.toFixed(1)}" y="${d.pb + d.fs + 7}" text-anchor="middle" font-size="${d.fs}" fill="var(--dim)">${yy}</text>`; }
+    return `<g id="qcur">${ticks}<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${d.top}" y2="${d.pb}" stroke="var(--text)" stroke-opacity=".5"/>${dots}<rect x="${(lx - 20).toFixed(1)}" y="${d.pb + 4}" width="40" height="${d.fs + 8}" rx="${(d.fs + 8) / 2}" fill="var(--text)"/><text x="${lx.toFixed(1)}" y="${d.pb + d.fs + 7}" text-anchor="middle" font-size="${d.fs}" font-weight="600" fill="var(--bg)">${y}</text></g>`;
   };
   const qRead = () => {
-    const y = Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), state.qy)), t = qYear(y);
-    const rows = SC_IDS.map((k) => { const v = cdf(t, Q.scenarios[k]); return `<div class="qrow"><i style="background:${SC_COL[k]}"></i><span>${scnName(k)}, median ${yr(Q.scenarios[k].medianYears)}</span><b>${(v * 100).toFixed(0)}%</b><div class="qbar"><u style="width:${(v * 100).toFixed(1)}%;background:${SC_COL[k]}"></u></div></div>`; }).join("");
-    return `<p class="qhead">Chance a capable quantum computer exists by the end of <b>${y}</b></p>${rows}`;
+    const y = qClamp(state.qy), k = state.qk, v = cdf(qYear(y), Q.scenarios[k]);
+    return `<div class="qbig"><b>${(v * 100).toFixed(0)}%</b><span>chance a capable quantum computer exists by the end of ${y}</span><small>${scnName(k)} arrival, median ${yr(Q.scenarios[k].medianYears)}</small></div>`;
   };
   const qGrade = () => {
-    const st = state.qs, p = qParams(st), x = simP(p, Q.scenarios.baseline), live = Math.floor(REF + p.availYears + 0.99);
-    const when = p.availYears === 0 ? "already live" : `live around ${live}`;
-    return `<p class="qhead">An entity at stage ${st}${st === 3 ? " or later" : ""}, ${esc((Q.stageScale[st] || "").toLowerCase())}</p><div class="qres"><span class="grade ${gcls(gradeOf(x))}">${gradeOf(x)}</span><span><b>${(x * 100).toFixed(1)}%</b> expected loss in the baseline scenario. Its post-quantum path is ${when}.</span></div>`;
+    const st = state.qs, x = simP(qParams(st), Q.scenarios.baseline), g = qNotch(x);
+    return `<div class="qres"><span class="grade ${gcls(g)}">${g}</span><span><b>${(x * 100).toFixed(1)}%</b> expected loss. ${esc(Q.stageScale[st] || "")}${st === 3 ? " or later" : ""}, baseline arrival.</span></div>`;
   };
   const qlabHTML = () => {
-    const d = qdim(), st = state.qs, p = qParams(st), x0 = qX(0, d);
+    const d = qdim(), st = state.qs, p = qParams(st), x1 = d.w - d.r;
     let grid = "";
-    for (let y = 2025; y <= REF + QSPAN; y += 5) { const x = qX(y - REF, d); grid += `<line x1="${x}" x2="${x}" y1="24" y2="${d.pb}" stroke="var(--line)"/><text x="${x}" y="${d.pb + 17}" text-anchor="middle" font-size="${d.fs}" fill="var(--dim)">${y}</text>`; }
-    [0, 0.5, 1].forEach((v) => (grid += `<line x1="40" x2="${d.w - 22}" y1="${qY(v, d)}" y2="${qY(v, d)}" stroke="var(--line)" ${v ? 'stroke-dasharray="3 4"' : ""}/><text x="32" y="${qY(v, d) + 4}" text-anchor="end" font-size="${d.fs}" fill="var(--dim)">${v * 100}%</text>`));
-    const past = `<rect x="40" y="24" width="${(x0 - 40).toFixed(1)}" height="${d.pb - 24}" fill="var(--fill-2)" opacity=".55"/><line x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="24" y2="${d.pb}" stroke="var(--muted-2)"/><text x="${(x0 + 5).toFixed(1)}" y="${d.pb - 6}" font-size="${d.fs - 1}" fill="var(--muted)" class="lbl">today</text>`;
-    const path = (fn) => { const a = []; for (let t = 0.05; t <= QSPAN; t += 0.25) a.push(`${a.length ? "L" : "M"}${qX(t, d).toFixed(1)} ${qY(fn(t), d).toFixed(1)}`); return a.join(""); };
-    const curves = SC_IDS.map((k) => `<path d="${path((t) => cdf(t, Q.scenarios[k]))}" fill="none" stroke="${SC_COL[k]}" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
+    [0, 0.5, 1].forEach((v) => (grid += `<line x1="${d.l}" x2="${x1}" y1="${qY(v, d)}" y2="${qY(v, d)}" stroke="var(--line)"${v ? ' stroke-dasharray="2 5"' : ""}/><text x="${d.l - 8}" y="${qY(v, d) + 4}" text-anchor="end" font-size="${d.fs}" fill="var(--dim)">${v * 100}%</text>`));
+    // NIST IR 8547 policy years, the only milestones that sit in the future
+    const policy = [[2030, "Deprecated"], [2035, "Disallowed"]].map(([y, label]) => { const x = qX(y - REF, d); return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${d.top - 6}" y2="${d.pb}" stroke="var(--muted-2)" stroke-dasharray="2 4"/>${ctx.small ? "" : `<text x="${(x + 5).toFixed(1)}" y="${d.top - 10}" font-size="${d.fs - 1}" fill="var(--muted)">${label}</text>`}`; }).join("");
+    const path = (fn) => { const a = []; for (let t = 0.02; t <= QSPAN; t += 0.2) a.push(`${a.length ? "L" : "M"}${qX(t, d).toFixed(1)} ${qY(fn(t), d).toFixed(1)}`); return a.join(""); };
     const eline = path((t) => expo(t, p));
-    const exposure = `<path d="${eline}L${qX(QSPAN, d).toFixed(1)} ${qY(0, d)}L${qX(0.05, d).toFixed(1)} ${qY(0, d)}Z" fill="var(--ok)" opacity=".16"/><path d="${eline}" fill="none" stroke="var(--ok)" stroke-width="2.4"/>`;
-    let live = "";
-    if (p.availYears > 0) { const x = qX(p.availYears, d), right = x > d.w - 150; live = `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="24" y2="${d.pb}" stroke="var(--ok)" stroke-dasharray="3 4"/><text x="${(right ? x - 6 : x + 6).toFixed(1)}" y="36" text-anchor="${right ? "end" : "start"}" font-size="${d.fs - 1}" fill="var(--ok)" font-weight="600" class="lbl">path live ${Math.floor(REF + p.availYears + 0.99)}</text>`; }
-    // milestone strip below the axis, three rows so labels never collide
-    const row = (r) => d.pb + 40 + r * 17;
-    const pins = [[0, QMILE[0].at, 0, "FIPS 203, 204, 205"], [1, QMILE[1].at, 1, ctx.small ? "IR 8547" : "IR 8547 draft"], [1, 2030, ctx.small ? 3 : 1, ctx.small ? "deprecate" : "deprecate", ctx.small], [1, 2035, ctx.small ? 3 : 1, ctx.small ? "disallow" : "disallow"], [2, QMILE[2].at, 2, "Gidney, RSA-2048"]];
-    const guides = [2030, 2035].map((y) => `<line x1="${qX(y - REF, d).toFixed(1)}" x2="${qX(y - REF, d).toFixed(1)}" y1="24" y2="${row(ctx.small ? 3 : 1)}" stroke="var(--muted-2)" stroke-opacity=".6" stroke-dasharray="2 4"/>`).join("");
-    const marks = pins.map(([i, at, r, label, left]) => { const x = qX(at - REF, d), y = row(r); return `<a class="qmk" href="${QMILE[i].href}" data-i="${i}" rel="noopener" aria-label="${esc(QMILE[i].when + ": " + QMILE[i].text)}"><circle cx="${x.toFixed(1)}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><text x="${(left ? x - 11 : x + 11).toFixed(1)}" y="${y + 4}" text-anchor="${left ? "end" : "start"}" font-size="${d.fs - 1}" fill="var(--muted)">${esc(label)}</text><circle cx="${x.toFixed(1)}" cy="${y}" r="13" fill="transparent"/></a>`; }).join("");
-    const svg = `<svg class="qsvg" viewBox="0 0 ${d.w} ${d.h}" tabindex="0" role="slider" aria-label="Year" aria-valuemin="${Math.ceil(REF)}" aria-valuemax="${Math.floor(REF) + QSPAN - 1}" aria-valuenow="${state.qy}">${past}${grid}${guides}${exposure}${curves}${live}${marks}${qCursor()}</svg>`;
-    const leg = '<span class="lgt">Chance it has arrived</span>' + SC_IDS.map((k) => `<span><i style="background:${SC_COL[k]}"></i>${scnName(k)}</span>`).join("") + '<span class="lgt gap">Value still exposed</span><span><i class="area"></i>At the chosen stage</span>';
-    const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}"${s === st ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${s === 3 ? "3+" : s}</button>`).join("");
-    return `<div class="qmain"><div class="legend">${leg}</div>${svg}<div class="qtip" id="qtip" hidden></div><p class="qhint">Drag across the chart or use the arrow keys to move the year. The dots under the axis are public milestones, hover one for its source.</p></div>
-      <div class="qside"><div id="qread">${qRead()}</div><div class="qpick"><p class="qhead">Pick a migration stage</p><div class="seg qseg" role="group" aria-label="Migration stage">${seg}</div><div id="qgrade">${qGrade()}</div></div></div>`;
+    const exposure = `<path d="${eline}L${qX(QSPAN, d).toFixed(1)} ${qY(0, d)}L${qX(0.02, d).toFixed(1)} ${qY(0, d)}Z" fill="var(--ok)" opacity=".14"/><path d="${eline}" fill="none" stroke="var(--ok)" stroke-width="2"/>`;
+    const curves = [...SC_IDS.filter((k) => k !== state.qk), state.qk].map((k) => `<path d="${path((t) => cdf(t, Q.scenarios[k]))}" fill="none" stroke="${k === state.qk ? SC_COL[k] : "var(--muted-2)"}" stroke-width="${k === state.qk ? 2.8 : 1.2}" stroke-opacity="${k === state.qk ? 1 : 0.45}" stroke-linejoin="round"/>`).join("");
+    const lx = qX(Math.max(0.15, p.availYears), d) + 6;
+    const elabel = `<text x="${lx.toFixed(1)}" y="${qY(p.availYears > 0 ? 0.93 : 0.62, d).toFixed(1)}" font-size="${d.fs - 1}" font-weight="600" fill="var(--ok)">${p.availYears > 0 ? `Exposed until ${Math.floor(REF + p.availYears + 0.99)}` : "Exposure falling"}</text>`;
+    const svg = `<svg class="qsvg" viewBox="0 0 ${d.w} ${d.h}" tabindex="0" role="slider" aria-label="Year" aria-valuemin="${Math.ceil(REF)}" aria-valuemax="${Math.floor(REF) + QSPAN - 1}" aria-valuenow="${state.qy}">${grid}${policy}${exposure}${curves}${elabel}${qCursor()}</svg>`;
+    const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}" aria-pressed="${s === st}">${s === 3 ? "3+" : s}</button>`).join("");
+    const kseg = SC_IDS.map((k) => `<button type="button" data-qk="${k}" aria-pressed="${k === state.qk}">${scnName(k)}</button>`).join("");
+    const mile = QMILE.map((m) => `<li><b>${m.when}</b> <a href="${m.href}" rel="noopener">${esc(m.text)}</a></li>`).join("");
+    return `<div class="qtop"><div id="qread">${qRead()}</div><div class="seg" role="group" aria-label="Arrival scenario">${kseg}</div></div>
+      <div class="qmain">${svg}</div>
+      <div class="qfoot"><div class="qpick"><span class="qlbl">Migration stage</span><div class="seg" role="group" aria-label="Migration stage">${seg}</div></div><div id="qgrade">${qGrade()}</div></div>
+      <ol class="qmile">${mile}</ol>`;
   };
   const hudStats = () => ({ median: yr(Q.scenarios.baseline.medianYears), p35: Math.round(cdf(qYear(2035), Q.scenarios.baseline) * 100), early: yr(Q.scenarios.early.medianYears) });
   const qTip = (i) => { const m = QMILE[i]; return `<b>${m.when}</b><span>${esc(m.text)}</span><em>Click to open the source</em>`; };
   const qClamp = (y) => Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), y));
-  const qYearAt = (frac) => { const d = qdim(), t = ((frac * d.w - 40) / (d.w - 40 - 14)) * (QSPAN + QBACK) - QBACK; return Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), Math.round(REF + t - 1))); };
+  const qYearAt = (frac) => { const d = qdim(), t = ((frac * d.w - d.l) / (d.w - d.l - d.r)) * QSPAN; return qClamp(Math.round(REF + t - 1)); };
 
   // Entity figure: arrival shape, exposed share, and the part that becomes expected loss
   const simP = (p, sc) => { let q = 0; for (let t = 0.0125; t < 150; t += 0.025) q += expo(t, p) * f(t, sc.medianYears, sc.sigma) * 0.025; return q; };
@@ -333,7 +334,7 @@
     if (!s) return "";
     const named = s.top.filter((x) => x.usd).map((x) => `${esc(x.name)} (${money(x.usd)}, ${dateLabel(x.date)})`);
     const largest = named.length ? ` The largest ${named.length === 1 ? "was" : "were"} ${named.length > 1 ? named.slice(0, -1).join(", ") + " and " + named[named.length - 1] : named[0]}.` : "";
-    return `<h2>Hacks since ChatGPT</h2><p class="sub">DefiLlama records ${s.n} ${s.n === 1 ? "hack or exploit" : "hacks and exploits"} involving ${esc(e.name)} since ${dateLabel(h.since)}, with ${money(s.usd)} reported lost.${largest} These are ordinary hacks, not quantum attacks, and they never move this grade. <span class="src"><a href="${U.hacks}?e=${encodeURIComponent(e.id)}">See each incident</a></span></p>`;
+    return `<h2>Hacks database since AI</h2><p class="sub">DefiLlama records ${s.n} ${s.n === 1 ? "hack or exploit" : "hacks and exploits"} involving ${esc(e.name)} since ${dateLabel(h.since)}, with ${money(s.usd)} reported lost.${largest} These are ordinary hacks, not quantum attacks, and they never move this grade. <span class="src"><a href="${U.hacks}?e=${encodeURIComponent(e.id)}">See each incident</a></span></p>`;
   };
   // DefiLlama quantum readiness table, transcribed by hand. Signature facts feed the rotation factor; the status line is context.
   const dlBox = (e) => {
@@ -344,7 +345,8 @@
     const cell = (k, v) => `<div><small>${k}</small><b>${esc(v ?? "n/a")}</b></div>`;
     return `${tok}<h2>Signature facts</h2><div class="infobox wide">${cell("Signs with", J(r.signsWith))}${cell("Key exposure", r.keyExposure)}${cell("Rotate keys in place", r.rotateInPlace)}${cell("Post-quantum status", r.status)}${cell("Native post-quantum use", r.pqUsable)}${cell("Scheme families", J(r.families))}</div>
       <p class="sub">${esc(r.statusNote)}${r.schemes?.length ? ` Schemes in play: ${esc(J(r.schemes))}.` : ""} ${r.rotateInPlace === "Yes" ? "Keys can rotate without moving funds, so the model lets exposure fall faster once a path is live." : r.rotateInPlace === "Partly" ? "Some accounts can rotate keys without moving funds, so the model lets exposure fall a little faster once a path is live." : ""}</p>${bx}
-      <p class="src">Source: <a href="${esc(d.url)}" rel="noopener">DefiLlama quantum readiness</a>, as of ${dateLabel(d.asOf)}.</p>`;
+      ${r.plan ? `<div class="table-wrap"><table class="facts"><tbody>${[["Post-quantum plan", r.plan], ["Usable today", r.usableToday], ["Public keys exposed", r.exposedDetail], ["Transaction signatures", r.txSignatures], ["Validator signatures", r.validatorSignatures], ["Key rotation", r.rotateDetail], ["In short", r.highlight]].filter(([, v]) => v).map(([k, v]) => `<tr><th class="l" scope="row">${k}</th><td class="l wrap-cell">${esc(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      <p class="src">Source: <a href="${esc(d.url)}" rel="noopener">DefiLlama quantum readiness</a>, as of ${dateLabel(d.asOf)}. Context and review leads. A stage set from it is marked secondary.</p>`;
   };
   const crumbFor = (e) => `<div class="crumb"><a href="${U.home}">Grades</a><i>/</i><a href="${U.sector(e.sector)}">${esc(sectorName(e))}</a><i>/</i>${esc(e.name)}</div>`;
   const entityHTML = (id) => {
@@ -500,7 +502,7 @@
     <p class="sub">No entity pays for a grade or a change to one.</p>`;
   };
 
-  // Hacks since ChatGPT (DefiLlama). Rendered by the build; the browser only filters the rows.
+  // Hacks database since AI (DefiLlama). Rendered by the build; the browser only filters the rows.
   const groupBy = (xs, key) => {
     const m = new Map();
     for (const x of xs) { const k = key(x); const g = m.get(k) ?? { n: 0, usd: 0, top: null }; g.n++; g.usd += x.amountUsd ?? 0; if (!g.top || (x.amountUsd ?? 0) > (g.top.amountUsd ?? 0)) g.top = x; m.set(k, g); }
@@ -516,7 +518,7 @@
   };
   const hacksHTML = () => {
     const H0 = ctx.H;
-    if (!H0) return '<h1>Hacks since ChatGPT</h1><p class="empty">The hacks database is not in this build.</p>';
+    if (!H0) return '<h1>Hacks database since AI</h1><p class="empty">The hacks database is not in this build.</p>';
     const xs = H0.incidents, tot = xs.reduce((a, x) => a + (x.amountUsd ?? 0), 0);
     const last = xs.reduce((a, x) => (x.date > a ? x.date : a), H0.since);
     const years = [...groupBy(xs, (x) => x.date.slice(0, 4))].sort((a, b) => b[0].localeCompare(a[0]));
@@ -529,7 +531,7 @@
     const classRows = classes.map(([k, g]) => `<tr><td class="l">${esc(k)}</td><td>${g.n}</td><td>${money(g.usd)}</td><td><div class="exp"><div class="bar" aria-hidden="true"><b style="width:${((g.usd / tot) * 100).toFixed(1)}%;background:var(--accent)"></b></div><span>${((g.usd / tot) * 100).toFixed(1)}%</span></div></td></tr>`).join("");
     const aiRows = ai.map((x) => `<tr><td class="l">${esc(x.name)}</td><td class="l">${x.date}</td><td class="l">${chip(H0.aiKinds[x.ai.kind] ?? x.ai.kind, x.ai.kind === "unreviewed" ? "warn" : "")}</td><td>${money(x.amountUsd)}</td><td class="l dim wrap-cell">${esc(x.ai.note)}</td></tr>`).join("");
     const opts = (vals) => vals.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
-    return `<h1>Hacks since ChatGPT</h1>
+    return `<h1>Hacks database since AI</h1>
     <p class="lede">Every crypto hack and exploit DefiLlama has recorded since ${dateLabel(H0.since)}, the day ChatGPT was released to the public: ${xs.length} incidents and ${money(tot)} reported lost, through ${dateLabel(last)}. Shown for context. It never changes a grade.</p>
     <h2>By year</h2>
     <div class="table-wrap"><table><thead><tr><th class="l">Year</th><th>Incidents</th><th>Reported lost</th><th class="l">Largest</th></tr></thead><tbody>${yearRows}</tbody></table></div>
@@ -562,7 +564,7 @@
     ["compare_entities", "Two to ten entities side by side."],
     ["get_method", "The model, its parameters with kinds and sources, and the grade bands."],
     ["get_roadmap", "Published post-quantum roadmaps from postAIstatus.com, CC BY 4.0."],
-    ["search_hacks", "Hacks since ChatGPT by name, chain, entity, type, date, size or AI mention."],
+    ["search_hacks", "Hacks database since AI by name, chain, entity, type, date, size or AI mention."],
     ["hack_stats", "Hack counts and losses grouped by year, month, type, technique or chain."],
     ["recent_changes", "Stage, evidence and grade changes from recent builds."],
   ];
@@ -636,7 +638,7 @@
     if (rt.name === "roadmap") return { title: `Post-quantum roadmaps for chains and infrastructure · ${site}`, description: "What each blockchain and infrastructure provider says is live for post-quantum security and when the rest is planned, from the postAIstatus.com tracker." };
     if (rt.name === "changes") return { title: `Changes to quantum readiness grades · ${site}`, description: "Every stage, evidence and grade change and every new entity, logged by each build against the last one." };
     if (rt.name === "method") return { title: `How quantum readiness is graded · ${site}`, description: "The quantum expected loss model, its arrival scenarios, parameters with kinds and sources, grade bands, limits and independence." };
-    if (rt.name === "hacks") { const H0 = ctx.H; return { title: `Crypto hacks since ChatGPT · ${site}`, description: H0 ? `${H0.incidents.length} crypto hacks and exploits since the public release of ChatGPT on 30 November 2022, ${money(H0.incidents.reduce((a, x) => a + (x.amountUsd ?? 0), 0))} reported lost, from DefiLlama, with AI mentions reviewed by hand.` : "Crypto hacks since the public release of ChatGPT." }; }
+    if (rt.name === "hacks") { const H0 = ctx.H; return { title: `Crypto hacks database since AI · ${site}`, description: H0 ? `${H0.incidents.length} crypto hacks and exploits since the public release of ChatGPT on 30 November 2022, ${money(H0.incidents.reduce((a, x) => a + (x.amountUsd ?? 0), 0))} reported lost, from DefiLlama, with AI mentions reviewed by hand.` : "Crypto hacks since the public release of ChatGPT." }; }
     if (rt.name === "agents") return { title: `API and MCP server for AI assistants · ${site}`, description: "Connect Claude, ChatGPT or any MCP client to quantum readiness grades, or read the JSON API. Free, no key, with citations." };
     return { title: `Page not found · ${site}`, description: "There is no page at this address." };
   };

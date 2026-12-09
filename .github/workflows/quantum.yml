@@ -39,15 +39,17 @@ jobs:
         run: node scripts/sync-universe.mjs || echo "Feed sync failed, keeping the last universe."
       - name: Sync roadmap tracker
         run: node scripts/sync-tracker.mjs || echo "Tracker sync failed, keeping the last copy."
-      - name: Sync hacks since ChatGPT
+      - name: Sync the hacks database since AI
         run: node scripts/sync-hacks.mjs || echo "Hacks sync failed, keeping the last copy."
+      - name: Look up new institution logos
+        run: node scripts/sync-logos.mjs || echo "Logo lookup failed, keeping the last copy."
       - name: Build grades
         run: node scripts/build-quantum.mjs
       - name: Commit
         run: |
           git config user.name "pqai-build"
           git config user.email "noreply@github.com"
-          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json
+          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json data/quantum/logos.json
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "data: quantum readiness rebuild"
           git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true

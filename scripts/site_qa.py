@@ -260,7 +260,7 @@ def main():
         check(pg.locator("table").count() >= 2 and pg.locator("#egauge .gauge").count() == 1 and pg.locator("#side .scard").count() >= 2, "chain page has gauge, side cards and tables")
         check("Sensitivity" in body or "range" in body, "chain page shows the sensitivity line")
         check(pg.locator(".rbox .rrow").count() == 1 and "Public roadmap" in body, "chain page shows its public roadmap row")
-        check("Hacks since ChatGPT" in body and pg.locator('a[href="/hacks?e=ethereum"]').count() == 1, "chain page links its hacks")
+        check("Hacks database since AI" in body and pg.locator('a[href="/hacks?e=ethereum"]').count() == 1, "chain page links its hacks")
         go("e/usdc")
         check(pg.locator("h2", has_text="Chains tracked").count() == 1 and pg.locator("h2", has_text="Issuer").count() == 1, "asset page shows chains and issuer")
         go("e/jpmorgan")

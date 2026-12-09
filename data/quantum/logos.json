@@ -1,0 +1,4044 @@
+{
+ "source": "Wikidata official website (P856), icon served by Google's favicon service",
+ "checked": "2026-12-09",
+ "institutions": {
+  "jpmorgan": {
+   "qid": "Q192314",
+   "label": "JPMorgan Chase",
+   "description": "American multinational banking and financial services holding company",
+   "website": "https://www.jpmorganchase.com/",
+   "domain": "jpmorganchase.com"
+  },
+  "hsbc": {
+   "qid": "Q190464",
+   "label": "HSBC",
+   "description": "British multinational bank",
+   "website": "https://hsbc.com/",
+   "domain": "hsbc.com"
+  },
+  "citi": {
+   "qid": "Q219508",
+   "label": "Citigroup",
+   "description": "American investment bank and financial services corporation",
+   "website": "http://www.citigroup.com/",
+   "domain": "citigroup.com"
+  },
+  "santander": {
+   "qid": "Q6496310",
+   "label": "Banco Santander",
+   "description": "bank company based in Cantabria, Spain",
+   "website": "https://www.santander.com/",
+   "domain": "santander.com"
+  },
+  "mastercard": {
+   "qid": "Q489921",
+   "label": "Mastercard",
+   "description": "American multinational financial services corporation",
+   "website": "https://www.mastercard.com/",
+   "domain": "mastercard.com"
+  },
+  "swift": {
+   "qid": "Q257597",
+   "label": "SWIFT",
+   "description": "Belgian payments services society",
+   "website": "https://www.swift.com/",
+   "domain": "swift.com"
+  },
+  "nacha": {
+   "qid": "Q5696983",
+   "label": "Nachá",
+   "description": "human settlement in Huesca Province, Aragon, Spain",
+   "website": null,
+   "domain": null
+  },
+  "dtcc": {
+   "qid": null,
+   "rejected": "Q1191721"
+  },
+  "banque-de-france": {
+   "qid": "Q114245531",
+   "label": "Banque de France Libre",
+   "description": "central bank of citizen's volunteer monetary committee",
+   "website": "https://le-franc-libre.fr/",
+   "domain": "le-franc-libre.fr"
+  },
+  "bundesbank": {
+   "qid": "Q162222",
+   "label": "German Federal Bank",
+   "description": "central bank of Germany (1957-)",
+   "website": "https://www.bundesbank.de/",
+   "domain": "bundesbank.de"
+  },
+  "banca-ditalia": {
+   "qid": "Q806176",
+   "label": "Bank of Italy",
+   "description": "central bank of Italy",
+   "website": "https://www.bancaditalia.it",
+   "domain": "bancaditalia.it"
+  },
+  "coinbase": {
+   "qid": "Q16972754",
+   "label": "Coinbase",
+   "description": "American company that operates a cryptocurrency exchange platform",
+   "website": "https://www.coinbase.com",
+   "domain": "coinbase.com"
+  },
+  "circle": {
+   "qid": null
+  },
+  "goldman-sachs": {
+   "qid": "Q193326",
+   "label": "Goldman Sachs",
+   "description": "American investment bank",
+   "website": "https://www.goldmansachs.com/",
+   "domain": "goldmansachs.com"
+  },
+  "bank-of-america": {
+   "qid": "Q487907",
+   "label": "Bank of America",
+   "description": "American multinational banking and financial services corporation",
+   "website": "https://www.bankofamerica.com/",
+   "domain": "bankofamerica.com"
+  },
+  "wells-fargo": {
+   "qid": "Q744149",
+   "label": "Wells Fargo",
+   "description": "American multinational banking and financial services company",
+   "website": "https://www.wellsfargo.com/",
+   "domain": "wellsfargo.com"
+  },
+  "morgan-stanley": {
+   "qid": "Q334204",
+   "label": "Morgan Stanley",
+   "description": "U.S. investment bank",
+   "website": "https://morganstanley.com",
+   "domain": "morganstanley.com"
+  },
+  "barclays": {
+   "qid": "Q245343",
+   "label": "Barclays",
+   "description": "British bank",
+   "website": "https://home.barclays/",
+   "domain": "home.barclays"
+  },
+  "deutsche-bank": {
+   "qid": "Q66048",
+   "label": "Deutsche Bank",
+   "description": "German global banking and financial services company",
+   "website": "https://www.db.com",
+   "domain": "db.com"
+  },
+  "bnp-paribas": {
+   "qid": "Q499707",
+   "label": "BNP Paribas",
+   "description": "French bank and financial services company",
+   "website": "https://group.bnpparibas",
+   "domain": "group.bnpparibas"
+  },
+  "ubs": {
+   "qid": "Q193199",
+   "label": "UBS",
+   "description": "Swiss multinational investment bank and financial services company",
+   "website": "https://www.ubs.com/",
+   "domain": "ubs.com"
+  },
+  "standard-chartered": {
+   "qid": "Q548278",
+   "label": "Standard Chartered",
+   "description": "British financial company",
+   "website": "https://www.sc.com",
+   "domain": "sc.com"
+  },
+  "bbva": {
+   "qid": "Q806189",
+   "label": "Banco Bilbao Vizcaya Argentaria",
+   "description": "Spanish banking group",
+   "website": null,
+   "domain": null
+  },
+  "visa": {
+   "qid": "Q328840",
+   "label": "Visa Inc.",
+   "description": "American multinational financial services corporation",
+   "website": "https://corporate.visa.com/",
+   "domain": "corporate.visa.com"
+  },
+  "cme-group": {
+   "qid": "Q1023876",
+   "label": "CME Group",
+   "description": "futures company and one of the largest options and futures exchanges, located in Chicago, Illinois, United States",
+   "website": "https://www.cmegroup.com",
+   "domain": "cmegroup.com"
+  },
+  "nasdaq": {
+   "qid": "Q82059",
+   "label": "Nasdaq",
+   "description": "American fully electronic stock exchange",
+   "website": "https://www.nasdaq.com",
+   "domain": "nasdaq.com"
+  },
+  "lseg": {
+   "qid": "Q5573225",
+   "label": "London Stock Exchange Group",
+   "description": "British multinational stock exchange and financial information company located in City of London, United Kingdom",
+   "website": "https://lseg.com/",
+   "domain": "lseg.com"
+  },
+  "tether": {
+   "qid": "Q47528658",
+   "label": "Tether",
+   "description": "cryptocurrency",
+   "website": "https://tether.to/",
+   "domain": "tether.to"
+  },
+  "binance": {
+   "qid": "Q51403327",
+   "label": "Binance",
+   "description": "cryptocurrency exchange",
+   "website": "http://binance.com",
+   "domain": "binance.com"
+  },
+  "bank-of-china": {
+   "qid": "Q790068",
+   "label": "Bank of China",
+   "description": "state-owned bank in China",
+   "website": "https://www.boc.cn",
+   "domain": "boc.cn"
+  },
+  "icbc": {
+   "qid": "Q26463",
+   "label": "Industrial and Commercial Bank of China",
+   "description": "Chinese multinational banking company",
+   "website": "https://www.icbc.com.cn",
+   "domain": "icbc.com.cn"
+  },
+  "china-construction-bank": {
+   "qid": "Q26299",
+   "label": "China Construction Bank",
+   "description": "bank in the People's Republic of China",
+   "website": "https://ccb.com",
+   "domain": "ccb.com"
+  },
+  "agricultural-bank-of-china": {
+   "qid": "Q26298",
+   "label": "Agricultural Bank of China",
+   "description": "major bank in the People's Republic of China",
+   "website": "https://www.abchina.com",
+   "domain": "abchina.com"
+  },
+  "mufg": {
+   "qid": "Q1542175",
+   "label": "Mitsubishi UFJ Financial Group",
+   "description": "Japanese bank holding and financial services company",
+   "website": null,
+   "domain": null
+  },
+  "mizuho": {
+   "qid": "Q166621",
+   "label": "Mizuho Financial Group",
+   "description": "Japanese holding company",
+   "website": "http://www.mizuho-fg.co.jp/",
+   "domain": "mizuho-fg.co.jp"
+  },
+  "smfg": {
+   "qid": "Q2094989",
+   "label": "Sumitomo Mitsui Financial Group",
+   "description": "Japanese bank",
+   "website": "http://www.smfg.co.jp/",
+   "domain": "smfg.co.jp"
+  },
+  "groupe-bpce": {
+   "qid": "Q806941",
+   "label": "BPCE",
+   "description": "French bank",
+   "website": "https://www.groupebpce.com/",
+   "domain": "groupebpce.com"
+  },
+  "credit-agricole": {
+   "qid": "Q590952",
+   "label": "Credit Agricole Group",
+   "description": "international cooperative financial group headquartered in France",
+   "website": "https://www.credit-agricole.com/",
+   "domain": "credit-agricole.com"
+  },
+  "societe-generale": {
+   "qid": "Q270363",
+   "label": "Société Générale",
+   "description": "French multinational banking and financial services company",
+   "website": "https://www.societegenerale.com/",
+   "domain": "societegenerale.com"
+  },
+  "ing": {
+   "qid": "Q645708",
+   "label": "ING Group",
+   "description": "Dutch multinational banking and financial services corporation",
+   "website": "https://ing.com",
+   "domain": "ing.com"
+  },
+  "rbc": {
+   "qid": "Q735261",
+   "label": "Royal Bank of Canada",
+   "description": "financial institution in Canada",
+   "website": "https://rbc.com",
+   "domain": "rbc.com"
+  },
+  "td-bank": {
+   "qid": "Q1194832",
+   "label": "Toronto-Dominion Bank",
+   "description": "banking and financial services corporation",
+   "website": "http://www.td.com/",
+   "domain": "td.com"
+  },
+  "scotiabank": {
+   "qid": "Q451476",
+   "label": "Scotiabank",
+   "description": "Canadian bank based in Toronto",
+   "website": "https://www.scotiabank.com/",
+   "domain": "scotiabank.com"
+  },
+  "bmo": {
+   "qid": "Q806693",
+   "label": "Bank of Montreal",
+   "description": "Canadian investment bank",
+   "website": "http://www.bmo.com/",
+   "domain": "bmo.com"
+  },
+  "cibc": {
+   "qid": "Q666694",
+   "label": "Canadian Imperial Bank of Commerce",
+   "description": "Canadian banking institution",
+   "website": "https://www.cibc.com/",
+   "domain": "cibc.com"
+  },
+  "state-street": {
+   "qid": "Q2037125",
+   "label": "State Street Corporation",
+   "description": "US-based international financial services holding company",
+   "website": null,
+   "domain": null
+  },
+  "bny": {
+   "qid": "Q589288",
+   "label": "The Bank of New York Mellon",
+   "description": "American investment banking services holding company",
+   "website": "https://www.bnymellon.com/",
+   "domain": "bnymellon.com"
+  },
+  "capital-one": {
+   "qid": "Q1034654",
+   "label": "Capital One",
+   "description": "bank holding company headquartered in McLean, Virginia",
+   "website": "https://www.capitalone.com/",
+   "domain": "capitalone.com"
+  },
+  "us-bancorp": {
+   "qid": "Q739084",
+   "label": "U.S. Bancorp",
+   "description": "American financial services holding company, parent company of U.S. Bank",
+   "website": "https://www.usbank.com/about-us-bank.html",
+   "domain": "usbank.com"
+  },
+  "pnc": {
+   "qid": "Q38928",
+   "label": "PNC Financial Services",
+   "description": "North American bank",
+   "website": "https://www.pnc.com/",
+   "domain": "pnc.com"
+  },
+  "truist": {
+   "qid": "Q795486",
+   "label": "Truist Financial",
+   "description": "American bank holding company, formerly known as BB&T Corporation",
+   "website": "https://www.truist.com/",
+   "domain": "truist.com"
+  },
+  "charles-schwab": {
+   "qid": "Q1066028",
+   "label": "Charles Schwab Corporation",
+   "description": "American financial services company",
+   "website": "https://www.schwab.com/",
+   "domain": "schwab.com"
+  },
+  "unicredit": {
+   "qid": "Q45568",
+   "label": "UniCredit",
+   "description": "Italian global banking and financial services company",
+   "website": "https://www.unicreditgroup.eu",
+   "domain": "unicreditgroup.eu"
+  },
+  "intesa-sanpaolo": {
+   "qid": "Q1343118",
+   "label": "Gruppo Intesa Sanpaolo",
+   "description": "Italian banking group",
+   "website": "https://www.intesasanpaolo.com/",
+   "domain": "intesasanpaolo.com"
+  },
+  "commerzbank": {
+   "qid": "Q157617",
+   "label": "Commerzbank AG",
+   "description": "major commercial bank",
+   "website": "https://www.commerzbank.com",
+   "domain": "commerzbank.com"
+  },
+  "lloyds": {
+   "qid": "Q1152764",
+   "label": "Lloyds Banking Group",
+   "description": "British financial institution",
+   "website": "https://lloydsbankinggroup.com/",
+   "domain": "lloydsbankinggroup.com"
+  },
+  "natwest": {
+   "qid": "Q13218598",
+   "label": "NatWest Group",
+   "description": "British banking and insurance holding company",
+   "website": "https://www.natwestgroup.com/",
+   "domain": "natwestgroup.com"
+  },
+  "nordea": {
+   "qid": "Q1123823",
+   "label": "Nordea",
+   "description": "Nordic financial institution",
+   "website": "https://www.nordea.com/",
+   "domain": "nordea.com"
+  },
+  "danske-bank": {
+   "qid": "Q1636974",
+   "label": "Danske Bank",
+   "description": "bank headquartered in Denmark",
+   "website": "https://danskebank.com/",
+   "domain": "danskebank.com"
+  },
+  "abn-amro": {
+   "qid": "Q287471",
+   "label": "ABN AMRO",
+   "description": "Dutch bank",
+   "website": "http://www.abnamro.com/",
+   "domain": "abnamro.com"
+  },
+  "rabobank": {
+   "qid": "Q252004",
+   "label": "Rabobank",
+   "description": "Dutch banking and financial services company",
+   "website": "https://www.rabobank.com/",
+   "domain": "rabobank.com"
+  },
+  "caixabank": {
+   "qid": "Q847225",
+   "label": "CaixaBank",
+   "description": "Spanish bank",
+   "website": "https://www.caixabank.es/particular/home/particulares_es.html",
+   "domain": "caixabank.es"
+  },
+  "commonwealth-bank": {
+   "qid": "Q285328",
+   "label": "Commonwealth Bank",
+   "description": "Australian multinational bank",
+   "website": "https://www.commbank.com.au/",
+   "domain": "commbank.com.au"
+  },
+  "westpac": {
+   "qid": "Q2031726",
+   "label": "Westpac",
+   "description": "Australian bank and financial-services provider",
+   "website": "https://www.westpac.com.au/",
+   "domain": "westpac.com.au"
+  },
+  "anz": {
+   "qid": "Q714641",
+   "label": "Australia and New Zealand Banking Group",
+   "description": "Australian banking group",
+   "website": "https://www.anz.com.au/",
+   "domain": "anz.com.au"
+  },
+  "nab": {
+   "qid": "Q1430985",
+   "label": "National Australia Bank",
+   "description": "financial institution in Australia",
+   "website": "https://www.nab.com.au/",
+   "domain": "nab.com.au"
+  },
+  "dbs": {
+   "qid": "Q705417",
+   "label": "DBS Bank",
+   "description": "multinational banking and financial services company based in Singapore",
+   "website": "https://www.dbs.com.sg/",
+   "domain": "dbs.com.sg"
+  },
+  "ocbc": {
+   "qid": null,
+   "rejected": "Q2042423"
+  },
+  "uob": {
+   "qid": "Q2064074",
+   "label": "United Overseas Bank",
+   "description": "Singaporean multinational banking organization",
+   "website": "https://www.uobgroup.com/",
+   "domain": "uobgroup.com"
+  },
+  "itau-unibanco": {
+   "qid": "Q1424293",
+   "label": "Itaú Unibanco",
+   "description": "Brazilian banking institution",
+   "website": null,
+   "domain": null
+  },
+  "bradesco": {
+   "qid": "Q806181",
+   "label": "Bradesco",
+   "description": "Brazilian banking institution",
+   "website": "https://banco.bradesco/",
+   "domain": "banco.bradesco"
+  },
+  "banco-do-brasil": {
+   "qid": "Q610817",
+   "label": "Bank of Brazil",
+   "description": "Brazilian banking institution",
+   "website": "https://www.bb.com.br/",
+   "domain": "bb.com.br"
+  },
+  "sbi": {
+   "qid": "Q1340361",
+   "label": "State Bank of India",
+   "description": "Indian public sector bank and financial services organization",
+   "website": "https://sbi.bank.in",
+   "domain": "sbi.bank.in"
+  },
+  "hdfc-bank": {
+   "qid": "Q631047",
+   "label": "HDFC Bank‬",
+   "description": "Indian private sector bank",
+   "website": "https://hdfc.bank.in/",
+   "domain": "hdfc.bank.in"
+  },
+  "icici-bank": {
+   "qid": "Q1653258",
+   "label": "ICICI Bank",
+   "description": "Indian multinational Bank",
+   "website": "https://www.icici.bank.in/",
+   "domain": "icici.bank.in"
+  },
+  "kb-financial": {
+   "qid": "Q496606",
+   "label": "KB Kookmin Bank",
+   "description": "South Korean banking company",
+   "website": "http://www.kbfng.com/",
+   "domain": "kbfng.com"
+  },
+  "shinhan": {
+   "qid": "Q491325",
+   "label": "Shinhan Financial Group",
+   "description": "Financial holding company in Seoul, South Korea",
+   "website": "http://www.shinhangroup.com",
+   "domain": "shinhangroup.com"
+  },
+  "qnb": {
+   "qid": "Q1136759",
+   "label": "QNB Group",
+   "description": "Qatari commercial bank headquartered in Doha, Qatar",
+   "website": "https://qnb.com",
+   "domain": "qnb.com"
+  },
+  "first-abu-dhabi-bank": {
+   "qid": "Q29124183",
+   "label": "First Abu Dhabi Bank",
+   "description": "bank in the United Arab Emirates",
+   "website": "http://bankfortheuae.com/",
+   "domain": "bankfortheuae.com"
+  },
+  "emirates-nbd": {
+   "qid": "Q5372575",
+   "label": "Emirates NBD",
+   "description": "Middle Eastern banking group",
+   "website": "http://www.emiratesnbd.com/",
+   "domain": "emiratesnbd.com"
+  },
+  "standard-bank": {
+   "qid": "Q1576610",
+   "label": "Standard Bank",
+   "description": "one of South Africa's largest financial services groups",
+   "website": "http://www.standardbank.com/",
+   "domain": "standardbank.com"
+  },
+  "julius-baer": {
+   "qid": "Q1712527",
+   "label": "Julius Bär",
+   "description": "Swiss banker (1857-1922)",
+   "website": null,
+   "domain": null
+  },
+  "american-express": {
+   "qid": "Q194360",
+   "label": "American Express",
+   "description": "American multinational financial services corporation",
+   "website": "https://www.americanexpress.com/",
+   "domain": "americanexpress.com"
+  },
+  "paypal": {
+   "qid": "Q483959",
+   "label": "PayPal",
+   "description": "American worldwide online payments system",
+   "website": "https://www.paypal.com/",
+   "domain": "paypal.com"
+  },
+  "stripe": {
+   "qid": "Q7624104",
+   "label": "Stripe",
+   "description": "Irish-American payment technology company",
+   "website": "https://stripe.com/",
+   "domain": "stripe.com"
+  },
+  "block": {
+   "qid": "Q110778747",
+   "label": "Block, Inc.",
+   "description": "American financial services company",
+   "website": null,
+   "domain": null
+  },
+  "adyen": {
+   "qid": "Q4686934",
+   "label": "Adyen",
+   "description": "Dutch financial services company",
+   "website": "https://www.adyen.com/",
+   "domain": "adyen.com"
+  },
+  "fiserv": {
+   "qid": "Q1420513",
+   "label": "Fiserv",
+   "description": "American financial services company",
+   "website": "https://www.fiserv.com",
+   "domain": "fiserv.com"
+  },
+  "fis": {
+   "qid": null
+  },
+  "global-payments": {
+   "qid": "Q5570544",
+   "label": "Global Payments",
+   "description": "American technology company",
+   "website": "https://www.globalpaymentsinc.com",
+   "domain": "globalpaymentsinc.com"
+  },
+  "unionpay": {
+   "qid": "Q719625",
+   "label": "UnionPay",
+   "description": "Chinese financial services company",
+   "website": "https://www.unionpayintl.com/",
+   "domain": "unionpayintl.com"
+  },
+  "jcb": {
+   "qid": "Q50612088",
+   "label": "JCB credit card",
+   "description": "credit card issued by Japan Credit Bureau",
+   "website": "https://www.global.jcb/en/products/cards/",
+   "domain": "global.jcb"
+  },
+  "wise": {
+   "qid": "Q7833987",
+   "label": "Wise",
+   "description": "British online money transfer service",
+   "website": "https://wise.com/",
+   "domain": "wise.com"
+  },
+  "klarna": {
+   "qid": "Q1165072",
+   "label": "Klarna",
+   "description": "Swedish fintech company",
+   "website": "https://www.klarna.com/",
+   "domain": "klarna.com"
+  },
+  "zelle": {
+   "qid": null
+  },
+  "the-clearing-house": {
+   "qid": "Q7723351",
+   "label": "The Clearing House Payments Company, LLC",
+   "description": "US banking and payments company",
+   "website": null,
+   "domain": null
+  },
+  "fedwire": {
+   "qid": "Q1400859",
+   "label": "Fedwire",
+   "description": "real-time gross settlement by Federal Reserve Banks",
+   "website": "https://www.frbservices.org/financial-services/wires",
+   "domain": "frbservices.org"
+  },
+  "t2": {
+   "qid": null
+  },
+  "chaps": {
+   "qid": null
+  },
+  "sepa-epc": {
+   "qid": null
+  },
+  "upi-npci": {
+   "qid": null
+  },
+  "pix": {
+   "qid": null
+  },
+  "cips": {
+   "qid": "Q20310788",
+   "label": "Cross-Border Interbank Payment System",
+   "description": "financial markets payment system",
+   "website": "https://www.cips.com.cn/",
+   "domain": "cips.com.cn"
+  },
+  "fednow": {
+   "qid": null
+  },
+  "worldline": {
+   "qid": "Q2869596",
+   "label": "Worldline",
+   "description": "French company in electronic payment service",
+   "website": null,
+   "domain": null
+  },
+  "ice": {
+   "qid": "Q841458",
+   "label": "Intercontinental Exchange",
+   "description": "financial company based in Atlanta, Georgia",
+   "website": "https://www.intercontinentalexchange.com/",
+   "domain": "intercontinentalexchange.com"
+  },
+  "cboe": {
+   "qid": null,
+   "rejected": "Q30635731"
+  },
+  "euroclear": {
+   "qid": "Q281619",
+   "label": "Euroclear",
+   "description": "business",
+   "website": "https://www.euroclear.com/",
+   "domain": "euroclear.com"
+  },
+  "clearstream": {
+   "qid": "Q5965929",
+   "label": "Clearstream",
+   "description": "Clearing and settlement division of Deutsche Börse",
+   "website": "http://www.clearstream.com",
+   "domain": "clearstream.com"
+  },
+  "deutsche-boerse": {
+   "qid": "Q157852",
+   "label": "Deutsche Börse",
+   "description": "financial services company of Germany",
+   "website": "https://www.deutsche-boerse.com",
+   "domain": "deutsche-boerse.com"
+  },
+  "euronext": {
+   "qid": "Q842108",
+   "label": "Euronext",
+   "description": "pan-European bourse",
+   "website": "https://www.euronext.com/",
+   "domain": "euronext.com"
+  },
+  "six-group": {
+   "qid": "Q2206278",
+   "label": "SIX Group",
+   "description": "Swiss financial infrastructure organization",
+   "website": "https://www.six-group.com",
+   "domain": "six-group.com"
+  },
+  "jpx": {
+   "qid": "Q11507487",
+   "label": "Japan Exchange Group",
+   "description": "Japanese financial services corporation",
+   "website": "https://www.jpx.co.jp/",
+   "domain": "jpx.co.jp"
+  },
+  "hkex": {
+   "qid": "Q751361",
+   "label": "Hong Kong Exchanges and Clearing Limited",
+   "description": "holding company of the Stock Exchange of Hong Kong Ltd. and Hong Kong Futures Exchange Ltd.",
+   "website": "https://www.hkex.com.hk",
+   "domain": "hkex.com.hk"
+  },
+  "sgx": {
+   "qid": "Q1515558",
+   "label": "Singapore Stock Exchange",
+   "description": "investment holding company in Singapore providing services related to securities and derivatives trading and others",
+   "website": "https://www.sgx.com",
+   "domain": "sgx.com"
+  },
+  "asx": {
+   "qid": "Q732670",
+   "label": "Australian Securities Exchange",
+   "description": "public company that operates Australia's primary securities exchange",
+   "website": "https://www.asx.com.au/",
+   "domain": "asx.com.au"
+  },
+  "occ": {
+   "qid": "Q7099026",
+   "label": "Options Clearing Corporation",
+   "description": "financial services business",
+   "website": "https://www.theocc.com/",
+   "domain": "theocc.com"
+  },
+  "cls-group": {
+   "qid": "Q1128918",
+   "label": "CLS Group",
+   "description": "US financial institution",
+   "website": "https://www.cls-group.com",
+   "domain": "cls-group.com"
+  },
+  "broadridge": {
+   "qid": null,
+   "rejected": "Q4972280"
+  },
+  "nyse": {
+   "qid": "Q13677",
+   "label": "New York Stock Exchange",
+   "description": "American stock exchange",
+   "website": "https://www.nyse.com",
+   "domain": "nyse.com"
+  },
+  "tmx-group": {
+   "qid": "Q3117577",
+   "label": "TMX Group",
+   "description": "Canadian financial services company",
+   "website": "https://www.tmx.com/",
+   "domain": "tmx.com"
+  },
+  "bse-india": {
+   "qid": "Q638398",
+   "label": "Bombay Stock Exchange",
+   "description": "Indian stock exchange in Mumbai",
+   "website": "https://www.bseindia.com",
+   "domain": "bseindia.com"
+  },
+  "nse-india": {
+   "qid": "Q638740",
+   "label": "National Stock Exchange of India",
+   "description": "stock exchange in Mumbai, India",
+   "website": "https://www.nseindia.com",
+   "domain": "nseindia.com"
+  },
+  "shanghai-stock-exchange": {
+   "qid": "Q739514",
+   "label": "Shanghai Stock Exchange",
+   "description": "stock exchange based in Shanghai, China",
+   "website": "https://www.sse.com.cn",
+   "domain": "sse.com.cn"
+  },
+  "shenzhen-stock-exchange": {
+   "qid": "Q517750",
+   "label": "Shenzhen Stock Exchange",
+   "description": "stock exchange in the People's Republic of China",
+   "website": "https://www.szse.cn",
+   "domain": "szse.cn"
+  },
+  "b3": {
+   "qid": "Q796297",
+   "label": "São Paulo Stock Exchange",
+   "description": "stock exchange located in São Paulo, Brazil",
+   "website": "https://www.b3.com.br",
+   "domain": "b3.com.br"
+  },
+  "federal-reserve": {
+   "qid": "Q53536",
+   "label": "Federal Reserve System",
+   "description": "central banking system of the United States",
+   "website": "https://www.federalreserve.gov/",
+   "domain": "federalreserve.gov"
+  },
+  "ecb": {
+   "qid": "Q8901",
+   "label": "European Central Bank",
+   "description": "central bank of the European Union and the eurozone",
+   "website": "https://www.ecb.europa.eu",
+   "domain": "ecb.europa.eu"
+  },
+  "bank-of-england": {
+   "qid": "Q183231",
+   "label": "Bank of England",
+   "description": "central bank of the United Kingdom",
+   "website": "https://www.bankofengland.co.uk/",
+   "domain": "bankofengland.co.uk"
+  },
+  "bank-of-japan": {
+   "qid": "Q333101",
+   "label": "Bank of Japan",
+   "description": "the central bank of Japan",
+   "website": "https://www.boj.or.jp/",
+   "domain": "boj.or.jp"
+  },
+  "pboc": {
+   "qid": "Q249203",
+   "label": "People's Bank of China",
+   "description": "central bank of the People's Republic of China",
+   "website": "http://www.pbc.gov.cn/",
+   "domain": "pbc.gov.cn"
+  },
+  "snb": {
+   "qid": "Q597394",
+   "label": "Swiss National Bank",
+   "description": "central bank of Switzerland",
+   "website": "https://www.snb.ch/",
+   "domain": "snb.ch"
+  },
+  "bank-of-canada": {
+   "qid": "Q806703",
+   "label": "Bank of Canada",
+   "description": "central bank of Canada",
+   "website": "https://www.bankofcanada.ca/",
+   "domain": "bankofcanada.ca"
+  },
+  "rba": {
+   "qid": "Q1506724",
+   "label": "Reserve Bank of Australia",
+   "description": "central bank of Australia",
+   "website": "https://www.rba.gov.au/",
+   "domain": "rba.gov.au"
+  },
+  "mas": {
+   "qid": null
+  },
+  "hkma": {
+   "qid": "Q1595286",
+   "label": "Hong Kong Monetary Authority",
+   "description": "currency board and central banking authority of Hong Kong",
+   "website": null,
+   "domain": null
+  },
+  "bis": {
+   "qid": "Q309195",
+   "label": "Bank for International Settlements",
+   "description": "international financial institution owned by central banks",
+   "website": "https://www.bis.org/",
+   "domain": "bis.org"
+  },
+  "rbi": {
+   "qid": "Q944085",
+   "label": "Reserve Bank of India",
+   "description": "central bank of India",
+   "website": "https://website.rbi.org.in/web/rbi",
+   "domain": "website.rbi.org.in"
+  },
+  "banco-de-espana": {
+   "qid": "Q789966",
+   "label": "Bank of Spain",
+   "description": "central bank",
+   "website": "https://www.bde.es/",
+   "domain": "bde.es"
+  },
+  "bcb": {
+   "qid": "Q806186",
+   "label": "Central Bank of Brazil",
+   "description": "central bank of Brazil",
+   "website": "https://www.bcb.gov.br/en",
+   "domain": "bcb.gov.br"
+  },
+  "bank-of-korea": {
+   "qid": "Q485531",
+   "label": "Bank of Korea",
+   "description": "central bank of Republic of Korea, established in 1950",
+   "website": "http://www.bok.or.kr/",
+   "domain": "bok.or.kr"
+  },
+  "riksbank": {
+   "qid": null
+  },
+  "norges-bank": {
+   "qid": "Q970769",
+   "label": "Norges Bank",
+   "description": "central bank of Norway",
+   "website": "http://www.norges-bank.no/",
+   "domain": "norges-bank.no"
+  },
+  "dnb": {
+   "qid": "Q1180205",
+   "label": "De Nederlandsche Bank",
+   "description": "The Netherlands' central bank",
+   "website": "https://www.dnb.nl/",
+   "domain": "dnb.nl"
+  },
+  "bank-of-israel": {
+   "qid": "Q244411",
+   "label": "Bank of Israel",
+   "description": "The central bank of Israel",
+   "website": "https://www.boi.org.il/",
+   "domain": "boi.org.il"
+  },
+  "cbuae": {
+   "qid": "Q2982584",
+   "label": "Central Bank of the United Arab Emirates",
+   "description": "central bank",
+   "website": "https://www.centralbank.ae/en",
+   "domain": "centralbank.ae"
+  },
+  "rbnz": {
+   "qid": "Q1494550",
+   "label": "Reserve Bank of New Zealand",
+   "description": "central bank of New Zealand",
+   "website": "https://www.rbnz.govt.nz/",
+   "domain": "rbnz.govt.nz"
+  },
+  "sarb": {
+   "qid": "Q912920",
+   "label": "South African Reserve Bank",
+   "description": "central bank",
+   "website": "http://www.reservebank.co.za/",
+   "domain": "reservebank.co.za"
+  },
+  "banxico": {
+   "qid": "Q64623815",
+   "label": "Banco de México Building",
+   "description": "Bank of Mexico headquarters",
+   "website": null,
+   "domain": null
+  },
+  "bank-indonesia": {
+   "qid": "Q1906161",
+   "label": "Bank Indonesia",
+   "description": "central bank of the Republic of Indonesia",
+   "website": "http://www.bi.go.id/",
+   "domain": "bi.go.id"
+  },
+  "bank-of-thailand": {
+   "qid": "Q806706",
+   "label": "Bank of Thailand",
+   "description": "central bank",
+   "website": "https://ธนาคารกลางแห่งประเทศไทย.jib",
+   "domain": "xn--12cfka4fabiw6eeew1c1b9eyabd00apa8e4d.jib"
+  },
+  "banco-de-portugal": {
+   "qid": "Q378372",
+   "label": "Banco de Portugal",
+   "description": "central bank",
+   "website": "https://www.bportugal.pt",
+   "domain": "bportugal.pt"
+  },
+  "oenb": {
+   "qid": "Q670723",
+   "label": "Austrian National Bank",
+   "description": "Austria’s central bank",
+   "website": "https://www.oenb.at/",
+   "domain": "oenb.at"
+  },
+  "national-bank-of-belgium": {
+   "qid": "Q685918",
+   "label": "National Bank of Belgium",
+   "description": "central bank",
+   "website": "https://www.nbb.be",
+   "domain": "nbb.be"
+  },
+  "central-bank-of-ireland": {
+   "qid": "Q283785",
+   "label": "Central Bank of Ireland",
+   "description": "central bank of Ireland",
+   "website": "https://www.centralbank.ie/",
+   "domain": "centralbank.ie"
+  },
+  "kraken": {
+   "qid": "Q22906202",
+   "label": "Kraken",
+   "description": "cryptocurrency exchange",
+   "website": "https://kraken.com/",
+   "domain": "kraken.com"
+  },
+  "okx": {
+   "qid": "Q55627184",
+   "label": "OKX",
+   "description": "cryptocurrency exchange and web3 platform",
+   "website": "https://www.okx.com/cn",
+   "domain": "okx.com"
+  },
+  "bybit": {
+   "qid": "Q109424729",
+   "label": "Bybit",
+   "description": "cryptocurrency exchange",
+   "website": "https://www.bybit.com/en/",
+   "domain": "bybit.com"
+  },
+  "gemini": {
+   "qid": null
+  },
+  "bitstamp": {
+   "qid": "Q16971589",
+   "label": "Bitstamp",
+   "description": "bitcoin exchange based in Luxembourg",
+   "website": "https://www.bitstamp.net/",
+   "domain": "bitstamp.net"
+  },
+  "crypto-com": {
+   "qid": "Q105659003",
+   "label": "Crypto.com",
+   "description": "cryptocurrency exchange company based in Singapore",
+   "website": "https://www.crypto.com",
+   "domain": "crypto.com"
+  },
+  "kucoin": {
+   "qid": "Q97572932",
+   "label": "KuCoin Exchange",
+   "description": "Singapore-based cryptocurrency exchange",
+   "website": "https://kucoin.com",
+   "domain": "kucoin.com"
+  },
+  "bitget": {
+   "qid": "Q138641419",
+   "label": "Bitget",
+   "description": "centralized cryptocurrency exchange",
+   "website": "https://www.bitget.com/en/",
+   "domain": "bitget.com"
+  },
+  "robinhood": {
+   "qid": "Q18155123",
+   "label": "Robinhood",
+   "description": "American financial services company",
+   "website": "https://www.robinhood.com",
+   "domain": "robinhood.com"
+  },
+  "bitgo": {
+   "qid": "Q22077752",
+   "label": "BitGo",
+   "description": "security company in California",
+   "website": "https://www.bitgo.com",
+   "domain": "bitgo.com"
+  },
+  "fireblocks": {
+   "qid": null
+  },
+  "anchorage-digital": {
+   "qid": null
+  },
+  "paxos": {
+   "qid": "Q104844715",
+   "label": "Paxos Trust Company",
+   "description": "financial technology company",
+   "website": "https://paxos.com/",
+   "domain": "paxos.com"
+  },
+  "ripple": {
+   "qid": "Q16904931",
+   "label": "Ripple",
+   "description": "creator and a developer of the Ripple payment protocol and exchange network.",
+   "website": "https://ripple.com/",
+   "domain": "ripple.com"
+  },
+  "galaxy-digital": {
+   "qid": "Q138026190",
+   "label": "Galaxy Digital LP",
+   "description": "American crypto investment firm",
+   "website": "https://www.galaxy.com/",
+   "domain": "galaxy.com"
+  },
+  "ledger": {
+   "qid": "Q65770312",
+   "label": "Ledger",
+   "description": "French company",
+   "website": "https://www.ledger.com/",
+   "domain": "ledger.com"
+  },
+  "grayscale": {
+   "qid": null
+  },
+  "upbit-dunamu": {
+   "qid": null
+  },
+  "bithumb": {
+   "qid": "Q55730566",
+   "label": "Bithumb",
+   "description": "bitcoin exchange based in South Korea",
+   "website": "https://www.bithumb.com/",
+   "domain": "bithumb.com"
+  },
+  "bitfinex": {
+   "qid": "Q29647473",
+   "label": "Bitfinex",
+   "description": "cryptocurrency exchange",
+   "website": "https://www.bitfinex.com/",
+   "domain": "bitfinex.com"
+  },
+  "first-digital": {
+   "qid": null
+  },
+  "central-bank-of-brazil": {
+   "qid": "Q806186",
+   "label": "Central Bank of Brazil",
+   "description": "central bank of Brazil",
+   "website": "https://www.bcb.gov.br/en",
+   "domain": "bcb.gov.br"
+  },
+  "bank-of-mexico": {
+   "qid": "Q806208",
+   "label": "Bank of Mexico",
+   "description": "Mexico's central bank",
+   "website": "http://www.banxico.org.mx/",
+   "domain": "banxico.org.mx"
+  },
+  "central-bank-of-nigeria": {
+   "qid": "Q1627120",
+   "label": "Central Bank of Nigeria",
+   "description": "central bank",
+   "website": null,
+   "domain": null
+  },
+  "central-bank-of-kenya": {
+   "qid": "Q2510227",
+   "label": "Central Bank of Kenya",
+   "description": "central bank",
+   "website": "https://www.centralbank.go.ke/",
+   "domain": "centralbank.go.ke"
+  },
+  "central-bank-of-egypt": {
+   "qid": "Q920699",
+   "label": "Central Bank of Egypt",
+   "description": "central bank of Egypt",
+   "website": "https://www.cbe.org.eg/",
+   "domain": "cbe.org.eg"
+  },
+  "saudi-central-bank": {
+   "qid": "Q2605574",
+   "label": "Saudi Central Bank",
+   "description": "Saudi central bank",
+   "website": "http://www.sama.gov.sa",
+   "domain": "sama.gov.sa"
+  },
+  "central-bank-of-turkey": {
+   "qid": "Q580829",
+   "label": "Central Bank of the Republic of Turkey",
+   "description": "central bank of Turkey",
+   "website": "http://www.tcmb.gov.tr",
+   "domain": "tcmb.gov.tr"
+  },
+  "bank-of-russia": {
+   "qid": "Q806651",
+   "label": "Central Bank of Russia",
+   "description": "central bank of the Russian Federation established on July 13, 1990",
+   "website": "https://cbr.ru/",
+   "domain": "cbr.ru"
+  },
+  "national-bank-of-poland": {
+   "qid": "Q168844",
+   "label": "Narodowy Bank Polski",
+   "description": "central bank of Poland",
+   "website": "https://www.nbp.pl/",
+   "domain": "nbp.pl"
+  },
+  "czech-national-bank": {
+   "qid": "Q251062",
+   "label": "Czech National Bank",
+   "description": "the central bank and financial market supervisor in the Czech Republic",
+   "website": "https://www.cnb.cz/",
+   "domain": "cnb.cz"
+  },
+  "magyar-nemzeti-bank": {
+   "qid": "Q774636",
+   "label": "Hungarian National Bank",
+   "description": "central bank of Hungary",
+   "website": "https://www.mnb.hu/",
+   "domain": "mnb.hu"
+  },
+  "danmarks-nationalbank": {
+   "qid": "Q683252",
+   "label": "Danmarks Nationalbank",
+   "description": "Danish central bank",
+   "website": "https://www.nationalbanken.dk/da",
+   "domain": "nationalbanken.dk"
+  },
+  "bangko-sentral-ng-pilipinas": {
+   "qid": "Q1853468",
+   "label": "Bangko Sentral ng Pilipinas",
+   "description": "central bank of the Philippines",
+   "website": "https://www.bsp.gov.ph",
+   "domain": "bsp.gov.ph"
+  },
+  "bank-negara-malaysia": {
+   "qid": "Q806646",
+   "label": "Bank Negara Malaysia",
+   "description": "central bank",
+   "website": "http://www.bnm.gov.my/",
+   "domain": "bnm.gov.my"
+  },
+  "state-bank-of-vietnam": {
+   "qid": "Q2234553",
+   "label": "State Bank of Vietnam",
+   "description": "central bank",
+   "website": "https://www.sbv.gov.vn",
+   "domain": "sbv.gov.vn"
+  },
+  "central-bank-of-chile": {
+   "qid": "Q2631674",
+   "label": "Central Bank of Chile",
+   "description": "central bank of Chile",
+   "website": "http://www.bcentral.cl/",
+   "domain": "bcentral.cl"
+  },
+  "bank-of-the-republic-colombia": {
+   "qid": null
+  },
+  "central-reserve-bank-of-peru": {
+   "qid": "Q932146",
+   "label": "Central Reserve Bank of Peru",
+   "description": "central bank",
+   "website": "https://www.bcrp.gob.pe",
+   "domain": "bcrp.gob.pe"
+  },
+  "central-bank-of-argentina": {
+   "qid": "Q642444",
+   "label": "Central Bank of Argentina",
+   "description": "the central bank of Argentina",
+   "website": "https://www.bcra.gob.ar/",
+   "domain": "bcra.gob.ar"
+  },
+  "bank-of-spain": {
+   "qid": "Q789966",
+   "label": "Bank of Spain",
+   "description": "central bank",
+   "website": "https://www.bde.es/",
+   "domain": "bde.es"
+  },
+  "bank-of-portugal": {
+   "qid": "Q378372",
+   "label": "Banco de Portugal",
+   "description": "central bank",
+   "website": null,
+   "domain": null
+  },
+  "bank-of-finland": {
+   "qid": "Q194060",
+   "label": "Bank of Finland",
+   "description": "the central bank of Finland",
+   "website": "https://www.suomenpankki.fi/",
+   "domain": "suomenpankki.fi"
+  },
+  "state-bank-of-pakistan": {
+   "qid": "Q1323248",
+   "label": "State Bank of Pakistan",
+   "description": "central bank of Pakistan",
+   "website": "http://www.sbp.org.pk/",
+   "domain": "sbp.org.pk"
+  },
+  "bangladesh-bank": {
+   "qid": "Q806532",
+   "label": "Bangladesh Bank",
+   "description": "central bank of Bangladesh and member of the Asian Clearing Union",
+   "website": "http://www.bangladesh-bank.org",
+   "domain": "bangladesh-bank.org"
+  },
+  "central-bank-of-qatar": {
+   "qid": null
+  },
+  "central-bank-of-bahrain": {
+   "qid": "Q571182",
+   "label": "Central Bank of Bahrain",
+   "description": "central bank",
+   "website": null,
+   "domain": null
+  },
+  "bank-of-ghana": {
+   "qid": "Q669484",
+   "label": "Bank of Ghana",
+   "description": "central bank of Ghana",
+   "website": "http://www.bog.gov.gh/",
+   "domain": "bog.gov.gh"
+  },
+  "bank-of-uganda": {
+   "qid": "Q487300",
+   "label": "Bank of Uganda",
+   "description": "central bank",
+   "website": "http://www.bou.or.ug/",
+   "domain": "bou.or.ug"
+  },
+  "bank-of-tanzania": {
+   "qid": "Q2670842",
+   "label": "Bank of Tanzania",
+   "description": "central bank of Tanzania",
+   "website": "http://www.bot-tz.org/",
+   "domain": "bot-tz.org"
+  },
+  "bank-of-morocco": {
+   "qid": null
+  },
+  "axis-bank": {
+   "qid": "Q2003549",
+   "label": "Axis Bank",
+   "description": "Indian private sector bank",
+   "website": "https://www.axis.bank.in/",
+   "domain": "axis.bank.in"
+  },
+  "kotak-mahindra-bank": {
+   "qid": "Q2040404",
+   "label": "Kotak Mahindra Bank",
+   "description": "Indian private sector bank headquartered in Mumbai",
+   "website": "https://www.kotak.com/",
+   "domain": "kotak.com"
+  },
+  "bank-of-communications": {
+   "qid": "Q806680",
+   "label": "Bank of Communications",
+   "description": "bank in China",
+   "website": "https://www.bankcomm.com/",
+   "domain": "bankcomm.com"
+  },
+  "nomura": {
+   "qid": "Q1295105",
+   "label": "Nomura Holdings",
+   "description": "financial holding company",
+   "website": "https://www.nomura.com/",
+   "domain": "nomura.com"
+  },
+  "hana-financial-group": {
+   "qid": "Q490601",
+   "label": "Hana Financial Group",
+   "description": "South Korean financial holding company",
+   "website": "https://www.hanafn.com/main/index.do",
+   "domain": "hanafn.com"
+  },
+  "woori-financial-group": {
+   "qid": "Q484117",
+   "label": "Woori Financial Group",
+   "description": "company",
+   "website": "https://www.woorifg.com/eng/main/index.do",
+   "domain": "woorifg.com"
+  },
+  "maybank": {
+   "qid": "Q1364018",
+   "label": "Maybank",
+   "description": "Malaysian universal bank",
+   "website": "http://www.maybank.com",
+   "domain": "maybank.com"
+  },
+  "cimb": {
+   "qid": null
+  },
+  "public-bank-berhad": {
+   "qid": "Q3046561",
+   "label": "Public Bank Berhad",
+   "description": "bank based in Kuala Lumpur, Malaysia",
+   "website": "https://www.pbebank.com",
+   "domain": "pbebank.com"
+  },
+  "bank-central-asia": {
+   "qid": "Q806626",
+   "label": "Bank Central Asia",
+   "description": "Indonesian company",
+   "website": "https://www.bca.co.id/",
+   "domain": "bca.co.id"
+  },
+  "bank-mandiri": {
+   "qid": "Q806639",
+   "label": "Bank Mandiri",
+   "description": "Indonesian bank",
+   "website": "https://www.bankmandiri.co.id/",
+   "domain": "bankmandiri.co.id"
+  },
+  "bangkok-bank": {
+   "qid": "Q806483",
+   "label": "Bangkok Bank",
+   "description": "financial institution in Thailand",
+   "website": "https://www.bangkokbank.com/",
+   "domain": "bangkokbank.com"
+  },
+  "siam-commercial-bank": {
+   "qid": "Q2038986",
+   "label": "Siam Commercial Bank",
+   "description": "Thai credit institution",
+   "website": "http://www.scb.co.th",
+   "domain": "scb.co.th"
+  },
+  "vietcombank": {
+   "qid": "Q6122995",
+   "label": "Vietcombank",
+   "description": "Vietnam banking institution",
+   "website": "http://www.vietcombank.com.vn/",
+   "domain": "vietcombank.com.vn"
+  },
+  "bdo-unibank": {
+   "qid": "Q4854129",
+   "label": "BDO",
+   "description": "Philippine banking company",
+   "website": "https://www.bdo.com.ph",
+   "domain": "bdo.com.ph"
+  },
+  "asb-bank": {
+   "qid": "Q297214",
+   "label": "ASB Bank",
+   "description": "bank operating in New Zealand",
+   "website": "http://www.asb.co.nz/",
+   "domain": "asb.co.nz"
+  },
+  "nationwide": {
+   "qid": "Q846735",
+   "label": "Nationwide Building Society",
+   "description": "British mutual financial institution and the largest building society in the world",
+   "website": "https://www.nationwide.co.uk",
+   "domain": "nationwide.co.uk"
+  },
+  "dz-bank": {
+   "qid": "Q524424",
+   "label": "DZ Bank",
+   "description": "central institution for around 700 cooperative banks in Germany",
+   "website": "https://www.dzbank.com",
+   "domain": "dzbank.com"
+  },
+  "banco-sabadell": {
+   "qid": "Q762330",
+   "label": "Sabadell Bank",
+   "description": "Spanish banking group",
+   "website": "https://www.bancsabadell.com",
+   "domain": "bancsabadell.com"
+  },
+  "swedbank": {
+   "qid": "Q1145493",
+   "label": "Swedbank",
+   "description": "Swedish banking group",
+   "website": "http://www.swedbank.com/",
+   "domain": "swedbank.com"
+  },
+  "seb": {
+   "qid": "Q975655",
+   "label": "Skandinaviska Enskilda Banken",
+   "description": "Swedish financial institution",
+   "website": "https://sebgroup.com",
+   "domain": "sebgroup.com"
+  },
+  "handelsbanken": {
+   "qid": "Q1421630",
+   "label": "Handelsbanken",
+   "description": "Swedish bank",
+   "website": "https://www.handelsbanken.se",
+   "domain": "handelsbanken.se"
+  },
+  "erste-group": {
+   "qid": "Q1310001",
+   "label": "Erste Group",
+   "description": "European bank holding company based in Austria",
+   "website": "https://www.erstegroup.com",
+   "domain": "erstegroup.com"
+  },
+  "raiffeisen-bank-international": {
+   "qid": "Q2127528",
+   "label": "Raiffeisen Bank International",
+   "description": "central institution of Austrian co-operative banking group Raiffeisen",
+   "website": "https://www.rbinternational.com/",
+   "domain": "rbinternational.com"
+  },
+  "kbc": {
+   "qid": null,
+   "rejected": "Q843686"
+  },
+  "pko-bank-polski": {
+   "qid": "Q578832",
+   "label": "Powszechna Kasa Oszczędności Bank Polski",
+   "description": "largest Polish banking company",
+   "website": "https://pkobp.pl",
+   "domain": "pkobp.pl"
+  },
+  "sberbank": {
+   "qid": "Q205012",
+   "label": "Sberbank",
+   "description": "Russian banking and financial services company",
+   "website": "https://www.sberbank.ru",
+   "domain": "sberbank.ru"
+  },
+  "nubank": {
+   "qid": "Q25422888",
+   "label": "Nubank",
+   "description": "Brazilian financial technology company",
+   "website": "https://nubank.com.br",
+   "domain": "nubank.com.br"
+  },
+  "banorte": {
+   "qid": "Q806914",
+   "label": "Banorte",
+   "description": "Mexican financial group",
+   "website": "https://investors.banorte.com/es",
+   "domain": "investors.banorte.com"
+  },
+  "bbva-mexico": {
+   "qid": "Q2876794",
+   "label": "BBVA Mexico",
+   "description": "Mexican financial institution",
+   "website": "https://www.bbva.mx/",
+   "domain": "bbva.mx"
+  },
+  "bancolombia": {
+   "qid": "Q806206",
+   "label": "Bancolombia",
+   "description": "Colombian financial institution",
+   "website": "https://www.bancolombia.com/",
+   "domain": "bancolombia.com"
+  },
+  "banco-de-chile": {
+   "qid": "Q2882085",
+   "label": "Banco de Chile",
+   "description": "Chilean bank and financial services company",
+   "website": "http://www.bancochile.cl/",
+   "domain": "bancochile.cl"
+  },
+  "banco-galicia": {
+   "qid": "Q130642790",
+   "label": "Galicia Más",
+   "description": "Argentinian private banking company",
+   "website": "https://web.archive.org/web/https://www.galiciamas.com.ar/",
+   "domain": "web.archive.org"
+  },
+  "mercado-pago": {
+   "qid": null
+  },
+  "al-rajhi-bank": {
+   "qid": "Q1761176",
+   "label": "Alrajhi Bank",
+   "description": "Saudi bank",
+   "website": "https://www.alrajhibank.com.sa/",
+   "domain": "alrajhibank.com.sa"
+  },
+  "saudi-national-bank": {
+   "qid": "Q1518238",
+   "label": "The Saudi National Bank",
+   "description": "Saudi Arabian bank",
+   "website": "https://www.alahli.com",
+   "domain": "alahli.com"
+  },
+  "kuwait-finance-house": {
+   "qid": "Q2336459",
+   "label": "Kuwait Finance House",
+   "description": "bank",
+   "website": "https://kfh.com/",
+   "domain": "kfh.com"
+  },
+  "bank-leumi": {
+   "qid": "Q806641",
+   "label": "Bank Leumi Le- Israel B.m.",
+   "description": "Israeli commercial bank",
+   "website": null,
+   "domain": null
+  },
+  "bank-hapoalim": {
+   "qid": "Q2666775",
+   "label": "Bank Hapoalim B.M.",
+   "description": "Israel’s largest bank",
+   "website": "https://www.bankhapoalim.co.il",
+   "domain": "bankhapoalim.co.il"
+  },
+  "garanti-bbva": {
+   "qid": "Q322962",
+   "label": "Garanti BBVA",
+   "description": "Turkish foreign capital private sector bank",
+   "website": "https://www.garantibbva.com.tr/",
+   "domain": "garantibbva.com.tr"
+  },
+  "is-bankasi": {
+   "qid": "Q909613",
+   "label": "İşbank",
+   "description": "Turkish private joint-stock commercial bank",
+   "website": "https://www.isbank.com.tr",
+   "domain": "isbank.com.tr"
+  },
+  "firstrand": {
+   "qid": "Q5453738",
+   "label": "First Rand",
+   "description": "holding company of FirstRand Bank",
+   "website": "http://www.firstrand.co.za",
+   "domain": "firstrand.co.za"
+  },
+  "absa": {
+   "qid": "Q58641733",
+   "label": "ABSA Group Limited",
+   "description": "South African-based financial services group",
+   "website": "https://www.absa.africa",
+   "domain": "absa.africa"
+  },
+  "nedbank": {
+   "qid": "Q2751701",
+   "label": "Nedbank",
+   "description": "financial services group located in Africa",
+   "website": null,
+   "domain": null
+  },
+  "access-bank": {
+   "qid": "Q4672418",
+   "label": "Access Bank",
+   "description": "Nigerian multinational bank",
+   "website": "https://www.accessbankplc.com/",
+   "domain": "accessbankplc.com"
+  },
+  "zenith-bank": {
+   "qid": "Q5978240",
+   "label": "Zenith Bank",
+   "description": "Nigerian commercial financial services company",
+   "website": "http://www.zenithbank.com/",
+   "domain": "zenithbank.com"
+  },
+  "equity-bank": {
+   "qid": "Q5384670",
+   "label": "Equity Bank Group",
+   "description": "financial company from Kenya",
+   "website": "https://equitygroupholdings.com/",
+   "domain": "equitygroupholdings.com"
+  },
+  "commercial-international-bank": {
+   "qid": "Q5152506",
+   "label": "Commercial International Bank",
+   "description": "Egyptian bank",
+   "website": "https://www.cibeg.com/",
+   "domain": "cibeg.com"
+  },
+  "attijariwafa-bank": {
+   "qid": "Q758052",
+   "label": "Attijariwafa Bank",
+   "description": "Moroccan bank",
+   "website": "https://www.attijariwafabank.com/",
+   "domain": "attijariwafabank.com"
+  },
+  "habib-bank": {
+   "qid": "Q1566843",
+   "label": "HBL Pakistan",
+   "description": "Pakistani multinational banking company",
+   "website": "http://www.hbl.com/#accueil-melolla1",
+   "domain": "hbl.com"
+  },
+  "brac-bank": {
+   "qid": "Q4836322",
+   "label": "BRAC Bank PLC",
+   "description": "Private commercial bank in Bangladesh",
+   "website": "http://www.bracbank.com/",
+   "domain": "bracbank.com"
+  },
+  "korea-exchange": {
+   "qid": "Q495364",
+   "label": "Korea Exchange (Stock Market)",
+   "description": "stock market",
+   "website": "https://eng.krx.co.kr",
+   "domain": "eng.krx.co.kr"
+  },
+  "australian-securities-exchange": {
+   "qid": "Q732670",
+   "label": "Australian Securities Exchange",
+   "description": "public company that operates Australia's primary securities exchange",
+   "website": "https://www.asx.com.au/",
+   "domain": "asx.com.au"
+  },
+  "borsa-italiana": {
+   "qid": "Q936563",
+   "label": "Italian Stock Exchange",
+   "description": "Italy's main stock exchange",
+   "website": "https://www.borsaitaliana.it/",
+   "domain": "borsaitaliana.it"
+  },
+  "bolsas-y-mercados-espanoles": {
+   "qid": "Q609159",
+   "label": "Bolsas y Mercados Españoles",
+   "description": "Spanish Stock Exchange broker",
+   "website": "https://www.bolsasymercados.es",
+   "domain": "bolsasymercados.es"
+  },
+  "bolsa-mexicana-de-valores": {
+   "qid": "Q891559",
+   "label": "Mexican Stock Exchange",
+   "description": "Stock exchange located in Mexico City, Mexico",
+   "website": "https://www.bmv.com.mx",
+   "domain": "bmv.com.mx"
+  },
+  "johannesburg-stock-exchange": {
+   "qid": "Q627514",
+   "label": "Johannesburg Stock Exchange",
+   "description": "stock exchange in Johannesburg, South Africa",
+   "website": "https://www.jse.co.za/",
+   "domain": "jse.co.za"
+  },
+  "saudi-exchange": {
+   "qid": "Q2006583",
+   "label": "Saudi Stock Exchange",
+   "description": "stock exchange in Saudi Arabia",
+   "website": "https://www.tadawul.com.sa",
+   "domain": "tadawul.com.sa"
+  },
+  "abu-dhabi-securities-exchange": {
+   "qid": "Q4119825",
+   "label": "Abu Dhabi Securities Exchange",
+   "description": "Stock exchange located in Abu Dhabi, United Arab Emirates",
+   "website": "https://www.adx.ae",
+   "domain": "adx.ae"
+  },
+  "dubai-financial-market": {
+   "qid": "Q1973019",
+   "label": "Dubai Financial Market",
+   "description": "Stock exchange located in Dubai, United Arab Emirates",
+   "website": "https://www.dfm.co.ae",
+   "domain": "dfm.co.ae"
+  },
+  "borsa-istanbul": {
+   "qid": "Q1407995",
+   "label": "Borsa Istanbul",
+   "description": "Turkish stock exchange (2013-)",
+   "website": "https://borsaistanbul.com",
+   "domain": "borsaistanbul.com"
+  },
+  "moscow-exchange": {
+   "qid": "Q2632892",
+   "label": "Moscow Exchange",
+   "description": "Moscow stock exchange that deals in equities, bonds, currencies, money market instruments, commodities and runs the MOEX board",
+   "website": "https://www.moex.com/en/",
+   "domain": "moex.com"
+  },
+  "taiwan-stock-exchange": {
+   "qid": "Q548621",
+   "label": "Taiwan Stock Exchange",
+   "description": "financial institution located in Taipei, Taiwan",
+   "website": "https://www.twse.com.tw/en/",
+   "domain": "twse.com.tw"
+  },
+  "bursa-malaysia": {
+   "qid": "Q43335",
+   "label": "Bursa Malaysia",
+   "description": "formerly known as Kuala Lumpur Stock Exchange, exchange holding company located in Kuala Lumpur, Malaysia",
+   "website": "https://www.bursamalaysia.com",
+   "domain": "bursamalaysia.com"
+  },
+  "indonesia-stock-exchange": {
+   "qid": "Q1661737",
+   "label": "Indonesia Stock Exchange",
+   "description": "Merger of Jakarta (JSX) and Surabaya (SSX) stock exchanges",
+   "website": "https://www.idx.co.id",
+   "domain": "idx.co.id"
+  },
+  "stock-exchange-of-thailand": {
+   "qid": "Q1330208",
+   "label": "Stock Exchange of Thailand",
+   "description": "national stock exchange of Thailand, located in Bangkok",
+   "website": "https://www.set.or.th",
+   "domain": "set.or.th"
+  },
+  "nasdaq-nordic": {
+   "qid": "Q1132158",
+   "label": "OMX AB",
+   "description": "former Swedish-Finnish financial services company",
+   "website": null,
+   "domain": null
+  },
+  "warsaw-stock-exchange": {
+   "qid": "Q59551",
+   "label": "Warsaw Stock Exchange",
+   "description": "stock exchange located in Warsaw, Poland",
+   "website": "https://www.gpw.pl",
+   "domain": "gpw.pl"
+  },
+  "japan-securities-clearing-corporation": {
+   "qid": "Q11509105",
+   "label": "Japan Securities Clearing Corporation",
+   "description": "Clearing organization in Japan",
+   "website": "https://www.jpx.co.jp/jscc/",
+   "domain": "jpx.co.jp"
+  },
+  "ccil": {
+   "qid": null
+  },
+  "chips": {
+   "qid": null
+  },
+  "sepa-instant": {
+   "qid": null
+  },
+  "faster-payments": {
+   "qid": "Q65175111",
+   "label": "Faster Payments System",
+   "description": "a payment system in Russia",
+   "website": null,
+   "domain": null
+  },
+  "alipay": {
+   "qid": "Q493556",
+   "label": "Alipay",
+   "description": "third-party online payment platform in China",
+   "website": null,
+   "domain": null
+  },
+  "wechat-pay": {
+   "qid": "Q59426035",
+   "label": "WeChat Pay",
+   "description": "Chinese mobile payment system",
+   "website": "https://pay.weixin.qq.com/",
+   "domain": "pay.weixin.qq.com"
+  },
+  "rupay": {
+   "qid": "Q3633394",
+   "label": "RuPay",
+   "description": "financial services",
+   "website": "https://www.rupay.co.in/",
+   "domain": "rupay.co.in"
+  },
+  "paytm": {
+   "qid": "Q19757718",
+   "label": "Paytm",
+   "description": "Indian e-commerce payment system and financial technology company",
+   "website": "https://www.paytm.com",
+   "domain": "paytm.com"
+  },
+  "phonepe": {
+   "qid": "Q30324297",
+   "label": "PhonePe",
+   "description": "Indian financial technology company",
+   "website": "https://www.phonepe.com",
+   "domain": "phonepe.com"
+  },
+  "revolut": {
+   "qid": "Q22908307",
+   "label": "Revolut",
+   "description": "financial technology company",
+   "website": "https://www.revolut.com",
+   "domain": "revolut.com"
+  },
+  "m-pesa": {
+   "qid": "Q252382",
+   "label": "M-Pesa",
+   "description": "mobile banking service",
+   "website": null,
+   "domain": null
+  },
+  "flutterwave": {
+   "qid": "Q106253762",
+   "label": "Flutterwave",
+   "description": "Fintech company",
+   "website": null,
+   "domain": null
+  },
+  "ant-group": {
+   "qid": "Q21979415",
+   "label": "Ant Group",
+   "description": "Chinese company",
+   "website": "https://www.antgroup.com/",
+   "domain": "antgroup.com"
+  },
+  "grab-financial": {
+   "qid": null
+  },
+  "gcash": {
+   "qid": "Q107299057",
+   "label": "GCash",
+   "description": "Philippine mobile payments platform",
+   "website": "https://gcash.com/",
+   "domain": "gcash.com"
+  },
+  "western-union": {
+   "qid": "Q861042",
+   "label": "Western Union",
+   "description": "American financial services and communications company",
+   "website": "https://www.westernunion.com",
+   "domain": "westernunion.com"
+  },
+  "moneygram": {
+   "qid": "Q1944412",
+   "label": "MoneyGram",
+   "description": "American money transfer company",
+   "website": null,
+   "domain": null
+  },
+  "worldpay": {
+   "qid": "Q7915220",
+   "label": "Worldpay",
+   "description": "American payment processing company",
+   "website": "https://www.worldpay.com/en",
+   "domain": "worldpay.com"
+  },
+  "paysafe": {
+   "qid": "Q1977666",
+   "label": "Paysafe Group",
+   "description": "online payments company",
+   "website": "https://www.paysafe.com",
+   "domain": "paysafe.com"
+  },
+  "checkout-com": {
+   "qid": "Q110815500",
+   "label": "Checkout.com",
+   "description": "financial technology company",
+   "website": "https://www.checkout.com/",
+   "domain": "checkout.com"
+  },
+  "rapyd": {
+   "qid": "Q107061427",
+   "label": "Rapyd",
+   "description": "San Francisco–based financial technology company",
+   "website": "https://www.rapyd.net/",
+   "domain": "rapyd.net"
+  },
+  "dlocal": {
+   "qid": "Q107284209",
+   "label": "dLocal",
+   "description": "Uruguayan financial technology company",
+   "website": null,
+   "domain": null
+  },
+  "ebanx": {
+   "qid": null
+  },
+  "gate": {
+   "qid": null
+  },
+  "htx": {
+   "qid": "Q19892740",
+   "label": "Huobi",
+   "description": "digital currency trading platform",
+   "website": "https://www.htx.com/",
+   "domain": "htx.com"
+  },
+  "upbit": {
+   "qid": "Q55731875",
+   "label": "UpBit",
+   "description": "South Korean cryptocurrency exchange",
+   "website": "https://upbit.com",
+   "domain": "upbit.com"
+  },
+  "bitflyer": {
+   "qid": "Q28688900",
+   "label": "Bitflyer",
+   "description": "cryptocurrency company in Japan",
+   "website": "https://www.bitflyer.com",
+   "domain": "bitflyer.com"
+  },
+  "coincheck": {
+   "qid": "Q23680142",
+   "label": "Coincheck",
+   "description": "bitcoin wallet and exchange service",
+   "website": "https://coincheck.com",
+   "domain": "coincheck.com"
+  },
+  "wazirx": {
+   "qid": "Q127604628",
+   "label": "WazirX",
+   "description": "cryptocurrency exchange",
+   "website": "https://wazirx.com/",
+   "domain": "wazirx.com"
+  },
+  "coindcx": {
+   "qid": null
+  },
+  "mercado-bitcoin": {
+   "qid": "Q30934970",
+   "label": "Mercado Bitcoin",
+   "description": "Brazilian cryptoassets exchange company",
+   "website": "https://www.mercadobitcoin.com.br",
+   "domain": "mercadobitcoin.com.br"
+  },
+  "bitso": {
+   "qid": "Q76761850",
+   "label": "Bitso",
+   "description": "Cryptocurrency exchange based in Mexico",
+   "website": "http://www.bitso.com/",
+   "domain": "bitso.com"
+  },
+  "luno": {
+   "qid": null
+  },
+  "bitpanda": {
+   "qid": "Q109391386",
+   "label": "Bitpanda",
+   "description": "crypto exchange",
+   "website": "https://www.bitpanda.com/",
+   "domain": "bitpanda.com"
+  },
+  "trezor": {
+   "qid": null,
+   "rejected": "Q102265616"
+  },
+  "metamask": {
+   "qid": "Q97175280",
+   "label": "MetaMask",
+   "description": "software wallet for cryptocurrencies",
+   "website": "https://metamask.io",
+   "domain": "metamask.io"
+  },
+  "phantom": {
+   "qid": null
+  },
+  "punjab-national-bank": {
+   "qid": "Q2743499",
+   "label": "Punjab National Bank",
+   "description": "Indian multinational bank",
+   "website": "https://pnb.bank.in/",
+   "domain": "pnb.bank.in"
+  },
+  "bank-of-baroda": {
+   "qid": "Q2003797",
+   "label": "Bank of Baroda",
+   "description": "Indian public sector multinational banking company",
+   "website": "https://bankofbaroda.bank.in/",
+   "domain": "bankofbaroda.bank.in"
+  },
+  "canara-bank": {
+   "qid": "Q2003777",
+   "label": "Canara Bank",
+   "description": "Indian public sector bank",
+   "website": "https://www.canarabank.bank.in/",
+   "domain": "canarabank.bank.in"
+  },
+  "union-bank-of-india": {
+   "qid": "Q2004078",
+   "label": "Union Bank of India",
+   "description": "Indian government-owned banking company",
+   "website": "https://www.unionbankofindia.bank.in/",
+   "domain": "unionbankofindia.bank.in"
+  },
+  "bank-of-india": {
+   "qid": "Q2004439",
+   "label": "Bank of India",
+   "description": "Public sector bank in India",
+   "website": "https://bankofindia.bank.in/",
+   "domain": "bankofindia.bank.in"
+  },
+  "indian-bank": {
+   "qid": "Q2003789",
+   "label": "Indian Bank",
+   "description": "Indian state-owned financial services company",
+   "website": "https://indianbank.bank.in/",
+   "domain": "indianbank.bank.in"
+  },
+  "indian-overseas-bank": {
+   "qid": "Q2003611",
+   "label": "Indian Overseas Bank",
+   "description": "public sector bank in India",
+   "website": "https://www.iob.bank.in/",
+   "domain": "iob.bank.in"
+  },
+  "central-bank-of-india": {
+   "qid": "Q2007090",
+   "label": "Central Bank of India",
+   "description": "government-owned Indian bank",
+   "website": "https://centralbank.bank.in/",
+   "domain": "centralbank.bank.in"
+  },
+  "uco-bank": {
+   "qid": "Q2005310",
+   "label": "UCO Bank",
+   "description": "Indian government-owned commercial bank",
+   "website": "https://www.uco.bank.in/",
+   "domain": "uco.bank.in"
+  },
+  "bank-of-maharashtra": {
+   "qid": null
+  },
+  "idbi-bank": {
+   "qid": "Q3633485",
+   "label": "IDBI Bank",
+   "description": "Indian private sector bank",
+   "website": "https://www.idbi.bank.in/",
+   "domain": "idbi.bank.in"
+  },
+  "indusind-bank": {
+   "qid": "Q2040323",
+   "label": "IndusInd Bank",
+   "description": "Indian private sector bank",
+   "website": "https://www.indusind.bank.in/",
+   "domain": "indusind.bank.in"
+  },
+  "yes-bank": {
+   "qid": "Q2040394",
+   "label": "Yes Bank",
+   "description": "Indian private sector bank",
+   "website": "https://www.yesbank.in/",
+   "domain": "yesbank.in"
+  },
+  "federal-bank": {
+   "qid": "Q2044983",
+   "label": "Federal Bank",
+   "description": "large commercial bank located in India",
+   "website": "https://www.federal.bank.in/",
+   "domain": "federal.bank.in"
+  },
+  "idfc-first-bank": {
+   "qid": "Q22031467",
+   "label": "IDFC FIRST Bank",
+   "description": "Indian banking company",
+   "website": "https://www.idfcfirst.bank.in/",
+   "domain": "idfcfirst.bank.in"
+  },
+  "bandhan-bank": {
+   "qid": null
+  },
+  "rbl-bank": {
+   "qid": "Q74982656",
+   "label": "RBL Bank Limited",
+   "description": "bank in India",
+   "website": "https://www.rblbank.com/",
+   "domain": "rblbank.com"
+  },
+  "au-small-finance-bank": {
+   "qid": "Q48729722",
+   "label": "AU Small Finance Bank",
+   "description": "Indian small finance commercial bank",
+   "website": "https://www.au.bank.in",
+   "domain": "au.bank.in"
+  },
+  "south-indian-bank": {
+   "qid": "Q2044973",
+   "label": "South Indian Bank",
+   "description": "Indian private sector banking company",
+   "website": "https://www.southindianbank.bank.in/",
+   "domain": "southindianbank.bank.in"
+  },
+  "karur-vysya-bank": {
+   "qid": "Q6373724",
+   "label": "Karur Vysya Bank",
+   "description": "Indian private banking institution",
+   "website": "https://www.kvb.bank.in/",
+   "domain": "kvb.bank.in"
+  },
+  "city-union-bank": {
+   "qid": "Q73634133",
+   "label": "City Union Bank Limited branch",
+   "description": "branch of City Union Bank Limited",
+   "website": null,
+   "domain": null
+  },
+  "jammu-and-kashmir-bank": {
+   "qid": "Q75549711",
+   "label": "Jammu And Kashmir Bank, Palli Morh Branch",
+   "description": "branch of Jammu And Kashmir Bank",
+   "website": null,
+   "domain": null
+  },
+  "ujjivan-small-finance-bank": {
+   "qid": "Q42529272",
+   "label": "Ujjivan Small Finance Bank",
+   "description": "small finance bank in India",
+   "website": "https://www.ujjivansfb.bank.in/",
+   "domain": "ujjivansfb.bank.in"
+  },
+  "equitas-small-finance-bank": {
+   "qid": "Q29467249",
+   "label": "Equitas Small Finance Bank",
+   "description": "small finance bank",
+   "website": "https://equitas.bank.in/",
+   "domain": "equitas.bank.in"
+  },
+  "paytm-payments-bank": {
+   "qid": "Q74966703",
+   "label": "Paytm Payments Bank",
+   "description": "Indian Payments Bank",
+   "website": "https://www.paytmbank.com/",
+   "domain": "paytmbank.com"
+  },
+  "india-post-payments-bank": {
+   "qid": "Q19895346",
+   "label": "India Post Payments Bank",
+   "description": "Indian public sector payments bank",
+   "website": "https://ippbonline.bank.in/",
+   "domain": "ippbonline.bank.in"
+  },
+  "airtel-payments-bank": {
+   "qid": "Q28293603",
+   "label": "Airtel Payments Bank Limited",
+   "description": "Indian Payments Bank",
+   "website": "https://www.airtel.in/bank/",
+   "domain": "airtel.in"
+  },
+  "nabard": {
+   "qid": "Q3519950",
+   "label": "National Bank for Agriculture and Rural Development",
+   "description": "Regional development bank",
+   "website": "http://www.nabard.org/",
+   "domain": "nabard.org"
+  },
+  "sidbi": {
+   "qid": null
+  },
+  "bajaj-finance": {
+   "qid": "Q28173355",
+   "label": "Bajaj Finance",
+   "description": "Indian non-banking financial company",
+   "website": "http://www.bajajfinserv.in",
+   "domain": "bajajfinserv.in"
+  },
+  "hdfc-life": {
+   "qid": "Q5629189",
+   "label": "HDFC Life",
+   "description": "Indian life insurance company",
+   "website": "https://www.hdfclife.com",
+   "domain": "hdfclife.com"
+  },
+  "lic-of-india": {
+   "qid": "Q2767170",
+   "label": "Life Insurance Corporation of India",
+   "description": "Indian state-owned insurance group and investment company",
+   "website": "https://licindia.in/",
+   "domain": "licindia.in"
+  },
+  "standard-chartered-india": {
+   "qid": "Q131239028",
+   "label": "Standard Chartered India",
+   "description": "bank in India",
+   "website": null,
+   "domain": null
+  },
+  "nsdl": {
+   "qid": "Q2721407",
+   "label": "National Securities Depository Limited",
+   "description": "central securities depository in India",
+   "website": "http://www.nsdl.co.in",
+   "domain": "nsdl.co.in"
+  },
+  "cdsl": {
+   "qid": "Q93356470",
+   "label": "Clearcorp Dealing Systems (India) Ltd.",
+   "description": "Systems/platform for repos, money instruments and fx market",
+   "website": "https://www.ccilindia.com",
+   "domain": "ccilindia.com"
+  },
+  "clearing-corporation-of-india": {
+   "qid": null
+  },
+  "nse-clearing": {
+   "qid": null
+  },
+  "indian-clearing-corporation": {
+   "qid": null
+  },
+  "multi-commodity-exchange-of-india": {
+   "qid": "Q6934544",
+   "label": "Multi Commodity Exchange Of India Ltd.",
+   "description": "commodity exchange located in Mumbai, India",
+   "website": "https://www.mcxindia.com",
+   "domain": "mcxindia.com"
+  },
+  "india-international-exchange": {
+   "qid": "Q28419378",
+   "label": "India International Exchange",
+   "description": "India's first international stock exchange",
+   "website": "https://www.indiainx.com",
+   "domain": "indiainx.com"
+  },
+  "nse-ix": {
+   "qid": null
+  },
+  "sebi": {
+   "qid": null
+  },
+  "npci-international": {
+   "qid": null
+  },
+  "bharat-billpay": {
+   "qid": null
+  },
+  "npci": {
+   "qid": "Q6974841",
+   "label": "National Payments Corporation of India",
+   "description": "NPCI payment system",
+   "website": "https://www.npci.org.in",
+   "domain": "npci.org.in"
+  },
+  "imps": {
+   "qid": "Q16253925",
+   "label": "Immediate Payment Service",
+   "description": "an instant real-time inter-bank electronic funds transfer system in India",
+   "website": "http://www.npci.org.in/aboutimps.aspx",
+   "domain": "npci.org.in"
+  },
+  "neft": {
+   "qid": "Q1537647",
+   "label": "Neft Daşları",
+   "description": "human settlement",
+   "website": null,
+   "domain": null
+  },
+  "rtgs": {
+   "qid": null
+  },
+  "bhim": {
+   "qid": "Q28102528",
+   "label": "BHIM",
+   "description": "Indian mobile payments app",
+   "website": "https://www.bhimupi.org.in/",
+   "domain": "bhimupi.org.in"
+  },
+  "google-pay-india": {
+   "qid": null
+  },
+  "razorpay": {
+   "qid": "Q109985545",
+   "label": "Razorpay",
+   "description": "Indian payment gateway company",
+   "website": "https://razorpay.com",
+   "domain": "razorpay.com"
+  },
+  "payu": {
+   "qid": "Q55641405",
+   "label": "PayU",
+   "description": "fintech company that provides payment solutions to online merchants.",
+   "website": "https://www.payu.pl",
+   "domain": "payu.pl"
+  },
+  "cashfree": {
+   "qid": "Q134715663",
+   "label": "Cashfree Payments",
+   "description": "Indian payment gateway company",
+   "website": "https://www.cashfree.com/",
+   "domain": "cashfree.com"
+  },
+  "ccavenue": {
+   "qid": null
+  },
+  "mobikwik": {
+   "qid": "Q18390821",
+   "label": "MobiKwik",
+   "description": "fully Indian payment app",
+   "website": "http://mobikwik.com/",
+   "domain": "mobikwik.com"
+  },
+  "freecharge": {
+   "qid": null
+  },
+  "amazon-pay-india": {
+   "qid": null
+  },
+  "digital-rupee-e-rupee": {
+   "qid": null
+  },
+  "mudrex": {
+   "qid": null
+  },
+  "zebpay": {
+   "qid": null
+  },
+  "giottus": {
+   "qid": null
+  },
+  "bitbns": {
+   "qid": null
+  },
+  "coinswitch": {
+   "qid": null
+  },
+  "polygon-labs": {
+   "qid": null
+  },
+  "national-bank-of-kazakhstan": {
+   "qid": "Q2472280",
+   "label": "National Bank of Kazakhstan",
+   "description": "central bank of Kazakhstan",
+   "website": "http://www.nationalbank.kz",
+   "domain": "nationalbank.kz"
+  },
+  "national-bank-of-ukraine": {
+   "qid": "Q1070388",
+   "label": "National Bank of Ukraine",
+   "description": "central bank of Ukraine",
+   "website": "https://bank.gov.ua/",
+   "domain": "bank.gov.ua"
+  },
+  "bank-of-greece": {
+   "qid": "Q806700",
+   "label": "Bank of Greece",
+   "description": "central bank of Greece",
+   "website": "https://www.bankofgreece.gr",
+   "domain": "bankofgreece.gr"
+  },
+  "national-bank-of-romania": {
+   "qid": "Q967861",
+   "label": "National Bank of Romania",
+   "description": "central bank of Romania",
+   "website": "http://www.bnr.ro/",
+   "domain": "bnr.ro"
+  },
+  "central-bank-of-the-republic-of-china-taiwan": {
+   "qid": null
+  },
+  "banque-centrale-du-luxembourg": {
+   "qid": "Q190234",
+   "label": "Central Bank of Luxembourg",
+   "description": "central bank",
+   "website": "http://www.bcl.lu",
+   "domain": "bcl.lu"
+  },
+  "central-bank-of-iceland": {
+   "qid": "Q1195916",
+   "label": "Central Bank of Iceland",
+   "description": "Iceland's central bank",
+   "website": "https://www.sedlabanki.is/",
+   "domain": "sedlabanki.is"
+  },
+  "national-bank-of-ethiopia": {
+   "qid": "Q1967889",
+   "label": "National Bank of Ethiopia",
+   "description": "central bank of Ethiopia",
+   "website": null,
+   "domain": null
+  },
+  "central-bank-of-kuwait": {
+   "qid": "Q2944396",
+   "label": "Central Bank of Kuwait",
+   "description": "central bank",
+   "website": "http://www.cbk.gov.kw/",
+   "domain": "cbk.gov.kw"
+  },
+  "central-bank-of-oman": {
+   "qid": "Q3488501",
+   "label": "Central Bank of Oman",
+   "description": "state-owned bank in Oman",
+   "website": "https://www.cbo.gov.om/",
+   "domain": "cbo.gov.om"
+  },
+  "central-bank-of-jordan": {
+   "qid": "Q2607421",
+   "label": "Central Bank of Jordan",
+   "description": "central bank of Jordan",
+   "website": "http://www.cbj.gov.jo/",
+   "domain": "cbj.gov.jo"
+  },
+  "central-bank-of-sri-lanka": {
+   "qid": "Q2640939",
+   "label": "Central Bank of Sri Lanka",
+   "description": "central bank",
+   "website": "https://www.cbsl.gov.lk/",
+   "domain": "cbsl.gov.lk"
+  },
+  "nepal-rastra-bank": {
+   "qid": "Q1318435",
+   "label": "Nepal Rastra Bank",
+   "description": "central bank of Nepal",
+   "website": "http://www.nrb.org.np/",
+   "domain": "nrb.org.np"
+  },
+  "royal-monetary-authority-of-bhutan": {
+   "qid": "Q1144649",
+   "label": "Royal Monetary Authority of Bhutan",
+   "description": "central bank",
+   "website": "http://www.rma.org.bt",
+   "domain": "rma.org.bt"
+  },
+  "central-bank-of-uruguay": {
+   "qid": "Q4504285",
+   "label": "Central Bank of Uruguay",
+   "description": "central bank of the Uruguay",
+   "website": "https://www.bcu.gub.uy",
+   "domain": "bcu.gub.uy"
+  },
+  "central-bank-of-the-bahamas": {
+   "qid": "Q4504270",
+   "label": "Central Bank of The Bahamas",
+   "description": "central bank",
+   "website": "http://www.centralbankbahamas.com/",
+   "domain": "centralbankbahamas.com"
+  },
+  "bank-of-jamaica": {
+   "qid": "Q3374585",
+   "label": "Bank of Jamaica",
+   "description": "Jamaica central bank",
+   "website": "http://www.boj.org.jm",
+   "domain": "boj.org.jm"
+  },
+  "national-bank-of-rwanda": {
+   "qid": "Q4314980",
+   "label": "National Bank of Rwanda",
+   "description": "central bank of Rwanda",
+   "website": "http://www.bnr.rw/",
+   "domain": "bnr.rw"
+  },
+  "bank-of-zambia": {
+   "qid": "Q806694",
+   "label": "Bank of Zambia",
+   "description": "central bank",
+   "website": "http://www.boz.zm/",
+   "domain": "boz.zm"
+  },
+  "bank-of-mauritius": {
+   "qid": "Q2743652",
+   "label": "Bank of Mauritius",
+   "description": "the Central Bank and national banking regulator of the Republic of Mauritius (est. 1967)",
+   "website": "https://www.bom.mu/",
+   "domain": "bom.mu"
+  },
+  "central-bank-of-tunisia": {
+   "qid": "Q600137",
+   "label": "Central Bank of Tunisia",
+   "description": "Tunisian central bank",
+   "website": "http://www.bct.gov.tn/",
+   "domain": "bct.gov.tn"
+  },
+  "bank-of-algeria": {
+   "qid": "Q1774622",
+   "label": "Bank of Algeria",
+   "description": "Central Bank of Algeria",
+   "website": "http://www.bank-of-algeria.dz/",
+   "domain": "bank-of-algeria.dz"
+  },
+  "croatian-national-bank": {
+   "qid": "Q1143457",
+   "label": "Croatian National Bank",
+   "description": "central bank",
+   "website": "https://www.hnb.hr",
+   "domain": "hnb.hr"
+  },
+  "national-bank-of-slovakia": {
+   "qid": "Q1481791",
+   "label": "National Bank of Slovakia",
+   "description": "central bank",
+   "website": null,
+   "domain": null
+  },
+  "bank-of-lithuania": {
+   "qid": "Q110471499",
+   "label": "Bank of Lithuania building",
+   "description": "bank building in Kaunas, Lithuania",
+   "website": null,
+   "domain": null
+  },
+  "eesti-pank": {
+   "qid": "Q366960",
+   "label": "Bank of Estonia",
+   "description": "central bank of Estonia",
+   "website": "https://www.eestipank.ee/",
+   "domain": "eestipank.ee"
+  },
+  "bank-of-latvia": {
+   "qid": "Q687709",
+   "label": "Bank of Latvia",
+   "description": "central bank",
+   "website": "https://www.bank.lv/",
+   "domain": "bank.lv"
+  },
+  "central-bank-of-malta": {
+   "qid": "Q74690",
+   "label": "Central Bank of Malta",
+   "description": "central bank",
+   "website": "https://www.centralbankmalta.org",
+   "domain": "centralbankmalta.org"
+  },
+  "central-bank-of-cyprus": {
+   "qid": "Q74693",
+   "label": "Central Bank of Cyprus",
+   "description": "central bank",
+   "website": "http://www.centralbank.cy",
+   "domain": "centralbank.cy"
+  },
+  "bank-of-slovenia": {
+   "qid": null
+  },
+  "china-merchants-bank": {
+   "qid": "Q1073327",
+   "label": "China Merchants Bank",
+   "description": "company",
+   "website": "https://www.cmbchina.com",
+   "domain": "cmbchina.com"
+  },
+  "ping-an-bank": {
+   "qid": "Q7195659",
+   "label": "Ping An Bank",
+   "description": "Chinese bank, a subsidiary of Ping An Insurance",
+   "website": "https://bank.pingan.com",
+   "domain": "bank.pingan.com"
+  },
+  "postal-savings-bank-of-china": {
+   "qid": "Q986744",
+   "label": "Postal Savings Bank of China",
+   "description": "Chinese commercial retail bank",
+   "website": "http://www.psbc.com/",
+   "domain": "psbc.com"
+  },
+  "industrial-bank": {
+   "qid": "Q1410821",
+   "label": "Industrial Bank Co.",
+   "description": "Chinese commercial bank",
+   "website": "https://www.cib.com.cn",
+   "domain": "cib.com.cn"
+  },
+  "shanghai-pudong-development-bank": {
+   "qid": "Q1479076",
+   "label": "Shanghai Pudong Development Bank",
+   "description": "Chinese joint-stock commercial bank",
+   "website": "http://www.spdb.com.cn",
+   "domain": "spdb.com.cn"
+  },
+  "china-minsheng-bank": {
+   "qid": "Q911543",
+   "label": "China Minsheng Bank",
+   "description": "Chinese banking institution",
+   "website": "https://www.cmbc.com.cn/",
+   "domain": "cmbc.com.cn"
+  },
+  "webank": {
+   "qid": "Q17500896",
+   "label": "WeBank",
+   "description": "private bank based in Qianhai, Shenzhen",
+   "website": "https://webank.com",
+   "domain": "webank.com"
+  },
+  "mybank": {
+   "qid": "Q22101095",
+   "label": "MYbank",
+   "description": "Chinese company",
+   "website": "http://www.mybank.cn/",
+   "domain": "mybank.cn"
+  },
+  "resona-holdings": {
+   "qid": "Q1232514",
+   "label": "Resona Holdings",
+   "description": "Japanese holding company of Resona Group",
+   "website": "http://www.resona-gr.co.jp/",
+   "domain": "resona-gr.co.jp"
+  },
+  "sumitomo-mitsui-trust": {
+   "qid": "Q5215535",
+   "label": "Sumitomo Mitsui Trust Group",
+   "description": "financial holding company",
+   "website": "https://www.smth.jp/",
+   "domain": "smth.jp"
+  },
+  "sbi-shinsei-bank": {
+   "qid": "Q571997",
+   "label": "SBI Shinsei Bank",
+   "description": "company",
+   "website": "http://www.shinseibank.com",
+   "domain": "shinseibank.com"
+  },
+  "rakuten-bank": {
+   "qid": "Q11541601",
+   "label": "Rakuten Bank",
+   "description": "virtual bank of Rakuten group in Japan since 2000",
+   "website": "https://www.rakuten-bank.co.jp/",
+   "domain": "rakuten-bank.co.jp"
+  },
+  "japan-post-bank": {
+   "qid": "Q907103",
+   "label": "Japan Post Bank",
+   "description": "Japanese bank",
+   "website": "https://www.jp-bank.japanpost.jp",
+   "domain": "jp-bank.japanpost.jp"
+  },
+  "daiwa-securities": {
+   "qid": null,
+   "rejected": "Q1157716"
+  },
+  "kfw": {
+   "qid": "Q658270",
+   "label": "KfW",
+   "description": "German state-owned investment and development bank",
+   "website": "https://www.kfw.de",
+   "domain": "kfw.de"
+  },
+  "landesbank-baden-wuerttemberg": {
+   "qid": "Q451814",
+   "label": "Landesbank Baden-Württemberg",
+   "description": "German credit institution headquartered in Stuttgart",
+   "website": "https://www.lbbw.de",
+   "domain": "lbbw.de"
+  },
+  "n26": {
+   "qid": "Q27479372",
+   "label": "N26",
+   "description": "German bank",
+   "website": "https://n26.com/",
+   "domain": "n26.com"
+  },
+  "sparkassen": {
+   "qid": "Q2307760",
+   "label": "Sparkassen-Finanzgruppe",
+   "description": "network of public banks in Germany",
+   "website": "https://www.dsgv.de/de/sparkassen-finanzgruppe/index.html",
+   "domain": "dsgv.de"
+  },
+  "bpce": {
+   "qid": "Q806941",
+   "label": "BPCE",
+   "description": "French bank",
+   "website": "https://www.groupebpce.com/",
+   "domain": "groupebpce.com"
+  },
+  "credit-mutuel": {
+   "qid": "Q642627",
+   "label": "Crédit Mutuel",
+   "description": "French cooperative bank",
+   "website": "https://www.creditmutuel.fr/",
+   "domain": "creditmutuel.fr"
+  },
+  "la-banque-postale": {
+   "qid": "Q3206431",
+   "label": "La Banque Postale",
+   "description": "French postal bank",
+   "website": "https://www.labanquepostale.fr",
+   "domain": "labanquepostale.fr"
+  },
+  "natixis": {
+   "qid": "Q571156",
+   "label": "Natixis",
+   "description": "French corporate and investment bank",
+   "website": null,
+   "domain": null
+  },
+  "banco-bpm": {
+   "qid": "Q27331643",
+   "label": "BPM Bank",
+   "description": "Italian banking conglomerate",
+   "website": "https://www.bancobpm.it/",
+   "domain": "bancobpm.it"
+  },
+  "mediobanca": {
+   "qid": "Q749034",
+   "label": "Mediobanca",
+   "description": "Italian investment bank",
+   "website": "https://www.mediobanca.com/",
+   "domain": "mediobanca.com"
+  },
+  "poste-italiane": {
+   "qid": "Q495026",
+   "label": "Poste Italiane",
+   "description": "Italian postal company",
+   "website": "https://www.poste.it/",
+   "domain": "poste.it"
+  },
+  "vtb-bank": {
+   "qid": "Q1549389",
+   "label": "VTB Bank",
+   "description": "Russian banking and financial services company",
+   "website": "https://vtb.com",
+   "domain": "vtb.com"
+  },
+  "gazprombank": {
+   "qid": "Q1924338",
+   "label": "Gazprombank",
+   "description": "privately owned Russian bank",
+   "website": "https://www.gazprombank.ru",
+   "domain": "gazprombank.ru"
+  },
+  "tinkoff-t-bank": {
+   "qid": null
+  },
+  "alfa-bank": {
+   "qid": "Q1377835",
+   "label": "Alfa-Bank",
+   "description": "European private bank headquartered in Russia",
+   "website": "https://alfabank.ru",
+   "domain": "alfabank.ru"
+  },
+  "ctbc-bank": {
+   "qid": "Q5100191",
+   "label": "CTBC Bank",
+   "description": "Taiwanese bank",
+   "website": "https://www.ctbcbank.com/",
+   "domain": "ctbcbank.com"
+  },
+  "cathay-financial": {
+   "qid": null,
+   "rejected": "Q702656"
+  },
+  "e-sun-bank": {
+   "qid": null
+  },
+  "fubon-financial": {
+   "qid": "Q4207171",
+   "label": "Fubon Financial Holding Co., Ltd.",
+   "description": "financial services company",
+   "website": "https://www.fubon.com/financialholdings/home/index.html",
+   "domain": "fubon.com"
+  },
+  "taishin-financial": {
+   "qid": "Q3461686",
+   "label": "TS Financial Holdings",
+   "description": "a financial services company headquartered in Taipei, Taiwan",
+   "website": null,
+   "domain": null
+  },
+  "hang-seng-bank": {
+   "qid": "Q1575470",
+   "label": "Hang Seng Bank",
+   "description": "Hong Kong bank",
+   "website": "https://www.hangseng.com",
+   "domain": "hangseng.com"
+  },
+  "bank-of-east-asia": {
+   "qid": "Q806679",
+   "label": "Bank of East Asia",
+   "description": "Hong Kong-based bank",
+   "website": "https://www.hkbea.com",
+   "domain": "hkbea.com"
+  },
+  "za-bank": {
+   "qid": "Q96728859",
+   "label": "ZA Bank",
+   "description": "bank in Hong Kong",
+   "website": "https://bank.za.group/",
+   "domain": "bank.za.group"
+  },
+  "bidv": {
+   "qid": "Q1003180",
+   "label": "Bank for Investment and Development of Vietnam",
+   "description": "Vietnamese state-owned bank",
+   "website": "https://www.bidv.com.vn/",
+   "domain": "bidv.com.vn"
+  },
+  "vietinbank": {
+   "qid": "Q7928459",
+   "label": "Vietinbank",
+   "description": "state-owned Vietnamese bank",
+   "website": "http://www.vietinbank.vn",
+   "domain": "vietinbank.vn"
+  },
+  "techcombank": {
+   "qid": "Q10541776",
+   "label": "Techcombank",
+   "description": "Vietnamese bank",
+   "website": "https://techcombank.com/",
+   "domain": "techcombank.com"
+  },
+  "mb-bank": {
+   "qid": "Q10800269",
+   "label": "MB Bank",
+   "description": "bank in Vietnam",
+   "website": "https://www.mbbank.com.vn/",
+   "domain": "mbbank.com.vn"
+  },
+  "bpi": {
+   "qid": "Q2362964",
+   "label": "Bpifrance",
+   "description": "French bank",
+   "website": "http://www.bpifrance.fr/",
+   "domain": "bpifrance.fr"
+  },
+  "metrobank": {
+   "qid": "Q1925799",
+   "label": "Metropolitan Bank and Trust Company",
+   "description": "bank in the Philippines",
+   "website": "https://www.metrobank.com.ph",
+   "domain": "metrobank.com.ph"
+  },
+  "landbank-of-the-philippines": {
+   "qid": null
+  },
+  "national-bank-of-pakistan": {
+   "qid": "Q2883425",
+   "label": "National Bank of Pakistan",
+   "description": "government-owned commercial bank in Pakistan",
+   "website": "https://www.nbp.com.pk/",
+   "domain": "nbp.com.pk"
+  },
+  "united-bank-limited": {
+   "qid": "Q7887504",
+   "label": "United Bank",
+   "description": "Pakistani commercial bank based in Karachi",
+   "website": null,
+   "domain": null
+  },
+  "mcb-bank": {
+   "qid": "Q15982510",
+   "label": "MCB Bank Limited",
+   "description": "bank in Pakistan",
+   "website": "http://www.mcb.com.pk",
+   "domain": "mcb.com.pk"
+  },
+  "islami-bank-bangladesh": {
+   "qid": "Q12486811",
+   "label": "Islami Bank Bangladesh",
+   "description": "bank in Bangladesh",
+   "website": null,
+   "domain": null
+  },
+  "sonali-bank": {
+   "qid": "Q3350382",
+   "label": "Sonali Bank PLC",
+   "description": "state-owned Bangladeshi commercial banking institution",
+   "website": "https://www.sonalibank.com.bd/",
+   "domain": "sonalibank.com.bd"
+  },
+  "bank-of-ceylon": {
+   "qid": "Q2882652",
+   "label": "Bank of Ceylon",
+   "description": "government-owned Sri Lanka commercial bank",
+   "website": "http://www.boc.lk/#accueil-melolla",
+   "domain": "boc.lk"
+  },
+  "commercial-bank-of-ceylon": {
+   "qid": "Q5152468",
+   "label": "Commercial Bank of Ceylon",
+   "description": "Sri Lankan commercial bank",
+   "website": "https://www.combank.lk/",
+   "domain": "combank.lk"
+  },
+  "riyad-bank": {
+   "qid": "Q3433985",
+   "label": "Riyad Bank",
+   "description": "Financial institution in the Kingdom of Saudi Arabia",
+   "website": "https://www.riyadbank.com/",
+   "domain": "riyadbank.com"
+  },
+  "banque-saudi-fransi": {
+   "qid": "Q7181252",
+   "label": "Banque Saudi Fransi",
+   "description": "Saudi Joint Stock Company",
+   "website": "https://www.alfransi.com.sa/",
+   "domain": "alfransi.com.sa"
+  },
+  "abu-dhabi-commercial-bank": {
+   "qid": "Q4670123",
+   "label": "Abu Dhabi Commercial Bank",
+   "description": "bank in the United Arab Emirates",
+   "website": "https://www.adcb.com/",
+   "domain": "adcb.com"
+  },
+  "mashreq": {
+   "qid": "Q1538829",
+   "label": "Mashreq",
+   "description": "Middle Eastern banking group",
+   "website": "https://www.mashreq.com/",
+   "domain": "mashreq.com"
+  },
+  "dubai-islamic-bank": {
+   "qid": "Q5310570",
+   "label": "Dubai Islamic Bank",
+   "description": "United Arab Emirates company",
+   "website": "https://www.dib.ae/",
+   "domain": "dib.ae"
+  },
+  "commercial-bank-of-qatar": {
+   "qid": null
+  },
+  "doha-bank": {
+   "qid": "Q73976396",
+   "label": "Doha Bank",
+   "description": "Qatari public banking and financial services statutory body",
+   "website": "https://www.dohabank.com",
+   "domain": "dohabank.com"
+  },
+  "national-bank-of-kuwait": {
+   "qid": "Q4045072",
+   "label": "National Bank of Kuwait",
+   "description": "financial institution in Kuwait",
+   "website": "https://nbk.com/",
+   "domain": "nbk.com"
+  },
+  "national-bank-of-egypt": {
+   "qid": "Q4119563",
+   "label": "National Bank of Egypt",
+   "description": "large commercial bank in Egypt",
+   "website": "https://www.nbe.com.eg/",
+   "domain": "nbe.com.eg"
+  },
+  "banque-misr": {
+   "qid": "Q2060638",
+   "label": "Banque Misr",
+   "description": "Egyptian bank",
+   "website": "https://www.banquemisr.com/",
+   "domain": "banquemisr.com"
+  },
+  "first-bank-of-nigeria": {
+   "qid": "Q5452342",
+   "label": "First Bank of Nigeria",
+   "description": "Nigerian multinational bank",
+   "website": "http://www.firstbanknigeria.com/",
+   "domain": "firstbanknigeria.com"
+  },
+  "united-bank-for-africa": {
+   "qid": "Q7887506",
+   "label": "United Bank for Africa",
+   "description": "commercial bank in Uganda",
+   "website": "http://www.ubagroup.com/ubauganda/homepage/1",
+   "domain": "ubagroup.com"
+  },
+  "gtbank": {
+   "qid": "Q579747",
+   "label": "Guaranty Trust Holding Company",
+   "description": "Nigerian financial services holding company",
+   "website": "https://www.gtbank.com/",
+   "domain": "gtbank.com"
+  },
+  "gcb-bank": {
+   "qid": "Q1521346",
+   "label": "GCB Bank",
+   "description": "bank in Ghana",
+   "website": "http://www.gcb.com.gh/",
+   "domain": "gcb.com.gh"
+  },
+  "kcb-group": {
+   "qid": "Q6392561",
+   "label": "Kenya Commercial Bank Group",
+   "description": "African financial services holding company",
+   "website": "https://www.kcbbankgroup.com",
+   "domain": "kcbbankgroup.com"
+  },
+  "co-operative-bank-of-kenya": {
+   "qid": "Q140811806",
+   "label": "Co-operative Bank of Kenya",
+   "description": "commercial bank in Kenya",
+   "website": "https://www.co-opbank.co.ke/",
+   "domain": "co-opbank.co.ke"
+  },
+  "commercial-bank-of-ethiopia": {
+   "qid": "Q495172",
+   "label": "Commercial Bank of Ethiopia",
+   "description": "commercial bank",
+   "website": "http://www.combanketh.et",
+   "domain": "combanketh.et"
+  },
+  "banco-de-credito-del-peru": {
+   "qid": null
+  },
+  "interbank": {
+   "qid": "Q2835558",
+   "label": "Interbank",
+   "description": "Peruvian provider of financial services",
+   "website": "https://interbank.pe/",
+   "domain": "interbank.pe"
+  },
+  "banco-santander-chile": {
+   "qid": "Q1094313",
+   "label": "Banco Santander-Chile",
+   "description": "banking company",
+   "website": "http://www.santander.cl",
+   "domain": "santander.cl"
+  },
+  "banco-estado": {
+   "qid": null
+  },
+  "davivienda": {
+   "qid": "Q5242054",
+   "label": "Davivienda",
+   "description": "multinational bank of Colombian origin",
+   "website": "http://www.davivienda.com",
+   "domain": "davivienda.com"
+  },
+  "banco-de-bogota": {
+   "qid": "Q4854122",
+   "label": "Bank of Bogota",
+   "description": "Colombian bank",
+   "website": "http://www.bancodebogota.com/",
+   "domain": "bancodebogota.com"
+  },
+  "banco-nacion": {
+   "qid": "Q806190",
+   "label": "Banco Nacional Ultramarino",
+   "description": "Portuguese bank",
+   "website": "https://www.bnu.com.mo/",
+   "domain": "bnu.com.mo"
+  },
+  "banco-macro": {
+   "qid": "Q2335199",
+   "label": "Macro Bank",
+   "description": "Argentine private banking company",
+   "website": "https://www.macro.com.ar/home-page",
+   "domain": "macro.com.ar"
+  },
+  "banamex": {
+   "qid": "Q749474",
+   "label": "Financial Group Banamex",
+   "description": "Mexican financial group",
+   "website": "http://www.banamex.com/es/conoce_banamex/quienes_somos/grupo_financiero_banamex.htm",
+   "domain": "banamex.com"
+  },
+  "santander-mexico": {
+   "qid": "Q8965165",
+   "label": "Banco Santander México, S.A.",
+   "description": "Multiple Banking Institution, Santander Financial Group",
+   "website": "http://www.santander.com.mx/",
+   "domain": "santander.com.mx"
+  },
+  "banco-azteca": {
+   "qid": "Q4854076",
+   "label": "Banco Azteca",
+   "description": "South American banking chain",
+   "website": "https://www.bancoazteca.com.mx/",
+   "domain": "bancoazteca.com.mx"
+  },
+  "caixa-economica-federal": {
+   "qid": "Q835283",
+   "label": "Caixa",
+   "description": "Brazilian government-owned financial institution",
+   "website": "https://www.caixa.gov.br",
+   "domain": "caixa.gov.br"
+  },
+  "btg-pactual": {
+   "qid": "Q2877503",
+   "label": "BTG Pactual",
+   "description": "Brazilian financial services company",
+   "website": "http://www.btgpactual.com/",
+   "domain": "btgpactual.com"
+  },
+  "banco-inter": {
+   "qid": "Q9645209",
+   "label": "Inter",
+   "description": "Brazilian bank",
+   "website": "https://www.bancointer.com.br/",
+   "domain": "bancointer.com.br"
+  },
+  "santander-brasil": {
+   "qid": null
+  },
+  "santander-bank-polska": {
+   "qid": "Q806653",
+   "label": "Erste Bank Polska",
+   "description": "Polish Bank",
+   "website": "https://www.erste.pl/",
+   "domain": "erste.pl"
+  },
+  "mbank": {
+   "qid": "Q1160928",
+   "label": "mBank",
+   "description": "Polish universal banking group",
+   "website": "https://mbank.pl",
+   "domain": "mbank.pl"
+  },
+  "ing-bank-slaski": {
+   "qid": "Q1410383",
+   "label": "ING Bank Śląski",
+   "description": "Polish universal bank",
+   "website": "https://ing.pl",
+   "domain": "ing.pl"
+  },
+  "ziraat-bankasi": {
+   "qid": "Q696003",
+   "label": "Ziraat Bank",
+   "description": "Turkish public sector bank",
+   "website": "https://www.ziraatbank.com.tr",
+   "domain": "ziraatbank.com.tr"
+  },
+  "akbank": {
+   "qid": "Q416624",
+   "label": "Akbank",
+   "description": "Turkish private sector bank",
+   "website": "https://www.akbank.com/",
+   "domain": "akbank.com"
+  },
+  "yapi-kredi": {
+   "qid": "Q8049138",
+   "label": "Yapı ve Kredi Bankası",
+   "description": "Turkish private sector bank",
+   "website": "http://www.yapikredi.com.tr",
+   "domain": "yapikredi.com.tr"
+  },
+  "halkbank": {
+   "qid": "Q5642504",
+   "label": "Halkbank",
+   "description": "Turkish public sector bank",
+   "website": "https://www.halkbank.com.tr",
+   "domain": "halkbank.com.tr"
+  },
+  "national-bank-of-greece": {
+   "qid": "Q1816028",
+   "label": "National Bank of Greece",
+   "description": "global Greek banking and financial services company",
+   "website": "http://www.nbg.gr",
+   "domain": "nbg.gr"
+  },
+  "piraeus-bank": {
+   "qid": "Q3312",
+   "label": "Piraeus Bank",
+   "description": "Greek financial services company",
+   "website": null,
+   "domain": null
+  },
+  "alpha-bank": {
+   "qid": "Q747394",
+   "label": "Alpha Bank",
+   "description": "Greek bank",
+   "website": "https://www.alpha.gr/",
+   "domain": "alpha.gr"
+  },
+  "eurobank": {
+   "qid": "Q951850",
+   "label": "Eurobank",
+   "description": "Greek bank and financial services company",
+   "website": "https://www.eurobank.gr",
+   "domain": "eurobank.gr"
+  },
+  "ceska-sporitelna": {
+   "qid": "Q341100",
+   "label": "Česká spořitelna",
+   "description": "Czech bank",
+   "website": "https://www.csas.cz/",
+   "domain": "csas.cz"
+  },
+  "csob": {
+   "qid": "Q340135",
+   "label": "Československá obchodní banka",
+   "description": "commercial bank in Czechia",
+   "website": "https://www.csob.cz/",
+   "domain": "csob.cz"
+  },
+  "banca-transilvania": {
+   "qid": "Q806161",
+   "label": "Banca Transilvania",
+   "description": "Romanian bank",
+   "website": "https://www.bancatransilvania.ro/",
+   "domain": "bancatransilvania.ro"
+  },
+  "bcr": {
+   "qid": "Q806149",
+   "label": "Banca Comercială Română",
+   "description": "Romanian bank",
+   "website": "http://www.bcr.ro",
+   "domain": "bcr.ro"
+  },
+  "privatbank": {
+   "qid": "Q1515015",
+   "label": "PrivatBank",
+   "description": "the largest commercial bank in Ukraine",
+   "website": "https://www.privatbank.ua/",
+   "domain": "privatbank.ua"
+  },
+  "halyk-bank": {
+   "qid": "Q1046186",
+   "label": "Halyk Bank of Kazakhstan",
+   "description": "banking institution located in Kazakhstan",
+   "website": "http://www.halykbank.kz",
+   "domain": "halykbank.kz"
+  },
+  "kaspi-kz": {
+   "qid": null,
+   "rejected": "Q106219885"
+  },
+  "bank-rakyat-indonesia": {
+   "qid": "Q623042",
+   "label": "Bank Rakyat Indonesia",
+   "description": "Indonesian bank",
+   "website": "http://www.bri.co.id/en/home",
+   "domain": "bri.co.id"
+  },
+  "bank-negara-indonesia": {
+   "qid": "Q2882611",
+   "label": "Bank Negara Indonesia",
+   "description": "Indonesian company",
+   "website": "http://www.bni.co.id",
+   "domain": "bni.co.id"
+  },
+  "kasikornbank": {
+   "qid": "Q276557",
+   "label": "Kasikornbank",
+   "description": "financial institution in Thailand",
+   "website": "https://www.kasikornbank.com/",
+   "domain": "kasikornbank.com"
+  },
+  "krungthai-bank": {
+   "qid": "Q962865",
+   "label": "Krungthai Bank",
+   "description": "state-owned bank located in Thailand",
+   "website": "https://krungthai.com/",
+   "domain": "krungthai.com"
+  },
+  "macquarie-group": {
+   "qid": "Q1200904",
+   "label": "Macquarie Group",
+   "description": "Australian investment bank and financial services company",
+   "website": "https://www.macquarie.com/",
+   "domain": "macquarie.com"
+  },
+  "suncorp": {
+   "qid": "Q2366028",
+   "label": "Suncorp Group",
+   "description": "Australian financial company",
+   "website": "http://suncorpgroup.com.au",
+   "domain": "suncorpgroup.com.au"
+  },
+  "national-bank-of-canada": {
+   "qid": "Q634298",
+   "label": "National Bank of Canada",
+   "description": "commercial bank in Canada",
+   "website": "https://www.nbc.ca/",
+   "domain": "nbc.ca"
+  },
+  "desjardins": {
+   "qid": "Q2933350",
+   "label": "Desjardins Group",
+   "description": "Canadian association of credit unions",
+   "website": "http://www.desjardins.com/",
+   "domain": "desjardins.com"
+  },
+  "northern-trust": {
+   "qid": "Q970695",
+   "label": "Northern Trust",
+   "description": "American financial services company",
+   "website": "http://www.northerntrust.com/",
+   "domain": "northerntrust.com"
+  },
+  "american-express-bank": {
+   "qid": "Q194360",
+   "label": "American Express",
+   "description": "American multinational financial services corporation",
+   "website": "https://www.americanexpress.com/",
+   "domain": "americanexpress.com"
+  },
+  "ally": {
+   "qid": null
+  },
+  "silvergate-capital": {
+   "qid": "Q115625249",
+   "label": "Silvergate Capital",
+   "description": "American bank",
+   "website": "https://www.silvergate.com/",
+   "domain": "silvergate.com"
+  },
+  "dalian-commodity-exchange": {
+   "qid": "Q5210917",
+   "label": "Dalian Commodity Exchange",
+   "description": "Chinese company",
+   "website": "https://www.dce.com.cn",
+   "domain": "dce.com.cn"
+  },
+  "zhengzhou-commodity-exchange": {
+   "qid": "Q8070776",
+   "label": "Zhengzhou Commodity Exchange",
+   "description": "Chinese company",
+   "website": "https://www.czce.com.cn",
+   "domain": "czce.com.cn"
+  },
+  "china-securities-depository-and-clearing": {
+   "qid": null,
+   "rejected": "Q19851727"
+  },
+  "shanghai-clearing-house": {
+   "qid": "Q110106449",
+   "label": "Shanghai Clearing House",
+   "description": "financial infrastructure in China",
+   "website": "https://www.shclearing.com/",
+   "domain": "shclearing.com"
+  },
+  "tokyo-stock-exchange": {
+   "qid": "Q217475",
+   "label": "Tokyo Stock Exchange",
+   "description": "stock market based in Tokyo",
+   "website": "https://www.jpx.co.jp",
+   "domain": "jpx.co.jp"
+  },
+  "osaka-exchange": {
+   "qid": "Q1320224",
+   "label": "Osaka Stock Exchange",
+   "description": "stock exchange located in Osaka, Japan",
+   "website": "https://www.jpx.co.jp/corporate/about-jpx/profile/02.html",
+   "domain": "jpx.co.jp"
+  },
+  "japan-securities-depository-center": {
+   "qid": null
+  },
+  "boj-net": {
+   "qid": null
+  },
+  "nigerian-exchange-group": {
+   "qid": "Q838766",
+   "label": "Nigerian Exchange Group",
+   "description": "stock exchange in Lagos, Nigeria",
+   "website": "https://ngxgroup.com/",
+   "domain": "ngxgroup.com"
+  },
+  "nairobi-securities-exchange": {
+   "qid": "Q2384385",
+   "label": "Nairobi Stock Exchange",
+   "description": "stock exchange in Kenya",
+   "website": null,
+   "domain": null
+  },
+  "egyptian-exchange": {
+   "qid": "Q2509254",
+   "label": "Egyptian Exchange",
+   "description": "formerly Cairo and Alexandria Stock Exchanges (CASE)",
+   "website": "https://www.egx.com.eg/en/homepage.aspx",
+   "domain": "egx.com.eg"
+  },
+  "tel-aviv-stock-exchange": {
+   "qid": "Q1507974",
+   "label": "Tel Aviv Stock Exchange",
+   "description": "stock exchange located in Tel Aviv, Israel",
+   "website": "https://www.tase.co.il",
+   "domain": "tase.co.il"
+  },
+  "bolsas-y-mercados-argentinos": {
+   "qid": "Q105094172",
+   "label": "Bolsas y Mercados Argentinos",
+   "description": "Argentine stock exchange",
+   "website": "https://www.byma.com.ar/",
+   "domain": "byma.com.ar"
+  },
+  "bolsa-de-santiago": {
+   "qid": "Q891561",
+   "label": "Santiago Stock Exchange",
+   "description": "Stock exchange located in Santiago, Chile",
+   "website": "https://www.bolsadesantiago.com",
+   "domain": "bolsadesantiago.com"
+  },
+  "bolsa-de-valores-de-colombia": {
+   "qid": "Q2387368",
+   "label": "Colombia Stock Exchange",
+   "description": "Stock exchange located in Bogotá, Colombia",
+   "website": "https://www.bvc.com.co",
+   "domain": "bvc.com.co"
+  },
+  "philippine-stock-exchange": {
+   "qid": "Q1526647",
+   "label": "Philippine Stock Exchange",
+   "description": "national stock exchange of the Philippines",
+   "website": "https://www.pse.com.ph",
+   "domain": "pse.com.ph"
+  },
+  "ho-chi-minh-stock-exchange": {
+   "qid": "Q2922455",
+   "label": "Hochiminh Stock Exchange",
+   "description": "Stock exchange in located in Ho Chi Minh City, Vietnam",
+   "website": "https://www.hsx.vn",
+   "domain": "hsx.vn"
+  },
+  "pakistan-stock-exchange": {
+   "qid": "Q22907578",
+   "label": "Pakistan Stock Exchange",
+   "description": "Merger of the three stock exchanges in Pakistan. PSX successfully started to operate from January 11, 2016, onwards.",
+   "website": "https://www.psx.com.pk",
+   "domain": "psx.com.pk"
+  },
+  "dhaka-stock-exchange": {
+   "qid": "Q1974408",
+   "label": "Dhaka Stock Exchange",
+   "description": "Stock exchange located in Dhaka, Bangladesh",
+   "website": "https://www.dsebd.org",
+   "domain": "dsebd.org"
+  },
+  "colombo-stock-exchange": {
+   "qid": "Q2359996",
+   "label": "Colombo Stock Exchange",
+   "description": "The main stock exchange of Sri Lanka, located in Colombo",
+   "website": "https://www.cse.lk",
+   "domain": "cse.lk"
+  },
+  "qatar-stock-exchange": {
+   "qid": "Q1648198",
+   "label": "Qatar Exchange",
+   "description": "securities market Doha, Qatar",
+   "website": "https://www.qe.com.qa/",
+   "domain": "qe.com.qa"
+  },
+  "boursa-kuwait": {
+   "qid": "Q4164626",
+   "label": "Kuwait Stock Exchange",
+   "description": "stock exchange located in Kuwait City, Kuwait",
+   "website": "https://www.kuwaitse.com",
+   "domain": "kuwaitse.com"
+  },
+  "casablanca-stock-exchange": {
+   "qid": "Q2602796",
+   "label": "Casablanca Stock Exchange",
+   "description": "Stock exchange located in Casablanca, Morocco.",
+   "website": "https://www.casablanca-bourse.com/ar",
+   "domain": "casablanca-bourse.com"
+  },
+  "athens-exchange": {
+   "qid": null
+  },
+  "budapest-stock-exchange": {
+   "qid": "Q851259",
+   "label": "Budapest Stock Exchange",
+   "description": "stock exchange located in Budapest, Hungary",
+   "website": "https://bse.hu/",
+   "domain": "bse.hu"
+  },
+  "prague-stock-exchange": {
+   "qid": "Q1752646",
+   "label": "Prague Stock Exchange",
+   "description": "the largest securities market organizer in the Czech Republic",
+   "website": "https://www.pse.cz",
+   "domain": "pse.cz"
+  },
+  "euronext-dublin": {
+   "qid": "Q144458",
+   "label": "Euronext Dublin",
+   "description": "stock exchange located in Dublin, Ireland",
+   "website": "https://www.ise.ie",
+   "domain": "ise.ie"
+  },
+  "euronext-lisbon": {
+   "qid": "Q2415561",
+   "label": "Euronext Lisbon",
+   "description": "stock exchange in Lisbon, Portugal",
+   "website": null,
+   "domain": null
+  },
+  "wiener-boerse": {
+   "qid": "Q698535",
+   "label": "Wiener Boerse AG",
+   "description": "stock exchange in Vienna, Austria",
+   "website": "https://www.wienerboerse.at",
+   "domain": "wienerboerse.at"
+  },
+  "astana-international-exchange": {
+   "qid": null
+  },
+  "abu-dhabi-global-market": {
+   "qid": "Q23043413",
+   "label": "Abu Dhabi Global Market",
+   "description": "international financial centre in the United Arab Emirates",
+   "website": "https://www.adgm.com/",
+   "domain": "adgm.com"
+  },
+  "taiwan-depository-and-clearing": {
+   "qid": null
+  },
+  "eurex": {
+   "qid": "Q702192",
+   "label": "Eurex",
+   "description": "International derivatives exchange located in Eschborn, Germany",
+   "website": "http://www.eurexchange.com",
+   "domain": "eurexchange.com"
+  },
+  "ficc": {
+   "qid": null
+  },
+  "nscc": {
+   "qid": null
+  },
+  "target-instant-payment-settlement": {
+   "qid": null
+  },
+  "elo": {
+   "qid": null,
+   "rejected": "Q317521"
+  },
+  "hipercard": {
+   "qid": "Q10295758",
+   "label": "Hipercard",
+   "description": "Brazilian credit card administrator",
+   "website": "http://www.hipercard.com.br",
+   "domain": "hipercard.com.br"
+  },
+  "picpay": {
+   "qid": "Q86734925",
+   "label": "PicPay",
+   "description": "Brazilian financial technology company",
+   "website": null,
+   "domain": null
+  },
+  "pagseguro": {
+   "qid": "Q7124128",
+   "label": "PagBank",
+   "description": "financial services and digital payments company",
+   "website": "https://pagseguro.uol.com.br",
+   "domain": "pagseguro.uol.com.br"
+  },
+  "stone": {
+   "qid": null
+  },
+  "spei": {
+   "qid": null
+  },
+  "codi": {
+   "qid": null
+  },
+  "qris": {
+   "qid": "Q109440617",
+   "label": "QRIS",
+   "description": "cashless payment standard",
+   "website": "https://www.bi.go.id/QRIS/default.aspx",
+   "domain": "bi.go.id"
+  },
+  "gopay": {
+   "qid": "Q66424312",
+   "label": "GoPay",
+   "description": "Payment service and digital wallet",
+   "website": "https://gopay.co.id",
+   "domain": "gopay.co.id"
+  },
+  "ovo": {
+   "qid": null
+  },
+  "dana": {
+   "qid": null
+  },
+  "promptpay": {
+   "qid": "Q122971494",
+   "label": "PromptPay",
+   "description": "Thailand's real-time payment and transfer infrastructure services",
+   "website": "https://www.itmx.co.th/",
+   "domain": "itmx.co.th"
+  },
+  "paynow": {
+   "qid": "Q113685751",
+   "label": "PayNow",
+   "description": "digital payment system for inter-bank transfers in Singapore",
+   "website": null,
+   "domain": null
+  },
+  "nets": {
+   "qid": "Q3364464",
+   "label": "Nets Group",
+   "description": "Danish/Norwegian electronic payment services company",
+   "website": "http://www.nets.eu/",
+   "domain": "nets.eu"
+  },
+  "fast": {
+   "qid": null,
+   "rejected": "Q92281262"
+  },
+  "duitnow": {
+   "qid": null
+  },
+  "touch-n-go": {
+   "qid": null
+  },
+  "maya": {
+   "qid": null
+  },
+  "instapay": {
+   "qid": "Q122904267",
+   "label": "Instapay",
+   "description": "Egyptian payment application",
+   "website": "https://www.instapay.eg",
+   "domain": "instapay.eg"
+  },
+  "napas": {
+   "qid": null
+  },
+  "momo": {
+   "qid": null
+  },
+  "tenpay": {
+   "qid": null
+  },
+  "lakala": {
+   "qid": "Q20688443",
+   "label": "Lakala",
+   "description": "private company",
+   "website": "https://www.lakala.com/",
+   "domain": "lakala.com"
+  },
+  "kakao-pay": {
+   "qid": null
+  },
+  "toss": {
+   "qid": "Q61090825",
+   "label": "Toss",
+   "description": "mobile payment app",
+   "website": "https://toss.im/",
+   "domain": "toss.im"
+  },
+  "naver-pay": {
+   "qid": null
+  },
+  "paypay": {
+   "qid": "Q138665275",
+   "label": "PayPay",
+   "description": "payment system in Japan",
+   "website": "https://paypay.ne.jp/",
+   "domain": "paypay.ne.jp"
+  },
+  "rakuten-pay": {
+   "qid": null
+  },
+  "zengin": {
+   "qid": null
+  },
+  "npp-australia": {
+   "qid": null
+  },
+  "afterpay": {
+   "qid": "Q55639119",
+   "label": "Afterpay",
+   "description": "Australian financial technology company",
+   "website": "https://www.afterpay.com/en-AU/index",
+   "domain": "afterpay.com"
+  },
+  "tyro": {
+   "qid": null
+  },
+  "interac": {
+   "qid": null
+  },
+  "payments-canada": {
+   "qid": "Q5030459",
+   "label": "Canadian Payments Association",
+   "description": "non-profit financial organization",
+   "website": "https://www.paiements.ca/",
+   "domain": "paiements.ca"
+  },
+  "shopify-payments": {
+   "qid": null
+  },
+  "bacs": {
+   "qid": null
+  },
+  "pay-uk": {
+   "qid": null
+  },
+  "epi-wero": {
+   "qid": null
+  },
+  "target2-securities": {
+   "qid": "Q141461354",
+   "label": "TARGET2-Securities Migration",
+   "description": "bank holidays in Estonia, Latvia, and Lithuania due to infrastructure migration",
+   "website": null,
+   "domain": null
+  },
+  "eba-clearing": {
+   "qid": "Q18388903",
+   "label": "EBA Clearing",
+   "description": "company",
+   "website": "https://www.ebaclearing.eu",
+   "domain": "ebaclearing.eu"
+  },
+  "paystack": {
+   "qid": "Q108335326",
+   "label": "Paystack",
+   "description": "Nigerian payment technology company",
+   "website": null,
+   "domain": null
+  },
+  "interswitch": {
+   "qid": "Q19903351",
+   "label": "Interswitch",
+   "description": "payment processing company",
+   "website": "https://www.interswitchgroup.com/",
+   "domain": "interswitchgroup.com"
+  },
+  "nibss": {
+   "qid": null
+  },
+  "payshap": {
+   "qid": null
+  },
+  "yoco": {
+   "qid": "Q136378381",
+   "label": "Yoco",
+   "description": "South African fintech company",
+   "website": null,
+   "domain": null
+  },
+  "mtn-momo": {
+   "qid": null
+  },
+  "ghipss": {
+   "qid": null
+  },
+  "fawry": {
+   "qid": null
+  },
+  "instapay-egypt": {
+   "qid": null
+  },
+  "mada": {
+   "qid": null
+  },
+  "sarie": {
+   "qid": null
+  },
+  "aani": {
+   "qid": null
+  },
+  "tabby": {
+   "qid": null
+  },
+  "papara": {
+   "qid": "Q107497127",
+   "label": "Papara",
+   "description": "Turkish financial services company",
+   "website": "https://www.papara.com",
+   "domain": "papara.com"
+  },
+  "fast-turkey": {
+   "qid": null
+  },
+  "mir": {
+   "qid": "Q922668",
+   "label": "Mir",
+   "description": "urban-type settlement in Belarus",
+   "website": null,
+   "domain": null
+  },
+  "sbp": {
+   "qid": "Q1323248",
+   "label": "State Bank of Pakistan",
+   "description": "central bank of Pakistan",
+   "website": "http://www.sbp.org.pk/",
+   "domain": "sbp.org.pk"
+  },
+  "raast": {
+   "qid": "Q120798687",
+   "label": "Raast",
+   "description": "Pakistani instant payment system",
+   "website": null,
+   "domain": null
+  },
+  "jazzcash": {
+   "qid": "Q65090336",
+   "label": "JazzCash",
+   "description": "Pakistani mobile payment service provider",
+   "website": null,
+   "domain": null
+  },
+  "easypaisa": {
+   "qid": "Q65089529",
+   "label": "Easypaisa",
+   "description": "Easy Money",
+   "website": "https://easypaisa.com.pk/",
+   "domain": "easypaisa.com.pk"
+  },
+  "bkash": {
+   "qid": "Q16346003",
+   "label": "bKash",
+   "description": "Mobile FinTech in Bangladesh",
+   "website": "http://www.bkash.com/",
+   "domain": "bkash.com"
+  },
+  "nagad": {
+   "qid": "Q63293923",
+   "label": "Nagad",
+   "description": "digital financial service in Bangladesh",
+   "website": "http://nagad.com.bd/",
+   "domain": "nagad.com.bd"
+  },
+  "ual": {
+   "qid": "Q43579727",
+   "label": "Ualá",
+   "description": "Argentine fintech company",
+   "website": "https://www.uala.com.ar/",
+   "domain": "uala.com.ar"
+  },
+  "modo": {
+   "qid": null
+  },
+  "nequi": {
+   "qid": null
+  },
+  "bre-b": {
+   "qid": "Q1160928",
+   "label": "mBank",
+   "description": "Polish universal banking group",
+   "website": "https://mbank.pl",
+   "domain": "mbank.pl"
+  },
+  "yape": {
+   "qid": null
+  },
+  "plin": {
+   "qid": null,
+   "rejected": "Q96100558"
+  },
+  "bitbank": {
+   "qid": null,
+   "rejected": "Q107411730"
+  },
+  "sbi-vc-trade": {
+   "qid": null
+  },
+  "binance-japan": {
+   "qid": null
+  },
+  "coinone": {
+   "qid": null
+  },
+  "korbit": {
+   "qid": "Q1784261",
+   "label": "Korbitz",
+   "description": "human settlement in Germany",
+   "website": null,
+   "domain": null
+  },
+  "coinhako": {
+   "qid": null
+  },
+  "independent-reserve": {
+   "qid": "Q123367569",
+   "label": "Independent Reserve",
+   "description": "Australian digital currency exchange",
+   "website": null,
+   "domain": null
+  },
+  "swyftx": {
+   "qid": null
+  },
+  "coinspot": {
+   "qid": null
+  },
+  "copper": {
+   "qid": null
+  },
+  "zodia-custody": {
+   "qid": "Q137779181",
+   "label": "Zodia Custody (Europe)",
+   "description": "crypto asset service provider in EU",
+   "website": "https://zodia-custody.com/",
+   "domain": "zodia-custody.com"
+  },
+  "bitcoin-suisse": {
+   "qid": "Q27494574",
+   "label": "Bitcoin Suisse AG",
+   "description": "Financial Service Provider",
+   "website": "http://www.bitcoinsuisse.ch/",
+   "domain": "bitcoinsuisse.ch"
+  },
+  "boerse-stuttgart-digital": {
+   "qid": "Q133815053",
+   "label": "Boerse Stuttgart Digital Custody",
+   "description": "crypto asset service provider in EU",
+   "website": "https://www.bsdigital.com",
+   "domain": "bsdigital.com"
+  },
+  "sygnum": {
+   "qid": "Q67811457",
+   "label": "SYGNUM",
+   "description": "Czech company",
+   "website": null,
+   "domain": null
+  },
+  "seba-bank": {
+   "qid": "Q130500972",
+   "label": "Amina Bank",
+   "description": "Swiss Bank",
+   "website": "https://aminagroup.com",
+   "domain": "aminagroup.com"
+  },
+  "taurus": {
+   "qid": null,
+   "rejected": "Q1187505"
+  },
+  "btcturk": {
+   "qid": "Q104161917",
+   "label": "BtcTurk",
+   "description": "cryptocurrency website",
+   "website": "https://www.btcturk.com",
+   "domain": "btcturk.com"
+  },
+  "paribu": {
+   "qid": null,
+   "rejected": "Q24914175"
+  },
+  "quidax": {
+   "qid": null
+  },
+  "busha": {
+   "qid": null
+  },
+  "lemon-cash": {
+   "qid": null
+  },
+  "ripio": {
+   "qid": "Q25303210",
+   "label": "Ripio",
+   "description": "Bitcoin wallet and brokerage service founded in 2013 by Argentine entrepreneurs Sebastián Serrano and Luciana Gruszeczka",
+   "website": null,
+   "domain": null
+  },
+  "foxbit": {
+   "qid": null
+  },
+  "transfero": {
+   "qid": null,
+   "rejected": "Q7834040"
+  },
+  "rain": {
+   "qid": null
+  },
+  "bitoasis": {
+   "qid": null
+  },
+  "hashkey": {
+   "qid": "Q135234410",
+   "label": "HashKey Group",
+   "description": "international, multi-language cryptocurrency exchange",
+   "website": null,
+   "domain": null
+  },
+  "osl": {
+   "qid": null
+  },
+  "uniswap-labs": {
+   "qid": null
+  },
+  "chainlink-labs": {
+   "qid": "Q134810608",
+   "label": "Chainlink Labs",
+   "description": "financial organisation",
+   "website": null,
+   "domain": null
+  },
+  "lido": {
+   "qid": null
+  },
+  "aave-labs": {
+   "qid": null
+  }
+ }
+}

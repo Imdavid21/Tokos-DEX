@@ -1,6 +1,6 @@
 // PQAI MCP server: stateless, streamable HTTP with plain JSON responses, read only, no key.
 // search and fetch follow the shape ChatGPT research connectors expect. The other tools mirror the site:
-// grades, lists, comparisons, the method, roadmaps, hacks since ChatGPT and the change log.
+// grades, lists, comparisons, the method, roadmaps, hacks database since AI and the change log.
 const lib = require("../lib/indenture.js");
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -17,7 +17,7 @@ const INSTRUCTIONS = [
 
 const str = (description, extra) => ({ type: "string", description, ...extra });
 const TOOLS = [
-  { name: "search", title: "Search PQAI", description: "Search quantum readiness grades for banks, blockchains, assets, payment networks, exchanges and central banks, plus the method pages and crypto hacks since ChatGPT. Returns ids to pass to fetch.", inputSchema: { type: "object", properties: { query: str("Words to search for, such as a name, symbol, country or topic") }, required: ["query"] } },
+  { name: "search", title: "Search PQAI", description: "Search quantum readiness grades for banks, blockchains, assets, payment networks, exchanges and central banks, plus the method pages and crypto hacks database since AI. Returns ids to pass to fetch.", inputSchema: { type: "object", properties: { query: str("Words to search for, such as a name, symbol, country or topic") }, required: ["query"] } },
   { name: "fetch", title: "Fetch a result", description: "Full text of one search result by id: a grade with its evidence, sources and a citation, a method page or a hack.", inputSchema: { type: "object", properties: { id: str("An id from search, such as entity:ethereum, page:method or hack:<id>") }, required: ["id"] } },
   { name: "get_grade", title: "Get a quantum readiness grade", description: "One entity's grade, expected loss under the early, baseline and late scenarios, migration stage, evidence, sources, roadmap, hacks and a citation.", inputSchema: { type: "object", properties: { entity: str("Entity id, name or symbol, such as ethereum, JPMorgan Chase or USDC") }, required: ["entity"] } },
   { name: "list_entities", title: "List entities", description: "Entities filtered by sector, country, grade, evidence, stage or text, sorted and paged.", inputSchema: { type: "object", properties: {
@@ -29,12 +29,12 @@ const TOOLS = [
   { name: "compare_entities", title: "Compare entities", description: "Two to ten entities side by side with grade, expected loss by scenario, stage and evidence.", inputSchema: { type: "object", properties: { entities: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 10, description: "Entity ids, names or symbols" } }, required: ["entities"] } },
   { name: "get_method", title: "Get the method", description: "The quantum expected loss model: formula, arrival scenarios, grade bands, stage scales, evidence statuses and every parameter with its kind, range and sources.", inputSchema: { type: "object", properties: {} } },
   { name: "get_roadmap", title: "Get post-quantum roadmaps", description: "Published post-quantum roadmaps for chains and infrastructure from postAIstatus.com (CC BY 4.0, credit required). Context only.", inputSchema: { type: "object", properties: { entity: str("Name or id to filter on"), kind: str("chain or infra", { enum: ["chain", "infra"] }), status: str("Status", { enum: ["live", "in_progress", "planned", "research", "no_public_plan", "not_established"] }) } } },
-  { name: "search_hacks", title: "Search hacks since ChatGPT", description: "Crypto hacks and exploits DefiLlama recorded since the public release of ChatGPT on 30 November 2022, filtered by text, chain, entity, type, dates, size or AI mention.", inputSchema: { type: "object", properties: {
+  { name: "search_hacks", title: "Search the hacks database since AI", description: "Crypto hacks and exploits DefiLlama recorded since the public release of ChatGPT on 30 November 2022, filtered by text, chain, entity, type, dates, size or AI mention.", inputSchema: { type: "object", properties: {
     query: str("Text in the name, technique, type or description"), chain: str("Chain name as DefiLlama writes it, such as Ethereum or BSC"), entity: str("An PQAI entity id or name, such as ethereum or Bybit"),
     classification: str("Attack type or technique, such as Key Compromise"), since: str("Earliest date, YYYY-MM-DD"), until: str("Latest date, YYYY-MM-DD"),
     min_usd: { type: "number", minimum: 0, description: "Smallest reported loss in USD" }, ai: { type: "boolean", description: "Only incidents whose text mentions AI" },
     sort: str("date or amount", { enum: ["date", "amount"] }), limit: { type: "integer", minimum: 1, maximum: 100, default: 20 } } } },
-  { name: "hack_stats", title: "Hack statistics", description: "Counts and reported losses of hacks since ChatGPT, grouped by year, month, type, technique, chain or target, with optional filters.", inputSchema: { type: "object", properties: {
+  { name: "hack_stats", title: "Hack statistics", description: "Counts and reported losses of hacks database since AI, grouped by year, month, type, technique, chain or target, with optional filters.", inputSchema: { type: "object", properties: {
     by: str("Grouping", { enum: ["year", "month", "classification", "technique", "chain", "target"] }), since: str("Earliest date, YYYY-MM-DD"), until: str("Latest date, YYYY-MM-DD"),
     chain: str("Only this chain"), entity: str("Only incidents linked to this entity"), top: { type: "integer", minimum: 1, maximum: 100, description: "Keep the largest groups only" } }, required: ["by"] } },
   { name: "recent_changes", title: "Recent changes", description: "Stage, evidence and grade changes and new entities from recent builds.", inputSchema: { type: "object", properties: { kind: str("Change kind", { enum: ["stage", "evidence", "grade", "added", "removed"] }), limit: { type: "integer", minimum: 1, maximum: 80, default: 20 } } } },

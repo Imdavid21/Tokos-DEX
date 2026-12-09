@@ -38,7 +38,14 @@
     "SLH-DSA",
     "SHRINCS"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "BIP-360 (P2MR) and BIP-361 drafted; neither has an activation mechanism. No post-quantum signature BIP is merged.",
+   "exposedDetail": "P2PK, bare multisig, and Taproot outputs expose keys from creation; P2PKH/P2WPKH expose only on first spend.",
+   "usableToday": "Experimental hash-based script schemes (QSB, Fireblocks PQB) work without a soft fork but are unaudited.",
+   "txSignatures": "ECDSA/Schnorr (secp256k1)",
+   "validatorSignatures": "N/A (PoW)",
+   "rotateDetail": "No: funds must move",
+   "highlight": "Largest single quantum-risk pool: 34.1% of supply (about $326b) already exposed."
   },
   {
    "name": "Ethereum",
@@ -63,7 +70,14 @@
     "ML-DSA",
     "Falcon-512"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Draft EIPs: EIP-8051 (ML-DSA), EIP-8052 (Falcon-512), EIP-8141 (frame transactions). Bogota-devnet-3 and public Daisugi devnet testing. Validators to move to hash-based leanXMSS (EIP-8450 key registry). Mainnet activation unscheduled; EF target post-quantum security by end of 2027.",
+   "exposedDetail": "EOA keys exposed after first transaction. EIP-7702 adds code but original ECDSA key keeps control.",
+   "usableToday": "Devnets only (leanSPHINCS, leanXMSS).",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "BLS (planned leanXMSS)",
+   "rotateDetail": "No: funds must move",
+   "highlight": "Target: post-quantum security by end of 2027."
   },
   {
    "name": "BSC",
@@ -86,7 +100,14 @@
     "ML-DSA-44",
     "SLH-DSA-SHA2-128s"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "BEP-736 (draft) adds ML-DSA-44 and SLH-DSA verification precompiles; no activation date. Migration roadmap BEPs 707 and 713 still open.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "Only benchmark tests; no post-quantum wallet or vault on BSC mainnet.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA / BLS",
+   "rotateDetail": "No: funds must move (EIP-7702 adds code but cannot retire ECDSA key)",
+   "highlight": "No activation date set."
   },
   {
    "name": "XRPL",
@@ -109,7 +130,14 @@
    "schemes": [
     "ML-DSA-44"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Draft XLS-295 specifies ML-DSA-44 accounts. On Dec 3, 2026, AlphaNet rotated all 21 network keys to ML-DSA-44 without interruption. Falcon-512 also tested for validators and wallet payment. Mainnet has no post-quantum amendment enabled; Ripple targets full readiness by 2028.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "AlphaNet only (ML-DSA-44, Falcon-512).",
+   "txSignatures": "ECDSA / Ed25519",
+   "validatorSignatures": "ML-DSA-44 (AlphaNet)",
+   "rotateDetail": "Yes: SetRegularKey (no need to move funds)",
+   "highlight": "Network keys already rotated to ML-DSA-44 on AlphaNet."
   },
   {
    "name": "Solana",
@@ -134,7 +162,14 @@
     "SLH-DSA-128s",
     "Ax"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Solana Foundation targets native pre-registered post-quantum recovery-key program (Falcon-512, ML-DSA-44, or SLH-DSA-128s) on mainnet by March 31, 2027; hash-based validator consensus (Quantumglow, Ax scheme) by end of 2027.",
+   "exposedDetail": "Always: address is the raw 32-byte Ed25519 public key.",
+   "usableToday": "Winternitz vault exists but is vulnerable to forgery after one signature.",
+   "txSignatures": "Ed25519",
+   "validatorSignatures": "Ed25519 (planned Quantumglow/Ax)",
+   "rotateDetail": "No: funds must move",
+   "highlight": "Most urgent 'always exposed' major chain."
   },
   {
    "name": "Tron",
@@ -156,7 +191,14 @@
     "Falcon-512",
     "ML-DSA-44"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "TIP-899 (draft) adds Falcon-512 and ML-DSA-44. Both ship in Nile testnet builds behind governance flags; nothing enabled on mainnet. External cryptographic and implementation audit planned before Super Representative vote.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "Nile testnet only.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA",
+   "rotateDetail": "Yes: owner permission can replace keys without moving funds",
+   "highlight": "Audit required before mainnet vote."
   },
   {
    "name": "Hyperliquid L1",
@@ -173,7 +215,14 @@
    "statusNote": "Proposal due Q1 2027, no spec",
    "families": [],
    "schemes": [],
-   "pqUsable": ""
+   "pqUsable": "",
+   "plan": "Hyperliquid calls post-quantum migration a priority (user and validator signatures); technical proposal due Q1 2027, testnet/mainnet after. No scheme chosen; aim to match Ethereum/EVM ecosystem standard.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "Third-party qVAULT claims Falcon protection but publishes no audit or on-chain verifier spec.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA",
+   "rotateDetail": "Partly: HyperCore accounts can convert to multisig without moving funds; HyperEVM accounts cannot change keys",
+   "highlight": "Least prepared major network: no scheme chosen, proposal only targeted Q1 2027."
   },
   {
    "name": "Zcash",
@@ -199,7 +248,14 @@
     "Bonsai",
     "SLH-DSA"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Since NU6.3 (July 2026), Ironwood pool notes can be recovered after a curve break (ZIP 2005). Draft ZIPs propose hybrid post-quantum note encryption (Xiphos), recovery of transparent funds (Amber), and post-quantum transparent outputs signed with Bonsai (hash-based). None accepted.",
+   "exposedDetail": "Transparent addresses expose keys on first spend; shielded spends never show the key.",
+   "usableToday": "Nothing live; spends still use discrete-log signatures.",
+   "txSignatures": "ECDSA / RedJubjub / RedPallas",
+   "validatorSignatures": "RedPallas",
+   "rotateDetail": "No: funds must move",
+   "highlight": "Ironwood pool recovery is post-hoc, not post-quantum signing."
   },
   {
    "name": "Doge",
@@ -222,7 +278,14 @@
     "Dilithium2",
     "Raccoon-G-44"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Draft BIP in libdogecoin specifies post-quantum signature commitments in OP_RETURN using Falcon-512, Dilithium2, or Raccoon-G-44. Developers posted such proofs on mainnet April to May 2026, but consensus does not verify them; funds still depend on ECDSA.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "Unverified OP_RETURN proofs only.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA / Scrypt PoW",
+   "rotateDetail": "No: funds must move",
+   "highlight": "No consensus-level post-quantum verification."
   },
   {
    "name": "Monero",
@@ -239,7 +302,14 @@
    "statusNote": "Migration in research, no spec",
    "families": [],
    "schemes": [],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "No post-quantum signature spec exists. Carrot addressing (shipping with FCMP++, on stressnet, no mainnet date) adds forward secrecy for privacy but does not protect spends.",
+   "exposedDetail": "Always: each output's public key is written on-chain when created.",
+   "usableToday": "None.",
+   "txSignatures": "CLSAG (Curve25519)",
+   "validatorSignatures": "CLSAG / PoW",
+   "rotateDetail": "No: funds must move",
+   "highlight": "No script layer, so holders cannot add a post-quantum spend condition."
   },
   {
    "name": "Cardano",
@@ -262,7 +332,14 @@
     "ML-DSA",
     "SLH-DSA"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "CIP-0206 specifies ML-DSA and SLH-DSA verification builtins for Plutus, requiring a hard fork. CIP-0197 proposes ZK proofs of seed ownership. Draft CIP proposes ML-DSA-44 for block producers' KES keys. None merged or live on any network.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "Ed25519",
+   "validatorSignatures": "Ed25519 / KES",
+   "rotateDetail": "No: funds must move",
+   "highlight": "Requires hard fork."
   },
   {
    "name": "Stellar",
@@ -286,7 +363,14 @@
     "ML-DSA-87",
     "FN-DSA"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Protocol 30 (CAP-0087) adds ML-DSA host functions for Soroban smart contracts on mainnet, so custom contract accounts can verify ML-DSA-44/65/87. No wallet or audited contract account offers this yet, marked experimental only. Classic accounts, transaction envelopes, and consensus still use Ed25519.",
+   "exposedDetail": "Always: address is the Ed25519 public key.",
+   "usableToday": "Soroban host functions on mainnet (no audited wallet).",
+   "txSignatures": "Ed25519",
+   "validatorSignatures": "Ed25519 / SCP",
+   "rotateDetail": "Yes: add a signer and set master key weight to 0",
+   "highlight": "Experimental only despite mainnet host functions."
   },
   {
    "name": "Bitcoincash",
@@ -308,7 +392,14 @@
    "schemes": [
     "SLH-DSA-SHA2-128s"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "CHIP-2026-06 (draft) proposes SLH-DSA-SHA2-128s hybrid with secp256k1; lock-in November 2027, activation May 2028. Runs only on author's tempnet. Quantumroot vaults on mainnet use generic Script (unreviewed, unaudited) and don't count as protocol-level verification.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "Tempnet only; unaudited Quantumroot vaults on mainnet.",
+   "txSignatures": "ECDSA / Schnorr",
+   "validatorSignatures": "PoW",
+   "rotateDetail": "No: funds must move",
+   "highlight": "Earliest scheduled activation: May 2028."
   },
   {
    "name": "Near",
@@ -332,7 +423,14 @@
    "schemes": [
     "ML-DSA-65"
    ],
-   "pqUsable": "Yes, natively"
+   "pqUsable": "Yes, natively",
+   "plan": "Since protocol 85 (NEP-645), accounts can add an ML-DSA-65 access key and drop Ed25519 keys without changing address. Meteor Wallet and FastNear SDK support these keys. Validators still sign classically; NEAR targets post-quantum consensus by end of 2027.",
+   "exposedDetail": "Always for standard addresses.",
+   "usableToday": "ML-DSA-65 access keys live on mainnet (opt-in).",
+   "txSignatures": "Ed25519 / ML-DSA-65",
+   "validatorSignatures": "Ed25519 (PQ planned 2027)",
+   "rotateDetail": "Yes: no need to move funds",
+   "highlight": "One of only 3 chains with native PQ live today."
   },
   {
    "name": "Canton",
@@ -357,7 +455,14 @@
    "schemes": [
     "ML-DSA"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Digital Asset says ML-DSA signing exists behind an experimental flag, with PQ support planned within 6 to 12 months. No release or Global Synchronizer enablement announced.",
+   "exposedDetail": "Always: keys shared with every node on the synchronizer from the start.",
+   "usableToday": "Experimental flag only.",
+   "txSignatures": "Ed25519 / ECDSA (multiple curves)",
+   "validatorSignatures": "Ed25519 / ECDSA",
+   "rotateDetail": "Partly: operational signing keys can be swapped, but root namespace key cannot be rolled without a new party",
+   "highlight": "No public spec."
   },
   {
    "name": "Litecoin",
@@ -375,7 +480,14 @@
    "statusNote": "No proposal or plan published",
    "families": [],
    "schemes": [],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "No proposal or plan published. Litecoin script lacks OP_CAT, as on Bitcoin; no post-quantum wallet exists. Litecoin's own account withdrew its earlier claim that MWEB addresses are quantum resistant.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "ECDSA / Schnorr",
+   "validatorSignatures": "Scrypt PoW",
+   "rotateDetail": "No: funds must move",
+   "highlight": "No plan at all."
   },
   {
    "name": "Avalanche",
@@ -392,7 +504,14 @@
    "statusNote": "Working group formed, no spec",
    "families": [],
    "schemes": [],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Post-Quantum Working Group formed, but no ACP exists (only one proposed, #278, closed unmerged). Group plans PQ signing for P-Chain and X-Chain and smart-wallet authentication on EVM chains, with no dates or committed scheme.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA / Snowman",
+   "rotateDetail": "No: funds must move",
+   "highlight": "No ACP merged."
   },
   {
    "name": "Sui",
@@ -418,7 +537,14 @@
     "ML-DSA-65",
     "SLH-DSA-SHA2-128s"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Native ML-DSA-65 accounts run on testnet; mainnet targeted for Q1 2027. Mysten also plans SLH-DSA vaults in Move for H1 2027.",
+   "exposedDetail": "After first spend (address is BLAKE2b-256 of scheme flag and public key).",
+   "usableToday": "ML-DSA-65 on testnet only.",
+   "txSignatures": "Ed25519 / ECDSA",
+   "validatorSignatures": "Ed25519 / BLS",
+   "rotateDetail": "Yes: an address alias can replace the key without moving assets",
+   "highlight": "Mainnet target Q1 2027."
   },
   {
    "name": "TON",
@@ -435,7 +561,14 @@
    "statusNote": "Key registration announced, no spec",
    "families": [],
    "schemes": [],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "TON Core said on Dec 5 that popular wallets and validator tools would let users create post-quantum keys within two weeks and record their binding on-chain. If current cryptography breaks, the chain would halt and hard-fork, migrating wallets that registered post-quantum keys. No scheme, TEP, or message format published yet.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None yet (announced only).",
+   "txSignatures": "Ed25519",
+   "validatorSignatures": "Ed25519 / BFT",
+   "rotateDetail": "Partly: v5 wallets and Telegram's WalletTg can rotate; others cannot",
+   "highlight": "Depends on chain halt and hard fork."
   },
   {
    "name": "Hedera",
@@ -459,7 +592,14 @@
     "FN-DSA",
     "ML-DSA"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Roadmap plans post-quantum TLS, hybrid Ed25519 and FN-DSA event signing, then a post-quantum user key type targeted for 2027, after FIPS 206 is final, with ML-DSA as fallback. Both PQ HIP drafts (#1550 and #1103) were closed; none is open.",
+   "exposedDetail": "Always: address is the public key.",
+   "usableToday": "None.",
+   "txSignatures": "Ed25519 / ECDSA",
+   "validatorSignatures": "Ed25519 / BLS",
+   "rotateDetail": "Yes: CryptoUpdate signed by old and new keys",
+   "highlight": "Depends on FIPS 206 finalization."
   },
   {
    "name": "Cronos",
@@ -480,7 +620,14 @@
    "schemes": [
     "ML-DSA-65"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Open PR for Cronos v1.9 moves to Cosmos SDK v0.55, which adds consensus-key rotation with ML-DSA-65 support, but keeps ML-DSA-65 out of allowed validator key types for now. No upgrade height, no release; user accounts stay on eth_secp256k1.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA",
+   "rotateDetail": "No: funds must move",
+   "highlight": "PQ keys explicitly disabled in draft."
   },
   {
    "name": "Bittensor",
@@ -509,7 +656,14 @@
     "Falcon-512",
     "Falcon-1024"
    ],
-   "pqUsable": "Yes, natively"
+   "pqUsable": "Yes, natively",
+   "plan": "Runtime 488 (November 2026) added opt-in ML-DSA-65 and Falcon-512/1024 accounts on mainnet. Holders can move TAO to a post-quantum account with btcli. Consensus keys remain classical.",
+   "exposedDetail": "Standard sr25519/Ed25519 addresses are the public key (always exposed); opt-in hashed accounts hide the key until first use.",
+   "usableToday": "ML-DSA-65 and Falcon accounts live on mainnet (opt-in).",
+   "txSignatures": "sr25519 / Ed25519 / ECDSA / ML-DSA-65 / Falcon",
+   "validatorSignatures": "sr25519",
+   "rotateDetail": "Partly: rotating hashed accounts can replace keys after each transaction without changing address (0.2 TAO deposit); standard accounts cannot",
+   "highlight": "One of only 3 chains with native PQ live today."
   },
   {
    "name": "Polkadot",
@@ -536,7 +690,14 @@
     "SLH-DSA",
     "ML-DSA"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Web3 Foundation research roadmap picks Falcon for accounts and ML-DSA for validators. Fellowship RFC #165 proposes hash-based and hybrid Falcon accounts on Asset Hub, but nothing runs on testnet or mainnet.",
+   "exposedDetail": "Always: most addresses are the public key itself.",
+   "usableToday": "None.",
+   "txSignatures": "sr25519 / Ed25519 / ECDSA",
+   "validatorSignatures": "sr25519 / Ed25519",
+   "rotateDetail": "No: funds must move (proxies can act but original key keeps control)",
+   "highlight": "RFC only; nothing live."
   },
   {
    "name": "ICP",
@@ -559,7 +720,14 @@
    "statusNote": "2021 R&D motion, no spec",
    "families": [],
    "schemes": [],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "A 2021 NNS motion launched long-term post-quantum R&D, but no spec or roadmap item for post-quantum signatures has followed. Accounts sign with classical schemes only; no post-quantum wallet canister exists.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "Ed25519 / ECDSA / BLS / RSA",
+   "validatorSignatures": "BLS / Ed25519",
+   "rotateDetail": "Partly: Internet Identity can swap passkeys; raw-key accounts cannot",
+   "highlight": "R&D only since 2021."
   },
   {
    "name": "Algorand",
@@ -585,7 +753,14 @@
     "ML-DSA-65",
     "ML-DSA-87"
    ],
-   "pqUsable": "Yes, natively"
+   "pqUsable": "Yes, natively",
+   "plan": "Native Falcon-1024 accounts live on mainnet since v5.0.0 (August 2026). Pera Wallet lets users create or upgrade to a Falcon account. Falcon-512, ML-DSA-44/65/87, and hybrid accounts ship in the node code (vFuture) but are not enabled.",
+   "exposedDetail": "Standard addresses are the Ed25519 public key (always exposed); Falcon accounts hide the key until first use.",
+   "usableToday": "Falcon-1024 accounts live on mainnet (opt-in).",
+   "txSignatures": "Ed25519 / Falcon-1024",
+   "validatorSignatures": "Ed25519 / VRF",
+   "rotateDetail": "Yes: rekeying keeps address and funds",
+   "highlight": "One of only 3 chains with native PQ live today."
   },
   {
    "name": "EthereumClassic",
@@ -606,7 +781,14 @@
    "schemes": [
     "leanSPHINCS"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Draft ECIP (PR #592, unmerged) proposes adopting EIP-8141 frame transactions with native leanSPHINCS, so accounts could opt into post-quantum signatures. Depends on earlier forks and on Ethereum's Hegota scope. No date set.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "Ethash/Etchash PoW",
+   "rotateDetail": "No: funds must move (ETC has no EIP-7702)",
+   "highlight": "Unmerged draft ECIP."
   },
   {
    "name": "Kaspa",
@@ -624,7 +806,14 @@
    "statusNote": "KIPs drafted, no scheme chosen",
    "families": [],
    "schemes": [],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "No post-quantum KIP merged. Two competing draft KIP-22 PRs propose P2MR (no scheme named) or hiding keys behind P2SH. Experimental testnet and local vault prototypes exist (Kii's STARK proof demo with Falcon-512, ML-DSA-44, SLH-DSA), but none changes transaction signatures.",
+   "exposedDetail": "Always: standard addresses are the public key itself.",
+   "usableToday": "Experimental prototypes only.",
+   "txSignatures": "Schnorr / ECDSA",
+   "validatorSignatures": "PoW (kHeavyHash)",
+   "rotateDetail": "No: funds must move",
+   "highlight": "No scheme chosen."
   },
   {
    "name": "CosmosHub",
@@ -645,7 +834,14 @@
    "schemes": [
     "ML-DSA-65"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "Cosmos SDK v0.55 and CometBFT v0.40 add native ML-DSA-65 account and consensus keys, but the Hub still runs SDK v0.53 and has no Gaia upgrade proposal to adopt them. The Hub only verifies ML-DSA-65 keys in other chains' IBC headers; its own accounts and validators stay on secp256k1 and Ed25519.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None on Hub.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "Ed25519",
+   "rotateDetail": "No: funds must move (even validator key rotation needs newer SDK)",
+   "highlight": "Upstream support exists; Hub has not adopted."
   },
   {
    "name": "Starknet",
@@ -667,7 +863,14 @@
    "schemes": [
     "Falcon-512"
    ],
-   "pqUsable": "No, experimental only"
+   "pqUsable": "No, experimental only",
+   "plan": "Because accounts are contracts, a post-quantum account needs no protocol upgrade. An OpenZeppelin Falcon-512 account has transacted on mainnet since July 2026, but its code is marked experimental and unaudited; standard wallets do not support it yet.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "OpenZeppelin Falcon-512 account on mainnet (experimental, unaudited).",
+   "txSignatures": "ECDSA (STARK curve / P-256)",
+   "validatorSignatures": "STARK proof",
+   "rotateDetail": "Yes: accounts are contracts, so a standard account can replace its key",
+   "highlight": "No protocol upgrade needed; wallet support lacking."
   },
   {
    "name": "Monad",
@@ -690,7 +893,24 @@
     "ML-DSA",
     "SLH-DSA-SHA2-128s"
    ],
-   "pqUsable": "No"
+   "pqUsable": "No",
+   "plan": "MIP-24 (draft) adds an SLH-DSA-SHA2-128s verification precompile for recovery and rotation keys, with no activation date. Category Labs' Flexible Authentication draft would let an account add ML-DSA keys and retire its ECDSA key, but its implementation spec is deferred. No post-quantum precompile or wallet runs on mainnet yet.",
+   "exposedDetail": "After first spend.",
+   "usableToday": "None.",
+   "txSignatures": "ECDSA (secp256k1)",
+   "validatorSignatures": "ECDSA / BFT",
+   "rotateDetail": "No: funds must move (EIP-7702 adds code but cannot retire the ECDSA key)",
+   "highlight": "No activation date."
   }
- ]
+ ],
+ "scope": "Main table and all 30 chain pages (/quantum-readiness/<chain>), transcribed by hand from what the user pasted, 9 December 2026.",
+ "summary": {
+  "nativeLive": [
+   "near",
+   "algorand",
+   "bittensor"
+  ],
+  "leastPrepared": "hyperevm",
+  "largestPool": "bitcoin"
+ }
 }

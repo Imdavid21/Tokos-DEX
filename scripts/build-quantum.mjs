@@ -190,6 +190,10 @@ for (const e of [...chains, ...assets]) {
   e.logo = e.sector === "chain" && e.llama ? `https://icons.llamao.fi/icons/chains/rsz_${encodeURIComponent(e.llama.toLowerCase())}.jpg`
     : coins[gid]?.image ?? (gid && e.feed?.startsWith("stable:") ? `https://icons.llamao.fi/icons/pegged/${encodeURIComponent(gid)}.jpg` : null);
 }
+// Institutions: official website from Wikidata (scripts/sync-logos.mjs), shown as that site's icon.
+let instLogos = {};
+try { instLogos = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/logos.json"), "utf8")).institutions ?? {}; } catch { /* not synced yet */ }
+for (const e of insts) { const l = instLogos[e.id]; if (l?.domain) { e.logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(l.domain)}&sz=128`; e.website = `https://${l.domain}`; e.wikidata = l.qid; } }
 const SECTORS = [
   ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
   ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
