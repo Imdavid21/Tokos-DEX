@@ -392,13 +392,35 @@
     return `<details class="rrow"${open ? " open" : ""}><summary><span class="rname"><b>${e ? `<a href="${U.entity(e.id)}">${esc(r.name)}</a>` : esc(r.name)}</b><small>${esc(r.headline)}</small></span>${rtrack(r)}<span class="rdate">${esc(r.dateLabel ?? "No date")}</span>${chip(lab, cls)}</summary>${detail}</details>`;
   };
   const DIM = [["roadmap_governance", "Roadmap and governance"], ["protocol_research", "Protocol research"], ["account_migration", "Account migration"], ["code_velocity", "Code velocity"], ["execution_delivery", "Execution delivery"]];
+  const lk = (t, u) => (u ? `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>` : esc(t));
+  const pqiMore = (p) => {
+    const li = (a) => `<ul class="pqsrc">${a.join("")}</ul>`;
+    const d = (title, n, body) => (n ? `<details class="pqd"><summary>${title} <small>${n}</small></summary>${body}</details>` : "");
+    return `<p class="pqmeta">${[p.stance && `Stance: ${esc(p.stance.replace(/_/g, " "))}`, p.roadmapStatus && `Roadmap: ${esc(p.roadmapStatus.replace(/_/g, " "))}`, p.shorRisk && `Signature risk: ${esc(p.shorRisk)}`, p.hndlRisk && `Harvest now risk: ${esc(p.hndlRisk)}`].filter(Boolean).join(". ")}.</p>
+      ${p.exposedSupply ? `<p class="pqmeta">Exposure. ${esc(p.exposedSupply)}</p>` : ""}
+      ${d("Strengths", p.strengths.length, li(p.strengths.map((x) => `<li>${esc(x)}</li>`)))}
+      ${d("Critical gaps", p.gaps.length, li(p.gaps.map((x) => `<li>${esc(x)}</li>`)))}
+      ${d("Milestones", p.milestones.length, li(p.milestones.map((m) => `<li>${lk(m.title, m.url)}<small>${esc(m.when ?? "")}, ${esc(String(m.status ?? "").replace(/_/g, " "))}</small></li>`)))}
+      ${d("Proposals and specs", p.proposals.length, li(p.proposals.map((x) => `<li>${lk(`${x.id}: ${x.title}`, x.url)}<small>${esc(x.status ?? "")}</small></li>`)))}
+      ${d("Repositories", p.repos.length, li(p.repos.map((x) => `<li>${lk(x.name, x.url)}<small>${esc(String(x.affiliation ?? "").replace(/_/g, " "))}, ${esc(x.status ?? "")}</small></li>`)))}
+      ${d("Initiatives and teams", p.initiatives.length, li(p.initiatives.map((x) => `<li>${lk(x.name, x.url)}<small>${esc(x.org ?? "")}, ${esc(x.status ?? "")}</small></li>`)))}
+      ${d("All cited documents", p.sources.length, li(p.sources.map((x) => `<li>${lk(x.title, x.url)}<small>${esc(x.date ?? "")}</small></li>`)))}`;
+  };
+  const pqiIndustry = () => {
+    const P = Q.pqi; if (!P?.timeline?.length) return "";
+    const tl = P.timeline.map((x) => `<li><time datetime="${esc(x.date)}">${esc(x.date)}</time><span>${lk(x.title, x.url)}<small>${esc(x.impact ?? "")}</small></span></li>`).join("");
+    const tr = P.trackers.map((x) => `<li><time datetime="${esc(x.date)}">${esc(x.date)}</time><span>${lk(x.title, x.url)}<small>${esc(x.org ?? "")}. ${esc(x.findings ?? "")}</small></span></li>`).join("");
+    return `<h2>Industry timeline</h2><p class="sub">Standards, research results and announcements that shaped post-quantum plans for chains, from the Post-Quantum Index. Context only.</p><ol class="tline">${tl}</ol>
+      <h2>Reports and independent trackers</h2><ol class="tline">${tr}</ol>
+      <p class="sub">Data from <span class="src"><a href="${esc(P.url)}" rel="noopener">${esc(P.source)}</a></span>, data of ${esc(P.generatedAt)}. It never sets a grade here.</p>`;
+  };
   const pqiBox = (e) => {
     const P = Q.pqi, p = P?.protocols.find((x) => x.entities.includes(e.id));
     if (!p) return "";
     const bars = DIM.map(([k, l]) => `<div class="pqrow"><span>${l}</span><div class="prog"><i style="width:${p.scores[k]}%"></i></div><b>${p.scores[k]}</b></div>`).join("");
-    const srcs = p.sources.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><small>${esc(x.date ?? "")}</small></li>`).join("");
+    const srcs = p.sources.slice(0, 6).map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><small>${esc(x.date ?? "")}</small></li>`).join("");
     return `<h2>Post-Quantum Index view</h2><div class="pqbox"><div class="pqhead"><div><b>${p.composite}</b><span>of 100 composite</span></div><div><b>${p.stage}</b><span>of 5, ${esc(p.stageLabel)}</span></div><div><b>${p.mainnetLive ? "Yes" : "No"}</b><span>post-quantum live on mainnet</span></div></div>
-      <p>${esc(p.badge)}</p><div class="pqbars">${bars}</div><h3>Documents it cites</h3><ul class="pqsrc">${srcs}</ul></div>
+      <p>${esc(p.badge)}</p><div class="pqbars">${bars}</div><h3>Documents it cites</h3><ul class="pqsrc">${srcs}</ul>${pqiMore(p)}</div>
       <p class="sub">From ${esc(P.source)}, data of ${esc(P.generatedAt)}, checked ${esc(P.checked)}. Its scale differs from PQAI stages. Shown for context and as review leads. It does not set this grade. <span class="src"><a href="${esc(p.url)}" rel="noopener">Full dossier</a></span></p>`;
   };
   const roadBox = (e) => {
@@ -419,7 +441,7 @@
     return `<h1>Roadmap</h1>
       <p class="lede">What each chain and infrastructure provider says is live and when the rest is planned. This is a third party tracker shown for context. It never changes a grade here, which moves only on a document we have reviewed.</p>
       <div class="seg" role="group" aria-label="Roadmap group" id="rmtabs"><button type="button" data-t="chain" aria-pressed="true">Chains</button><button type="button" data-t="infra" aria-pressed="false">Infrastructure</button></div><div id="rmbody">${rmbodyHTML("chain")}</div>
-      <p class="sub">Data from <span class="src"><a href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a></span> under ${esc(T.license)}.</p>`;
+      <p class="sub">Data from <span class="src"><a href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a></span> under ${esc(T.license)}.</p>${pqiIndustry()}`;
   };
 
   // Changes: every build compares itself with the last one
