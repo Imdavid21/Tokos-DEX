@@ -287,3 +287,4 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .qlab .qmile{display:block;list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font-size:12px;line-height:1.6;color:var(--muted)}
 .qlab .qmile li{display:block}.qlab .qmile b{font:600 11px var(--font-mono);color:var(--muted);margin-right:6px}.qlab .qmile a{color:var(--muted)}.qlab .qmile a:hover{color:var(--text);text-decoration:underline}
 @media (max-width:640px){.qlab,.qlab:is(*){padding:16px}.qbig b{font-size:44px}}
+.qcv{cursor:pointer}.qcv:focus{outline:none}.qcv:focus-visible path:nth-child(2){stroke-width:4}
