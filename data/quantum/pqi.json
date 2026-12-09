@@ -1,0 +1,610 @@
+{
+ "source": "Post-Quantum Index (pqi.fyi)",
+ "url": "https://pqi.fyi/",
+ "generatedAt": "2026-12-08",
+ "version": "1.0.0",
+ "checked": "2026-12-09",
+ "scale": "Stage 0 to 5 and a 0 to 100 composite of five equal dimensions, set by that index and not comparable with PQAI stages.",
+ "protocols": [
+  {
+   "id": "near",
+   "name": "NEAR Protocol",
+   "ticker": "NEAR",
+   "layer": "L1",
+   "stage": 4,
+   "stageLabel": "Partial Mainnet PQ",
+   "composite": 78,
+   "scores": {
+    "account_migration": 85,
+    "code_velocity": 85,
+    "composite": 78,
+    "execution_delivery": 75,
+    "protocol_research": 65,
+    "roadmap_governance": 80
+   },
+   "mainnetLive": true,
+   "badge": "User PQ signatures are live on mainnet with ML-DSA-65 and 0u accounts. Hybrid PQ consensus is planned for Q1 2027 and full PQ consensus for late 2027.",
+   "target": "Live since July 2026",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "near/mpc PR #5528: feat(node): Use X25519MLKEM768 key exchange for p2p mTLS",
+     "url": "https://github.com/near/mpc/pull/5528",
+     "type": "github_pr",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "NEAR: The Most Durable Blockchain (Illia Polosukhin)",
+     "url": "https://ilblackdragon.substack.com/p/near-the-most-durable-blockchain",
+     "type": "founder_blog",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "NEP-666: Post-Quantum Signature Verification Interface",
+     "url": "https://github.com/near/NEPs/pull/666",
+     "type": "community_proposal",
+     "date": "2026-10-31"
+    },
+    {
+     "title": "near/near-sdk-rs Release v5.30.0",
+     "url": "https://github.com/near/near-sdk-rs/releases/tag/near-sdk-v5.30.0",
+     "type": "github_release",
+     "date": "2026-10-27"
+    },
+    {
+     "title": "near/nearcore Release 2.14.0",
+     "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+     "type": "github_release",
+     "date": "2026-10-26"
+    },
+    {
+     "title": "near/near-api-js PR #2003: fix(crypto): accept ML-DSA-65 seed keys and validate expanded keys per NEP-645",
+     "url": "https://github.com/near/near-api-js/pull/2003",
+     "type": "github_pr",
+     "date": "2026-10-23"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-near"
+  },
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "ticker": "ETH",
+   "layer": "L1",
+   "stage": 3,
+   "stageLabel": "Roadmap and Active Devnets/Testnets",
+   "composite": 76,
+   "scores": {
+    "account_migration": 66,
+    "code_velocity": 85,
+    "composite": 76,
+    "execution_delivery": 54,
+    "protocol_research": 90,
+    "roadmap_governance": 87
+   },
+   "mainnetLive": false,
+   "badge": "Ethereum has an official roadmap and active multi-client PQ devnets, but nothing PQ is activated on mainnet yet.",
+   "target": "2027 to 2029 target",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "A security warning about the BN254 curve (Justin Drake and Antonio Sanso)",
+     "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+     "type": "official_blog",
+     "date": "2026-12-06"
+    },
+    {
+     "title": "EIP-8530: Post-Quantum Consensus Signatures",
+     "url": "https://eips.ethereum.org/EIPS/eip-8530",
+     "type": "eip_specification",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "ethPandaOps Post-Quantum Devnets Repository",
+     "url": "https://github.com/ethpandaops/pq-devnets",
+     "type": "devnet_infrastructure",
+     "date": "2026-12"
+    },
+    {
+     "title": "PQAI #1: One hash to rule them all - Keccak-256 for Ethereum's post-quantum, post-AI era (Kev Wedderburn)",
+     "url": "https://blog.ethereum.org/2026/11/24/pqai-1",
+     "type": "official_blog",
+     "date": "2026-11-24"
+    },
+    {
+     "title": "PQAI #0: Preparing Ethereum for a post-quantum, post-AI world (Kev Wedderburn)",
+     "url": "https://blog.ethereum.org/2026/11/23/pqai-0",
+     "type": "official_blog",
+     "date": "2026-11-23"
+    },
+    {
+     "title": "EIP-8483: Post-Quantum Material Registration",
+     "url": "https://eips.ethereum.org/EIPS/eip-8483",
+     "type": "eip_specification",
+     "date": "2026-11-02"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-ethereum"
+  },
+  {
+   "id": "zcash",
+   "name": "Zcash",
+   "ticker": "ZEC",
+   "layer": "L1",
+   "stage": 3,
+   "stageLabel": "Roadmap and Active Devnets/Testnets",
+   "composite": 72,
+   "scores": {
+    "account_migration": 64,
+    "code_velocity": 68,
+    "composite": 72,
+    "execution_delivery": 66,
+    "protocol_research": 84,
+    "roadmap_governance": 78
+   },
+   "mainnetLive": false,
+   "badge": "Ironwood made new shielded notes quantum recoverable, but the recovery protocol is not deployed. The NU8 PQ testnet is due around December 9 and the NU8 to NU10 transition has been accelerated.",
+   "target": "Q1 to late 2027 target",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "zcash/pqzcash Issue #35: Compare Candidate Post-Quantum Proof Systems for NU10 (Epoch, Kishu, Hash-Based Ragu)",
+     "url": "https://github.com/zcash/pqzcash/issues/35",
+     "type": "github_issue",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "valargroup/bonsai: Experimental Post-Quantum Hash-Based Signature Scheme for Zcash Transparent Outputs",
+     "url": "https://github.com/valargroup/bonsai",
+     "type": "github_repository",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Introducing Epoch: Toward a Post-Quantum Shielded Pool for Zcash (Shielded Labs)",
+     "url": "https://shieldedlabs.net/epoch-post-quantum-shielded-pool/",
+     "type": "official_blog",
+     "date": "2026-11-25"
+    },
+    {
+     "title": "zcash/pqzcash: Post-Quantum Zcash Design Book and Candidate Proof System Studies",
+     "url": "https://github.com/zcash/pqzcash",
+     "type": "github_repository",
+     "date": "2026-11-03"
+    },
+    {
+     "title": "Epoch: Future-Proof Cryptography for Zcash (Shielded Labs)",
+     "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+     "type": "official_blog",
+     "date": "2026-10-01"
+    },
+    {
+     "title": "ZIP 258: Deployment of the NU6.3 Network Upgrade",
+     "url": "https://github.com/zcash/zips/blob/main/zips/zip-0258.md",
+     "type": "official_specification",
+     "date": "2026-06-19"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-zcash"
+  },
+  {
+   "id": "solana",
+   "name": "Solana",
+   "ticker": "SOL",
+   "layer": "L1",
+   "stage": 3,
+   "stageLabel": "Roadmap and Active Devnets/Testnets",
+   "composite": 65,
+   "scores": {
+    "account_migration": 56,
+    "code_velocity": 71,
+    "composite": 65,
+    "execution_delivery": 50,
+    "protocol_research": 78,
+    "roadmap_governance": 72
+   },
+   "mainnetLive": false,
+   "badge": "Solana has published an official PQ roadmap for 2027, but mainnet is still classical today.",
+   "target": "March 31, 2027 target",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "Solana Is Going Post-Quantum: Lands on Mainnet by March 2027 (Solana Foundation)",
+     "url": "https://solana.com/news/solana-is-going-post-quantum",
+     "type": "official_blog",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Solana's Post-Quantum Path In the AI Era (Sam Kim, Anza)",
+     "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+     "type": "research_blog",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Solana Improvement Documents (SIMD-0579, SIMD-0563, SIMD-0461, SIMD-0387, SIMD-0385, SIMD-0326, SIMD-0296, SIMD-0075)",
+     "url": "https://github.com/solana-foundation/solana-improvement-documents",
+     "type": "github_repo",
+     "date": "2026-11"
+    },
+    {
+     "title": "Quantumglow: Will Solana's Performance Survive Quantum Computing? (Quentin Kniep, Kobi Sliwinski, Roger Wattenhofer, Anza)",
+     "url": "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
+     "type": "research_blog",
+     "date": "2026-07-30"
+    },
+    {
+     "title": "Falcon Verify on AVX-512: Speed Records (David Rubin & Emanuele Cesena, Jump Crypto - IACR ePrint 2026/1539)",
+     "url": "https://eprint.iacr.org/2026/1539",
+     "type": "academic_paper",
+     "date": "2026-07"
+    },
+    {
+     "title": "Solana's Quantum Readiness (Solana Foundation)",
+     "url": "https://solana.com/news/quantum-readiness",
+     "type": "official_blog",
+     "date": "2026-04-27"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-solana"
+  },
+  {
+   "id": "bnb",
+   "name": "BNB Chain",
+   "ticker": "BNB",
+   "layer": "L1",
+   "stage": 2,
+   "stageLabel": "Specs, Roadmap and Early PoCs",
+   "composite": 48,
+   "scores": {
+    "account_migration": 52,
+    "code_velocity": 42,
+    "composite": 48,
+    "execution_delivery": 25,
+    "protocol_research": 60,
+    "roadmap_governance": 63
+   },
+   "mainnetLive": false,
+   "badge": "BNB Chain has a proposed four phase PQ roadmap (BEP-713) and a merged precompile draft (BEP-736). A testnet is targeted for January 2027 and there is no PQ on mainnet yet.",
+   "target": "Not set, testnet January 2027",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "core, eth, params: add post-quantum signature precompiles (bnb-chain/bsc PR #3917, open draft)",
+     "url": "https://github.com/bnb-chain/bsc/pull/3917",
+     "type": "github_prototype_pr",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "QBC - Quantum Resistance for BNB Chain Vaults and AI Agents: A Research Proposal",
+     "url": "https://forum.bnbchain.org/t/qbc-quantum-resistance-for-bnb-chain-vaults-and-ai-agents-a-research-proposal/5798",
+     "type": "governance_forum_post",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "BNB Chain's Next Steps in Post-Quantum Security (BEP-713 Four-Phase Roadmap Announcement)",
+     "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+     "type": "official_blog",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "BEP-736: Post-Quantum Signature Verification Precompiles (Merged Draft in bnb-chain/BEPs)",
+     "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+     "type": "github_spec",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Introducing BNB Chain's New L1 Litepaper",
+     "url": "https://www.bnbchain.org/en/blog/introducing-bnb-chains-new-l1-litepaper",
+     "type": "official_blog",
+     "date": "2026-11-26"
+    },
+    {
+     "title": "BEP-713: Post-Quantum Cryptography Migration Roadmap for BSC (bnb-chain/BEPs PR #713)",
+     "url": "https://github.com/bnb-chain/BEPs/pull/713",
+     "type": "github_proposal_pr",
+     "date": "2026-09-10"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-bnb"
+  },
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "ticker": "BTC",
+   "layer": "L1",
+   "stage": 2,
+   "stageLabel": "Specs, Roadmap and Early PoCs",
+   "composite": 42,
+   "scores": {
+    "account_migration": 22,
+    "code_velocity": 48,
+    "composite": 42,
+    "execution_delivery": 22,
+    "protocol_research": 72,
+    "roadmap_governance": 46
+   },
+   "mainnetLive": false,
+   "badge": "Mainnet has no PQ code in Bitcoin Core. Senior developers are running a sprint to produce draft proposals by the end of January 2027.",
+   "target": "Not set, drafts January 2027",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "Design for a Bitcoin cryptography upgrade (Antoine Poinsot et al., Topic #3338)",
+     "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+     "type": "Core Developer Design Proposal (Delving Bitcoin)",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "Joint statement on post-quantum signature prioritization (Pieter Wuille et al., Topic #3166)",
+     "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+     "type": "Core Developer Statement (Delving Bitcoin)",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Bitcoin Optech: Quantum Resistance Topic Overview",
+     "url": "https://bitcoinops.org/en/topics/quantum-resistance/",
+     "type": "Technical Topic Tracker",
+     "date": "2026-12"
+    },
+    {
+     "title": "Blockchain Quantum Readiness Index - Bitcoin Assessment (LimeChain)",
+     "url": "https://limechain.tech/blockchain-quantum-readiness-index/",
+     "type": "Independent Readiness Benchmark",
+     "date": "2026-12"
+    },
+    {
+     "title": "BIP-362 (PR #2294): Output Public Key Exposure Classification - bitcoin/bips",
+     "url": "https://github.com/bitcoin/bips/pull/2294",
+     "type": "Open BIP Pull Request (GitHub)",
+     "date": "2026-09-18"
+    },
+    {
+     "title": "Bitcoin's Largest Institutions Launch $15M Security Initiative (Bitcoin Security Consortium) - Galaxy Research",
+     "url": "https://www.galaxy.com/insights/research/bitcoin-quantum-security-consortium",
+     "type": "Institutional Research Report",
+     "date": "2026-07-24"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-bitcoin"
+  },
+  {
+   "id": "avalanche",
+   "name": "Avalanche",
+   "ticker": "AVAX",
+   "layer": "L1",
+   "stage": 2,
+   "stageLabel": "Specs, Roadmap and Early PoCs",
+   "composite": 34,
+   "scores": {
+    "account_migration": 40,
+    "code_velocity": 40,
+    "composite": 34,
+    "execution_delivery": 22,
+    "protocol_research": 36,
+    "roadmap_governance": 34
+   },
+   "mainnetLive": false,
+   "badge": "Avalanche has an early proof of concept and a directional blueprint, but no formal PQ ACPs.",
+   "target": "Not set, PoCs before any ACP",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "Avalanche Publishes Working Proof-of-Concept Post-Quantum Signature Verification",
+     "url": "https://www.avalanche.com/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
+     "type": "official_blog",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "Ava Labs outlines plans to bring quantum resistant security to Avalanche (Crypto Briefing)",
+     "url": "https://cryptobriefing.com/avalanche-quantum-resistance-efforts/",
+     "type": "news_article",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "ava-labs/avalanchego PR #6488: PQC: accept ML-DSA proposer certificates",
+     "url": "https://github.com/ava-labs/avalanchego/pull/6488",
+     "type": "github_pr",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "ava-labs/libevm PR #329: feat: ML-DSA precompile with ERC1271 support",
+     "url": "https://github.com/ava-labs/libevm/pull/329",
+     "type": "github_pr",
+     "date": "2026-12-05"
+    },
+    {
+     "title": "ava-labs/avalanchego PR #6480: PQC: Revive dilithium5fx from 2020",
+     "url": "https://github.com/ava-labs/avalanchego/pull/6480",
+     "type": "github_pr",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "ACP-311: Owner Rotation for Auto-Renewed Validators (open PR #311)",
+     "url": "https://github.com/avalanche-foundation/ACPs/pull/311",
+     "type": "governance_proposal",
+     "date": "2026-12-04"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-avalanche"
+  },
+  {
+   "id": "arbitrum",
+   "name": "Arbitrum",
+   "ticker": "ARB",
+   "layer": "L2 (Ethereum Optimistic Rollup)",
+   "stage": 1,
+   "stageLabel": "Working Group / Early Commitment",
+   "composite": 30,
+   "scores": {
+    "account_migration": 38,
+    "code_velocity": 26,
+    "composite": 30,
+    "execution_delivery": 18,
+    "protocol_research": 42,
+    "roadmap_governance": 28
+   },
+   "mainnetLive": false,
+   "badge": "Arbitrum is at the research stage. Offchain Labs announced a PQ working group in December 2026 and there is no PQ on mainnet.",
+   "target": "Not set, follows Ethereum L1",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "Ethereum Foundation Blog: A security warning about the BN254 curve",
+     "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+     "type": "official_blog",
+     "date": "2026-12-06"
+    },
+    {
+     "title": "Offchain Labs: Preparing Arbitrum for Post-Quantum Cryptography",
+     "url": "https://www.offchain.io/blog/news/Post-Quantum-Cryptography",
+     "type": "official_blog",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "PQ Tracker: Arbitrum Post-Quantum Progress",
+     "url": "https://pqtracker.xyz/chains/arbitrum/",
+     "type": "tracker_database",
+     "date": "2026-12"
+    },
+    {
+     "title": "Arbitrum Forum: Security Council Emergency Action (October 2, 2026)",
+     "url": "https://forum.arbitrum.foundation/t/security-council-emergency-action-2-10-2026/31530",
+     "type": "governance_forum",
+     "date": "2026-10-02"
+    },
+    {
+     "title": "Arbitrum Docs: ArbOS 61 Elara Release Notes",
+     "url": "https://docs.arbitrum.io/run-a-node/arbos-releases/arbos61",
+     "type": "official_documentation",
+     "date": "2026-08-20"
+    },
+    {
+     "title": "Arbitrum Blog: ZK Settlement Is Coming to Arbitrum",
+     "url": "https://blog.arbitrum.io/zk-settlement-is-coming/",
+     "type": "official_blog",
+     "date": "2026-08-20"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-arbitrum"
+  },
+  {
+   "id": "base",
+   "name": "Base",
+   "ticker": "BASE",
+   "layer": "L2 (Ethereum rollup, originally OP Stack and migrated to the unified Base stack in May 2026)",
+   "stage": 2,
+   "stageLabel": "Specs, Roadmap and Early PoCs",
+   "composite": 29,
+   "scores": {
+    "account_migration": 48,
+    "code_velocity": 10,
+    "composite": 29,
+    "execution_delivery": 12,
+    "protocol_research": 24,
+    "roadmap_governance": 50
+   },
+   "mainnetLive": false,
+   "badge": "Base has an official PQ roadmap for 2027, but there is no spec and no PQ code yet.",
+   "target": "Q1 2027 target, no spec yet",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "A security warning about the BN254 curve",
+     "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+     "type": "Ethereum Foundation Security Advisory",
+     "date": "2026-12-06"
+    },
+    {
+     "title": "How Base Is Moving to Post-Quantum Security in 2027",
+     "url": "https://www.base.org/blog/post-quantum-roadmap",
+     "type": "Official Base Blog / PQ Roadmap",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Introducing Base Denim",
+     "url": "https://www.base.org/blog/introducing-base-denim",
+     "type": "Official Base Upgrade Announcement",
+     "date": "2026-11-05"
+    },
+    {
+     "title": "Introducing Base Cobalt",
+     "url": "https://www.base.org/blog/cobalt",
+     "type": "Official Base Upgrade Announcement",
+     "date": "2026-09-30"
+    },
+    {
+     "title": "EIP-8430: AA Transaction Type (Base Transactions)",
+     "url": "https://eips.ethereum.org/EIPS/eip-8430",
+     "type": "Ethereum Improvement Proposal (Draft, Base-authored)",
+     "date": "2026-09-23"
+    },
+    {
+     "title": "What Coinbase is Doing to Prepare for Post-Quantum Cryptography",
+     "url": "https://www.coinbase.com/blog/what-coinbase-is-doing-to-prepare-for-post-quantum-cryptography",
+     "type": "Official Coinbase Security Blog",
+     "date": "2026-07-23"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-base"
+  },
+  {
+   "id": "hyperliquid",
+   "name": "Hyperliquid",
+   "ticker": "HYPE",
+   "layer": "L1",
+   "stage": 1,
+   "stageLabel": "Working Group / Early Commitment",
+   "composite": 10,
+   "scores": {
+    "account_migration": 16,
+    "code_velocity": 6,
+    "composite": 10,
+    "execution_delivery": 6,
+    "protocol_research": 10,
+    "roadmap_governance": 14
+   },
+   "mainnetLive": false,
+   "badge": "Hyperliquid has announced PQ as a priority and a spec is due in Q1 2027. The network is classical only for now.",
+   "target": "Not set, spec due Q1 2027",
+   "verifiedAsOf": "2026-12-08",
+   "sources": [
+    {
+     "title": "Hyperliquid Official Documentation - Overview",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/",
+     "type": "official_docs",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Hyperliquid Official Documentation - HyperCore Overview (HyperBFT Consensus)",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
+     "type": "official_docs",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Hyperliquid Official Documentation - HyperEVM",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm",
+     "type": "official_docs",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Hyperliquid Official Documentation - Interacting with HyperCore (Read Precompiles & CoreWriter)",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/interacting-with-hypercore",
+     "type": "official_docs",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Hyperliquid Official Documentation - API Signing Reference",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing",
+     "type": "official_docs",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "Hyperliquid Official Documentation - Nonces and API Wallets (Agents)",
+     "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets",
+     "type": "official_docs",
+     "date": "2026-12-08"
+    }
+   ],
+   "url": "https://pqi.fyi/#protocol-hyperliquid"
+  }
+ ]
+}

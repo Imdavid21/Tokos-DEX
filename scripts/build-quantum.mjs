@@ -185,6 +185,16 @@ try {
   console.log(`tracker: ${rows.filter((r) => r.entity).length}/${rows.length} rows matched to entities`);
 } catch { /* no tracker file yet */ }
 
+// Post-Quantum Index (pqi.fyi): third party scores for ten chains, matched by id. Context and review leads only, never moves a grade.
+let pqi = null;
+try {
+  const t = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/pqi.json"), "utf8"));
+  const map = { ethereum: ["ethereum", "eth"], bitcoin: ["bitcoin", "btc"], solana: ["solana", "sol"], near: ["near", "coin-near"], bnb: ["bnb-chain", "coin-binancecoin"], zcash: ["zcash", "coin-zcash"], avalanche: ["avalanche", "coin-avalanche-2"], arbitrum: ["arbitrum", "coin-arbitrum"], base: ["base"], hyperliquid: ["hyperevm", "coin-hyperliquid"] };
+  const ids = new Set(entities.map((e) => e.id));
+  pqi = { ...t, protocols: t.protocols.map((p) => ({ ...p, entities: (map[p.id] ?? []).filter((i) => ids.has(i)) })) };
+  console.log(`pqi: ${pqi.protocols.length} protocols, ${pqi.protocols.reduce((n, p) => n + p.entities.length, 0)} entity links`);
+} catch { /* no pqi file yet */ }
+
 // Hacks (DefiLlama, from the public release of ChatGPT on): totals per chain and per crypto firm for entity pages.
 // Chains match on DefiLlama's chain name, firms on their exact name. Context only, never moves a grade.
 let hacks = null;
@@ -248,7 +258,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, tracker, hacks,
+  sectors, entities, tracker, pqi, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

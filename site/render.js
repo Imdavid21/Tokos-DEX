@@ -349,7 +349,7 @@
     if (!e.rated) {
       return `${crumbFor(e)}<div class="ehead"><div><h1>${esc(e.name)}</h1><p>${esc(sub)}</p></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
-      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan.</p>${roadBox(e)}${hackBox(e)}`;
+      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan.</p>${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
     }
     const sc = Q.scenarios;
     const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
@@ -372,7 +372,7 @@
       <figcaption>Expected loss is the red area as a share of the blue area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early. Change the scenario to see how the answer moves.</figcaption></figure>
       <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
-      ${roadBox(e)}
+      ${roadBox(e)}${pqiBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
       <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
   };
@@ -390,6 +390,16 @@
     const [lab, cls] = RST[r.status] ?? [r.status, ""], e = r.entity && Q.byId.get(r.entity);
     const detail = `<div class="rdet"><p>${esc(r.now)}</p>${r.next ? `<p><b>${r.kind === "chain" ? "Still missing." : "Next."}</b> ${esc(r.next)}</p>` : ""}${r.protects ? `<p><b>Covers.</b> ${esc(r.protects.toLowerCase())}${r.control ? `. <b>Who can stop it.</b> ${esc(r.control.toLowerCase())}` : ""}</p>` : ""}<p class="src">${links(r.links)}</p></div>`;
     return `<details class="rrow"${open ? " open" : ""}><summary><span class="rname"><b>${e ? `<a href="${U.entity(e.id)}">${esc(r.name)}</a>` : esc(r.name)}</b><small>${esc(r.headline)}</small></span>${rtrack(r)}<span class="rdate">${esc(r.dateLabel ?? "No date")}</span>${chip(lab, cls)}</summary>${detail}</details>`;
+  };
+  const DIM = [["roadmap_governance", "Roadmap and governance"], ["protocol_research", "Protocol research"], ["account_migration", "Account migration"], ["code_velocity", "Code velocity"], ["execution_delivery", "Execution delivery"]];
+  const pqiBox = (e) => {
+    const P = Q.pqi, p = P?.protocols.find((x) => x.entities.includes(e.id));
+    if (!p) return "";
+    const bars = DIM.map(([k, l]) => `<div class="pqrow"><span>${l}</span><div class="prog"><i style="width:${p.scores[k]}%"></i></div><b>${p.scores[k]}</b></div>`).join("");
+    const srcs = p.sources.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><small>${esc(x.date ?? "")}</small></li>`).join("");
+    return `<h2>Post-Quantum Index view</h2><div class="pqbox"><div class="pqhead"><div><b>${p.composite}</b><span>of 100 composite</span></div><div><b>${p.stage}</b><span>of 5, ${esc(p.stageLabel)}</span></div><div><b>${p.mainnetLive ? "Yes" : "No"}</b><span>post-quantum live on mainnet</span></div></div>
+      <p>${esc(p.badge)}</p><div class="pqbars">${bars}</div><h3>Documents it cites</h3><ul class="pqsrc">${srcs}</ul></div>
+      <p class="sub">From ${esc(P.source)}, data of ${esc(P.generatedAt)}, checked ${esc(P.checked)}. Its scale differs from PQAI stages. Shown for context and as review leads. It does not set this grade. <span class="src"><a href="${esc(p.url)}" rel="noopener">Full dossier</a></span></p>`;
   };
   const roadBox = (e) => {
     const r = Q.tracker?.rows.find((x) => x.entity === e.id);
@@ -444,7 +454,7 @@
     <p class="sub">The chain list is every chain DefiLlama tracks, ${n("chain")} today. A chain with no reviewed evidence is held at stage 0. Assets are each chain's own token plus the largest USD stablecoins. A stablecoin is tracked on every chain holding 5% or more of its supply and skipped when graded chains hold under half. Tokens with no published supply per chain are not tracked yet.</p>
     <p class="sub">Institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms, ${n("bank") + n("payments") + n("market_infra") + n("central_bank") + n("crypto_firm")} in all. A listing is not a finding. Each stays unrated until someone reviews a public document on its migration plan.</p>
     <h2>Roadmap data, hacks and the change log</h2>
-    <p class="sub">The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker, licensed CC BY 4.0, which we copy every six hours. Its rows give context and review leads and never set a stage or a grade here.</p>
+    <p class="sub">Ten major chains also show a Post-Quantum Index panel from pqi.fyi, with its scores and cited documents. It is context and a source of review leads, and it never sets a stage here. The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker, licensed CC BY 4.0, which we copy every six hours. Its rows give context and review leads and never set a stage or a grade here.</p>
     <p class="sub">The <span class="src"><a href="${U.hacks}">hacks page</a></span> lists every hack and exploit DefiLlama records since the public release of ChatGPT, with each mention of AI read by hand. It gives context on how keys and code fail today and is never a grade input.</p>
     <p class="sub">The <span class="src"><a href="${U.changes}">Changes page</a></span> logs every stage, evidence and grade change and every new entity, computed by each build against the last one.</p>
     <h2>Parameters and sources</h2>

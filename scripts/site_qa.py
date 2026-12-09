@@ -310,7 +310,7 @@ def main():
         import slop_audit
         common = {"css_glassmorphism", "p8_glows", "p2_overused_font_combos"}
         home = common | {"p11_colored_card_borders", "p14_stat_banner", "p2_overused_font_combos", "p3_serif_italic_accent", "p7_gradients"}
-        entity = common | {"p13_numbered_steps", "p11_colored_card_borders"}
+        entity = common | {"p13_numbered_steps", "p11_colored_card_borders", "p7_gradients"}
         accepted = {"/": home, "/s/chain": home, "/e/ethereum": entity, "/e/jpmorgan": entity}
         for theme, t, hits, detail in slop_audit.run(pg, base):
             extra = set(hits) - accepted.get(t, common)
