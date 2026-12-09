@@ -442,10 +442,11 @@
    "chainId": null,
    "sector": "chain",
    "stage": 2,
-   "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for Starknet (8 December 2026): Because accounts are contracts, a post-quantum account needs no protocol upgrade. An OpenZeppelin Falcon-512 account has transacted on mainnet since July 2026, but its code is marked experimental and unaudited; standard wallets do not support it yet. Usable today: OpenZeppelin Falcon-512 account on mainnet (experimental, unaudited). Secondary, the primary document is still to be linked. Post-quantum verification runs on mainnet but no audited account or wallet offers it, so it counts as stage 2, not opt-in on mainnet.",
-   "source": "https://defillama.com/quantum-readiness",
-   "llama": "Starknet"
+   "status": "primary",
+   "basis": "StarkWare's roadmap (status as of November 2026): the OS config hash moved from Pedersen to BLAKE2 on Starknet mainnet on 8 July 2026 with v0.14.3, and an experimental Falcon-512 account has run on mainnet since July. Accounts are contracts, so a post-quantum verifier needs no protocol upgrade. State commitment and address derivation are still planned, and StarkWare targets post-quantum security across the stack in 2027. No audited post-quantum account or wallet is offered yet, so this counts as stage 2, not opt-in on mainnet.",
+   "source": "https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap/",
+   "llama": "Starknet",
+   "source2": "https://quantum.starkware.co/architecture"
   },
   {
    "id": "monad",
@@ -1070,7 +1071,13 @@
    "id": "ocbc",
    "name": "OCBC",
    "sector": "bank",
-   "country": "Singapore"
+   "country": "Singapore",
+   "stage": 1,
+   "status": "primary",
+   "basis": "OCBC's own release says it first developed a quantum roadmap in 2021 as a multi year strategy, and that it works with NTU on deploying post-quantum cryptography to enhance data security. It also adopts quantum key distribution with Singtel. The release gives no deployment date or scope for post-quantum algorithms in production, so this is stage 1.",
+   "sources": [
+    "https://www.ocbc.com/group/media/release/2025/ocbc-deepens-research-in-quantum-technology-with-nus-ntu-smu"
+   ]
   },
   {
    "id": "uob",
