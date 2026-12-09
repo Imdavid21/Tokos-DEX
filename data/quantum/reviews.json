@@ -528,6 +528,65 @@
      "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
     }
    ]
+  },
+  "truist": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Truist page, filing or release about a post-quantum programme.",
+   "leads": []
+  },
+  "national-bank-of-canada": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. A bank employee is listed as a contributor to the Europol report and an FS-ISAC timelines paper, which shows industry participation and not the bank's own migration status. Its regulator, OSFI, recommends quantum readiness across systems by 2035. We found no National Bank of Canada programme page.",
+   "leads": [
+    {
+     "title": "OSFI technology risk bulletin on quantum readiness phases and timelines",
+     "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines"
+    },
+    {
+     "title": "Europol report on prioritising post-quantum migration in financial services",
+     "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf"
+    }
+   ]
+  },
+  "kbc": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. KBC Belgium is listed as a contributor to the Europol report on post-quantum migration in financial services. We found no KBC page describing its own programme.",
+   "leads": [
+    {
+     "title": "Europol report on prioritising post-quantum migration in financial services",
+     "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf"
+    }
+   ]
+  },
+  "qnb": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Qatar National Bank statement about post-quantum work.",
+   "leads": []
+  },
+  "fubon-financial": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Fubon statement about post-quantum work.",
+   "leads": []
+  },
+  "kuwait-finance-house": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Kuwait Finance House statement about post-quantum work.",
+   "leads": []
+  },
+  "sberbank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Sberbank statement about post-quantum migration in English language sources. A Russian language check of its own site is still open.",
+   "leads": []
+  },
+  "industrial-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from Industrial Bank about post-quantum migration. The search was in English only.",
+   "leads": []
+  },
+  "shanghai-pudong-development-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. The search was in English only.",
+   "leads": []
   }
  }
 }

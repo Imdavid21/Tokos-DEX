@@ -2105,7 +2105,13 @@
    "id": "erste-group",
    "name": "Erste Group",
    "sector": "bank",
-   "country": "Austria"
+   "country": "Austria",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Erste Group's own press release of 23 February 2026 reports a pilot of entanglement based quantum key distribution on its Vienna fibre network, and quotes the bank as piloting quantum secure communication and preparing for post-quantum encryption. The pilot is key distribution, not a post-quantum algorithm deployment, and the release gives no date or scope for post-quantum cryptography, so this is stage 1.",
+   "sources": [
+    "https://www.erstegroup.com/en/news-media/press-releases/2026/02/23/erste-group-sets-new-standards-in-quantum-encryption"
+   ]
   },
   {
    "id": "raiffeisen-bank-international",
