@@ -388,6 +388,146 @@
    "checked": "2026-12-09",
    "note": "A December 2026 search found no Block, Square or Cash App statement on post-quantum migration. The Cash App engineering blog covers application level encryption, which is not quantum resistance.",
    "leads": []
+  },
+  "us-bancorp": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no U.S. Bancorp page, filing or release about a post-quantum programme. Sector level material exists, such as the Treasury quantum readiness task force and CSIS analysis of U.S. bank supervision, but it does not describe this bank.",
+   "leads": [
+    {
+     "title": "CSIS: Is the U.S. banking system ready for a post-quantum future?",
+     "url": "https://www.csis.org/analysis/us-banking-system-ready-post-quantum-future"
+    }
+   ]
+  },
+  "al-rajhi-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Al Rajhi Bank statement about post-quantum work. As a Saudi bank it falls under the Saudi Central Bank circular on quantum risk, which press reports describe as asking supervised firms to inventory cryptography. We have not read the circular itself, so this is a lead, not evidence of a programme.",
+   "leads": [
+    {
+     "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
+     "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+    }
+   ]
+  },
+  "saudi-national-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Saudi National Bank statement about post-quantum work. The Saudi Central Bank circular on quantum risk applies to Saudi banks, as reported by third parties, and we have not read it. SAB, a different bank, reports a post-quantum programme in its 2024 annual report, which does not carry over to SNB.",
+   "leads": [
+    {
+     "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
+     "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+    }
+   ]
+  },
+  "japan-post-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Japan Post Bank page about post-quantum work. The Financial Services Agency has published a post-quantum report for the sector, and a peer, Daiwa Securities, has run a proof of concept. Neither names this bank.",
+   "leads": [
+    {
+     "title": "Financial Services Agency post-quantum report (Japanese)",
+     "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf"
+    }
+   ]
+  },
+  "nse-india": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. News reports quote the NSE chief executive on cryptographic upgrades and quantum risk, and an NSE circular shows TLS 1.3 with AES-256 for interactive messages, which is classical. We found no NSE document announcing a post-quantum plan, so it stays unrated. India's Department of Science and Technology task force report on post-quantum migration is the national context.",
+   "leads": [
+    {
+     "title": "India task force report on post-quantum migration, February 2026",
+     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+    }
+   ]
+  },
+  "china-construction-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "leads": [
+    {
+     "title": "The Quantum Insider on China post-quantum standards timeline",
+     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+    }
+   ]
+  },
+  "icbc": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "leads": [
+    {
+     "title": "The Quantum Insider on China post-quantum standards timeline",
+     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+    }
+   ]
+  },
+  "bank-of-china": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "leads": [
+    {
+     "title": "The Quantum Insider on China post-quantum standards timeline",
+     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+    }
+   ]
+  },
+  "agricultural-bank-of-china": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "leads": [
+    {
+     "title": "The Quantum Insider on China post-quantum standards timeline",
+     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+    }
+   ]
+  },
+  "bank-of-communications": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "leads": [
+    {
+     "title": "The Quantum Insider on China post-quantum standards timeline",
+     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+    }
+   ]
+  },
+  "postal-savings-bank-of-china": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "leads": [
+    {
+     "title": "The Quantum Insider on China post-quantum standards timeline",
+     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+    }
+   ]
+  },
+  "bajaj-finance": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Reserve Bank Innovation Hub white paper recommends that Indian banks begin a post-quantum transition, which is guidance to the sector.",
+   "leads": [
+    {
+     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
+     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+    }
+   ]
+  },
+  "kotak-mahindra-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Reserve Bank Innovation Hub white paper recommends that Indian banks begin a post-quantum transition, which is guidance to the sector.",
+   "leads": [
+    {
+     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
+     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+    }
+   ]
+  },
+  "axis-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Reserve Bank Innovation Hub white paper recommends that Indian banks begin a post-quantum transition, which is guidance to the sector.",
+   "leads": [
+    {
+     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
+     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+    }
+   ]
   }
  }
 }

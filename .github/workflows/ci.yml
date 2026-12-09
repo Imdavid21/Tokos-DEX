@@ -21,6 +21,8 @@ jobs:
         run: cd packages/qel && node_modules/.bin/vitest run
       - name: MCP server and search API
         run: node scripts/mcp-smoke.mjs
+      - name: Review check
+        run: node scripts/check-reviews.mjs
       - name: Pages build
         run: node scripts/build-pages.mjs --out "$RUNNER_TEMP/dist"
       - name: Grades rebuild matches the committed file
