@@ -587,6 +587,90 @@
    "checked": "2026-12-09",
    "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. The search was in English only.",
    "leads": []
+  },
+  "swedbank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Swedbank statement about post-quantum work. A third party test of its PSD2 API host found TLS 1.2, which has no post-quantum option. That test covers one endpoint and does not describe the bank's programme.",
+   "leads": [
+    {
+     "title": "Open banking tracker: only 10 of 27 European bank APIs are ready for post-quantum encryption (third party test)",
+     "url": "https://www.openbankingtracker.com/blog/post-quantum-open-banking-apis"
+    }
+   ]
+  },
+  "danske-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Danske Bank statement about post-quantum work. Third party trackers report that its PSD2 API host accepted a hybrid post-quantum key exchange in early December 2026. That is a single endpoint observation by others, so it is a lead and not a grade.",
+   "leads": [
+    {
+     "title": "Open banking tracker: only 10 of 27 European bank APIs are ready for post-quantum encryption (third party test)",
+     "url": "https://www.openbankingtracker.com/blog/post-quantum-open-banking-apis"
+    }
+   ]
+  },
+  "abn-amro": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no ABN AMRO release or page about a post-quantum programme. A conference talk on a banking application benchmark and a third party API test are the only signals, and neither is the bank's own statement.",
+   "leads": [
+    {
+     "title": "Europol report on prioritising post-quantum migration in financial services",
+     "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf"
+    }
+   ]
+  },
+  "kb-financial": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. Korean press reports two KB Kookmin Bank agreements in 2026: a memorandum with Aton on 4 June to verify post-quantum authentication in the KB Star Banking app, and joint research with Keypair signed 31 July. Both are research and validation, and we could not find the bank's own press release, so this stays a review note until a kbfg.com page is found.",
+   "leads": [
+    {
+     "title": "Hankyung: KB Kookmin Bank signs agreement with Aton to verify post-quantum authentication (Korean)",
+     "url": "https://www.hankyung.com/amp/202606059296P"
+    },
+    {
+     "title": "ETNews: KB Kookmin Bank and Keypair joint research on post-quantum cryptography (Korean)",
+     "url": "https://m.etnews.com/20260803000338"
+    }
+   ]
+  },
+  "cathay-financial": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Cathay statement about post-quantum work. Taiwan's Financial Supervisory Commission published a migration reference guide for the sector in June 2026, which is guidance to others.",
+   "leads": [
+    {
+     "title": "Taiwan FSC post-quantum migration reference guide, reported by the Taiwan Stock Exchange briefing (Chinese)",
+     "url": "https://dsp.twse.com.tw/public/static/downloads/brokerDepartment/證交所專題演講_後量子因應對策20260521_20260508094602.pdf"
+    }
+   ]
+  },
+  "ctbc-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no CTBC statement about post-quantum work. Taiwan's Financial Supervisory Commission published a migration reference guide for the sector in June 2026, which is guidance to others.",
+   "leads": [
+    {
+     "title": "Taiwan FSC post-quantum migration reference guide, reported by the Taiwan Stock Exchange briefing (Chinese)",
+     "url": "https://dsp.twse.com.tw/public/static/downloads/brokerDepartment/證交所專題演講_後量子因應對策20260521_20260508094602.pdf"
+    }
+   ]
+  },
+  "abu-dhabi-commercial-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no ADCB statement about post-quantum work. The Abu Dhabi regulator ADGM joined a post-quantum digital asset transfer pilot, which names a regulator and not this bank.",
+   "leads": []
+  },
+  "poste-italiane": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Poste Italiane statement about post-quantum work. BIS Project Leap phase 2 involved the Bank of Italy, not Poste Italiane.",
+   "leads": [
+    {
+     "title": "BIS Project Leap phase 2",
+     "url": "https://www.bis.org/publ/othp107.htm"
+    }
+   ]
+  },
+  "btg-pactual": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no BTG Pactual statement about post-quantum work.",
+   "leads": []
   }
  }
 }
