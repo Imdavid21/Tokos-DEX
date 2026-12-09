@@ -3257,7 +3257,13 @@
    "id": "daiwa-securities",
    "name": "Daiwa Securities",
    "sector": "bank",
-   "country": "Japan"
+   "country": "Japan",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Daiwa Institute of Research, the research arm of Daiwa Securities Group, published a July 2026 report that the group ran a post-quantum cryptography proof of concept in the development environment of its online services and measured client and server overhead. A proof of concept in a development environment is not a production deployment, and the page gives no migration date, so this is stage 1.",
+   "sources": [
+    "https://www.dir.co.jp/english/research/report/others/20260724_025909.html"
+   ]
   },
   {
    "id": "kfw",
@@ -4217,7 +4223,13 @@
    "id": "toss",
    "name": "Toss",
    "sector": "payments",
-   "country": "South Korea"
+   "country": "South Korea",
+   "stage": 3,
+   "status": "primary",
+   "basis": "Toss's own newsroom (April 2026) says its payment gateway affiliate Toss Payments completed a deployment of a hybrid ML-KEM key exchange across all segments of payment data, applied automatically on browsers that support it. The release covers the payments affiliate and its transport layer, and says nothing about signatures or the rest of the Toss group, so this is stage 3 for some systems.",
+   "sources": [
+    "https://toss.im/tossfeed/article/toss-payments-pqc"
+   ]
   },
   {
    "id": "naver-pay",

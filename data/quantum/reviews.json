@@ -671,6 +671,321 @@
    "checked": "2026-12-09",
    "note": "Searched on 9 December 2026. We found no BTG Pactual statement about post-quantum work.",
    "leads": []
+  },
+  "shinhan": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. A Toshiba and KT press release from 2024 describes a hybrid quantum secure communication demonstration at Shinhan Bank that combined key distribution with post-quantum cryptography on homepage login. It is a vendor release about a demonstration, and we found no Shinhan page of its own, so this stays a note.",
+   "leads": [
+    {
+     "title": "Toshiba and KT demonstration with Shinhan Bank",
+     "url": "https://asia.toshiba.com/wp-content/uploads/2024/04/English_KT-and-Shinhan-Bank-Press-Release_v.7_FINAL.pdf"
+    }
+   ]
+  },
+  "hana-financial-group": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Hana statement about post-quantum work. South Korea's science ministry has widened its post-quantum pilots to finance, which is context for the sector.",
+   "leads": []
+  },
+  "nomura": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. Nomura took part in a quantum key distribution test for trading data with NICT, Toshiba and NEC in 2021 and 2022. That used dedicated quantum hardware and is not a post-quantum algorithm migration. We found no Nomura post-quantum programme page.",
+   "leads": [
+    {
+     "title": "NICT release on the quantum key distribution test",
+     "url": "https://www.nict.go.jp/en/press/2022/02/18-1.html"
+    },
+    {
+     "title": "Financial Services Agency post-quantum report (Japanese)",
+     "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf"
+    }
+   ]
+  },
+  "sumitomo-mitsui-trust": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Financial Services Agency convened a sector study group, which is guidance to others. The search was in English only.",
+   "leads": [
+    {
+     "title": "Financial Services Agency post-quantum report (Japanese)",
+     "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf"
+    }
+   ]
+  },
+  "resona-holdings": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no statement from Resona about post-quantum work. The Financial Services Agency convened a sector study group, which is guidance to others. The search was in English only.",
+   "leads": [
+    {
+     "title": "Financial Services Agency post-quantum report (Japanese)",
+     "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf"
+    }
+   ]
+  },
+  "adyen": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Adyen page about post-quantum work.",
+   "leads": []
+  },
+  "fiserv": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Fiserv page about post-quantum work.",
+   "leads": []
+  },
+  "global-payments": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Global Payments page about post-quantum work.",
+   "leads": []
+  },
+  "northern-trust": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Northern Trust page about post-quantum work.",
+   "leads": []
+  },
+  "broadridge": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Broadridge page about post-quantum work.",
+   "leads": []
+  },
+  "maybank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Maybank statement about post-quantum work.",
+   "leads": []
+  },
+  "bank-central-asia": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no BCA statement about post-quantum work. Indonesia's cyber agency has set up a national task force on post-quantum migration, which is national context.",
+   "leads": [
+    {
+     "title": "Indonesia prepares to migrate to post-quantum cryptography, GovInsider",
+     "url": "https://govinsider.asia/intl-en/article/indonesia-prepares-to-migrate-to-post-quantum-cryptography"
+    }
+   ]
+  },
+  "bank-rakyat-indonesia": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no BRI statement about post-quantum work. Indonesia's cyber agency has set up a national task force on post-quantum migration, which is national context.",
+   "leads": [
+    {
+     "title": "Indonesia prepares to migrate to post-quantum cryptography, GovInsider",
+     "url": "https://govinsider.asia/intl-en/article/indonesia-prepares-to-migrate-to-post-quantum-cryptography"
+    }
+   ]
+  },
+  "bank-leumi": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Bank Leumi statement about post-quantum work. The Bank of Israel has asked banks for cryptographic inventories and preparedness plans, which is guidance to others.",
+   "leads": [
+    {
+     "title": "Bank of Israel publication on quantum preparedness",
+     "url": "https://boi.org.il/media/sm4f1ssu/202501en.pdf"
+    }
+   ]
+  },
+  "bank-hapoalim": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Bank Hapoalim statement about post-quantum work. Its announced cyber work with Israel Aerospace Industries concerns blockchain. The Bank of Israel guidance to banks is the sector context.",
+   "leads": [
+    {
+     "title": "Bank of Israel publication on quantum preparedness",
+     "url": "https://boi.org.il/media/sm4f1ssu/202501en.pdf"
+    }
+   ]
+  },
+  "firstrand": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no FirstRand statement about post-quantum work.",
+   "leads": []
+  },
+  "standard-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Standard Bank Group statement about post-quantum work.",
+   "leads": []
+  },
+  "santander-brasil": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Santander Brasil page of its own. The parent Santander has a published quantum programme and is graded separately, and a subsidiary does not inherit that grade.",
+   "leads": [
+    {
+     "title": "Santander press release on post-quantum cybersecurity",
+     "url": "https://www.santander.com/en/press-room/press-releases/2025/02/santander-commitment-to-cybersecurity-in-a-post-quantum-cryptography-world"
+    }
+   ]
+  },
+  "bradesco": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. Brazilian press reports a 2023 IBM Quantum Safe Explorer pilot on its Open Finance application and a December 2026 solution built with the University of Sao Paulo that combines classical and post-quantum mechanisms, tested on Java, Android, iOS and web. We could not find a page on the bank's own site, so this stays a note.",
+   "leads": [
+    {
+     "title": "Convergencia Digital: Bradesco and USP develop post-quantum cryptography (Portuguese)",
+     "url": "https://convergenciadigital.com.br/inovacao/bradesco-e-usp-desenvolvem-solucao-de-criptografia-pos-quantica/"
+    },
+    {
+     "title": "MobileTime: Bradesco post-quantum (Portuguese)",
+     "url": "https://www.mobiletime.com.br/noticias/07/12/2026/bradesco-pos-quantica/"
+    }
+   ]
+  },
+  "banorte": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Banorte statement about post-quantum work.",
+   "leads": []
+  },
+  "pko-bank-polski": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no PKO Bank Polski statement about post-quantum work.",
+   "leads": []
+  },
+  "ping-an-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no public statement from Ping An Bank about post-quantum migration. The search was in English only.",
+   "leads": []
+  },
+  "sgx": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Singapore Exchange statement about post-quantum work. The Monetary Authority of Singapore ran a post-quantum trial with the Banque de France and the Cyber Security Agency published a migration handbook, which are regulator activities.",
+   "leads": [
+    {
+     "title": "MAS and Banque de France post-quantum experiment",
+     "url": "https://www.mas.gov.sg/news/media-releases/2024/bdf-and-mas-conduct-groundbreaking-post-quantum-cryptography-experiment"
+    }
+   ]
+  },
+  "euronext": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Euronext statement about post-quantum work.",
+   "leads": []
+  },
+  "bse-india": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no BSE statement about post-quantum work. SEBI, the market regulator, has spoken about post-quantum readiness for capital markets, which is guidance to others.",
+   "leads": [
+    {
+     "title": "India Department of Science and Technology task force report on post-quantum migration",
+     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+    }
+   ]
+  },
+  "cimb": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no CIMB statement about post-quantum work.",
+   "leads": []
+  },
+  "kasikornbank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Kasikornbank statement about post-quantum work. The Bank of Thailand and the Thai Bankers' Association are assessing quantum risk for the sector.",
+   "leads": []
+  },
+  "bank-mandiri": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Bank Mandiri statement about post-quantum work. Indonesia's cyber agency has a national post-quantum migration task force.",
+   "leads": [
+    {
+     "title": "Indonesia prepares to migrate to post-quantum cryptography, GovInsider",
+     "url": "https://govinsider.asia/intl-en/article/indonesia-prepares-to-migrate-to-post-quantum-cryptography"
+    }
+   ]
+  },
+  "raiffeisen-bank-international": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. A project page of Raiffeisenbank Czech Republic describes work on IT resilience and on the bank's preparedness for quantum threats, and links it to a group level cryptology competence centre. It is a subsidiary page with no migration steps, so Raiffeisen Bank International stays unrated.",
+   "leads": [
+    {
+     "title": "Raiffeisenbank Czech Republic project description",
+     "url": "https://www.rb.cz/en/about-us/safebyraiffeisen"
+    }
+   ]
+  },
+  "eurobank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Eurobank statement about post-quantum work.",
+   "leads": []
+  },
+  "mbank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no mBank statement about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-greece": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no National Bank of Greece statement about post-quantum work.",
+   "leads": []
+  },
+  "woori-financial-group": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Woori statement about post-quantum work in English language sources. A Korean language check is still open.",
+   "leads": []
+  },
+  "punjab-national-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. Press reports that Punjab National Bank, with IIT Kanpur, set a hackathon theme of quantum proof systems for public facing applications in 2026. A hackathon theme is not a migration programme, and we found no bank page. India's government has directed public sector banks to study quantum resistant encryption, which is guidance to others.",
+   "leads": [
+    {
+     "title": "India Department of Science and Technology task force report on post-quantum migration",
+     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+    },
+    {
+     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
+     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+    }
+   ]
+  },
+  "bank-of-baroda": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Bank of Baroda statement about post-quantum work. A vendor commented on the bank's data breach and quantum safe encryption, which is not the bank's plan.",
+   "leads": [
+    {
+     "title": "India Department of Science and Technology task force report on post-quantum migration",
+     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+    },
+    {
+     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
+     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+    }
+   ]
+  },
+  "union-bank-of-india": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Union Bank of India statement about post-quantum work. India's government has directed public sector banks to study quantum resistant encryption, which is guidance to others.",
+   "leads": [
+    {
+     "title": "India Department of Science and Technology task force report on post-quantum migration",
+     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+    },
+    {
+     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
+     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+    }
+   ]
+  },
+  "suncorp": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Suncorp statement about post-quantum work. CSIRO ran an April 2026 workshop on the quantum safe transition for Australia's financial sector, which does not name this bank in what we read.",
+   "leads": [
+    {
+     "title": "CSIRO financial sector quantum transition",
+     "url": "https://www.csiro.au/en/research/technology-space/quantum-technology/financial-sector-quantum-transition"
+    }
+   ]
+  },
+  "dubai-islamic-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Dubai Islamic Bank statement about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-kuwait": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no National Bank of Kuwait statement about post-quantum work.",
+   "leads": []
+  },
+  "riyad-bank": {
+   "checked": "2026-12-09",
+   "note": "Searched on 9 December 2026. We found no Riyad Bank statement about post-quantum work. The Saudi Central Bank circular on quantum risk applies to Saudi banks as reported by third parties, and we have not read it.",
+   "leads": [
+    {
+     "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
+     "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+    }
+   ]
   }
  }
 }
