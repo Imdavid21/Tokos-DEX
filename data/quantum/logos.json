@@ -2616,7 +2616,11 @@
    "domain": "centralbank.cy"
   },
   "bank-of-slovenia": {
-   "qid": null
+   "qid": "Q26662",
+   "label": "Bank of Slovenia",
+   "description": "central bank of the Republic of Slovenia",
+   "website": "http://www.bsi.si/",
+   "domain": "bsi.si"
   },
   "china-merchants-bank": {
    "qid": "Q1073327",
