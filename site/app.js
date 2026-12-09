@@ -108,38 +108,57 @@
     }
   };
 
-  // Interactive quantum chart: scrub the year, pick a migration stage.
+  // Interactive quantum chart: drag for the year, tap a curve for the scenario, drag the green handle for the stage, open a marker for its source.
   const qBind = () => {
     const box = document.getElementById("qlab"); if (!box) return;
-    const setYear = (y) => {
-      y = R.qClamp(y); if (y === state.qy) return; state.qy = y;
-      const svg = box.querySelector(".qsvg"); svg.querySelector("#qcur").outerHTML = R.qCursor(); svg.setAttribute("aria-valuenow", y);
-      document.getElementById("qread").innerHTML = R.qRead();
-    };
+    const svg = () => box.querySelector(".qsvg");
+    const swap = (id, html) => { const n = svg().querySelector(id); if (n) n.outerHTML = html; };
+    const setYear = (y) => { y = R.qClamp(y); if (y === state.qy) return; state.qy = y; swap("#qcur", R.qCursor()); svg().setAttribute("aria-valuenow", y); document.getElementById("qread").innerHTML = R.qRead(); };
+    const setStage = (s, focus) => { s = Math.max(0, Math.min(3, s)); if (s === state.qs) return; state.qs = s; swap("#qexp", R.qStage()); if (focus) svg().querySelector(".qhandle").focus(); };
+    const setK = (k, focus) => { if (k === state.qk) return; state.qk = k; swap("#qcurves", R.qCurves()); swap("#qcur", R.qCursor()); document.getElementById("qread").innerHTML = R.qRead(); if (focus) svg().querySelector(`[data-qk="${k}"]`).focus(); };
     const tip = () => document.getElementById("qtip");
+    let pinned = null;
     const showTip = (mk) => {
-      const t = tip(); if (!t) return; const i = +mk.dataset.i, c = mk.querySelector("circle"), a = c.getBoundingClientRect(), p = t.parentElement.getBoundingClientRect();
-      t.innerHTML = R.qTip(i); t.hidden = false; t.dataset.i = i;
-      const x = a.left + a.width / 2 - p.left, left = Math.max(8, Math.min(p.width - t.offsetWidth - 8, x - t.offsetWidth / 2));
-      t.style.left = left + "px"; t.style.top = Math.max(0, a.top - p.top - t.offsetHeight - 10) + "px";
+      const t = tip(); if (!t) return; const i = mk.dataset.i, c = mk.querySelectorAll("circle")[1].getBoundingClientRect(), p = t.parentElement.getBoundingClientRect();
+      t.innerHTML = R.qTip(+i); t.hidden = false; t.dataset.i = i;
+      const x = c.left + c.width / 2 - p.left, left = Math.max(8, Math.min(p.width - t.offsetWidth - 8, x - 20));
+      t.style.left = left + "px"; t.style.top = (c.bottom - p.top + 10) + "px";
     };
-    const hideTip = () => { const t = tip(); if (t) { t.hidden = true; t.dataset.i = ""; } };
-    box.addEventListener("pointerover", (ev) => { const mk = ev.target.closest(".qmk"); if (mk) showTip(mk); });
-    box.addEventListener("pointerout", (ev) => { if (ev.target.closest(".qmk") && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".qmk"))) hideTip(); });
+    const hideTip = () => { const t = tip(); if (t) { t.hidden = true; t.dataset.i = ""; } pinned = null; };
+    const inTip = (n) => n && n.closest && (n.closest(".qmk") || n.closest("#qtip"));
+    box.addEventListener("pointerover", (ev) => { const mk = ev.target.closest(".qmk"); if (mk && ev.pointerType === "mouse") showTip(mk); });
+    box.addEventListener("pointerout", (ev) => { if (!pinned && inTip(ev.target) && !inTip(ev.relatedTarget)) hideTip(); });
     box.addEventListener("focusin", (ev) => { const mk = ev.target.closest(".qmk"); if (mk) showTip(mk); });
-    box.addEventListener("focusout", (ev) => { if (ev.target.closest(".qmk")) hideTip(); });
-    let drag = false;
-    box.addEventListener("pointerdown", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || ev.target.closest(".qmk")) return; drag = true; if (ev.pointerType === "mouse") sv.setPointerCapture?.(ev.pointerId); const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
-    box.addEventListener("pointermove", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || ev.target.closest(".qmk") || (ev.pointerType !== "mouse" && !drag)) return; const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
-    window.addEventListener("pointerup", () => { drag = false; });
-    box.addEventListener("keydown", (ev) => { if (!ev.target.closest(".qsvg") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) return; ev.preventDefault(); setYear({ ArrowLeft: state.qy - 1, ArrowRight: state.qy + 1, Home: 0, End: 9999 }[ev.key]); });
-    box.addEventListener("click", (ev) => {
+    box.addEventListener("focusout", (ev) => { if (ev.target.closest(".qmk") && !inTip(ev.relatedTarget)) hideTip(); });
+    document.addEventListener("pointerdown", (ev) => { if (!inTip(ev.target)) hideTip(); });
+    let drag = null, moved = false;
+    const frac = (ev) => { const r = svg().getBoundingClientRect(); return (ev.clientX - r.left) / r.width; };
+    box.addEventListener("pointerdown", (ev) => {
+      const sv = ev.target.closest(".qsvg"); if (!sv) return;
       const mk = ev.target.closest(".qmk");
-      if (mk && matchMedia("(hover: none)").matches && tip().dataset.i !== mk.dataset.i) { ev.preventDefault(); showTip(mk); return; } // touch: first tap shows, second opens
-      const k = ev.target.closest("[data-qk]");
-      if (k) { state.qk = k.dataset.qk; box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qk="${state.qk}"]`).focus(); return; }
-      const b = ev.target.closest("[data-qs]"); if (!b) return; state.qs = +b.dataset.qs;
-      box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qs="${state.qs}"]`).focus();
+      if (mk) { if (pinned === mk.dataset.i) hideTip(); else { showTip(mk); pinned = mk.dataset.i; } return; }
+      const cv = ev.target.closest("[data-qk]"); if (cv) { setK(cv.dataset.qk); return; }
+      drag = ev.target.closest(".qhandle") ? "stage" : "year"; moved = false;
+      if (ev.pointerType === "mouse" || drag === "stage") sv.setPointerCapture?.(ev.pointerId);
+      if (drag === "year") setYear(R.qYearAt(frac(ev)));
+    });
+    box.addEventListener("pointermove", (ev) => {
+      if (!ev.target.closest(".qsvg") && !drag) return;
+      if (drag === "stage") { const s0 = state.qs; setStage(R.qStageAt(frac(ev))); if (state.qs !== s0) moved = true; return; }
+      if (ev.target.closest(".qmk") || ev.target.closest(".qhandle") || ev.target.closest("[data-qk]")) return;
+      if (drag === "year" || ev.pointerType === "mouse") setYear(R.qYearAt(frac(ev)));
+    });
+    window.addEventListener("pointerup", () => { if (drag === "stage" && !moved) setStage(state.qs === 3 ? 0 : state.qs + 1); drag = null; }); // a tap on the handle steps the stage
+    box.addEventListener("keydown", (ev) => {
+      const h = ev.target.closest(".qhandle");
+      if (h && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(ev.key)) { ev.preventDefault(); setStage({ ArrowLeft: state.qs + 1, ArrowDown: state.qs - 1, ArrowRight: state.qs - 1, ArrowUp: state.qs + 1, Home: 0, End: 3 }[ev.key], true); return; }
+      const cv = ev.target.closest("[data-qk]");
+      if (cv && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); setK(cv.dataset.qk, true); return; }
+      const mk = ev.target.closest(".qmk");
+      if (mk && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); showTip(mk); pinned = mk.dataset.i; return; }
+      if (ev.key === "Escape") { hideTip(); return; }
+      if (!ev.target.classList?.contains("qsvg") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) return;
+      ev.preventDefault(); setYear({ ArrowLeft: state.qy - 1, ArrowRight: state.qy + 1, Home: 0, End: 9999 }[ev.key]);
     });
   };
 
