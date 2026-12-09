@@ -35,7 +35,7 @@ check(parse(await tool("fetch", { id: "page:method" })).text.includes("Grade ban
 check(parse(await tool("fetch", { id: "page:hacks" })).text.includes("DefiLlama"), "fetch returns the hacks page with its credit");
 const g = (await tool("get_grade", { entity: "JPMorgan Chase" })).structuredContent;
 check(g.id === "jpmorgan" && g.grade && g.sources.length > 0 && g.indicative === true && g.cite.includes("/e/jpmorgan"), "get_grade by name gives an indicative institution grade with sources and a citation");
-check((await tool("get_grade", { entity: "visa" })).structuredContent.rated === false, "an unrated entity says so");
+check((await tool("get_grade", { entity: "goldman-sachs" })).structuredContent.rated === false, "an unrated entity says so");
 check((await tool("get_grade", { entity: "USDC" })).structuredContent.chains?.length > 0, "an asset lists its chains");
 const l = (await tool("list_entities", { sector: "bank", rated: true })).structuredContent;
 check(l.total >= 1 && l.entities.every((e) => e.sector === "bank" && e.rated), "list_entities filters by sector and grade");

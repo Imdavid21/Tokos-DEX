@@ -265,9 +265,12 @@ def main():
         check(pg.locator("h2", has_text="Chains tracked").count() == 1 and pg.locator("h2", has_text="Issuer").count() == 1, "asset page shows chains and issuer")
         go("e/jpmorgan")
         check("Indicative grade" in pg.inner_text("#view"), "institution page flags the indicative grade")
-        go("e/visa")
+        go("e/bybit")
         check("not rated" in pg.inner_text("#view").lower(), "unrated entity says not rated")
         check(pg.locator(".rbox .rrow").count() == 1, "unrated entity still shows its public roadmap row")
+        check("What we checked" in pg.inner_text("#view") and pg.locator("ul.peers li").count() >= 1, "unrated entity shows its review and graded peers")
+        go("e/goldman-sachs")
+        check("Market cap" in pg.inner_text("#view") and "GS" in pg.inner_text("#view"), "unrated listed bank shows its market cap")
         go("e/does-not-exist")
         check("No entity" in pg.inner_text("#view") or "Page not found" in pg.inner_text("#view"), "unknown id shows a message")
         # roadmap, changes, method

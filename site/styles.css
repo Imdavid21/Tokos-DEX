@@ -293,3 +293,8 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .qnums{display:flex;gap:2px}.qnums button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:3px 7px;color:var(--muted);font:500 13px var(--font-mono);cursor:pointer}
 .qnums button:hover{color:var(--text)}.qnums button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--ok)}
 .qlbl{cursor:help;text-decoration:underline dotted var(--muted-2);text-underline-offset:3px}
+.leads{margin:8px 0 0;padding-left:18px;color:var(--muted)}.leads li{margin:4px 0}.leads a{color:var(--text)}
+.peers{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.peers li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.peers li a{color:var(--text);font-weight:500}.peers li small{flex-basis:100%;color:var(--muted);font-size:12px}
+.infobox.vbox{margin:18px 0 0;max-width:520px}

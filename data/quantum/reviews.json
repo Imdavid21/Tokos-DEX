@@ -1,0 +1,323 @@
+{
+  "note": "Evidence reviews for institutions that have no grade yet: what was searched, when, and what turned up. A review is not a grade.",
+  "reviews": {
+    "goldman-sachs": {
+      "checked": "2026-12-09",
+      "note": "Its 2025 annual report names quantum computing as a risk that could defeat encryption, in its risk factors. A search of goldmansachs.com found no migration programme or plan.",
+      "leads": [
+        {
+          "title": "Goldman Sachs 2025 annual report",
+          "url": "https://www.goldmansachs.com/investor-relations/financials/current/annual-reports/2025/annual-report.pdf"
+        }
+      ]
+    },
+    "wells-fargo": {
+      "checked": "2026-12-09",
+      "note": "A search of wellsfargo.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "morgan-stanley": {
+      "checked": "2026-12-09",
+      "note": "Only investment research on quantum risk turned up, such as its asset management note on the stakes of cybersecurity. A search of morganstanley.com found no migration programme of its own.",
+      "leads": [
+        {
+          "title": "The high stakes of cybersecurity",
+          "url": "https://www.morganstanley.com/im/en-us/institutional-investor/insights/global-equity-observer/high-stakes-of-cybersecurity.html"
+        }
+      ]
+    },
+    "rbc": {
+      "checked": "2026-12-09",
+      "note": "RBC publishes thought leadership urging firms to start post-quantum migration and has a quantum technologies strategy. Search summaries describe an RBC quantum safe programme, but we could not find it stated on an RBC page we could read.",
+      "leads": [
+        {
+          "title": "Harvest now, decrypt later (RBC Thought Leadership)",
+          "url": "https://www.rbc.com/en/thought-leadership/disruptors/harvest-now-decrypt-later-the-quantum-eras-encryption-challenge/"
+        },
+        {
+          "title": "RBC quantum technologies strategy",
+          "url": "https://www.rbc.com/newsroom/news/article.html?article=126155"
+        }
+      ]
+    },
+    "mufg": {
+      "checked": "2026-12-09",
+      "note": "A search of its group websites in English on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "smfg": {
+      "checked": "2026-12-09",
+      "note": "A search of its group websites in English on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "mizuho": {
+      "checked": "2026-12-09",
+      "note": "A search of its group websites in English on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "american-express": {
+      "checked": "2026-12-09",
+      "note": "A search of americanexpress.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "charles-schwab": {
+      "checked": "2026-12-09",
+      "note": "Only market commentary on quantum risk turned up. A search of schwab.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "commonwealth-bank": {
+      "checked": "2026-12-09",
+      "note": "A search of commbank.com.au on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "td-bank": {
+      "checked": "2026-12-09",
+      "note": "Its client cyber trends report advises firms to inventory cryptography and pilot NIST post-quantum algorithms. It does not describe TD’s own programme.",
+      "leads": [
+        {
+          "title": "TD cyber trends report",
+          "url": "https://stories.td.com/us/en/article/cyber-trends-report"
+        }
+      ]
+    },
+    "dbs": {
+      "checked": "2026-12-09",
+      "note": "Only commentary turned up, such as a DBS Tech India article on quantum computing and financial crime. A search of dbs.com found no migration programme of its own.",
+      "leads": [
+        {
+          "title": "Quantum computing and financial crime (DBS)",
+          "url": "https://www.dbs.com/dbstechindia/quantum-computing-and-financial-crime-what-banks-must-do-now.html"
+        }
+      ]
+    },
+    "ubs": {
+      "checked": "2026-12-09",
+      "note": "Only investment research on quantum turned up. A search of ubs.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "unicredit": {
+      "checked": "2026-12-09",
+      "note": "A search of unicreditgroup.eu on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "bnp-paribas": {
+      "checked": "2026-12-09",
+      "note": "A search of group.bnpparibas on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "ing": {
+      "checked": "2026-12-09",
+      "note": "A search of ing.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "cme-group": {
+      "checked": "2026-12-09",
+      "note": "A search of cmegroup.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "ice": {
+      "checked": "2026-12-09",
+      "note": "A search of ice.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "lseg": {
+      "checked": "2026-12-09",
+      "note": "A search of lseg.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "hkex": {
+      "checked": "2026-12-09",
+      "note": "A search of hkex.com.hk on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "deutsche-boerse": {
+      "checked": "2026-12-09",
+      "note": "Its news site carries third party articles on post-quantum risk and a page on a quantum computing use case. A search of deutsche-boerse.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "hdfc-bank": {
+      "checked": "2026-12-09",
+      "note": "HDFC Bank invested in QNu Labs, a quantum security start up, in September 2025. That is an investment, not a migration plan for its own systems.",
+      "leads": [
+        {
+          "title": "HDFC Bank invests in QNu Labs",
+          "url": "https://www.hdfcbank.com/personal/about-us/news-room/press-release/2025/q3/hdfc-bank-backs-indigenous-solutions-invests-in-quantum-cybersecurity-start-up-qnu-labs"
+        }
+      ]
+    },
+    "icici-bank": {
+      "checked": "2026-12-09",
+      "note": "A search of icicibank.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "sbi": {
+      "checked": "2026-12-09",
+      "note": "A search of sbi.co.in on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "bmo": {
+      "checked": "2026-12-09",
+      "note": "A search of bmo.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "scotiabank": {
+      "checked": "2026-12-09",
+      "note": "A search of scotiabank.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "cibc": {
+      "checked": "2026-12-09",
+      "note": "CIBC Innovation Banking lists Keyfactor, a quantum safe PKI vendor, in its portfolio. That is a client relationship, not CIBC’s own plan. A search of cibc.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "westpac": {
+      "checked": "2026-12-09",
+      "note": "A search of westpac.com.au on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "anz": {
+      "checked": "2026-12-09",
+      "note": "A search of anz.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "nab": {
+      "checked": "2026-12-09",
+      "note": "NAB’s 2026 client briefing on emerging cyber threats names preparing for post-quantum cryptography as a near term priority. It does not set out NAB’s own programme.",
+      "leads": [
+        {
+          "title": "NAB cyber security: emerging threat environment 2026",
+          "url": "https://www.nab.com.au/business/insights/corporate-and-institutional/cyber-security-emerging-threat-environment-2026"
+        }
+      ]
+    },
+    "barclays": {
+      "checked": "2026-12-09",
+      "note": "A search of home.barclays on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "lloyds": {
+      "checked": "2026-12-09",
+      "note": "Lloyds publishes explainers on quantum computing and its risk to encryption. A search of lloydsbankinggroup.com found no migration programme of its own.",
+      "leads": [
+        {
+          "title": "Lloyds: what is quantum computing",
+          "url": "https://www.lloydsbankinggroup.com/insights/what-is-quantum-computing-and-how-might-it-impact-financial-services.html"
+        }
+      ]
+    },
+    "natwest": {
+      "checked": "2026-12-09",
+      "note": "A search of natwestgroup.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "paypal": {
+      "checked": "2026-12-09",
+      "note": "A search of paypal.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "robinhood": {
+      "checked": "2026-12-09",
+      "note": "A search of robinhood.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "nubank": {
+      "checked": "2026-12-09",
+      "note": "A search of nubank.com.br on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "itau-unibanco": {
+      "checked": "2026-12-09",
+      "note": "A search of itau.com.br on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "nordea": {
+      "checked": "2026-12-09",
+      "note": "A search of nordea.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "societe-generale": {
+      "checked": "2026-12-09",
+      "note": "A search of societegenerale.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "credit-agricole": {
+      "checked": "2026-12-09",
+      "note": "A search of credit-agricole.com on 9 December 2026 found no document on a post-quantum migration programme.",
+      "leads": []
+    },
+    "kraken": {
+      "checked": "2026-12-09",
+      "note": "Kraken said on X on 3 December 2026 that it is preparing its systems for post-quantum cryptography. The post gives no plan, scope or date, so it is not enough for a grade.",
+      "leads": [
+        {
+          "title": "Kraken on X, 3 December 2026",
+          "url": "https://x.com/krakenfx/status/2128536259115020656"
+        }
+      ]
+    },
+    "tether": {
+      "checked": "2026-12-09",
+      "note": "A December 2026 search found no Tether statement on a post-quantum plan. USDT depends on the chains it is issued on, which are graded separately.",
+      "leads": []
+    },
+    "bybit": {
+      "checked": "2026-12-09",
+      "note": "A December 2026 search found only general explainers on bybit.com and no Bybit migration plan.",
+      "leads": []
+    },
+    "hkma": {
+      "checked": "2026-12-09",
+      "note": "As a regulator, the HKMA launched a Quantum Preparedness Index for banks in July 2026 and, with HKUST, published the PACT reference manual for bank migration in November 2026. These guide banks. A plan for the HKMA’s own systems was not found.",
+      "leads": [
+        {
+          "title": "PACT reference manual (HKMA and HKUST)",
+          "url": "https://www.hkma.gov.hk/media/eng/key-functions/banking/fintech-knowledge-hub/quantum-preparedness/PACT_Reference_Manual.pdf"
+        }
+      ]
+    },
+    "rbi": {
+      "checked": "2026-12-09",
+      "note": "The Reserve Bank of India set up the Q-SAFE expert committee on a quantum secure financial ecosystem in May 2026. That is a policy review, not a migration plan for the RBI’s own systems.",
+      "leads": [
+        {
+          "title": "RBI press release on Q-SAFE",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62803"
+        }
+      ]
+    },
+    "bank-of-israel": {
+      "checked": "2026-12-09",
+      "note": "The Supervisor of Banks wrote to banks in January 2025 asking them to map their cryptography and plan for post-quantum encryption. That guides banks. A plan for the Bank of Israel’s own systems was not found.",
+      "leads": [
+        {
+          "title": "Bank of Israel letter 202501",
+          "url": "https://boi.org.il/media/sm4f1ssu/202501en.pdf"
+        }
+      ]
+    },
+    "bank-of-england": {
+      "checked": "2026-12-09",
+      "note": "With the PRA and FCA, the Bank published effective practices on quantum cyber risk for firms in November 2026, and it co-chairs the G7 Cyber Expert Group behind a 2026 sector roadmap. A plan for its own systems, such as RTGS and CHAPS, was not found.",
+      "leads": [
+        {
+          "title": "Effective practices: quantum computing (PRA, FCA, Bank of England)",
+          "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-quantum-computing"
+        },
+        {
+          "title": "G7 Cyber Expert Group quantum roadmap",
+          "url": "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf"
+        }
+      ]
+    },
+    "lido": {
+      "checked": "2026-12-09",
+      "note": "GOOSE-4, a proposal for Lido DAO goals in 2027, aims to make staking ready for the move to post-quantum signatures on the timeline Ethereum sets. It is a proposal, not an adopted programme, so it is not graded yet.",
+      "leads": [
+        {
+          "title": "GOOSE-4: Lido DAO goals for 2027",
+          "url": "https://research.lido.fi/t/goose-4-lido-dao-goals-for-2027/12236"
+        }
+      ]
+    }
+  }
+}

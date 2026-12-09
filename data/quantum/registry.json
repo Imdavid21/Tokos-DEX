@@ -553,9 +553,10 @@
    "sector": "bank",
    "country": "US",
    "stage": 1,
-   "status": "secondary",
-   "basis": "A Citi cybersecurity architect told CSO Online that its post-quantum migration project started in 2021 and runs in phases. Citi's own publication is still to be located.",
+   "status": "primary",
+   "basis": "Citi supplier requirements (May 2025) say Citi is deprecating 128 bit AES as a TLS cipher as part of its post-quantum cryptography program. A Citi architect told CSO Online the programme began in 2021 and runs in phases. No deployment is disclosed.",
    "sources": [
+    "https://www.citigroup.com/rcs/citigpa/storage/public/citi-requirements-for-suppliers-en_may-2025.pdf",
     "https://www.csoonline.com/article/4030898/prepping-for-the-quantum-threat-requires-a-phased-approach-to-crypto-agility.html"
    ]
   },
@@ -565,11 +566,11 @@
    "sector": "bank",
    "country": "Spain",
    "stage": 1,
-   "status": "secondary",
-   "basis": "CSIS reports that the 2025 group annual report describes a leadership role in post-quantum security. A Santander lead chairs the Quantum Safe Financial Forum and led the FS-ISAC timelines paper. No deployment is disclosed.",
+   "status": "primary",
+   "basis": "Santander says its Quantum Threat Group defined the Santander Quantum Threat Program in 2022, a long term roadmap to move to quantum safe cryptography, and that it built Cryptobom Forge to inventory vulnerable cryptography. It founded and chairs the Quantum Safe Financial Forum. No deployment is disclosed.",
    "sources": [
-    "https://www.csis.org/analysis/us-banking-system-ready-post-quantum-future",
-    "https://www.fsisac.com/hubfs/Knowledge/PQC/PQC%20Timelines.pdf?hsLang=en"
+    "https://www.santander.com/en/stories/the-future-for-customer-data-security-post-quantum-cryptography",
+    "https://www.santander.com/en/press-room/press-releases/2025/02/santander-commitment-to-cybersecurity-in-a-post-quantum-cryptography-world"
    ]
   },
   {
@@ -677,12 +678,12 @@
    "name": "Circle",
    "sector": "crypto_firm",
    "country": "US",
-   "stage": 1,
-   "status": "secondary",
-   "basis": "Reported to have published a post-quantum security whitepaper in May 2026 for USDC and its Arc chain, with an opt-in post-quantum signature scheme planned at Arc mainnet. Circle's own document is still to be located.",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Circle says its Arc chain supports SLH-DSA, a NIST post-quantum signature, on mainnet today, so wallets can use post-quantum signatures, while ordinary transactions still use ECDSA until a final scheme is chosen and run in hybrid mode. USDC on other chains depends on those chains.",
    "sources": [
-    "https://www.cointelegraph.com/news/circle-quantum-proof-roadmap-layer-1-arc",
-    "https://bitcoinist.com/circle-targets-post-quantum-security-in-bold-usdc-roadmap/"
+    "https://www.circle.com/blog/the-quantum-gap-is-closing",
+    "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet"
    ]
   },
   {
@@ -695,7 +696,13 @@
    "id": "bank-of-america",
    "name": "Bank of America",
    "sector": "bank",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "A Bank of America job posting describes an internally built cryptographic inventory system that supports the bank's transition to post-quantum cryptography. The bank has not published a programme page or timeline.",
+   "sources": [
+    "https://careers.bankofamerica.com/en-us/job-detail/26042573/senior-technology-manager-cryptographic-inventory-multiple-locations"
+   ]
   },
   {
    "id": "wells-fargo",
@@ -719,7 +726,13 @@
    "id": "deutsche-bank",
    "name": "Deutsche Bank",
    "sector": "bank",
-   "country": "Germany"
+   "country": "Germany",
+   "stage": 1,
+   "status": "primary",
+   "basis": "A Deutsche Bank careers profile of a cryptography architect in its Chief Security Office says post-quantum cryptography has been introduced at the bank, alongside its code signing, email encryption and key management services. Scope and timeline are not stated.",
+   "sources": [
+    "https://careers.db.com/students-graduates/technology/index?language_id=1"
+   ]
   },
   {
    "id": "bnp-paribas",
@@ -737,19 +750,38 @@
    "id": "standard-chartered",
    "name": "Standard Chartered",
    "sector": "bank",
-   "country": "UK"
+   "country": "UK",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Its 2025 bank report says it has initiated a post-quantum cryptography programme to manage the bank-wide transition to post-quantum encryption standards. No deployment is disclosed.",
+   "sources": [
+    "https://www.sc.com/en/uploads/sites/66/content/docs/sc-bank-2025-report.pdf"
+   ]
   },
   {
    "id": "bbva",
    "name": "BBVA",
    "sector": "bank",
-   "country": "Spain"
+   "country": "Spain",
+   "stage": 1,
+   "status": "primary",
+   "basis": "BBVA says it has a post-quantum cryptography programme and is developing a roadmap to adapt its security systems toward a quantum safe environment. It is a founding member of the Quantum Safe Financial Forum. No dates or deployments are published.",
+   "sources": [
+    "https://www.bbva.com/en/innovation/bbva-the-leading-bank-in-the-eurozone-in-quantum-computing/",
+    "https://www.bbva.com/en/innovation/bbva-joins-the-international-alliance-to-shield-financial-systems-against-quantum-cybercrime/"
+   ]
   },
   {
    "id": "visa",
    "name": "Visa",
    "sector": "payments",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Visa says it has executed a post-quantum migration strategy and transition roadmap for more than five years with a dedicated team, is migrating asymmetric cryptography to quantum resistant alternatives, and is moving connections to TLS 1.3 to carry those algorithms. It does not say which systems run post-quantum cryptography today.",
+   "sources": [
+    "https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html"
+   ]
   },
   {
    "id": "cme-group",
@@ -779,7 +811,13 @@
    "id": "binance",
    "name": "Binance",
    "sector": "crypto_firm",
-   "country": null
+   "country": null,
+   "stage": 1,
+   "status": "primary",
+   "basis": "Announced on 5 December 2026 a Post-Quantum Support Program with at least US$10 million, a precautionary move of cold wallet funds into addresses whose public keys have never appeared on chain, and migration pilots on live projects. It says post-quantum migration planning has been on its security roadmap for years. Workstream timelines are still being set.",
+   "sources": [
+    "https://www.binance.com/en/support/announcement/detail/b22b2ee7892c40daa7033f7c9298955a"
+   ]
   },
   {
    "id": "bank-of-china",
@@ -893,7 +931,13 @@
    "id": "capital-one",
    "name": "Capital One",
    "sector": "bank",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Capital One Software says its Databolt tokenization product uses hybrid key encapsulation that combines classical and post-quantum algorithms. That is a product for clients. The bank's own migration is not disclosed.",
+   "sources": [
+    "https://capitalone.com/software/blog/securing-quantum-era-future-proof-data"
+   ]
   },
   {
    "id": "us-bancorp",
@@ -929,7 +973,13 @@
    "id": "intesa-sanpaolo",
    "name": "Intesa Sanpaolo",
    "sector": "bank",
-   "country": "Italy"
+   "country": "Italy",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Agreed in February 2023 to protect its data with the quantum safe cryptography of IBM z16 mainframes as a foundation to start future proofing its systems, applications and data. Wider migration status is not disclosed.",
+   "sources": [
+    "https://group.intesasanpaolo.com/en/newsroom/press-releases/2023/02/intesa-sanpaolo--agreement-with-ibm-for-an-innovative-technology"
+   ]
   },
   {
    "id": "commerzbank",
@@ -977,7 +1027,14 @@
    "id": "caixabank",
    "name": "CaixaBank",
    "sector": "bank",
-   "country": "Spain"
+   "country": "Spain",
+   "stage": 2,
+   "status": "primary",
+   "basis": "The only bank in the EU funded PIQASO pilot (2025 to 2027), where it leads the mobile banking case, testing quantum resistant algorithms between customers’ phones and its own systems. It also runs PQNEXT to prepare its move to post-quantum cryptography. Production use is not disclosed.",
+   "sources": [
+    "https://www.caixabank.com/en/headlines/news/caixabank-participates-in-the-pilot-european-programme-for-data-protection-in-the-post-quantum-era",
+    "https://www.caixabank.com/en/sustainability/culture-responsibility/cybersecurity.html"
+   ]
   },
   {
    "id": "commonwealth-bank",
@@ -1115,7 +1172,13 @@
    "id": "stripe",
    "name": "Stripe",
    "sector": "payments",
-   "country": "US"
+   "country": "US",
+   "stage": 3,
+   "status": "primary",
+   "basis": "Stripe says many of its internal systems already use post-quantum cryptography and expects to offer post-quantum key exchange on its dashboard and API for compatible clients by 31 December 2026.",
+   "sources": [
+    "https://stripe.com/blog/pqc"
+   ]
   },
   {
    "id": "block",
@@ -1415,7 +1478,14 @@
    "id": "mas",
    "name": "Monetary Authority of Singapore",
    "sector": "central_bank",
-   "country": "Singapore"
+   "country": "Singapore",
+   "stage": 2,
+   "status": "primary",
+   "basis": "With the Banque de France, completed a cross border experiment in November 2024 that signed and encrypted emails between the two central banks with hybrid post-quantum algorithms over the ordinary internet. The two plan to extend the work to payment messages. Production use is not disclosed.",
+   "sources": [
+    "https://www.mas.gov.sg/news/media-releases/2024/bdf-and-mas-conduct-groundbreaking-post-quantum-cryptography-experiment",
+    "https://www.banque-france.fr/en/press-release/banque-de-france-and-monetary-authority-singapore-conduct-groundbreaking-post-quantum-cryptography"
+   ]
   },
   {
    "id": "hkma",
@@ -1554,7 +1624,13 @@
    "id": "okx",
    "name": "OKX",
    "sector": "crypto_firm",
-   "country": null
+   "country": null,
+   "stage": 1,
+   "status": "primary",
+   "basis": "OKX says it treats post-quantum readiness as an enterprise security priority and is prepared to commit at least US$10 million plus engineers to an industry initiative. Its founder said in December 2026 that the exchange and OKX Wallet will upgrade internal infrastructure in the coming months. No deployment yet.",
+   "sources": [
+    "https://www.okx.com/en-us/learn/why-the-crypto-industry-needs-to-prepare-for-the-post-quantum-era"
+   ]
   },
   {
    "id": "bybit",
@@ -1602,19 +1678,37 @@
    "id": "bitgo",
    "name": "BitGo",
    "sector": "crypto_firm",
-   "country": "US"
+   "country": "US",
+   "stage": 2,
+   "status": "primary",
+   "basis": "With Silence Laboratories, completed a simulated post-quantum MPC transaction in May 2026 on its custody and wallet platform, using an ML-DSA based protocol. It was a simulation, and testing continues with selected clients. No live post-quantum signing is disclosed.",
+   "sources": [
+    "https://s21.q4cdn.com/773293151/files/doc_news/BitGo-and-Silence-Laboratories-Complete-First-Post-Quantum-MPC-Transaction-Simulation-by-a-Regulated-Custodian-2026.pdf"
+   ]
   },
   {
    "id": "fireblocks",
    "name": "Fireblocks",
    "sector": "crypto_firm",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Fireblocks says its post-quantum work is underway: it is finalising a cryptographic inventory and building algorithm agility into its internal systems. No post-quantum deployment is described yet.",
+   "sources": [
+    "https://www.fireblocks.com/blog/nsa-post-quantum-guidance"
+   ]
   },
   {
    "id": "anchorage-digital",
    "name": "Anchorage Digital",
    "sector": "crypto_firm",
-   "country": "US"
+   "country": "US",
+   "stage": 3,
+   "status": "primary",
+   "basis": "Anchorage Digital says it has deployed quantum resistant TLS across internal systems, with hybrid post-quantum key exchange on by default on its managed devices, and uses an HSM architecture that lets it change algorithms. Client signatures still depend on each chain.",
+   "sources": [
+    "https://www.anchorage.com/press-room/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy"
+   ]
   },
   {
    "id": "paxos",
@@ -1638,7 +1732,13 @@
    "id": "ledger",
    "name": "Ledger",
    "sector": "crypto_firm",
-   "country": "France"
+   "country": "France",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Added ML-KEM and ML-DSA to its SDK as experimental tools in June 2026 and sets out a 2027 roadmap for hardware, its Secure Channel and hybrid schemes, delivered to signers by signed OS updates. Transactions are not yet signed with post-quantum keys.",
+   "sources": [
+    "https://www.ledger.com/blog-preparing-post-quantum-cryptography"
+   ]
   },
   {
    "id": "grayscale",
@@ -1656,7 +1756,13 @@
    "id": "bithumb",
    "name": "Bithumb",
    "sector": "crypto_firm",
-   "country": "South Korea"
+   "country": "South Korea",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "Reported to have signed an agreement with the security firm Aton in February 2026 to apply a post-quantum security system, based on NIST selected algorithms, across its platform, including wallet management and user authentication. Bithumb’s own announcement is still to be located.",
+   "sources": [
+    "https://www.digitaltoday.co.kr/en/view/4171/bithumb-to-introduce-post-quantum-cryptography-security-system-with-aton"
+   ]
   },
   {
    "id": "bitfinex",
@@ -1962,7 +2068,13 @@
    "id": "banco-sabadell",
    "name": "Banco Sabadell",
    "sector": "bank",
-   "country": "Spain"
+   "country": "Spain",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Completed a joint project with Accenture and QuSecure in December 2024 that tested post-quantum cryptography in a copy of its infrastructure and produced a roadmap to quantum resilient encryption. The joint release quotes its group CISO. Production use is not disclosed.",
+   "sources": [
+    "https://newsroom.accenture.com/news/2024/banco-sabadell-collaborates-with-accenture-and-qusecure-to-advance-quantum-safe-infrastructure"
+   ]
   },
   {
    "id": "swedbank",
@@ -2415,12 +2527,6 @@
    "country": "Seychelles"
   },
   {
-   "id": "upbit",
-   "name": "Upbit",
-   "sector": "crypto_firm",
-   "country": "South Korea"
-  },
-  {
    "id": "bitflyer",
    "name": "Bitflyer",
    "sector": "crypto_firm",
@@ -2472,7 +2578,13 @@
    "id": "trezor",
    "name": "Trezor",
    "sector": "crypto_firm",
-   "country": "Czechia"
+   "country": "Czechia",
+   "stage": 3,
+   "status": "primary",
+   "basis": "The Trezor Safe 7 verifies its bootloader with SLH-DSA-128, a NIST post-quantum signature, at every start, and Trezor plans to extend this to firmware updates. Transaction signatures still depend on each chain.",
+   "sources": [
+    "https://trezor.io/blog/security/what-quantum-ready-crypto-security-means-and-why-it-matters"
+   ]
   },
   {
    "id": "metamask",
@@ -4544,5 +4656,8 @@
    "sector": "crypto_firm",
    "country": "US"
   }
- ]
+ ],
+ "institutionAliases": {
+  "upbit": "upbit-dunamu"
+ }
 }

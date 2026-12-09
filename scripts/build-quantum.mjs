@@ -117,6 +117,8 @@ const insts = reg.institutions.map((i) => {
   return { ...row(base, { stage: i.stage, status: i.status, basis: i.basis, sources: i.sources.map(src), e0Key: "e0Institution", scale: "institution" }), indicative: true };
 });
 
+// What each stage would earn an institution under the same model, for unrated pages. A reading aid, not a grade.
+const institutionLadder = [0, 1, 2, 3, 4, 5].map((stage) => { const q = score({ stage, e0Key: "e0Institution" }).q; return { stage, qel: q.baseline, grade: fine(q.baseline) }; });
 const instById = new Map(insts.map((i) => [i.id, i]));
 const pf = (c) => profiles[c.p];
 const worstOf = (cs) => cs.reduce((m, c) => (pf(c).qel.baseline > pf(m).qel.baseline ? c : m));
@@ -203,6 +205,16 @@ for (const e of insts) {
   const l = instLogos[e.id];
   if (l?.domain) { e.logo = fav(l.domain); e.website = `https://${l.domain}`; e.wikidata = l.qid; }
 }
+// Hand merged institution duplicates keep their old id as an alias.
+Object.assign(aliases, reg.institutionAliases ?? {});
+// Evidence reviews for unrated institutions: what was searched and what turned up. Context, never a grade.
+let reviews = {};
+try { reviews = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/reviews.json"), "utf8")).reviews ?? {}; } catch { /* none */ }
+for (const e of insts) { const r = reviews[e.id]; if (r && !e.rated) e.review = r; }
+// Listed institutions: market cap from companiesmarketcap.com (scripts/sync-inst-values.mjs, tickers in listings.json).
+let instValues = null;
+try { instValues = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/values.json"), "utf8")); } catch { /* not synced yet */ }
+for (const e of insts) { const v = instValues?.institutions?.[e.id]; if (v?.marketCapUsd) e.market = { kind: "equity", value: v.marketCapUsd, ticker: v.ticker, asOf: instValues.asOf }; }
 const SECTORS = [
   ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
   ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
@@ -301,7 +313,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, aliases, defillama: dl, tracker, pqi, hacks,
+  sectors, entities, aliases, institutionLadder, defillama: dl, tracker, pqi, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

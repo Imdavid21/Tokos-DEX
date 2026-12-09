@@ -26,7 +26,7 @@
   const thumb = (e, big) => `<span class="thumb${big ? " big" : ""}" aria-hidden="true">${mono(e.name)}${e.logo ? `<img${e.logo.includes("/s2/favicons") ? ' class="fav"' : ""} src="${esc(e.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
   const GC = { A: "var(--gA)", B: "var(--gB)", C: "var(--gC)", D: "var(--gD)", E: "var(--gE)" };
   const money = (n) => (n == null ? "n/a" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${Math.round(n)}`);
-  const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply" };
+  const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply", equity: "Market cap" };
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const dateLabel = (d) => { const [y, m, dd] = String(d).slice(0, 10).split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
   const U = { home: "/", sector: (s) => `/s/${encodeURIComponent(s)}`, entity: (id) => `/e/${encodeURIComponent(id)}`, roadmap: "/roadmap", changes: "/changes", method: "/method", hacks: "/hacks", agents: "/agents" };
@@ -203,7 +203,7 @@
   const EVID = { primary: "the entity's own published documents", inherited: "its parent stack's published plan", secondary: "secondary reporting, with a primary link pending", default: "no evidence found, so stage 0 is assumed" };
   const worstChain = (e) => (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean).sort((a, b) => b.qel.baseline - a.qel.baseline)[0];
   const answer = (e) => {
-    if (!e.rated) return `${e.name} has no PQAI grade. No public document on its post-quantum migration has been reviewed yet, and that is not a finding that no programme exists.`;
+    if (!e.rated) return e.review ? `${e.name} has no PQAI grade. A review on ${dateLabel(e.review.checked)} found no public document on its own post-quantum migration. That is not a finding that no programme exists.` : `${e.name} has no PQAI grade. No public document on its post-quantum migration has been reviewed yet, and that is not a finding that no programme exists.`;
     const sc = Q.scenarios.baseline, scale = scaleOf(e);
     const head = e.stage >= 3 ? `${e.name} has a post-quantum path live and is graded ${e.gradeFine ?? e.grade}.` : `${e.name} is not quantum safe yet and is graded ${e.gradeFine ?? e.grade}.`;
     const loss = `Under the baseline arrival scenario, median ${yr(sc.medianYears)}, its quantum expected loss is ${(e.qel.baseline * 100).toFixed(1)}% of value.`;
@@ -328,9 +328,9 @@
     const sf = Q.parameters.defaultStageFactor?.value ?? 1, hlStep = nextStage >= 4 && e.stage >= 3 ? sf : 1;
     const nextQ = nextStage < scale.length ? simP({ ...e.params, availYears: Math.max(0, 3 - nextStage) * yps, halfLifeYears: e.params.halfLifeYears * hlStep }, sc.baseline) : null;
     const v = val(e), q = quote(e), ex = v ? v * e.qel[state.scn] : null;
-    const mcard = e.market && v != null ? `<div class="scard"><div class="sh"><span class="mark dark"></span><div><b>${esc(MKIND[e.market.kind])}</b><small>${q.price != null ? `Price $${q.price >= 1 ? q.price.toLocaleString("en-US", { maximumFractionDigits: 2 }) : q.price.toPrecision(3)}${q.change24h != null ? `, ${q.change24h >= 0 ? "up" : "down"} ${Math.abs(q.change24h).toFixed(1)}% in 24h` : ""}` : "Live market value"}</small></div></div>
+    const mcard = e.market && v != null ? `<div class="scard"><div class="sh"><span class="mark dark"></span><div><b>${esc(MKIND[e.market.kind])}</b><small>${e.market.kind === "equity" ? `Listed as ${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}` : q.price != null ? `Price $${q.price >= 1 ? q.price.toLocaleString("en-US", { maximumFractionDigits: 2 }) : q.price.toPrecision(3)}${q.change24h != null ? `, ${q.change24h >= 0 ? "up" : "down"} ${Math.abs(q.change24h).toFixed(1)}% in 24h` : ""}` : "Live market value"}</small></div></div>
         <div class="msum"><b>${money(ex)}</b><span>exposed</span><em>of ${money(v)}</em></div><div class="prog big"><i style="width:${Math.min(100, e.qel[state.scn] * 100).toFixed(1)}%"></i></div>
-        <p class="mini">Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the live value. It sizes the exposure and does not forecast a loss.</p></div>` : "";
+        <p class="mini">${e.market.kind === "equity" ? `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the stock market value (${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}), a stand in for what the firm is worth. Client assets it holds are larger. It sizes the exposure and does not forecast a loss.` : `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the live value. It sizes the exposure and does not forecast a loss.`}</p></div>` : "";
     return mcard + `<div class="scard row"><div class="ringbox">${ring(peers.length ? better / peers.length : 0)}</div><div><b>Lower expected loss than ${Math.round((peers.length ? better / peers.length : 0) * 100)}% of graded ${esc(sectorName(e).toLowerCase())}.</b><small>${peers.length} graded in this group, baseline arrival.</small></div></div>
         <div class="scard row"><span class="mark lime">${nextStage < scale.length ? nextStage : "+"}</span><div><small>Next stage</small><b>${nextStage < scale.length ? esc(scale[nextStage]) : "Top of the scale"}</b>${nextQ != null && (nextStage <= 3 || hlStep < 1) ? `<small>Reaches baseline loss of ${(nextQ * 100).toFixed(1)}%, from ${(e.qel.baseline * 100).toFixed(1)}%.</small>` : ""}</div></div>`;
   };
@@ -355,6 +355,18 @@
   };
   const crumbFor = (e) => `<div class="crumb"><a href="${U.home}">Grades</a><i>/</i><a href="${U.sector(e.sector)}">${esc(sectorName(e))}</a><i>/</i>${esc(e.name)}</div>`;
   const siteLink = (e) => (e.website ? `, <a class="site" href="${esc(e.website)}" rel="noopener nofollow">${esc(e.website.replace(/^https?:\/\//, ""))}</a>` : "");
+  // Unrated institutions: what was checked, what the firm is worth, what each stage would earn, and graded peers.
+  const unratedBody = (e) => {
+    const r = e.review, scale = scaleOf(e);
+    const rev = r ? `<h2>What we checked</h2><p class="sub">${esc(r.note)} Last checked ${dateLabel(r.checked)}.</p>${r.leads?.length ? `<ul class="leads">${r.leads.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>` : ""}`
+      : `<h2>What we checked</h2><p class="sub">Nobody has reviewed this entity by hand yet. A grade needs at least one public document on the entity's own migration plan, such as a programme announcement, a pilot or a production rollout.</p>`;
+    const v = e.market?.kind === "equity" ? `<div class="infobox vbox"><div><small>Market cap</small><b>${money(e.market.value)}</b></div><div><small>Listed as</small><b>${esc(e.market.ticker)}</b></div><div><small>As of</small><b>${esc(dateLabel(e.market.asOf))}</b></div></div><p class="mini">Stock market value from companiesmarketcap.com. With no grade there is no exposure figure.</p>` : "";
+    const lad = Q.institutionLadder ? `<h2>What a grade would look like</h2><p class="sub">Institutions are graded on the same model as chains, from the stage their public documents show. Under baseline arrival:</p><div class="table-wrap"><table class="facts"><thead><tr><th class="l">Stage</th><th>Expected loss</th><th class="l">Grade</th></tr></thead><tbody>${Q.institutionLadder.slice(0, 4).map((x) => `<tr><td class="l">${x.stage}, ${esc(String(scale[x.stage] ?? "").toLowerCase())}</td><td>${pct(x.qel)}</td><td class="l">${grade(x.grade)}</td></tr>`).join("")}</tbody></table></div>` : "";
+    const peers = Q.entities.filter((x) => x.sector === e.sector && x.rated).sort((a, b) => a.qel.baseline - b.qel.baseline);
+    const all = Q.entities.filter((x) => x.sector === e.sector).length;
+    const pe = peers.length ? `<h2>Graded ${esc(sectorName(e).toLowerCase())}</h2><p class="sub">${peers.length} of ${all} have a grade. Each rests on a linked public document.</p><ul class="peers">${peers.slice(0, 12).map((x) => `<li><a href="${U.entity(x.id)}">${esc(x.name)}</a> ${grade(x.gradeFine ?? x.grade)}<small>stage ${x.stage}, ${esc(x.stageStatus)}</small></li>`).join("")}</ul>` : "";
+    return v + rev + lad + pe;
+  };
   const entityHTML = (id) => {
     const e = Q.byId.get(id);
     if (!e) return `<p class="empty">No entity with that id. <a href="${U.home}">Back to the grades</a>.</p>`;
@@ -363,7 +375,7 @@
     if (!e.rated) {
       return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
-      <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan.</p>${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
+      ${unratedBody(e)}${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
     }
     const sc = Q.scenarios;
     const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
