@@ -116,26 +116,30 @@
       const svg = box.querySelector(".qsvg"); svg.querySelector("#qcur").outerHTML = R.qCursor(); svg.setAttribute("aria-valuenow", y);
       document.getElementById("qread").innerHTML = R.qRead();
     };
+    // Milestone dots: hover shows the card, a click keeps it open until a click elsewhere or on the same dot.
     const tip = () => document.getElementById("qtip");
+    let pinned = null;
     const showTip = (mk) => {
-      const t = tip(); if (!t) return; const i = +mk.dataset.i, c = mk.querySelector("circle"), a = c.getBoundingClientRect(), p = t.parentElement.getBoundingClientRect();
-      t.innerHTML = R.qTip(i); t.hidden = false; t.dataset.i = i;
-      const x = a.left + a.width / 2 - p.left, left = Math.max(8, Math.min(p.width - t.offsetWidth - 8, x - t.offsetWidth / 2));
-      t.style.left = left + "px"; t.style.top = Math.max(0, a.top - p.top - t.offsetHeight - 10) + "px";
+      const t = tip(); if (!t) return; const i = mk.dataset.i, a = mk.querySelector("circle").getBoundingClientRect(), p = t.parentElement.getBoundingClientRect();
+      t.innerHTML = R.qTip(+i); t.hidden = false; t.dataset.i = i;
+      const x = a.left + a.width / 2 - p.left, left = Math.max(8, Math.min(p.width - t.offsetWidth - 8, x - 18));
+      t.style.left = left + "px"; t.style.top = (a.bottom - p.top + 10) + "px";
+      box.querySelectorAll(".qmk").forEach((m) => m.classList.toggle("on", m === mk));
     };
-    const hideTip = () => { const t = tip(); if (t) { t.hidden = true; t.dataset.i = ""; } };
-    box.addEventListener("pointerover", (ev) => { const mk = ev.target.closest(".qmk"); if (mk) showTip(mk); });
-    box.addEventListener("pointerout", (ev) => { if (ev.target.closest(".qmk") && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".qmk"))) hideTip(); });
-    box.addEventListener("focusin", (ev) => { const mk = ev.target.closest(".qmk"); if (mk) showTip(mk); });
-    box.addEventListener("focusout", (ev) => { if (ev.target.closest(".qmk")) hideTip(); });
+    const hideTip = () => { const t = tip(); if (t) { t.hidden = true; t.dataset.i = ""; } pinned = null; box.querySelectorAll(".qmk.on").forEach((m) => m.classList.remove("on")); };
+    const onTip = (n) => !!(n && n.closest && (n.closest(".qmk") || n.closest("#qtip")));
+    box.addEventListener("pointerover", (ev) => { const mk = ev.target.closest(".qmk"); if (mk && ev.pointerType === "mouse" && pinned == null) showTip(mk); });
+    box.addEventListener("pointerout", (ev) => { if (pinned == null && onTip(ev.target) && !onTip(ev.relatedTarget)) hideTip(); });
+    const pin = (mk) => { if (pinned === mk.dataset.i) { hideTip(); return; } showTip(mk); pinned = mk.dataset.i; };
+    document.addEventListener("pointerdown", (ev) => { if (pinned != null && !onTip(ev.target)) hideTip(); });
     let drag = false;
     box.addEventListener("pointerdown", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || ev.target.closest(".qmk") || ev.target.closest("[data-qk]")) return; drag = true; if (ev.pointerType === "mouse") sv.setPointerCapture?.(ev.pointerId); const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
     box.addEventListener("pointermove", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || ev.target.closest(".qmk") || ev.target.closest(".qcv text") || (ev.pointerType !== "mouse" && !drag)) return; const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
     window.addEventListener("pointerup", () => { drag = false; });
-    box.addEventListener("keydown", (ev) => { const cv = ev.target.closest("[data-qk]"); if (cv && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); cv.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; } if (!ev.target.closest(".qsvg") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) return; ev.preventDefault(); setYear({ ArrowLeft: state.qy - 1, ArrowRight: state.qy + 1, Home: 0, End: 9999 }[ev.key]); });
+    box.addEventListener("keydown", (ev) => { const mk = ev.target.closest(".qmk"); if (mk && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); pin(mk); return; } if (ev.key === "Escape") { hideTip(); return; } const cv = ev.target.closest("[data-qk]"); if (cv && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); cv.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; } if (!ev.target.closest(".qsvg") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) return; ev.preventDefault(); setYear({ ArrowLeft: state.qy - 1, ArrowRight: state.qy + 1, Home: 0, End: 9999 }[ev.key]); });
     box.addEventListener("click", (ev) => {
       const mk = ev.target.closest(".qmk");
-      if (mk && matchMedia("(hover: none)").matches && tip().dataset.i !== mk.dataset.i) { ev.preventDefault(); showTip(mk); return; } // touch: first tap shows, second opens
+      if (mk) { pin(mk); return; }
       const k = ev.target.closest("[data-qk]");
       if (k) { state.qk = k.dataset.qk; box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qk="${state.qk}"]`).focus({ preventScroll: true }); return; }
       const b = ev.target.closest("[data-qs]"); if (!b) return; state.qs = +b.dataset.qs;

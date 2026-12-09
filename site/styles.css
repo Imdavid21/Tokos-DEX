@@ -288,3 +288,5 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .qlab .qmile li{display:block}.qlab .qmile b{font:600 11px var(--font-mono);color:var(--muted);margin-right:6px}.qlab .qmile a{color:var(--muted)}.qlab .qmile a:hover{color:var(--text);text-decoration:underline}
 @media (max-width:640px){.qlab,.qlab:is(*){padding:16px}.qbig b{font-size:44px}}
 .qcv{cursor:pointer}.qcv:focus{outline:none}.qcv:focus-visible path:nth-child(2){stroke-width:4}
+.qmk{cursor:pointer}.qmk:focus{outline:none}.qmk:hover circle:first-child,.qmk.on circle:first-child,.qmk:focus-visible circle:first-child{fill:var(--ok)}
+.qtip{pointer-events:auto;width:min(280px,86%)}.qtip a{color:var(--text)}.qtip a:hover{text-decoration:underline;color:var(--accent-ink)}
