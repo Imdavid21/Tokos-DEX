@@ -138,9 +138,9 @@ const inst = Q.entities.filter((e) => INST.has(e.sector));
 const gradedInst = inst.filter((e) => e.rated), sourcedChains = Q.entities.filter((e) => e.sector === "chain" && e.stageStatus !== "default");
 const bigAssets = Q.entities.filter((e) => e.sector === "asset" && e.rated).sort((x, y) => (y.market?.value ?? 0) - (x.market?.value ?? 0)).slice(0, 25);
 const ratedN = Q.entities.filter((e) => e.rated).length;
-const intro = `> PQAI grades quantum readiness for finance and crypto: ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. A grade bands the quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures, averaged over published arrival scenarios. Every grade links to its evidence, and an institution with no reviewed evidence is not rated.`;
+const intro = `> PQAI grades quantum readiness for finance and crypto: ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. A grade bands the quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures, averaged over published arrival scenarios. Every grade links to its evidence. Where no public document was found, the entity takes the default stage 0 and is marked default.`;
 const facts = [
-  `Data as of ${Q.referenceDate}. Model ${Q.version}, ${Q.status}. ${ratedN} entities graded, ${Q.entities.length - ratedN} not rated.`,
+  `Data as of ${Q.referenceDate}. Model ${Q.version}, ${Q.status}. ${Q.entities.filter((e) => e.stageStatus !== "default").length} grades rest on public documents and ${Q.entities.filter((e) => e.stageStatus === "default").length} take the default stage 0.`,
   "Grades run from A (under 1% expected loss) to E (35% or more). Most graded entities are C today and a few with a post-quantum path live sit in B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
   "Not rated means no public document on the entity's post-quantum migration has been reviewed. It is not a finding that no programme exists.",
   `Cite as: PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}, followed by the entity page URL. Example: ${R.cite(Q.byId.get("ethereum") ?? Q.entities[0])}`,
@@ -169,7 +169,7 @@ for (const s of Q.sectors) {
   const xs = bySector(s.id), deep = xs.filter((e) => e.rated && e.stageStatus !== "default"), rest = xs.filter((e) => !deep.includes(e));
   full.push(`# ${s.label}`, "", `${s.count} tracked, ${s.rated} graded. Page: ${lib.url(R.U.sector(s.id))}`, "");
   deep.forEach((e) => full.push(lib.entityText(e), ""));
-  if (rest.length) full.push(`## ${s.label} ${s.id === "chain" || s.id === "asset" ? "held at stage 0, no evidence found" : "not rated yet"}`, "", ...rest.map(compact), "");
+  if (rest.length) full.push(`## ${s.label} ${s.id === "chain" || s.id === "asset" ? "held at stage 0, no evidence found" : "default stage 0, no evidence found yet"}`, "", ...rest.map(compact), "");
 }
 full.push("# Roadmaps", "", lib.roadmapText(), "", "# Hacks database since AI", "", lib.hacksText(), "");
 if (H) full.push("## Largest incidents", "", ...[...H.incidents].sort((x, y) => (y.amountUsd ?? 0) - (x.amountUsd ?? 0)).slice(0, 60).map((x) => `- ${x.date} ${x.name}: ${R.money(x.amountUsd)}, ${x.classification ?? "unclassified"}${x.technique ? `, ${x.technique}` : ""}. ${x.chains.join(", ")}`), "");

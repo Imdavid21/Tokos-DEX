@@ -1,6 +1,6 @@
 # Data
 
-- `quantum/registry.json`: entities and their stage evidence. Chains carry a stage on the chain scale, institutions on the institution scale. A missing stage means not rated.
+- `quantum/registry.json`: entities and their stage evidence. Chains carry a stage on the chain scale, institutions on the institution scale. A missing stage means the default stage 0, marked default.
 - `quantum/evidence.json`: arrival scenarios, parameters with kind, range, basis and sources, stage scales and the status key.
 - `quantum/universe.json`: chains, chain tokens and stablecoins pulled from DefiLlama and CoinGecko by `scripts/sync-universe.mjs`. Discovered chains are held at stage 0 with status default.
 - `quantum/tracker.json`: the postAIstatus.com roadmap (CC BY 4.0), copied by `scripts/sync-tracker.mjs`. Context only, never a grade input.

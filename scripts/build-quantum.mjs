@@ -111,9 +111,18 @@ for (const u of uni.chains) {
 const chains = chainRows;
 const byId = new Map(chains.map((c) => [c.id, c]));
 
+let reviews = {};
+try { reviews = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/reviews.json"), "utf8")).reviews ?? {}; } catch { /* none */ }
 const insts = reg.institutions.map((i) => {
   const base = { id: uniq(i.id), name: i.name, sector: i.sector, country: i.country ?? null };
-  if (i.stage == null) return { ...base, rated: false, stage: null, stageScale: "institution", stageStatus: "unrated", stageBasis: "No evidence reviewed yet. This is not a finding that no programme exists.", sources: [], qel: null, grade: null, indicative: false };
+  // No public document found or reviewed: the model's default applies, stage 0 with status default, the same rule chains follow.
+  if (i.stage == null) {
+    const rv = reviews[i.id];
+    const basis = rv
+      ? `No public document on its own post-quantum migration was found in our review of ${rv.checked}, so it takes the default stage 0. This is a default under the model, not a finding that no programme exists. A published plan, pilot or rollout would raise it.`
+      : "No public document on its post-quantum migration has been reviewed yet, so it takes the default stage 0. This is a default under the model, not a finding that no programme exists. A published plan, pilot or rollout would raise it.";
+    return { ...row(base, { stage: 0, status: "default", basis, sources: [], e0Key: "e0Institution", scale: "institution" }), indicative: true };
+  }
   return { ...row(base, { stage: i.stage, status: i.status, basis: i.basis, sources: i.sources.map(src), e0Key: "e0Institution", scale: "institution" }), indicative: true };
 });
 
@@ -209,10 +218,8 @@ for (const e of insts) {
 }
 // Hand merged institution duplicates keep their old id as an alias.
 Object.assign(aliases, reg.institutionAliases ?? {});
-// Evidence reviews for unrated institutions: what was searched and what turned up. Context, never a grade.
-let reviews = {};
-try { reviews = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/reviews.json"), "utf8")).reviews ?? {}; } catch { /* none */ }
-for (const e of insts) { const r = reviews[e.id]; if (r && !e.rated) e.review = r; }
+// Evidence reviews for institutions at the default stage: what was searched and what turned up. Context, never a grade input.
+for (const e of insts) { const r = reviews[e.id]; if (r && e.stageStatus === "default") e.review = r; }
 // Listed institutions: market cap from companiesmarketcap.com (scripts/sync-inst-values.mjs, tickers in listings.json).
 let instValues = null;
 try { instValues = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/values.json"), "utf8")); } catch { /* not synced yet */ }

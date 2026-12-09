@@ -97,7 +97,8 @@ def main():
     rated = [e for e in ents if e["rated"]]
     unrated = [e for e in ents if not e["rated"]]
     check(all(e["grade"] in valid for e in rated), "rated entities carry a valid grade")
-    check(all(e["grade"] is None and e["qel"] is None for e in unrated), "unrated entities carry no grade or QEL")
+    check(len(unrated) == 0, "every entity is graded, evidence or default")
+    check(all(e["stageStatus"] == "default" for e in ents if e["rated"] and e["stage"] == 0 and e["sector"] not in ("chain", "asset")), "institutions at stage 0 are marked default")
     check(all(e["sector"] in {s["id"] for s in q["sectors"]} for e in ents), "every entity sector is declared")
     check(sum(s["count"] for s in q["sectors"]) == len(ents), "sector counts add up to the entities")
     check(all(s["rated"] == len([e for e in ents if e["sector"] == s["id"] and e["rated"]]) for s in q["sectors"]), "sector graded counts match")
@@ -266,9 +267,9 @@ def main():
         go("e/jpmorgan")
         check("Indicative grade" in pg.inner_text("#view"), "institution page flags the indicative grade")
         go("e/bybit")
-        check("not rated" in pg.inner_text("#view").lower(), "unrated entity says not rated")
-        check(pg.locator(".rbox .rrow").count() == 1, "unrated entity still shows its public roadmap row")
-        check("What we checked" in pg.inner_text("#view") and pg.locator("ul.peers li").count() >= 1, "unrated entity shows its review and graded peers")
+        check("graded C3 by default" in pg.inner_text("#view") or "by default" in pg.inner_text("#view"), "default institution says its grade is a default")
+        check(pg.locator(".rbox .rrow").count() == 1, "default institution still shows its public roadmap row")
+        check("What we checked" in pg.inner_text("#view"), "default institution shows its review")
         go("e/goldman-sachs")
         check("Market cap" in pg.inner_text("#view") and "GS" in pg.inner_text("#view"), "unrated listed bank shows its market cap")
         go("e/does-not-exist")

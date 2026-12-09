@@ -1,6 +1,6 @@
 # PQAI
 
-Open quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Each grade links to the evidence behind it, and an entity with no reviewed evidence gets no grade.
+Open quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Each grade links to the evidence behind it, and an entity with no public document takes the default stage 0, marked default.
 
 Live site: https://pqai.uddalak.xyz
 

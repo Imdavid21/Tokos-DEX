@@ -199,7 +199,8 @@
   const EVID = { primary: "the entity's own published documents", inherited: "its parent stack's published plan", secondary: "secondary reporting, with a primary link pending", default: "no evidence found, so stage 0 is assumed" };
   const worstChain = (e) => (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean).sort((a, b) => b.qel.baseline - a.qel.baseline)[0];
   const answer = (e) => {
-    if (!e.rated) return e.review ? `${e.name} has no PQAI grade. A review on ${dateLabel(e.review.checked)} found no public document on its own post-quantum migration. That is not a finding that no programme exists.` : `${e.name} has no PQAI grade. No public document on its post-quantum migration has been reviewed yet, and that is not a finding that no programme exists.`;
+    if (e.stageStatus === "default" && e.stageScale === "institution") return `${e.name} is graded ${e.gradeFine ?? e.grade} by default. ${e.review ? `A review on ${dateLabel(e.review.checked)} found no public document on its own post-quantum migration` : "No public document on its post-quantum migration has been reviewed yet"}, so it takes stage 0 under the model rules. That is a default, not a finding that no programme exists.`;
+    if (!e.rated) return `${e.name} has no PQAI grade.`;
     const sc = Q.scenarios.baseline, scale = scaleOf(e);
     const head = e.stage >= 3 ? `${e.name} has a post-quantum path live and is graded ${e.gradeFine ?? e.grade}.` : `${e.name} is not quantum safe yet and is graded ${e.gradeFine ?? e.grade}.`;
     const loss = `Under the baseline arrival scenario, median ${yr(sc.medianYears)}, its quantum expected loss is ${(e.qel.baseline * 100).toFixed(1)}% of value.`;
@@ -212,13 +213,13 @@
 
   // Home
 
-  const TIPS = { "Graded entities": "Entities with a reviewed public document on their post-quantum migration.", "Value tracked": "Live market value of the coins and stablecoins PQAI grades, counted once each.", "Value exposed": "Value times quantum expected loss, in the selected arrival scenario." };
-  const findingText = () => { const r = Q.entities.filter((e) => e.rated), gs = [...new Set(r.map((e) => e.grade))].sort(), lo = r.filter((e) => e.grade < "C").length; return gs.length === 1 ? `Every graded entity is ${gs[0]} today.` : `Graded entities span ${gs.join(" to ")} today. ${lo} of ${r.length} sit below C, and most chains still have no reviewed plan.`; };
+  const TIPS = { "Backed by evidence": "Entities whose stage rests on a public document. The rest take the default stage 0.", "Value tracked": "Live market value of the coins and stablecoins PQAI grades, counted once each.", "Value exposed": "Value times quantum expected loss, in the selected arrival scenario." };
+  const findingText = () => { const r = Q.entities.filter((e) => e.rated), gs = [...new Set(r.map((e) => e.grade))].sort(), lo = r.filter((e) => e.grade < "C").length; return gs.length === 1 ? `Every graded entity is ${gs[0]} today.` : `Grades span ${gs.join(" to ")} today. ${lo} of ${r.length} sit below C, and most entities rest on the default stage 0 because no public plan was found.`; };
   const tilesHTML = () => {
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
         const w1 = weighted(state.scn);
     return [
-      ["Graded entities", `${rated} of ${ents.length}`, `${ents.length - rated} awaiting evidence`, "", U.home],
+      ["Backed by evidence", `${ents.filter((e) => e.stageStatus !== "default").length} of ${ents.length}`, `${ents.filter((e) => e.stageStatus === "default").length} at default stage 0`, "", U.home],
       ["Value tracked", money(w1.value), "coins and stablecoins, live", "live", U.sector("asset")],
       ["Value exposed", money(w1.exposed), `${scnName(state.scn).toLowerCase()} arrival, rate times value`, "", U.sector("asset")],
     ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span title="${esc(TIPS[t] ?? "")}">${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
@@ -398,6 +399,14 @@
     const pe = peers.length ? `<h2>Graded ${esc(sectorName(e).toLowerCase())}</h2><p class="sub">${peers.length} of ${all} have a grade. Each rests on a linked public document.</p><ul class="peers">${peers.slice(0, 12).map((x) => `<li><a href="${U.entity(x.id)}">${esc(x.name)}</a> ${grade(x.gradeFine ?? x.grade)}<small>stage ${x.stage}, ${esc(x.stageStatus)}</small></li>`).join("")}</ul>` : "";
     return v + rev + lad + pe;
   };
+  // Institutions at the default stage: the hand review and the stock market value, shown on the graded page.
+  const instExtras = (e) => {
+    if (e.stageScale !== "institution") return "";
+    const r = e.review;
+    const rev = r ? `<h2>What we checked</h2><p class="sub">${esc(r.note)} Last checked ${dateLabel(r.checked)}.</p>${r.leads?.length ? `<ul class="leads">${r.leads.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>` : ""}` : "";
+    const v = e.market?.kind === "equity" ? `<div class="infobox vbox"><div><small>Market cap</small><b>${money(e.market.value)}</b></div><div><small>Listed as</small><b>${esc(e.market.ticker)}</b></div><div><small>As of</small><b>${esc(dateLabel(e.market.asOf))}</b></div></div><p class="mini">Stock market value from companiesmarketcap.com.</p>` : "";
+    return v + rev;
+  };
   const entityHTML = (id) => {
     const e = Q.byId.get(id);
     if (!e) return `<p class="empty">No entity with that id. <a href="${U.home}">Back to the grades</a>.</p>`;
@@ -421,7 +430,7 @@
       extra = `<h2>Chains tracked</h2><p class="sub">${esc(e.note)}</p><div class="table-wrap"><table><thead><tr><th class="l">Chain</th><th class="l">Grade</th><th>Expected loss</th><th>Stage</th><th>Share of supply</th><th class="l">Evidence</th></tr></thead><tbody>${cs.map((c) => `<tr><td class="l who"><a href="${U.entity(c.id)}">${esc(c.name)}</a></td><td class="l">${grade(c.gradeFine ?? c.grade)}</td><td>${pct(c.qel.baseline)}</td><td>${c.stage}</td><td>${c.share == null ? '<span class="dim">n/a</span>' : pct(c.share)}</td><td class="l"><span class="ev ${KIND[c.stageStatus] ?? ""}"><i></i>${esc(c.stageStatus)}</span></td></tr>`).join("")}</tbody></table></div>`;
       extra += e.issuer ? `<h2>Issuer</h2><p class="sub"><a href="${U.entity(e.issuer.id)}"><b>${esc(e.issuer.name)}</b></a> issues this asset. ${e.issuer.rated ? `Its own migration stage is ${e.issuer.stage} (${esc(e.issuer.stageStatus)}). The issuer's key surface is shown here and not scored.` : "Its migration plan has not been reviewed yet."}</p>` : `<h2>Issuer</h2><p class="sub">${e.assetKind === "native" ? "This asset has no issuer. Its keys sit with holders." : "No issuer is linked yet, so its key surface is not assessed."}</p>`;
     }
-    const note = e.indicative ? `<div class="notice">Indicative grade. This institution is scored with the same arrival model as chains. The migration stage comes from public statements, and the exposed share is an assumption of 1. It says nothing about internal systems.</div>` : "";
+    const note = e.indicative ? `<div class="notice">${e.stageStatus === "default" ? "Default grade. No public document was found, so the model assumes stage 0. It moves up as soon as a public plan, pilot or rollout is linked." : "Indicative grade."} This institution is scored with the same arrival model as chains. The migration stage comes from public statements, and the exposed share is an assumption of 1. It says nothing about internal systems.</div>` : "";
     return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div></div>
       <p class="lede answer">${esc(answer(e))}</p>
       <div class="egrid"><div class="gauge-card" id="egauge">${egaugeHTML(e, state.scn)}</div><div class="side" id="side">${sideHTML(e)}</div></div>
@@ -429,7 +438,7 @@
       <figcaption>Expected loss is the red area as a share of the blue area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early. Change the scenario to see how the answer moves.</figcaption></figure>
       <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
-      <div id="dlive">${liveBox(e)}</div>${dlBox(e)}${roadBox(e)}${pqiBox(e)}
+      <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${roadBox(e)}${pqiBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
       <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
   };
@@ -532,7 +541,7 @@
     <p class="sub">The page reads three public feeds in your browser: DefiLlama chains for TVL, CoinGecko for token market caps and DefiLlama stablecoins for supply. Chains and tokens refresh every 90 seconds and stablecoins every 10 minutes. A feed that fails keeps the last good value and the header shows Snapshot.</p>
     <p class="sub">The grades rebuild every six hours from the same feeds. They also age with the clock, because arrival years are counted from the build date. A stage changes only when a person reviews a new public document, so feeds move values and never move a stage.</p>
     <p class="sub">The chain list is every chain DefiLlama tracks, ${n("chain")} today. A chain with no reviewed evidence is held at stage 0. Assets are each chain's own token plus the largest USD stablecoins. A stablecoin is tracked on every chain holding 5% or more of its supply and skipped when graded chains hold under half. Tokens with no published supply per chain are not tracked yet.</p>
-    <p class="sub">Institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms, ${n("bank") + n("payments") + n("market_infra") + n("central_bank") + n("crypto_firm")} in all. A listing is not a finding. Each stays unrated until someone reviews a public document on its migration plan.</p>
+    <p class="sub">Institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms, ${n("bank") + n("payments") + n("market_infra") + n("central_bank") + n("crypto_firm")} in all. A listing is not a finding. An institution with no public document on its migration plan takes the default stage 0, marked default, and moves up when a plan, pilot or rollout is linked.</p>
     <h2>Roadmap data, hacks and the change log</h2>
     <p class="sub">Thirty chains show signature facts from the DefiLlama quantum readiness table. Where a chain had no primary document, its DefiLlama status sets the stage with the secondary label until a primary link is found. Thumbnails come from DefiLlama and CoinGecko. A coin that lives on one chain is merged into that chain, so each appears once.</p>
     <p class="sub">Ten major chains also show a Post-Quantum Index panel from pqi.fyi, with its scores and cited documents. It is context and a source of review leads, and it never sets a stage here. The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker, licensed CC BY 4.0, which we copy every six hours. Its rows give context and review leads and never set a stage or a grade here.</p>

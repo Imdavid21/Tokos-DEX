@@ -1,10 +1,10 @@
 # Evidence review process
 
-How an unrated institution gets a grade or a review note. One batch takes about an hour. Run it again until the queue is empty.
+How an institution at the default stage gets a stage from evidence or a review note. One batch takes about an hour. Run it again until the queue is empty.
 
 ## The rule
 
-Silence is not a finding. An institution gets a grade only when a public document shows a post-quantum programme. Without one it stays unrated and gets a dated review note that says what was checked. Never write a stage from general knowledge, press speculation or a competitor's page.
+Silence is not a finding, so a default grade never says "no programme". An institution with a public document gets a stage and status primary. With none it takes the default stage 0 (status default, the rule chains follow) and a dated review note that says what was checked. The default moves up only when a document is linked. Never write a stage from general knowledge, press speculation or a competitor's page.
 
 ## Steps
 

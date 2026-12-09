@@ -1,6 +1,6 @@
-// Prints the next batch of unrated institutions to review, largest market value first.
+// Prints the next batch of institutions at the default stage with no review to review, largest market value first.
 // Usage: node scripts/review-queue.mjs [count] [sector]
-// An institution is in the queue while it has no stage evidence and no dated review note.
+// An institution is in the queue while it sits at the default stage with no dated review note.
 // Tracker leads (data/quantum/tracker.json) are printed with each row because they are the cheapest place to start.
 import fs from "node:fs";
 import path from "node:path";
@@ -16,13 +16,13 @@ const leads = new Map();
 for (const r of q.tracker?.rows ?? []) if (r.entity && r.kind !== "chain") leads.set(r.entity, r);
 
 const queue = q.entities
-  .filter((e) => !e.rated && !e.review && e.sector !== "asset" && e.sector !== "chain" && (!sector || e.sector === sector))
+  .filter((e) => e.stageStatus === "default" && !e.review && e.sector !== "asset" && e.sector !== "chain" && (!sector || e.sector === sector))
   .sort((a, b) => (b.market?.value ?? 0) - (a.market?.value ?? 0));
 
 const total = q.entities.filter((e) => e.sector !== "asset" && e.sector !== "chain").length;
-const graded = q.entities.filter((e) => e.rated && e.sector !== "asset" && e.sector !== "chain").length;
-const reviewed = q.entities.filter((e) => !e.rated && e.review).length;
-console.log(`Institutions ${total}: graded ${graded}, reviewed without a grade ${reviewed}, still in the queue ${queue.length}${sector ? ` (sector ${sector})` : ""}\n`);
+const graded = q.entities.filter((e) => e.stageStatus !== "default" && e.sector !== "asset" && e.sector !== "chain").length;
+const reviewed = q.entities.filter((e) => e.stageStatus === "default" && e.review).length;
+console.log(`Institutions ${total}: graded on evidence ${graded}, reviewed and held at default ${reviewed}, still in the queue ${queue.length}${sector ? ` (sector ${sector})` : ""}\n`);
 for (const e of queue.slice(0, count)) {
   const t = leads.get(e.id);
   const cap = e.market?.value ? `$${(e.market.value / 1e9).toFixed(0)}B` : "no value";

@@ -25,7 +25,7 @@ for (const i of inst) {
   if (!Array.isArray(i.sources) || !i.sources.length || !i.sources.every(https)) err(`${i.id}: graded without https sources`);
   if (i.status === "primary" && i.sources?.every((s) => /defillama\.com/.test(s))) err(`${i.id}: primary status resting on DefiLlama only`);
   if (dash.test(i.basis ?? "")) err(`${i.id}: basis contains a dash`);
-  if (reviews[i.id]) err(`${i.id}: both graded and reviewed, remove the review`);
+  if (reviews[i.id]) err(`${i.id}: has evidence for a grade, remove the review note`);
 }
 for (const [id, r] of Object.entries(reviews)) {
   if (!ids.has(id)) err(`review ${id}: no such institution`);
