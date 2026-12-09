@@ -89,7 +89,7 @@
   },
   {
    "id": "hyperevm",
-   "name": "HyperEVM",
+   "name": "Hyperliquid",
    "chainId": 999,
    "status": "secondary",
    "stage": 0,

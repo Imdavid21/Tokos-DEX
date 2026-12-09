@@ -299,7 +299,8 @@ if (prev) {
     const o = pm.get(e.id); if (!o) continue;
     if (o.stage !== e.stage) fresh.push({ date: today, kind: "stage", id: e.id, name: e.name, text: `${e.name} moved from stage ${o.stage ?? "none"} to stage ${e.stage ?? "none"}.` });
     else if (o.stageStatus !== e.stageStatus) fresh.push({ date: today, kind: "evidence", id: e.id, name: e.name, text: `${e.name} evidence changed from ${o.stageStatus} to ${e.stageStatus}.` });
-    if ((o.grade ?? null) !== (e.grade ?? null)) fresh.push({ date: today, kind: "grade", id: e.id, name: e.name, text: `${e.name} grade changed from ${o.grade ?? "not rated"} to ${e.grade ?? "not rated"}.` });
+    const og = o.grade?.replace(/^Q-/, "") ?? null; // grades lost their Q- prefix in December 2026, which is not a change
+    if (og !== (e.grade ?? null)) fresh.push({ date: today, kind: "grade", id: e.id, name: e.name, text: `${e.name} grade changed from ${og ?? "not rated"} to ${e.grade ?? "not rated"}.` });
   }
   if (added.length > 8) {
     const by = {}; added.forEach((e) => { by[e.sector] = (by[e.sector] || 0) + 1; });

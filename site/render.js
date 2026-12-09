@@ -280,10 +280,16 @@
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
     return `<section class="hero"><canvas class="swarm" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
-        <p class="hero-sub">One grade for each of ${ents.length} banks, networks, firms, assets and blockchains, each tied to a public document or marked as unrated.</p><a class="pillbtn primary" href="#list">Browse every grade</a>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
+    <div class="dlstrip" id="dlstrip">${liveStrip()}</div>
     <p class="finding">${findingText()}</p>
+    <div class="trio">
+      <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
+      <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
+      <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
+    </div>
+    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. Move the year to read the odds, then pick a migration stage to see the grade it earns.</p><div class="qlab" id="qlab">${qlabHTML()}</div>
     <h2 id="list">Browse and filter</h2>
     <div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="${U.home}">All <span>${ents.length}</span></a>${sectorCards}</div>
     <div class="filters">
@@ -299,13 +305,7 @@
     </div>
     <div class="table-wrap"><table id="tbl"><thead><tr>${th("name", "Entity", "l sortable")}${th("grade", "Grade", "l sortable")}${th("qel", "Expected loss", "sortable")}${th("value", "Value, live", "sortable")}${th("exposed", "Value exposed", "sortable hide-s")}${th("stage", "Migration stage", "l hide-s sortable")}${th("stageStatus", "Evidence", "l hide-s sortable")}</tr></thead><tbody id="rows">${r.rows}</tbody></table></div>
     <div class="more"><button type="button" class="pillbtn" id="more"${r.more ? "" : " hidden"}>Show more</button></div>
-    <p class="note-s" id="count" hidden>${r.count}</p>
-    <div class="trio">
-      <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
-      <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
-      <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
-    </div>
-    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. Move the year to read the odds, then pick a migration stage to see the grade it earns.</p><div class="qlab" id="qlab">${qlabHTML()}</div>`;
+    <p class="note-s" id="count" hidden>${r.count}</p>`;
   };
 
   // Entity
@@ -338,10 +338,44 @@
     const largest = named.length ? ` The largest ${named.length === 1 ? "was" : "were"} ${named.length > 1 ? named.slice(0, -1).join(", ") + " and " + named[named.length - 1] : named[0]}.` : "";
     return `<h2>Hacks database since AI</h2><p class="sub">DefiLlama records ${s.n} ${s.n === 1 ? "hack or exploit" : "hacks and exploits"} involving ${esc(e.name)} since ${dateLabel(h.since)}, with ${money(s.usd)} reported lost.${largest} These are ordinary hacks, not quantum attacks, and they never move this grade. <span class="src"><a href="${U.hacks}?e=${encodeURIComponent(e.id)}">See each incident</a></span></p>`;
   };
+  // DefiLlama live data, read in the browser. Server pages render it empty; the browser fills it.
+  const CEXMAP = { "upbit-dunamu": "Upbit", hashkey: "HashKey Exchange", osl: "OSL Exchange" };
+  const dlPct = (v) => (Number.isFinite(v) ? ` <i class="${v >= 0 ? "up" : "dn"}">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</i>` : "");
+  const signed = (v) => `${v >= 0 ? "+" : "-"}${money(Math.abs(v))}`;
+  const liveBox = (e) => {
+    const c = [], cell = (k, v, x) => c.push(`<div><small>${k}</small><b>${v}${x ?? ""}</b></div>`);
+    if (e.sector === "chain" && e.llama) {
+      const tvl = live.chains?.[e.llama], sc = live.stableChain?.[e.llama], x = live.chainX?.[e.llama];
+      if (tvl > 0) cell("TVL", money(tvl));
+      if (sc > 0) cell("Stablecoins on chain", money(sc));
+      if (x?.dex?.total24h != null) cell("DEX volume, 24h", money(x.dex.total24h), dlPct(x.dex.change_1d));
+      if (x?.fees?.total24h != null) cell("Fees paid, 24h", money(x.fees.total24h), dlPct(x.fees.change_1d));
+    } else if (e.feed?.startsWith("stable:")) {
+      const s = live.stableFull?.[e.feed.slice(7)];
+      if (s?.supply > 0) cell("Circulating supply", money(s.supply), dlPct(s.prevWeek > 0 ? (s.supply / s.prevWeek - 1) * 100 : NaN));
+      if (s?.price > 0) cell("Price", `$${s.price.toFixed(4)}`);
+    } else if (e.sector === "crypto_firm") {
+      const x = live.cex?.[(CEXMAP[e.id] ?? e.name).toLowerCase()];
+      if (x?.assets > 0) {
+        cell("Assets held, on chain", money(x.assets));
+        if (Number.isFinite(x.in24)) cell("Net flow, 24h", signed(x.in24));
+        if (Number.isFinite(x.in7)) cell("Net flow, 7d", signed(x.in7));
+        if (x.spot > 0) cell("Spot volume, 24h", money(x.spot));
+      }
+    }
+    if (!c.length) return "";
+    return `<h2>DefiLlama, live</h2><div class="infobox wide">${c.join("")}</div><p class="sub">Read from DefiLlama in your browser and refreshed while the page is open. These figures give context and never change a grade.</p>`;
+  };
+  const liveStrip = () => {
+    const sum = (o) => Object.values(o ?? {}).reduce((a, v) => a + (Number.isFinite(v) ? v : 0), 0);
+    const tvl = sum(live.chains), st = sum(live.stable), cx = Object.values(live.cex ?? {}).reduce((a, x) => a + (x.assets > 0 ? x.assets : 0), 0);
+    const cells = [["Chain TVL", tvl], ["Stablecoins", st], ["Exchange reserves", cx]].filter(([, v]) => v > 0);
+    return cells.length ? `<span class="dls-t">DefiLlama, live</span>${cells.map(([k, v]) => `<span><small>${k}</small><b>${money(v)}</b></span>`).join("")}` : "";
+  };
   // DefiLlama quantum readiness table, transcribed by hand. Signature facts feed the rotation factor; the status line is context.
   const dlBox = (e) => {
     const d = Q.defillama, r = d?.chains?.find((x) => x.entity === e.id), J = (v) => (Array.isArray(v) ? v.join(", ") : v);
-    const tok = e.sector === "chain" && e.token ? `<p class="sub">${esc(e.token.name)} (${esc(e.token.symbol)}) is this chain's own coin and is listed here, not as a separate entry. Its market cap is the value shown${e.tvl ? `, and DefiLlama counts ${money(e.tvl)} locked in apps on the chain` : ""}.</p>` : "";
+    const tok = "";
     if (!r) return tok;
     const bx = e.id === "bitcoin" && d.bitcoinExposed ? `<p class="sub">Bitcoin supply with a public key already on chain: ${pct(d.bitcoinExposed.share)}${d.bitcoinExposed.usd ? `, ${money(d.bitcoinExposed.usd)}` : ""}. By type: ${Object.entries(d.bitcoinExposed.byType ?? {}).map(([k, v]) => `${esc({ reused: "reused addresses", p2pk: "P2PK", taproot: "Taproot" }[k] ?? k)} ${v <= 0.001 ? "under 0.1%" : pct(v)}`).join(", ")}. This share is the exposed share used in the grade.</p>` : "";
     const cell = (k, v) => `<div><small>${k}</small><b>${esc(v ?? "n/a")}</b></div>`;
@@ -372,7 +406,7 @@
     if (!e.rated) {
       return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
-      ${unratedBody(e)}${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
+      <div id="dlive">${liveBox(e)}</div>${unratedBody(e)}${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
     }
     const sc = Q.scenarios;
     const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
@@ -395,7 +429,7 @@
       <figcaption>Expected loss is the red area as a share of the blue area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early. Change the scenario to see how the answer moves.</figcaption></figure>
       <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
-      ${dlBox(e)}${roadBox(e)}${pqiBox(e)}
+      <div id="dlive">${liveBox(e)}</div>${dlBox(e)}${roadBox(e)}${pqiBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
       <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
   };
@@ -662,7 +696,7 @@
   return {
     ctx, PAGE, U, SECTOR,
     setData, setHacks, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
-    homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qYearAt, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
+    homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qYearAt, liveBox, liveStrip, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
     answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };
 });

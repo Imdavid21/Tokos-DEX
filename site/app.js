@@ -6,10 +6,10 @@
   const view = document.getElementById("view");
   const canon = document.querySelector('link[rel="canonical"]');
   ctx.site = canon ? new URL(canon.href).origin : location.origin;
-  let Q = null, onLive = null;
+  let Q = null, onLive = null, extraTimer = 0;
 
   // Live feeds. Market values refresh in the browser from public APIs. A failed feed keeps the last good value.
-  const status = {}, labels = { chains: "DefiLlama chains", coins: "CoinGecko markets", stable: "DefiLlama stablecoins" };
+  const status = {}, labels = { chains: "DefiLlama chains", coins: "CoinGecko markets", stable: "DefiLlama stablecoins", stableChain: "DefiLlama stablecoins by chain", cex: "DefiLlama exchanges" };
   const getJ = async (u) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
   const FEEDS = [
     ["chains", 90e3, async () => { const m = {}; (await getJ("https://api.llama.fi/v2/chains")).forEach((c) => { m[c.name] = c.tvl; }); live.chains = m; }],
@@ -18,8 +18,30 @@
       for (let i = 0; i < ids.length; i += 200) (await getJ(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids.slice(i, i + 200).join(",")}&per_page=250&page=1&sparkline=false`)).forEach((r) => { m[r.id] = { marketCap: r.market_cap, price: r.current_price, change24h: r.price_change_percentage_24h }; });
       live.coins = m;
     }],
-    ["stable", 600e3, async () => { const m = {}; (await getJ("https://stablecoins.llama.fi/stablecoins?includePrices=false")).peggedAssets.forEach((a) => { m[a.id] = a.circulating?.peggedUSD; }); live.stable = m; }],
+    ["stable", 600e3, async () => {
+      const m = {}, f = {};
+      (await getJ("https://stablecoins.llama.fi/stablecoins?includePrices=true")).peggedAssets.forEach((a) => {
+        m[a.id] = a.circulating?.peggedUSD;
+        f[a.id] = { supply: a.circulating?.peggedUSD, prevWeek: a.circulatingPrevWeek?.peggedUSD, price: a.price };
+      });
+      live.stable = m; live.stableFull = f;
+    }],
+    ["stableChain", 600e3, async () => { const m = {}; (await getJ("https://stablecoins.llama.fi/stablecoinchains")).forEach((c) => { m[c.name] = c.totalCirculatingUSD?.peggedUSD; }); live.stableChain = m; }],
+    ["cex", 300e3, async () => {
+      const m = {};
+      (await getJ("https://api.llama.fi/cexs")).cexs.forEach((c) => { m[String(c.name).toLowerCase()] = { assets: c.cleanAssetsTvl ?? c.currentTvl, in24: c.inflows_24h, in7: c.inflows_1w, in1m: c.inflows_1m, spot: c.spotVolume }; });
+      live.cex = m;
+    }],
   ];
+  // Per chain DEX volume and fees are large, so they load only on a chain page.
+  const chainExtra = async (e) => {
+    if (!e || e.sector !== "chain" || !e.llama) return;
+    const q = "?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true", n = encodeURIComponent(e.llama);
+    const pick = (d) => (d ? { total24h: d.total24h, change_1d: d.change_1d, change_7d: d.change_7d } : null);
+    const [dex, fees] = await Promise.all([getJ(`https://api.llama.fi/overview/dexs/${n}${q}`).catch(() => null), getJ(`https://api.llama.fi/overview/fees/${n}${q}`).catch(() => null)]);
+    (live.chainX ??= {})[e.llama] = { dex: pick(dex), fees: pick(fees) };
+    if (onLive) onLive();
+  };
   const runFeed = async ([id, , fn]) => { try { await fn(); status[id] = { ok: true, at: Date.now() }; } catch (e) { status[id] = { ok: false, at: status[id]?.at ?? 0, err: String(e.message || e) }; } };
   const refreshAll = async () => { await Promise.all(FEEDS.map(runFeed)); liveTick(); };
   const ago = (t) => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? `${s}s ago` : s < 3600 ? `${Math.round(s / 60)}m ago` : `${Math.round(s / 3600)}h ago`; };
@@ -182,7 +204,8 @@
     const up = document.getElementById("totop") || Object.assign(document.createElement("button"), { id: "totop", type: "button", textContent: "Back to top", hidden: true });
     if (!up.isConnected) { document.body.appendChild(up); up.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" })); window.addEventListener("scroll", () => { up.hidden = window.scrollY < 1400; }, { passive: true }); }
     document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }));
-    onLive = () => { if ($("rows")) { top(); draw(); } };
+    onLive = () => { if ($("rows")) { top(); draw(); } if ($("dlstrip")) $("dlstrip").innerHTML = R.liveStrip(); };
+    if ($("dlstrip")) $("dlstrip").innerHTML = R.liveStrip();
     const bind = (id, key) => $(id).addEventListener("change", (ev) => { state[key] = ev.target.value; state.shown = PAGE; draw(); });
     bind("fgrade", "grade"); bind("fev", "evidence"); bind("fstage", "stage"); bind("fkind", "kind"); bind("fcountry", "country");
     $("q").addEventListener("input", (ev) => { state.q = ev.target.value; state.shown = PAGE; draw(); });
@@ -196,7 +219,11 @@
   // Entity pages
   const entityBind = (id) => {
     const e = Q.byId.get(id);
-    if (!e || !e.rated) return;
+    if (!e) return;
+    const paintLive = () => { if ($("dlive")) $("dlive").innerHTML = R.liveBox(e); };
+    clearInterval(extraTimer);
+    if (e.sector === "chain") { chainExtra(e); extraTimer = setInterval(() => chainExtra(e), 300e3); }
+    if (!e.rated) { onLive = paintLive; paintLive(); return; }
     const paint = (k) => {
       state.scn = k;
       $("egauge").innerHTML = R.egaugeHTML(e, k); $("chart").innerHTML = R.entityChart(e, k); $("side").innerHTML = R.sideHTML(e);
@@ -204,7 +231,8 @@
     };
     const wire = () => document.querySelectorAll("#egauge .seg button").forEach((b) => b.addEventListener("click", () => paint(b.dataset.k)));
     wire();
-    onLive = () => { if ($("side")) $("side").innerHTML = R.sideHTML(e); };
+    onLive = () => { if ($("side")) $("side").innerHTML = R.sideHTML(e); paintLive(); };
+    paintLive();
   };
 
   // Roadmap tabs
@@ -247,7 +275,7 @@
     if (!R.isSpa(rt)) { if (o.first && rt.name === "hacks") hacksBind(); return; } // hacks, agents and 404 stay as served
     document.querySelectorAll("#nav a[data-r]").forEach((n) => n.classList.toggle("on", n.dataset.r === R.navOn(rt)));
     ctx.small = window.innerWidth < 640;
-    onLive = null;
+    onLive = null; clearInterval(extraTimer);
     R.prepare(rt);
     view.innerHTML = R.render(rt);
     if (rt.name === "home" || rt.name === "sector") { if (R.exists(rt)) homeBind(); }
