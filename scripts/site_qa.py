@@ -88,7 +88,7 @@ def main():
             e["breakdown"] = [{"stage": True}] + e["inputs"]
     ids = [e["id"] for e in ents]
     check(len(ids) == len(set(ids)), "entity ids are unique")
-    check(all(r["id"] in set(ids) for r in reg["chains"] + reg["assets"] + reg["institutions"]), "every registry row becomes an entity")
+    check(all(r["id"] in set(ids) or q.get("aliases", {}).get(r["id"]) in set(ids) for r in reg["chains"] + reg["assets"] + reg["institutions"]), "every registry row becomes an entity or merges into one")
     check(len([e for e in ents if e["sector"] == "chain"]) >= len(reg["chains"]) + 100, "the live universe adds chains beyond the registry")
     check(len([e for e in ents if e["sector"] == "asset"]) >= len(reg["assets"]) + 100, "the live universe adds assets beyond the registry")
     check(len(ents) >= 500, "at least 500 entities are tracked", str(len(ents)))
@@ -172,7 +172,7 @@ def main():
     api = json.loads(fetch(base + "api/v1/entities.json")[1])
     check(api["count"] == len(ents) == len(api["entities"]) and api["cite"], "the JSON API lists every entity")
     one = json.loads(fetch(base + "api/v1/entities/ethereum.json")[1])
-    check(one["grade"] == eth["grade"] and one["answer"] and one["cite"] and one["url"] == f"{base}e/ethereum", "the JSON API serves one entity with an answer and a citation")
+    check(one["grade"] == eth.get("gradeFine", eth["grade"]) and one["answer"] and one["cite"] and one["url"] == f"{base}e/ethereum", "the JSON API serves one entity with an answer and a citation")
     oa = json.loads(fetch(base + "api/v1/openapi.json")[1])
     check(oa["openapi"].startswith("3.1") and "/api/v1/search" in oa["paths"], "the OpenAPI description covers the API")
     hj = json.loads(fetch(base + "api/v1/hacks.json")[1])

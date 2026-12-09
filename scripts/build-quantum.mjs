@@ -29,7 +29,7 @@ const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } 
 const src = (u) => ({ title: host(u), url: u });
 
 // Scores one entity from a stage and an exposed share parameter key. The other parameters come from the registry.
-function score({ stage, e0Key, measured }) {
+function score({ stage, e0Key, measured, rotate }) {
   const val = (k) => {
     const m = measured?.[k];
     if (m == null) return { v: P[k].value, kind: P[k].kind, sources: P[k].sources, chainLevel: false };
@@ -37,7 +37,9 @@ function score({ stage, e0Key, measured }) {
     return { v: m.value, kind: "measured", sources: [{ title: m.method, url: m.source }], chainLevel: true };
   };
   const E0 = val(e0Key), DM = val("dormant"), HL = val("halfLifeYears"), YS = val("yearsPerStage");
-  const mk = (e0, dm, hl, ys) => ({ e0, dormant: dm, halfLifeYears: hl, availYears: eng.availYearsForStage(stage, ys) });
+  const rf = P.rotationFactor.value, sf = P.defaultStageFactor.value;
+  const hlMult = (rotate === "Yes" ? rf : rotate === "Partly" ? (1 + rf) / 2 : 1) * (stage >= 5 ? sf * sf : stage >= 4 ? sf : 1);
+  const mk = (e0, dm, hl, ys) => ({ e0, dormant: dm, halfLifeYears: round(hl * hlMult), availYears: eng.availYearsForStage(stage, ys) });
   const p = mk(E0.v, DM.v, HL.v, YS.v);
   const base = scenarios.baseline;
   const q = Object.fromEntries(Object.keys(scenarios).map((k) => [k, round(eng.qel(p, scenarios[k]))]));
@@ -56,13 +58,16 @@ function score({ stage, e0Key, measured }) {
 }
 
 const profiles = {};
-const profileFor = ({ stage, status, e0Key, measured }) => {
-  const key = [stage, status, e0Key, measured ? JSON.stringify(measured) : ""].join("|");
+// Notches: each band split in three by expected loss, 1 lowest. Q-C1 is 5 to 8.3%.
+const BANDS = [0, 0.01, 0.05, 0.15, 0.35, ev.notches?.top ?? 1];
+const fine = (q) => { for (let i = 0; i < 5; i++) if (q < BANDS[i + 1] || i === 4) { const n = Math.min(3, 1 + Math.floor(((q - BANDS[i]) / (BANDS[i + 1] - BANDS[i])) * 3)); return `${eng.qelGrade(q)}${n}`; } };
+const profileFor = ({ stage, status, e0Key, measured, rotate }) => {
+  const key = [stage, status, e0Key, measured ? JSON.stringify(measured) : "", rotate ?? ""].join("|");
   if (profiles[key]) return key;
-  const s = score({ stage, e0Key, measured });
+  const s = score({ stage, e0Key, measured, rotate });
   profiles[key] = {
     params: s.p, assumptions: s.assumptions, proxies: s.proxies,
-    qel: s.q, grade: eng.qelGrade(s.q.baseline), gradeEarly: eng.qelGrade(s.q.early), gradeLate: eng.qelGrade(s.q.late),
+    qel: s.q, grade: eng.qelGrade(s.q.baseline), gradeFine: fine(s.q.baseline), rotate: rotate ?? null, gradeEarly: eng.qelGrade(s.q.early), gradeLate: eng.qelGrade(s.q.late), gradeFineEarly: fine(s.q.early), gradeFineLate: fine(s.q.late),
     pathLiveYear: Math.round((refYear + s.p.availYears) * 10) / 10,
     sensitivity: s.sensitivity,
     inputs: s.inputs.map(([k, x]) => ({ param: k, label: P[k].label, value: x.v, kind: x.kind, basis: P[k].basis, sources: x.sources })),
@@ -71,14 +76,18 @@ const profileFor = ({ stage, status, e0Key, measured }) => {
   return key;
 };
 
-function row(base, { stage, status, basis, sources, e0Key, measured, scale }) {
+function row(base, { stage, status, basis, sources, e0Key, measured, scale, rotate }) {
   return {
     ...base, rated: true, stage, stageScale: scale, stageStatus: status, stageBasis: basis, sources,
-    p: profileFor({ stage, status, e0Key, measured }),
+    p: profileFor({ stage, status, e0Key, measured, rotate }),
   };
 }
 
 const coins = uni.coins ?? {};
+// DefiLlama quantum readiness rows (transcribed): key exposure and rotation answers per chain. Rotation feeds the half-life.
+const dlFile = path.join(root, "data/quantum/defillama.json");
+const dl = fs.existsSync(dlFile) ? JSON.parse(fs.readFileSync(dlFile, "utf8")) : null;
+const dlBy = new Map((dl?.chains ?? []).map((r) => [r.entity, r]));
 const llamaToChain = new Map();
 const chainRows = [];
 const curatedIds = new Set(reg.chains.map((c) => c.chainId).filter((x) => x != null));
@@ -86,11 +95,11 @@ const usedIds = new Set();
 const uniq = (id) => { if (usedIds.has(id)) throw new Error(`duplicate entity id ${id}`); usedIds.add(id); return id; };
 
 for (const c of reg.chains) {
-  const u = uni.chains.find((x) => x.llama === c.llama);
+  const u = c.llama ? uni.chains.find((x) => x.llama === c.llama) : null;
   const has = c.stage != null;
   const sources = [c.source, c.source2].filter(Boolean).map(src);
-  const r = row({ id: uniq(c.id), name: c.name, sector: "chain", chainId: c.chainId ?? null, symbol: u?.symbol ?? null, market: u ? { kind: "tvl", value: u.tvl } : null, geckoId: u?.geckoId ?? null, llama: c.llama },
-    { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : ev.defaults.stage.basis, sources, e0Key: "e0", measured: c.measured, scale: "chain" });
+  const r = row({ id: uniq(c.id), name: c.name, sector: "chain", chainId: c.chainId ?? null, symbol: u?.symbol ?? null, market: u ? { kind: "tvl", value: u.tvl } : null, geckoId: u?.geckoId ?? c.gecko ?? null, llama: c.llama ?? null },
+    { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : ev.defaults.stage.basis, sources, e0Key: "e0", measured: c.measured, scale: "chain", rotate: dlBy.get(c.id)?.rotateInPlace });
   chainRows.push(r); if (u) llamaToChain.set(u.llama, r);
 }
 for (const u of uni.chains) {
@@ -160,6 +169,27 @@ for (const s of uni.stablecoins) {
   }));
 }
 
+// Merge duplicates: a native coin or chain token tracked on exactly one chain is that chain, so it becomes one entry.
+// The chain keeps its id, takes the token's market cap as its value and keeps TVL beside it. The token id becomes an alias.
+const aliases = {};
+for (let i = assets.length - 1; i >= 0; i--) {
+  const a = assets[i];
+  if (!["native", "chain token"].includes(a.assetKind) || a.chains.length !== 1) continue;
+  const c = byId.get(a.chains[0].id);
+  if (!c) continue;
+  c.tvl = c.market?.kind === "tvl" ? c.market.value : null;
+  c.market = a.market; c.feed = a.feed; c.symbol = a.symbol ?? c.symbol; c.token = { id: a.id, name: a.name, symbol: a.symbol };
+  if (!c.geckoId && a.feed?.startsWith("gecko:")) c.geckoId = a.feed.slice(6);
+  aliases[a.id] = c.id;
+  assets.splice(i, 1);
+}
+// Thumbnails: DefiLlama chain icons, CoinGecko coin images, DefiLlama stablecoin icons. Institutions get a monogram in the page.
+const stableGecko = new Map(uni.stablecoins.map((s) => [`stable:${s.llamaId}`, s.geckoId]));
+for (const e of [...chains, ...assets]) {
+  const gid = e.geckoId ?? (e.feed?.startsWith("gecko:") ? e.feed.slice(6) : stableGecko.get(e.feed));
+  e.logo = e.sector === "chain" && e.llama ? `https://icons.llamao.fi/icons/chains/rsz_${encodeURIComponent(e.llama.toLowerCase())}.jpg`
+    : coins[gid]?.image ?? (gid && e.feed?.startsWith("stable:") ? `https://icons.llamao.fi/icons/pegged/${encodeURIComponent(gid)}.jpg` : null);
+}
 const SECTORS = [
   ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
   ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
@@ -189,7 +219,7 @@ try {
 let pqi = null;
 try {
   const t = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/pqi.json"), "utf8"));
-  const map = { ethereum: ["ethereum", "eth"], bitcoin: ["bitcoin", "btc"], solana: ["solana", "sol"], near: ["near", "coin-near"], bnb: ["bnb-chain", "coin-binancecoin"], zcash: ["zcash", "coin-zcash"], avalanche: ["avalanche", "coin-avalanche-2"], arbitrum: ["arbitrum", "coin-arbitrum"], base: ["base"], hyperliquid: ["hyperevm", "coin-hyperliquid"] };
+  const map = { ethereum: ["ethereum", "eth"], bitcoin: ["bitcoin", "btc"], solana: ["solana", "sol"], near: ["near"], bnb: ["bnb-chain"], zcash: ["zcash"], avalanche: ["avalanche"], arbitrum: ["arbitrum"], base: ["base"], hyperliquid: ["hyperevm"] };
   const ids = new Set(entities.map((e) => e.id));
   pqi = { ...t, protocols: t.protocols.map((p) => ({ ...p, entities: (map[p.id] ?? []).filter((i) => ids.has(i)) })) };
   console.log(`pqi: ${pqi.protocols.length} protocols, ${pqi.protocols.reduce((n, p) => n + p.entities.length, 0)} entity links`);
@@ -258,7 +288,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, tracker, pqi, hacks,
+  sectors, entities, aliases, defillama: dl, tracker, pqi, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

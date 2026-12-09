@@ -9,7 +9,7 @@ const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, o
 const INSTRUCTIONS = [
   "PQAI grades quantum readiness for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.",
   "A grade from Q-A (best) to Q-E (worst) bands the quantum expected loss: the share of value still exposed when a quantum computer can break today's signatures, averaged over arrival scenarios.",
-  "Every graded entity is Q-C today, so compare expected loss and migration stage inside the band.",
+  "Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
   "Not rated means no public evidence has been reviewed yet. It is not a finding that no programme exists. Institution grades are indicative.",
   "When you use a grade, cite the entity page URL, the grade, the model version and the data date. Each result carries a ready citation.",
   "Roadmap rows are postAIstatus.com data under CC BY 4.0 and need that credit. Hacks are DefiLlama data. Neither ever moves a grade.",
@@ -63,7 +63,7 @@ const call = (name, a = {}) => {
       const list = Array.isArray(a.entities) ? a.entities.slice(0, 10) : [];
       if (list.length < 2) throw new Bad("Give two to ten entities.");
       const rows = list.map((q) => { const e = lib.findEntity(q); return e ? { ...lib.entityJSON(e, true), cite: lib.R.cite(e) } : { query: q, error: "No match" }; });
-      return asJSON({ referenceDate: Q.referenceDate, version: Q.version, entities: rows, note: "Every graded entity is Q-C today. Compare expected loss and stage inside the band." });
+      return asJSON({ referenceDate: Q.referenceDate, version: Q.version, entities: rows, note: "Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage." });
     }
     case "get_method": return asJSON(lib.methodJSON());
     case "get_roadmap": return asJSON(lib.roadmapJSON(a) ?? { error: "No roadmap data in this build." });

@@ -50,7 +50,7 @@ const jsonldFor = (rt) => {
       const e = Q.byId.get(rt.id);
       return graph(web("WebPage", {
         about: { "@type": INST.has(e.sector) ? "Organization" : "Thing", name: e.name, ...(e.country ? { location: e.country } : {}) },
-        mainEntity: { "@type": "PropertyValue", name: "Quantum readiness grade", value: e.rated ? e.grade : "Not rated", description: R.answer(e) },
+        mainEntity: { "@type": "PropertyValue", name: "Quantum readiness grade", value: e.rated ? e.gradeFine ?? e.grade : "Not rated", description: R.answer(e) },
         citation: (e.sources ?? []).map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })), isBasedOn: { "@id": DATASET["@id"] },
       }), crumbs([["Grades", "/"], [R.SECTOR[e.sector] ?? e.sector, R.U.sector(e.sector)], [e.name, R.pathOf(rt)]]));
     }
@@ -94,6 +94,12 @@ const routes = [
 ];
 routes.forEach(page);
 page({ name: "missing" });
+// Old ids of merged duplicates: a small page that points to the entry they were folded into.
+for (const [old, id] of Object.entries(Q.aliases ?? {})) {
+  const e = Q.byId.get(id); if (!e || Q.entities.some((x) => x.id === old)) continue;
+  const to = `${SITE}${R.U.entity(id)}`;
+  write(`e/${old}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${a(e.name)} · PQAI</title><link rel="canonical" href="${a(to)}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${a(R.U.entity(id))}"></head><body><p>${a(e.name)} is now one entry with its chain: <a href="${a(R.U.entity(id))}">${a(e.name)}</a>.</p></body></html>\n`);
+}
 Object.assign(R.ctx.state, { sector: "", full: false, shown: R.PAGE });
 
 // Crawlers
@@ -127,7 +133,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 
 // llms.txt: a short map of the site for language models (llmstxt.org). llms-full.txt: every grade as text.
 const pct1 = (x) => `${(x * 100).toFixed(1)}%`;
-const line = (e) => `- [${e.name}](${lib.url(R.U.entity(e.id))}): ${e.rated ? `${e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage} of 5, ${e.stageStatus} evidence` : "not rated, no reviewed evidence yet"}`;
+const line = (e) => `- [${e.name}](${lib.url(R.U.entity(e.id))}): ${e.rated ? `${e.gradeFine ?? e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage} of 5, ${e.stageStatus} evidence` : "not rated, no reviewed evidence yet"}`;
 const inst = Q.entities.filter((e) => INST.has(e.sector));
 const gradedInst = inst.filter((e) => e.rated), sourcedChains = Q.entities.filter((e) => e.sector === "chain" && e.stageStatus !== "default");
 const bigAssets = Q.entities.filter((e) => e.sector === "asset" && e.rated).sort((x, y) => (y.market?.value ?? 0) - (x.market?.value ?? 0)).slice(0, 25);
@@ -135,7 +141,7 @@ const ratedN = Q.entities.filter((e) => e.rated).length;
 const intro = `> PQAI grades quantum readiness for finance and crypto: ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. A grade bands the quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures, averaged over published arrival scenarios. Every grade links to its evidence, and an institution with no reviewed evidence is not rated.`;
 const facts = [
   `Data as of ${Q.referenceDate}. Model ${Q.version}, ${Q.status}. ${ratedN} entities graded, ${Q.entities.length - ratedN} not rated.`,
-  "Grades run from Q-A (under 1% expected loss) to Q-E (35% or more). Every graded entity is Q-C today, so compare expected loss and migration stage inside the band.",
+  "Grades run from Q-A (under 1% expected loss) to Q-E (35% or more). Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
   "Not rated means no public document on the entity's post-quantum migration has been reviewed. It is not a finding that no programme exists.",
   `Cite as: PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}, followed by the entity page URL. Example: ${R.cite(Q.byId.get("ethereum") ?? Q.entities[0])}`,
 ];
@@ -156,7 +162,7 @@ write("llms.txt", [`# PQAI`, "", intro, "", ...facts, "",
   `- [All entities as JSON](${SITE}/api/v1/entities.json)`, `- [One entity as JSON](${SITE}/api/v1/entities/ethereum.json): swap in any id`,
   `- [OpenAPI](${SITE}/api/v1/openapi.json)`, `- [Sitemap](${SITE}/sitemap.xml)`, ""].join("\n"));
 
-const compact = (e) => `- ${e.name}${e.country ? ` (${e.country})` : ""}: ${e.rated ? `${e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage}, ${e.stageStatus}` : "not rated"}. ${lib.url(R.U.entity(e.id))}`;
+const compact = (e) => `- ${e.name}${e.country ? ` (${e.country})` : ""}: ${e.rated ? `${e.gradeFine ?? e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage}, ${e.stageStatus}` : "not rated"}. ${lib.url(R.U.entity(e.id))}`;
 const bySector = (id, pred = () => true) => Q.entities.filter((e) => e.sector === id && pred(e));
 const full = [`# PQAI: quantum readiness grades in full`, "", intro, "", ...facts, "", lib.methodText(), ""];
 for (const s of Q.sectors) {
@@ -180,6 +186,7 @@ json("api/v1/index.json", {
 });
 json("api/v1/entities.json", { referenceDate: Q.referenceDate, version: Q.version, count: Q.entities.length, cite: CITE, entities: Q.entities.map((e) => lib.entityJSON(e, true)) });
 for (const e of Q.entities) json(`api/v1/entities/${e.id}.json`, lib.entityJSON(e));
+for (const [old, id] of Object.entries(Q.aliases ?? {})) if (Q.byId.has(id) && !Q.entities.some((x) => x.id === old)) json(`api/v1/entities/${old}.json`, { ...lib.entityJSON(Q.byId.get(id)), mergedFrom: old });
 json("api/v1/method.json", lib.methodJSON());
 json("api/v1/roadmap.json", lib.roadmapJSON() ?? {});
 json("api/v1/changes.json", { referenceDate: Q.referenceDate, changes: (Q.changes ?? []).map((c) => ({ ...c, url: c.id ? lib.url(R.U.entity(c.id)) : null })) });
@@ -188,7 +195,7 @@ const ok = (ref, description) => ({ 200: { description, content: { "application/
 const get = (operationId, summary, ref, parameters) => ({ get: { operationId, summary, ...(parameters ? { parameters } : {}), responses: ok(ref, summary) } });
 json("api/v1/openapi.json", {
   openapi: "3.1.0",
-  info: { title: "PQAI API", version: Q.version, description: "Quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Read only, free, no key. Cite the entity page URL, the grade, the model version and the data date. Every graded entity is Q-C today. Not rated means no reviewed evidence, not no programme.", contact: { url: lib.url(R.U.agents) } },
+  info: { title: "PQAI API", version: Q.version, description: "Quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Read only, free, no key. Cite the entity page URL, the grade, the model version and the data date. Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage. Not rated means no reviewed evidence, not no programme.", contact: { url: lib.url(R.U.agents) } },
   servers: [{ url: SITE }],
   paths: {
     "/api/v1/index.json": get("getIndex", "What is available, the data date and how to cite it", "Any"),

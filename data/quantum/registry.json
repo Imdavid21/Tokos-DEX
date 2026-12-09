@@ -54,7 +54,15 @@
    "basis": "BIP-360 (Pay-to-Merkle-Root) was merged into the BIPs repository in February 2026 as a draft. It removes Taproot key path spending but adds no post-quantum signature, which needs further proposals. BIP-361, a legacy signature sunset, is also a draft. Nothing is activated. Secondary reporting, repository link pending. The exposed share is held at the common value of 1 for comparability. BIP-361 is reported to state that over 34% of coins had revealed public keys on March 1, 2026, and the rest are exposed when spent.",
    "source": "https://cointelegraph.com/features/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not",
    "source2": "https://decrypt.co/358068?amp=1",
-   "llama": "Bitcoin"
+   "llama": "Bitcoin",
+   "measured": {
+    "e0": {
+     "value": 0.341,
+     "source": "https://defillama.com/quantum-readiness",
+     "method": "DefiLlama, share of BTC supply in outputs whose public key is already on chain (reused addresses, P2PK, Taproot), 8 December 2026",
+     "measuredAt": "2026-12-08"
+    }
+   }
   },
   {
    "id": "ethereum",
@@ -82,11 +90,12 @@
    "id": "hyperevm",
    "name": "HyperEVM",
    "chainId": 999,
-   "status": "default",
+   "status": "secondary",
    "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Hyperliquid L1 as research: Proposal due Q1 2027, no spec. Secondary, the primary document is still to be linked.",
    "sector": "chain",
-   "llama": "Hyperliquid L1"
+   "llama": "Hyperliquid L1",
+   "source": "https://defillama.com/quantum-readiness"
   },
   {
    "id": "katana",
@@ -205,6 +214,248 @@
    "source": "https://zips.z.cash/zip-2005",
    "source2": "https://zips.z.cash/zip-0258",
    "llama": "Zcash"
+  },
+  {
+   "id": "xrpl",
+   "name": "XRPL",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 2,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists XRPL as testnet: ML-DSA-44 and Falcon-512 accounts tested on AlphaNet. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "XRPL"
+  },
+  {
+   "id": "tron",
+   "name": "Tron",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 2,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Tron as testnet: Post-quantum builds on Nile testnet, not on mainnet. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Tron"
+  },
+  {
+   "id": "doge",
+   "name": "Doge",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Doge as research: Draft BIP for OP_RETURN commitments, no consensus spec. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Doge"
+  },
+  {
+   "id": "monero",
+   "name": "Monero",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Monero as research: Migration in research, no spec. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "gecko": "monero"
+  },
+  {
+   "id": "cardano",
+   "name": "Cardano",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Cardano as proposal: CIP-0206 drafted, not live. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Cardano"
+  },
+  {
+   "id": "stellar",
+   "name": "Stellar",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 3,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Stellar as mainnet opt-in: ML-DSA contract accounts live, opt-in. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Stellar"
+  },
+  {
+   "id": "bitcoincash",
+   "name": "Bitcoincash",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Bitcoincash as proposal: CHIP-2026-06 drafted, not live. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Bitcoincash"
+  },
+  {
+   "id": "canton",
+   "name": "Canton",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Canton as research: ML-DSA behind an experimental flag, no public spec. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Canton"
+  },
+  {
+   "id": "litecoin",
+   "name": "Litecoin",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Litecoin as no plan: No proposal or plan published. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Litecoin"
+  },
+  {
+   "id": "sui",
+   "name": "Sui",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 2,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Sui as testnet: ML-DSA-65 on testnet, not on mainnet. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Sui"
+  },
+  {
+   "id": "ton",
+   "name": "TON",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists TON as research: Key registration announced, no spec. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "TON"
+  },
+  {
+   "id": "hedera",
+   "name": "Hedera",
+   "chainId": 295,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Hedera as research: FN-DSA on the roadmap, no spec. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Hedera"
+  },
+  {
+   "id": "cronos",
+   "name": "Cronos",
+   "chainId": 25,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Cronos as research: SDK v0.55 upgrade drafted, post-quantum keys kept disabled. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Cronos"
+  },
+  {
+   "id": "bittensor",
+   "name": "Bittensor",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 3,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Bittensor as mainnet opt-in: ML-DSA-65 and Falcon accounts live, opt-in. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "gecko": "bittensor"
+  },
+  {
+   "id": "polkadot",
+   "name": "Polkadot",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Polkadot as proposal: RFC #165 drafted, not live. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "gecko": "polkadot"
+  },
+  {
+   "id": "icp",
+   "name": "ICP",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists ICP as research: 2021 R&D motion, no spec. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "ICP"
+  },
+  {
+   "id": "algorand",
+   "name": "Algorand",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 3,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Algorand as mainnet opt-in: Falcon-1024 accounts live, opt-in. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Algorand"
+  },
+  {
+   "id": "ethereumclassic",
+   "name": "EthereumClassic",
+   "chainId": 61,
+   "sector": "chain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists EthereumClassic as proposal: ECIP drafted, not live. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "EthereumClassic"
+  },
+  {
+   "id": "kaspa",
+   "name": "Kaspa",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Kaspa as research: KIPs drafted, no scheme chosen. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Kaspa"
+  },
+  {
+   "id": "cosmoshub",
+   "name": "CosmosHub",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 0,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists CosmosHub as research: ML-DSA-65 in upstream SDK v0.55, no Hub proposal. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "CosmosHub"
+  },
+  {
+   "id": "starknet",
+   "name": "Starknet",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 3,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Starknet as mainnet opt-in: Falcon-512 accounts run on mainnet, opt-in. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Starknet"
+  },
+  {
+   "id": "monad",
+   "name": "Monad",
+   "chainId": 143,
+   "sector": "chain",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "DefiLlama's quantum readiness table (as of 8 December 2026) lists Monad as proposal: MIP-24 drafted, account key rotation designed. Secondary, the primary document is still to be linked.",
+   "source": "https://defillama.com/quantum-readiness",
+   "llama": "Monad"
   }
  ],
  "assets": [

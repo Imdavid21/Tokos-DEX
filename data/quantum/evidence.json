@@ -1,5 +1,5 @@
 {
- "version": "qel-v0.3",
+ "version": "qel-v0.4",
  "referenceDate": "2026-12-04",
  "status": "provisional",
  "note": "Chains, assets and institutions. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption. An entity with no reviewed evidence gets no grade.",
@@ -172,6 +172,35 @@
    "basis": "Share of an institution's value protected only by classical public key cryptography today. Every institution relies on RSA or elliptic curve keys in TLS, signatures and certificates, but the share of value behind them is not measured. Set to 1 and shown with an illustrative 0.25 case.",
    "sources": [],
    "limits": "Not measured. Replace with inventory data if an institution publishes it."
+  },
+  "rotationFactor": {
+   "label": "Rotation in place, half-life factor",
+   "value": 0.75,
+   "kind": "assumption",
+   "range": [
+    0.5,
+    1
+   ],
+   "basis": "Where a holder can swap to a post-quantum key without moving funds to a new address, migration needs one key change instead of a transfer, so the adoption half-life is multiplied by this factor. Partial support uses the midpoint between this factor and 1. Not measured yet, so the central value is the middle of a range that runs from halving the half-life to no effect.",
+   "sources": [
+    {
+     "title": "DefiLlama quantum readiness, rotate without moving funds",
+     "url": "https://defillama.com/quantum-readiness"
+    }
+   ],
+   "limits": "Applies only to chains with a reported rotation answer."
+  },
+  "defaultStageFactor": {
+   "label": "Default and sunset, half-life factor",
+   "value": 0.5,
+   "kind": "assumption",
+   "range": [
+    0.5,
+    1
+   ],
+   "basis": "At stage 4 the post-quantum path is the default for new keys, so the half-life is multiplied by this factor. At stage 5 legacy keys are being retired and the factor applies twice. Before v0.4 stages 3, 4 and 5 scored the same, which hid real progress.",
+   "sources": [],
+   "limits": "No chain is at stage 4 or 5 yet, so it changes no grade today."
   }
  },
  "institutionStageScale": [
@@ -181,5 +210,9 @@
   "In production for some systems",
   "Default for new systems",
   "Legacy retired"
- ]
+ ],
+ "notches": {
+  "basis": "Each band is split into three equal parts by expected loss, 1 the lowest loss and 3 the highest, so Q-C1 sits at 5 to 8.3% and Q-C3 at 11.7 to 15%. The band still decides the letter.",
+  "top": 1.0
+ }
 }

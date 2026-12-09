@@ -1,0 +1,696 @@
+{
+ "source": "DefiLlama quantum readiness",
+ "url": "https://defillama.com/quantum-readiness",
+ "asOf": "2026-12-08",
+ "note": "Transcribed by hand from the public page on 9 December 2026. Context and secondary evidence.",
+ "bitcoinExposed": {
+  "share": 0.341,
+  "usd": 325760000000.0,
+  "change30dPp": -1.56,
+  "byType": {
+   "reused": 0.247,
+   "p2pk": 0.084,
+   "taproot": 0.009,
+   "other": 0.001
+  }
+ },
+ "chains": [
+  {
+   "name": "Bitcoin",
+   "entity": "bitcoin",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Schnorr"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "BIP-360 and BIP-361 drafted, not live",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA",
+    "SHRINCS"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Ethereum",
+   "entity": "ethereum",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Testnet",
+   "statusNote": "leanSPHINCS accounts on devnets only",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "leanXMSS",
+    "leanSPHINCS",
+    "ML-DSA",
+    "Falcon-512"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "BSC",
+   "entity": "bnb-chain",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "BEP-736 drafted, not live",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "XRPL",
+   "entity": "xrpl",
+   "curves": [
+    "secp256k1",
+    "Curve25519"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Ed25519"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Yes",
+   "status": "Testnet",
+   "statusNote": "ML-DSA-44 and Falcon-512 accounts tested on AlphaNet",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA-44"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Solana",
+   "entity": "solana",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "Recovery-key registry specified, targeted for Q1 2027",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "Falcon-512",
+    "ML-DSA-44",
+    "SLH-DSA-128s",
+    "Ax"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Tron",
+   "entity": "tron",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Yes",
+   "status": "Testnet",
+   "statusNote": "Post-quantum builds on Nile testnet, not on mainnet",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "Falcon-512",
+    "ML-DSA-44"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Hyperliquid L1",
+   "entity": "hyperevm",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Partly",
+   "status": "Research",
+   "statusNote": "Proposal due Q1 2027, no spec",
+   "families": [],
+   "schemes": [],
+   "pqUsable": ""
+  },
+  {
+   "name": "Zcash",
+   "entity": "zcash",
+   "curves": [
+    "secp256k1",
+    "Jubjub",
+    "Pallas"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "RedJubjub",
+    "RedPallas"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "Bonsai and Amber drafted, not live",
+   "families": [
+    "Hash-based"
+   ],
+   "schemes": [
+    "Bonsai",
+    "SLH-DSA"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Doge",
+   "entity": "doge",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Research",
+   "statusNote": "Draft BIP for OP_RETURN commitments, no consensus spec",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "Falcon-512",
+    "Dilithium2",
+    "Raccoon-G-44"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Monero",
+   "entity": "monero",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "CLSAG"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "No",
+   "status": "Research",
+   "statusNote": "Migration in research, no spec",
+   "families": [],
+   "schemes": [],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Cardano",
+   "entity": "cardano",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "CIP-0206 drafted, not live",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Stellar",
+   "entity": "stellar",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "Yes",
+   "status": "Mainnet opt-in",
+   "statusNote": "ML-DSA contract accounts live, opt-in",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "FN-DSA"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Bitcoincash",
+   "entity": "bitcoincash",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Schnorr"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "CHIP-2026-06 drafted, not live",
+   "families": [
+    "Hash-based"
+   ],
+   "schemes": [
+    "SLH-DSA-SHA2-128s"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Near",
+   "entity": "near",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA",
+    "ML-DSA-65"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "Yes",
+   "status": "Mainnet opt-in",
+   "statusNote": "ML-DSA-65 keys live, opt-in",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "pqUsable": "Yes, natively"
+  },
+  {
+   "name": "Canton",
+   "entity": "canton",
+   "curves": [
+    "Curve25519",
+    "P-256",
+    "secp256k1",
+    "P-384"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "Partly",
+   "status": "Research",
+   "statusNote": "ML-DSA behind an experimental flag, no public spec",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Litecoin",
+   "entity": "litecoin",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Schnorr"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "No plan",
+   "statusNote": "No proposal or plan published",
+   "families": [],
+   "schemes": [],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Avalanche",
+   "entity": "avalanche",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Research",
+   "statusNote": "Working group formed, no spec",
+   "families": [],
+   "schemes": [],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Sui",
+   "entity": "sui",
+   "curves": [
+    "Curve25519",
+    "secp256k1",
+    "P-256"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Yes",
+   "status": "Testnet",
+   "statusNote": "ML-DSA-65 on testnet, not on mainnet",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "TON",
+   "entity": "ton",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Partly",
+   "status": "Research",
+   "statusNote": "Key registration announced, no spec",
+   "families": [],
+   "schemes": [],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Hedera",
+   "entity": "hedera",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "Yes",
+   "status": "Research",
+   "statusNote": "FN-DSA on the roadmap, no spec",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "FN-DSA",
+    "ML-DSA"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Cronos",
+   "entity": "cronos",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Research",
+   "statusNote": "SDK v0.55 upgrade drafted, post-quantum keys kept disabled",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Bittensor",
+   "entity": "bittensor",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "sr25519",
+    "Ed25519",
+    "ECDSA",
+    "ML-DSA-65",
+    "Falcon-512",
+    "Falcon-1024"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "Partly",
+   "status": "Mainnet opt-in",
+   "statusNote": "ML-DSA-65 and Falcon accounts live, opt-in",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "Falcon-512",
+    "Falcon-1024"
+   ],
+   "pqUsable": "Yes, natively"
+  },
+  {
+   "name": "Polkadot",
+   "entity": "polkadot",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "sr25519",
+    "Ed25519",
+    "ECDSA"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "RFC #165 drafted, not live",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "Falcon",
+    "SLH-DSA",
+    "ML-DSA"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "ICP",
+   "entity": "icp",
+   "curves": [
+    "Curve25519",
+    "P-256",
+    "secp256k1",
+    "BLS12-381"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA",
+    "BLS",
+    "RSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Partly",
+   "status": "Research",
+   "statusNote": "2021 R&D motion, no spec",
+   "families": [],
+   "schemes": [],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Algorand",
+   "entity": "algorand",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "Falcon-1024"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "Yes",
+   "status": "Mainnet opt-in",
+   "statusNote": "Falcon-1024 accounts live, opt-in",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "Falcon-1024",
+    "Falcon-512",
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "pqUsable": "Yes, natively"
+  },
+  {
+   "name": "EthereumClassic",
+   "entity": "ethereumclassic",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "ECIP drafted, not live",
+   "families": [
+    "Hash-based"
+   ],
+   "schemes": [
+    "leanSPHINCS"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Kaspa",
+   "entity": "kaspa",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "Schnorr",
+    "ECDSA"
+   ],
+   "keyExposure": "Always",
+   "rotateInPlace": "No",
+   "status": "Research",
+   "statusNote": "KIPs drafted, no scheme chosen",
+   "families": [],
+   "schemes": [],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "CosmosHub",
+   "entity": "cosmoshub",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Research",
+   "statusNote": "ML-DSA-65 in upstream SDK v0.55, no Hub proposal",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "pqUsable": "No"
+  },
+  {
+   "name": "Starknet",
+   "entity": "starknet",
+   "curves": [
+    "STARK curve",
+    "P-256"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "Yes",
+   "status": "Mainnet opt-in",
+   "statusNote": "Falcon-512 accounts run on mainnet, opt-in",
+   "families": [
+    "Lattice"
+   ],
+   "schemes": [
+    "Falcon-512"
+   ],
+   "pqUsable": "No, experimental only"
+  },
+  {
+   "name": "Monad",
+   "entity": "monad",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotateInPlace": "No",
+   "status": "Proposal",
+   "statusNote": "MIP-24 drafted, account key rotation designed",
+   "families": [
+    "Lattice",
+    "Hash-based"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "pqUsable": "No"
+  }
+ ]
+}

@@ -40,11 +40,11 @@ try {
 
 // Coin market data for each chain's token and for curated assets
 try {
-  const ids = [...new Set([...out.chains.map((c) => c.geckoId), ...(reg.assets.map((a) => a.gecko))].filter(Boolean))];
+  const ids = [...new Set([...out.chains.map((c) => c.geckoId), ...(reg.assets.map((a) => a.gecko)), ...(reg.chains ?? []).map((c) => c.gecko)].filter(Boolean))];
   const coins = {};
   for (let i = 0; i < ids.length; i += 200) {
     const rows = await get(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids.slice(i, i + 200).join(",")}&per_page=250&page=1&sparkline=false`);
-    for (const r of rows) coins[r.id] = { name: r.name, symbol: String(r.symbol).toUpperCase(), price: r.current_price, marketCap: r.market_cap ?? 0, change24h: r.price_change_percentage_24h ?? null, rank: r.market_cap_rank ?? null };
+    for (const r of rows) coins[r.id] = { name: r.name, symbol: String(r.symbol).toUpperCase(), price: r.current_price, marketCap: r.market_cap ?? 0, change24h: r.price_change_percentage_24h ?? null, rank: r.market_cap_rank ?? null, image: r.image ?? null };
     await new Promise((s) => setTimeout(s, 1500));
   }
   out.coins = coins; feeds.coins = { source: "CoinGecko markets", ok: true, count: Object.keys(coins).length };
