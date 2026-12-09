@@ -141,7 +141,7 @@ const ratedN = Q.entities.filter((e) => e.rated).length;
 const intro = `> PQAI grades quantum readiness for finance and crypto: ${Q.entities.length} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. A grade bands the quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures, averaged over published arrival scenarios. Every grade links to its evidence, and an institution with no reviewed evidence is not rated.`;
 const facts = [
   `Data as of ${Q.referenceDate}. Model ${Q.version}, ${Q.status}. ${ratedN} entities graded, ${Q.entities.length - ratedN} not rated.`,
-  "Grades run from Q-A (under 1% expected loss) to Q-E (35% or more). Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
+  "Grades run from A (under 1% expected loss) to E (35% or more). Most graded entities are C today and a few with a post-quantum path live sit in B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
   "Not rated means no public document on the entity's post-quantum migration has been reviewed. It is not a finding that no programme exists.",
   `Cite as: PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}, followed by the entity page URL. Example: ${R.cite(Q.byId.get("ethereum") ?? Q.entities[0])}`,
 ];
@@ -195,7 +195,7 @@ const ok = (ref, description) => ({ 200: { description, content: { "application/
 const get = (operationId, summary, ref, parameters) => ({ get: { operationId, summary, ...(parameters ? { parameters } : {}), responses: ok(ref, summary) } });
 json("api/v1/openapi.json", {
   openapi: "3.1.0",
-  info: { title: "PQAI API", version: Q.version, description: "Quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Read only, free, no key. Cite the entity page URL, the grade, the model version and the data date. Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage. Not rated means no reviewed evidence, not no programme.", contact: { url: lib.url(R.U.agents) } },
+  info: { title: "PQAI API", version: Q.version, description: "Quantum readiness grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains. Read only, free, no key. Cite the entity page URL, the grade, the model version and the data date. Most graded entities are C today and a few with a post-quantum path live sit in B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage. Not rated means no reviewed evidence, not no programme.", contact: { url: lib.url(R.U.agents) } },
   servers: [{ url: SITE }],
   paths: {
     "/api/v1/index.json": get("getIndex", "What is available, the data date and how to cite it", "Any"),
@@ -214,7 +214,7 @@ json("api/v1/openapi.json", {
     Any: { type: "object" },
     EntityCompact: { type: "object", properties: {
       id: { type: "string" }, name: { type: "string" }, sector: { type: "string" }, sectorLabel: { type: "string" }, country: { type: ["string", "null"] }, symbol: { type: ["string", "null"] },
-      rated: { type: "boolean" }, grade: { type: ["string", "null"], description: "Q-A best to Q-E worst, null when not rated" },
+      rated: { type: "boolean" }, grade: { type: ["string", "null"], description: "A best to E worst, null when not rated" },
       expectedLossPct: { type: ["object", "null"], properties: { early: { type: "number" }, baseline: { type: "number" }, late: { type: "number" } } },
       stage: { type: ["integer", "null"] }, stageLabel: { type: ["string", "null"] }, evidence: { type: "string" }, url: { type: "string" }, api: { type: "string" } } },
     Entity: { allOf: [{ $ref: "#/components/schemas/EntityCompact" }, { type: "object", properties: { answer: { type: "string" }, cite: { type: "string" }, basis: { type: "string" }, sources: { type: "array", items: { type: "object", properties: { title: { type: "string" }, url: { type: "string" } } } } } }] },

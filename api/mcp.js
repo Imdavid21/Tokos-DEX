@@ -8,8 +8,8 @@ const SECTORS = ["chain", "asset", "bank", "payments", "market_infra", "central_
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const INSTRUCTIONS = [
   "PQAI grades quantum readiness for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.",
-  "A grade from Q-A (best) to Q-E (worst) bands the quantum expected loss: the share of value still exposed when a quantum computer can break today's signatures, averaged over arrival scenarios.",
-  "Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
+  "Grades run from A (best) to E (worst) and band the quantum expected loss: the share of value still exposed when a quantum computer can break today's signatures, averaged over arrival scenarios.",
+  "Most graded entities are C today and a few with a post-quantum path live sit in B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage.",
   "Not rated means no public evidence has been reviewed yet. It is not a finding that no programme exists. Institution grades are indicative.",
   "When you use a grade, cite the entity page URL, the grade, the model version and the data date. Each result carries a ready citation.",
   "Roadmap rows are postAIstatus.com data under CC BY 4.0 and need that credit. Hacks are DefiLlama data. Neither ever moves a grade.",
@@ -22,7 +22,7 @@ const TOOLS = [
   { name: "get_grade", title: "Get a quantum readiness grade", description: "One entity's grade, expected loss under the early, baseline and late scenarios, migration stage, evidence, sources, roadmap, hacks and a citation.", inputSchema: { type: "object", properties: { entity: str("Entity id, name or symbol, such as ethereum, JPMorgan Chase or USDC") }, required: ["entity"] } },
   { name: "list_entities", title: "List entities", description: "Entities filtered by sector, country, grade, evidence, stage or text, sorted and paged.", inputSchema: { type: "object", properties: {
     sector: str("Sector", { enum: SECTORS }), country: str("Country or region as shown on the site, such as US, UK or India"),
-    grade: str("Grade, or not_rated", { enum: ["Q-A", "Q-B", "Q-C", "Q-D", "Q-E", "not_rated"] }), evidence: str("Evidence status", { enum: ["primary", "inherited", "secondary", "default", "unrated"] }),
+    grade: str("Grade, or not_rated", { enum: ["A", "B", "C", "D", "E", "not_rated"] }), evidence: str("Evidence status", { enum: ["primary", "inherited", "secondary", "default", "unrated"] }),
     stage: { type: "integer", minimum: 0, maximum: 5, description: "Migration stage" }, rated: { type: "boolean", description: "Only graded, or only not graded" },
     query: str("Text to match in the name, symbol or country"), sort: str("Sort key", { enum: ["expected_loss", "name", "value", "stage"] }), order: str("Sort order", { enum: ["asc", "desc"] }),
     limit: { type: "integer", minimum: 1, maximum: 200, default: 25 }, offset: { type: "integer", minimum: 0, default: 0 } } } },
@@ -63,7 +63,7 @@ const call = (name, a = {}) => {
       const list = Array.isArray(a.entities) ? a.entities.slice(0, 10) : [];
       if (list.length < 2) throw new Bad("Give two to ten entities.");
       const rows = list.map((q) => { const e = lib.findEntity(q); return e ? { ...lib.entityJSON(e, true), cite: lib.R.cite(e) } : { query: q, error: "No match" }; });
-      return asJSON({ referenceDate: Q.referenceDate, version: Q.version, entities: rows, note: "Most graded entities are Q-C today and a few with a post-quantum path live sit in Q-B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage." });
+      return asJSON({ referenceDate: Q.referenceDate, version: Q.version, entities: rows, note: "Most graded entities are C today and a few with a post-quantum path live sit in B. Each band splits in thirds, 1 lowest loss to 3 highest, so compare the notch, expected loss and migration stage." });
     }
     case "get_method": return asJSON(lib.methodJSON());
     case "get_roadmap": return asJSON(lib.roadmapJSON(a) ?? { error: "No roadmap data in this build." });

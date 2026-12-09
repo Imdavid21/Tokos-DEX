@@ -76,11 +76,11 @@ export function qel(p: QelParams, s: ArrivalScenario): number {
 }
 
 export const QEL_GRADES = [
-  { grade: "Q-A", below: 0.01 },
-  { grade: "Q-B", below: 0.05 },
-  { grade: "Q-C", below: 0.15 },
-  { grade: "Q-D", below: 0.35 },
-  { grade: "Q-E", below: Infinity },
+  { grade: "A", below: 0.01 },
+  { grade: "B", below: 0.05 },
+  { grade: "C", below: 0.15 },
+  { grade: "D", below: 0.35 },
+  { grade: "E", below: Infinity },
 ] as const;
 
 export const qelGrade = (v: number): string => QEL_GRADES.find((g) => v < g.below)!.grade;

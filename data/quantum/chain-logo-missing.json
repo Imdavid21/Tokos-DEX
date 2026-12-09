@@ -1,0 +1,23 @@
+{
+ "checked": "2026-12-09",
+ "note": "Chains whose DefiLlama icon returns 404. The build uses the chain token image from CoinGecko instead, or none (monogram).",
+ "ids": [
+  "starknet",
+  "kaspa",
+  "bifrost-network",
+  "verus",
+  "somnia-tokyo",
+  "dash",
+  "shibarium",
+  "chihuahua",
+  "goerli",
+  "winr-chain",
+  "superposition",
+  "migaloo",
+  "mint",
+  "fluence",
+  "ham",
+  "aleph-zero-evm",
+  "re-al"
+ ]
+}

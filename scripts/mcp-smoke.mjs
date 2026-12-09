@@ -30,7 +30,7 @@ const s = parse(await tool("search", { query: "ethereum" }));
 check(s.results[0]?.id === "entity:ethereum" && s.results[0].url.endsWith("/e/ethereum") && s.results[0].title, "search finds ethereum first, in the shape ChatGPT expects");
 check(parse(await tool("search", { query: "bybit hack" })).results.some((r) => r.id.startsWith("hack:") || r.id === "entity:bybit"), "search reaches hacks and firms");
 const f = parse(await tool("fetch", { id: s.results[0].id }));
-check(f.text.includes("Q-C") && f.text.includes("Cite as") && f.url.endsWith("/e/ethereum") && f.metadata.cite, "fetch returns text with a citation");
+check(f.text.includes("Grade") && f.text.includes("Cite as") && f.url.endsWith("/e/ethereum") && f.metadata.cite, "fetch returns text with a citation");
 check(parse(await tool("fetch", { id: "page:method" })).text.includes("Grade bands"), "fetch returns the method page");
 check(parse(await tool("fetch", { id: "page:hacks" })).text.includes("DefiLlama"), "fetch returns the hacks page with its credit");
 const g = (await tool("get_grade", { entity: "JPMorgan Chase" })).structuredContent;

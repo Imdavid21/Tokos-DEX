@@ -58,7 +58,7 @@ function score({ stage, e0Key, measured, rotate }) {
 }
 
 const profiles = {};
-// Notches: each band split in three by expected loss, 1 lowest. Q-C1 is 5 to 8.3%.
+// Notches: each band split in three by expected loss, 1 lowest. C1 is 5 to 8.3%.
 const BANDS = [0, 0.01, 0.05, 0.15, 0.35, ev.notches?.top ?? 1];
 const fine = (q) => { for (let i = 0; i < 5; i++) if (q < BANDS[i + 1] || i === 4) { const n = Math.min(3, 1 + Math.floor(((q - BANDS[i]) / (BANDS[i + 1] - BANDS[i])) * 3)); return `${eng.qelGrade(q)}${n}`; } };
 const profileFor = ({ stage, status, e0Key, measured, rotate }) => {
@@ -187,9 +187,11 @@ for (let i = assets.length - 1; i >= 0; i--) {
 }
 // Thumbnails: DefiLlama chain icons, CoinGecko coin images, DefiLlama stablecoin icons. Institutions get a monogram in the page.
 const stableGecko = new Map(uni.stablecoins.map((s) => [`stable:${s.llamaId}`, s.geckoId]));
+let noLlamaIcon = new Set();
+try { noLlamaIcon = new Set(JSON.parse(fs.readFileSync(path.join(root, "data/quantum/chain-logo-missing.json"), "utf8")).ids); } catch { /* none */ }
 for (const e of [...chains, ...assets]) {
   const gid = e.geckoId ?? (e.feed?.startsWith("gecko:") ? e.feed.slice(6) : stableGecko.get(e.feed));
-  e.logo = e.sector === "chain" && e.llama ? `https://icons.llamao.fi/icons/chains/rsz_${encodeURIComponent(e.llama.toLowerCase())}.jpg`
+  e.logo = e.sector === "chain" && e.llama && !noLlamaIcon.has(e.id) ? `https://icons.llamao.fi/icons/chains/rsz_${encodeURIComponent(e.llama.toLowerCase())}.jpg`
     : coins[gid]?.image ?? (gid && e.feed?.startsWith("stable:") ? `https://icons.llamao.fi/icons/pegged/${encodeURIComponent(gid)}.jpg` : null);
 }
 // Institutions: official website from Wikidata (scripts/sync-logos.mjs), shown as that site's icon.

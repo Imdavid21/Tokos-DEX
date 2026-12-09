@@ -19,7 +19,7 @@
   const pct = (n) => (n == null ? '<span class="dim">n/a</span>' : `${(n * 100).toFixed(1)}%`);
   const KIND = { structural: "ok", measured: "ok", sourced: "ok", inherited: "ok", primary: "ok", secondary: "warn", proxy: "warn", assumption: "bad", default: "bad", unrated: "" };
   const chip = (t, cls) => `<span class="chip ${cls ?? KIND[t] ?? ""}">${esc(t)}</span>`;
-  const gcls = (g) => (g ? "g" + g.charAt(2) : "");
+  const gcls = (g) => (g ? "g" + g.charAt(0) : "");
   const grade = (g) => (g ? `<span class="grade ${gcls(g)}">${esc(g)}</span>` : '<span class="grade nr">Not rated</span>');
   const fineOf = (e, k) => ({ early: e.gradeFineEarly ?? e.gradeEarly, baseline: e.gradeFine ?? e.grade, late: e.gradeFineLate ?? e.gradeLate })[k];
   const mono = (n) => esc(String(n ?? "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?");
@@ -165,9 +165,9 @@
       <line x1="${xm}" x2="${xm}" y1="${T + 22}" y2="${Y(0)}" stroke="var(--arrive)" stroke-dasharray="4 4"/><text x="${xm + 6}" y="${T + 34}" class="lbl" font-size="${small ? 14 : 12.5}" font-weight="600" fill="var(--arrive)">${small ? "Median" : "Median arrival"} ${yr(sc.medianYears)}</text></svg>`;
   };
 
-  // Gauge: five equal bands from Q-A to Q-E, each drawn as concentric rings, with a needle at the value.
+  // Gauge: five equal bands from A to E, each drawn as concentric rings, with a needle at the value.
   const barPos = (q) => { const b = [0, 0.01, 0.05, 0.15, 0.35, 0.6]; for (let i = 0; i < 5; i++) if (q <= b[i + 1]) return (i + (q - b[i]) / (b[i + 1] - b[i])) / 5; return 1; };
-  const gradeOf = (q) => { for (const b of Q.gradeBands) if (b.below == null || q < b.below) return b.grade; return "Q-E"; };
+  const gradeOf = (q) => { for (const b of Q.gradeBands) if (b.below == null || q < b.below) return b.grade; return "E"; };
   const gauge = (q, small) => {
     const cx = 160, cy = 150, r0 = 128, rings = small ? 3 : 4, gap = 0.035, pos = barPos(q), on = Math.min(4, Math.floor(pos * 5 - 1e-9));
     const pt = (r, a) => [cx + r * Math.cos(Math.PI * (1 - a)), cy - r * Math.sin(Math.PI * (1 - a))];
@@ -175,7 +175,7 @@
     let s = "";
     for (let i = 0; i < 5; i++) for (let k = 0; k < rings; k++) s += `<path d="${arc(r0 - k * 8, i / 5 + gap, (i + 1) / 5 - gap)}" fill="none" stroke="${GC["ABCDE"[i]]}" stroke-width="4.5" stroke-linecap="round" opacity="${i === on ? 1 : 0.3}"/>`;
     const [nx, ny] = pt(r0 - rings * 8 - 6, pos), [bx, by] = pt(r0 - rings * 8 + 4, pos);
-    const tick = ["Q-A", "Q-B", "Q-C", "Q-D", "Q-E"].map((n, i) => { const [x, y] = pt(r0 + 16, (i + 0.5) / 5); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${n}</text>`; }).join("");
+    const tick = ["A", "B", "C", "D", "E"].map((n, i) => { const [x, y] = pt(r0 + 16, (i + 0.5) / 5); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${n}</text>`; }).join("");
     return `<svg class="gauge" viewBox="0 0 320 178" role="img" aria-label="Expected loss ${(q * 100).toFixed(1)} percent, band ${gradeOf(q)}">${s}${tick}<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--text)"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.5" fill="var(--accent)"/></svg>`;
   };
 
@@ -213,7 +213,7 @@
   // Home
 
   const TIPS = { "Graded entities": "Entities with a reviewed public document on their post-quantum migration.", "Value tracked": "Live market value of the coins and stablecoins PQAI grades, counted once each.", "Value exposed": "Value times quantum expected loss, in the selected arrival scenario." };
-  const findingText = () => { const r = Q.entities.filter((e) => e.rated), gs = [...new Set(r.map((e) => e.grade))].sort(), lo = r.filter((e) => e.grade < "Q-C").length; return gs.length === 1 ? `Every graded entity is ${gs[0]} today.` : `Graded entities span ${gs.join(" to ")} today. ${lo} of ${r.length} sit below Q-C, and most chains still have no reviewed plan.`; };
+  const findingText = () => { const r = Q.entities.filter((e) => e.rated), gs = [...new Set(r.map((e) => e.grade))].sort(), lo = r.filter((e) => e.grade < "C").length; return gs.length === 1 ? `Every graded entity is ${gs[0]} today.` : `Graded entities span ${gs.join(" to ")} today. ${lo} of ${r.length} sit below C, and most chains still have no reviewed plan.`; };
   const tilesHTML = () => {
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
         const w1 = weighted(state.scn);
@@ -259,7 +259,7 @@
     const rows = xs.slice(0, n).map((e) => {
       const sub = [sectorName(e), e.assetKind, e.symbol, e.country].filter(Boolean).join(", ");
       const q = e.qel?.[state.scn], g = e.qel ? fineOf(e, state.scn) : null, v = val(e);
-      const exp = e.qel ? `<div class="exp"><div class="bar" aria-hidden="true"><b style="width:${(barPos(q) * 100).toFixed(1)}%;background:${GC[g.charAt(2)]}"></b></div><span>${(q * 100).toFixed(1)}%</span></div>` : '<span class="dim">n/a</span>';
+      const exp = e.qel ? `<div class="exp"><div class="bar" aria-hidden="true"><b style="width:${(barPos(q) * 100).toFixed(1)}%;background:${GC[g.charAt(0)]}"></b></div><span>${(q * 100).toFixed(1)}%</span></div>` : '<span class="dim">n/a</span>';
       const pips = e.stage == null ? '<span class="dim">n/a</span>' : `<span class="pips" title="Stage ${e.stage} of 5">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i <= e.stage ? "f" : ""}"></i>`).join("")}</span>`;
       const vc = v == null ? '<span class="dim">n/a</span>' : `${money(v)}<small class="kind">${MKIND[e.market.kind]}</small>`;
       const ex = v != null && e.qel ? money(v * q) : '<span class="dim">n/a</span>';
@@ -309,10 +309,10 @@
 
   // Entity
   const egaugeHTML = (e, k) => {
-    const sc = Q.scenarios, g = fineOf(e, k), band = g.slice(0, 3), q = e.qel[k];
+    const sc = Q.scenarios, g = fineOf(e, k), band = g.slice(0, 1), q = e.qel[k];
     return `<div class="gh"><h2>Quantum expected loss</h2>${seg("Arrival scenario", k, "data-k")}</div>${gauge(q, false)}
         <div class="gnum"><b>${(q * 100).toFixed(1)}%</b><span>${grade(g)}</span></div>
-        <p class="gsub">${esc(sc[k].label.split(",")[0])} arrival, median ${yr(sc[k].medianYears)}. Rated ${esc(g)}: band ${esc(band)} covers ${esc(({ "Q-A": "under 1%", "Q-B": "1 to 5%", "Q-C": "5 to 15%", "Q-D": "15 to 35%", "Q-E": "35% or more" })[band])} expected loss, and the digit places it in the lower, middle or upper third.</p>
+        <p class="gsub">${esc(sc[k].label.split(",")[0])} arrival, median ${yr(sc[k].medianYears)}. Rated ${esc(g)}: band ${esc(band)} covers ${esc(({ "A": "under 1%", "B": "1 to 5%", "C": "5 to 15%", "D": "15 to 35%", "E": "35% or more" })[band])} expected loss, and the digit places it in the lower, middle or upper third.</p>
         <div class="infobox"><div><small>Evidence</small><b>${esc(e.stageStatus)}</b></div><div><small>Stage</small><b>${e.stage} of 5</b></div><div><small>Path live</small><b>${yr(e.params.availYears)}</b></div></div>
         <a class="textlink" href="${U.method}">What does this grade mean?</a>`;
   };
@@ -489,8 +489,8 @@
     <p class="sub">QEL integrates the exposed share E(t) against the arrival density f(t). Exposure stays at E0 until a post-quantum path is live, then halves every h years toward a dormant floor. Bands: ${esc(bands)}.</p>
     <p class="sub">Arrival is lognormal. The baseline median is ${sc.baseline.medianYears.toFixed(1)} years, fitted to the Global Risk Institute 2025 expert survey. Early uses a 2030 median and late a 2042 median, both with the baseline spread.</p>
     <p class="sub">Chain stage scale: ${list(Q.stageScale)}. Institution stage scale: ${list(Q.institutionStageScale)}. The stage sets how soon a post-quantum path is live.</p>
-    <p class="sub">Each band is split in thirds, so Q-B1 is the lowest loss in Q-B and Q-C3 the highest in Q-C. Two signature facts now move the half-life. A chain whose keys can rotate without moving funds multiplies it by the rotation factor, and a chain where post-quantum signing is the default, stage 4, multiplies it by the default stage factor, applied twice at stage 5. Where a dated measurement of the exposed share exists, as for Bitcoin from DefiLlama, it replaces the structural value of 1.</p>
-    <p class="sub">That is why Near, with ML-DSA live on mainnet and keys that rotate in place, sits in Q-B while BNB Chain, with no post-quantum path yet, sits in Q-C. Most chains still have no reviewed plan and stay at stage 0 in Q-C3.</p>
+    <p class="sub">Each band is split in thirds, so B1 is the lowest loss in B and C3 the highest in C. Two signature facts now move the half-life. A chain whose keys can rotate without moving funds multiplies it by the rotation factor, and a chain where post-quantum signing is the default, stage 4, multiplies it by the default stage factor, applied twice at stage 5. Where a dated measurement of the exposed share exists, as for Bitcoin from DefiLlama, it replaces the structural value of 1.</p>
+    <p class="sub">That is why Near, with ML-DSA live on mainnet and keys that rotate in place, sits in B while BNB Chain, with no post-quantum path yet, sits in C. Most chains still have no reviewed plan and stay at stage 0 in C3.</p>
     <h2>Evidence</h2>
     <div class="table-wrap"><table><tbody>${Object.entries(Q.statusKey).map(([k, v]) => `<tr><td class="l">${chip(k)}</td><td class="l">${esc(v)}</td></tr>`).join("")}</tbody></table></div>
     <h2>Live feeds and coverage</h2>

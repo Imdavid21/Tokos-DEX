@@ -6,7 +6,7 @@ Live site: https://pqai.uddalak.xyz
 
 ## What a grade means
 
-Quantum expected loss (QEL) is the share of an entity's value still exposed on the day a quantum computer can break its signatures, averaged over a published range of arrival dates. Grades run Q-A (under 1%) to Q-E (35% or more). Every input is labeled structural, measured, proxy or assumption, and grades stay provisional while any input is a proxy or assumption. The method page on the site lists every parameter, its range and its sources.
+Quantum expected loss (QEL) is the share of an entity's value still exposed on the day a quantum computer can break its signatures, averaged over a published range of arrival dates. Grades run A (under 1%) to E (35% or more). Every input is labeled structural, measured, proxy or assumption, and grades stay provisional while any input is a proxy or assumption. The method page on the site lists every parameter, its range and its sources.
 
 ## For people, crawlers and AI assistants
 

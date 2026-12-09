@@ -30,9 +30,9 @@ describe("qel", () => {
     expect(v).toBeCloseTo(arrivalCdf(sc, 10), 2);
   });
   it("grades on the published bands and stage latency", () => {
-    expect(qelGrade(0.005)).toBe("Q-A");
-    expect(qelGrade(0.05)).toBe("Q-C");
-    expect(qelGrade(0.5)).toBe("Q-E");
+    expect(qelGrade(0.005)).toBe("A");
+    expect(qelGrade(0.05)).toBe("C");
+    expect(qelGrade(0.5)).toBe("E");
     expect(availYearsForStage(1, 1.5)).toBe(3);
     expect(availYearsForStage(4, 1.5)).toBe(0);
   });

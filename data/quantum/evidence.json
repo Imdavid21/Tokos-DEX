@@ -212,7 +212,7 @@
   "Legacy retired"
  ],
  "notches": {
-  "basis": "Each band is split into three equal parts by expected loss, 1 the lowest loss and 3 the highest, so Q-C1 sits at 5 to 8.3% and Q-C3 at 11.7 to 15%. The band still decides the letter.",
+  "basis": "Each band is split into three equal parts by expected loss, 1 the lowest loss and 3 the highest, so C1 sits at 5 to 8.3% and C3 at 11.7 to 15%. The band still decides the letter.",
   "top": 1.0
  }
 }
