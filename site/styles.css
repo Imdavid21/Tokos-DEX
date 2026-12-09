@@ -6,18 +6,18 @@
   --rc:20px;--r:10px;
 }
 :root[data-theme="light"]{
-  --accent:#3C4A8A;--accent-ink:#26306A;--bg:#DDE2EC;--surface:#F5F7F9;--surface-2:#E9EDF4;
-  --text:#0C1233;--text-soft:#26306A;--muted:#3C4A8A;--muted-2:#46549A;
-  --border:rgba(12,18,51,.12);--border-strong:rgba(12,18,51,.3);--fill:rgba(12,18,51,.04);--fill-2:rgba(12,18,51,.07);
-  --verdigris:#276b4a;--amber:#966618;--ember:#a53c40;--deep:#0C1233;--halftone:60,74,138;
-  --glass:rgba(221,226,236,.86);--glass-line:rgba(12,18,51,.12);--on-grade:#fff;
+  --accent:#000;--accent-ink:#000;--bg:#fff;--surface:#fff;--surface-2:#fff;
+  --text:#000;--text-soft:rgba(0,0,0,.82);--muted:rgba(0,0,0,.68);--muted-2:rgba(0,0,0,.62);
+  --border:rgba(0,0,0,.16);--border-strong:rgba(0,0,0,.4);--fill:rgba(0,0,0,.04);--fill-2:rgba(0,0,0,.07);
+  --verdigris:#276b4a;--amber:#966618;--ember:#a53c40;--deep:#000;--halftone:0,0,0;
+  --glass:rgba(255,255,255,.86);--glass-line:rgba(0,0,0,.16);--on-grade:#fff;
 }
 :root[data-theme="dark"]{
-  --accent:#8A96CC;--accent-ink:#BCC3E1;--bg:#0C1233;--surface:#121A40;--surface-2:#19224F;
-  --text:#DDE2EC;--text-soft:#BCC3E1;--muted:#AEBBD6;--muted-2:#8F9BC4;
-  --border:#26306A;--border-strong:#3C4A8A;--fill:rgba(221,226,236,.05);--fill-2:rgba(221,226,236,.09);
-  --verdigris:#7fc79c;--amber:#e3bb70;--ember:#e8898d;--deep:#DDE2EC;--halftone:138,150,204;
-  --glass:rgba(12,18,51,.84);--glass-line:#26306A;--on-grade:#000;
+  --accent:#fff;--accent-ink:#fff;--bg:#000;--surface:#000;--surface-2:#000;
+  --text:#fff;--text-soft:rgba(255,255,255,.84);--muted:rgba(255,255,255,.7);--muted-2:rgba(255,255,255,.62);
+  --border:rgba(255,255,255,.2);--border-strong:rgba(255,255,255,.44);--fill:rgba(255,255,255,.06);--fill-2:rgba(255,255,255,.11);
+  --verdigris:#7fc79c;--amber:#e3bb70;--ember:#e8898d;--deep:#fff;--halftone:255,255,255;
+  --glass:rgba(0,0,0,.84);--glass-line:rgba(255,255,255,.2);--on-grade:#000;
 }
 :root{--panel:var(--surface);--ink:var(--text);--dim:var(--muted);--line:var(--border);--soft:var(--fill-2);
   --arrive:var(--text);--arrive-a:var(--fill-2);--expo:var(--accent);--loss:var(--ember);--ok:var(--verdigris);--focus:var(--accent);
