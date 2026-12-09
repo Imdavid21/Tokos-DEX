@@ -280,15 +280,10 @@
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
     return `<section class="hero"><canvas class="swarm" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
+        <p class="hero-sub">One grade for each of ${ents.length} banks, networks, firms, assets and blockchains, each tied to a public document or marked as unrated.</p><a class="pillbtn primary" href="#list">Browse every grade</a>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
     <p class="finding">${findingText()}</p>
-    <div class="trio">
-      <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
-      <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
-      <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
-    </div>
-    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. Move the year to read the odds, then pick a migration stage to see the grade it earns.</p><div class="qlab" id="qlab">${qlabHTML()}</div>
     <h2 id="list">Browse and filter</h2>
     <div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="${U.home}">All <span>${ents.length}</span></a>${sectorCards}</div>
     <div class="filters">
@@ -304,7 +299,13 @@
     </div>
     <div class="table-wrap"><table id="tbl"><thead><tr>${th("name", "Entity", "l sortable")}${th("grade", "Grade", "l sortable")}${th("qel", "Expected loss", "sortable")}${th("value", "Value, live", "sortable")}${th("exposed", "Value exposed", "sortable hide-s")}${th("stage", "Migration stage", "l hide-s sortable")}${th("stageStatus", "Evidence", "l hide-s sortable")}</tr></thead><tbody id="rows">${r.rows}</tbody></table></div>
     <div class="more"><button type="button" class="pillbtn" id="more"${r.more ? "" : " hidden"}>Show more</button></div>
-    <p class="note-s" id="count" hidden>${r.count}</p>`;
+    <p class="note-s" id="count" hidden>${r.count}</p>
+    <div class="trio">
+      <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
+      <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
+      <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
+    </div>
+    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. Move the year to read the odds, then pick a migration stage to see the grade it earns.</p><div class="qlab" id="qlab">${qlabHTML()}</div>`;
   };
 
   // Entity

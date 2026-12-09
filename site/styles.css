@@ -298,3 +298,6 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .peers li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .peers li a{color:var(--text);font-weight:500}.peers li small{flex-basis:100%;color:var(--muted);font-size:12px}
 .infobox.vbox{margin:18px 0 0;max-width:520px}
+.hero-sub{margin:14px 0 22px;max-width:46ch;font-size:16px;line-height:1.5;color:var(--muted)}
+a.pillbtn.primary{display:inline-block;text-decoration:none;background:var(--accent);color:#16201b;border-color:transparent;font-weight:600}a.pillbtn.primary:hover{background:var(--accent);filter:brightness(1.08)}
+.hero{min-height:0;padding:48px 0 28px}
