@@ -71,7 +71,7 @@
   "bnp-paribas": {
    "ticker": "BNP.PA",
    "listedAs": "BNP Paribas",
-   "marketCapUsd": 112661978308
+   "marketCapUsd": 112614325963
   },
   "ubs": {
    "ticker": "UBS",
@@ -81,7 +81,7 @@
   "standard-chartered": {
    "ticker": "STAN.L",
    "listedAs": "Standard Chartered",
-   "marketCapUsd": 54880199255
+   "marketCapUsd": 54964392290
   },
   "visa": {
    "ticker": "V",
@@ -131,12 +131,12 @@
   "credit-agricole": {
    "ticker": "ACA.PA",
    "listedAs": "Crédit Agricole",
-   "marketCapUsd": 51534537088
+   "marketCapUsd": 51550976301
   },
   "societe-generale": {
    "ticker": "GLE.PA",
    "listedAs": "Société Générale",
-   "marketCapUsd": 52805623980
+   "marketCapUsd": 52891319834
   },
   "ing": {
    "ticker": "ING",
@@ -201,12 +201,12 @@
   "unicredit": {
    "ticker": "UCG.MI",
    "listedAs": "UniCredit",
-   "marketCapUsd": 130054834816
+   "marketCapUsd": 130429454736
   },
   "intesa-sanpaolo": {
    "ticker": "ISP.MI",
    "listedAs": "Intesa Sanpaolo",
-   "marketCapUsd": 107767901717
+   "marketCapUsd": 108106446203
   },
   "commerzbank": {
    "ticker": "CBK.F",
@@ -226,7 +226,7 @@
   "nordea": {
    "ticker": "NDA-FI.HE",
    "listedAs": "Nordea Bank",
-   "marketCapUsd": 59655392519
+   "marketCapUsd": 59766072236
   },
   "danske-bank": {
    "ticker": "DANS.VI",
@@ -236,12 +236,12 @@
   "abn-amro": {
    "ticker": "ABN.AS",
    "listedAs": "ABN AMRO",
-   "marketCapUsd": 34487932615
+   "marketCapUsd": 34549944782
   },
   "caixabank": {
    "ticker": "CABK.MC",
    "listedAs": "CaixaBank",
-   "marketCapUsd": 84725610827
+   "marketCapUsd": 84876440161
   },
   "commonwealth-bank": {
    "ticker": "CBA.AX",
@@ -286,7 +286,7 @@
   "banco-do-brasil": {
    "ticker": "BBAS3.SA",
    "listedAs": "Banco do Brasil",
-   "marketCapUsd": 16099218786
+   "marketCapUsd": 15839231975
   },
   "sbi": {
    "ticker": "SBIN.NS",
@@ -326,7 +326,7 @@
   "standard-bank": {
    "ticker": "SBK.JO",
    "listedAs": "Standard Bank Group",
-   "marketCapUsd": 26874878700
+   "marketCapUsd": 26892561300
   },
   "american-express": {
    "ticker": "AXP",
@@ -346,7 +346,7 @@
   "adyen": {
    "ticker": "ADYEN.AS",
    "listedAs": "Adyen",
-   "marketCapUsd": 29041067452
+   "marketCapUsd": 29020478362
   },
   "fiserv": {
    "ticker": "FISV",
@@ -361,7 +361,7 @@
   "wise": {
    "ticker": "WISE.L",
    "listedAs": "Wise PLC",
-   "marketCapUsd": 11485298063
+   "marketCapUsd": 11490305678
   },
   "klarna": {
    "ticker": "KLAR",
@@ -371,7 +371,7 @@
   "worldline": {
    "ticker": "WLN.PA",
    "listedAs": "Worldline",
-   "marketCapUsd": 614825298
+   "marketCapUsd": 614763796
   },
   "ice": {
    "ticker": "ICE",
@@ -386,12 +386,12 @@
   "deutsche-boerse": {
    "ticker": "DB1.DE",
    "listedAs": "Deutsche Börse",
-   "marketCapUsd": 62721127629
+   "marketCapUsd": 62701758567
   },
   "euronext": {
    "ticker": "ENX.PA",
    "listedAs": "Euronext",
-   "marketCapUsd": 19473122694
+   "marketCapUsd": 19494807138
   },
   "jpx": {
    "ticker": "8697.T",
@@ -431,7 +431,7 @@
   "b3": {
    "ticker": "B3SA3.SA",
    "listedAs": "B3",
-   "marketCapUsd": 13294311056
+   "marketCapUsd": 13424988180
   },
   "robinhood": {
    "ticker": "HOOD",
@@ -511,12 +511,12 @@
   "banco-sabadell": {
    "ticker": "SAB.MC",
    "listedAs": "Banco Sabadell",
-   "marketCapUsd": 18020202611
+   "marketCapUsd": 18055784914
   },
   "swedbank": {
    "ticker": "SWED-A.ST",
    "listedAs": "Swedbank",
-   "marketCapUsd": 44686354466
+   "marketCapUsd": 44784089707
   },
   "erste-group": {
    "ticker": "EBO.F",
@@ -536,7 +536,7 @@
   "pko-bank-polski": {
    "ticker": "PKO.WA",
    "listedAs": "PKO Bank Polski",
-   "marketCapUsd": 34005915721
+   "marketCapUsd": 34030356363
   },
   "sberbank": {
    "ticker": "SBER.ME",
@@ -546,7 +546,7 @@
   "banorte": {
    "ticker": "GFNORTEO.MX",
    "listedAs": "Banorte",
-   "marketCapUsd": 28559469278
+   "marketCapUsd": 28588905853
   },
   "banco-de-chile": {
    "ticker": "BCH",
@@ -576,22 +576,22 @@
   "bank-leumi": {
    "ticker": "LUMI.TA",
    "listedAs": "Bank Leumi",
-   "marketCapUsd": 32888803200
+   "marketCapUsd": 32835211377
   },
   "bank-hapoalim": {
    "ticker": "POLI.TA",
    "listedAs": "Bank Hapoalim",
-   "marketCapUsd": 29106259269
+   "marketCapUsd": 29046778153
   },
   "firstrand": {
    "ticker": "FSR.JO",
    "listedAs": "FirstRand",
-   "marketCapUsd": 27648327600
+   "marketCapUsd": 27928955400
   },
   "nedbank": {
    "ticker": "NED.JO",
    "listedAs": "Nedbank",
-   "marketCapUsd": 7563561900
+   "marketCapUsd": 7574181200
   },
   "commercial-international-bank": {
    "ticker": "CIN.F",
@@ -806,17 +806,17 @@
   "banco-bpm": {
    "ticker": "BAMI.MI",
    "listedAs": "Banco BPM",
-   "marketCapUsd": 22689887507
+   "marketCapUsd": 22763527790
   },
   "mediobanca": {
    "ticker": "MB.MI",
    "listedAs": "Mediobanca",
-   "marketCapUsd": 23059961263
+   "marketCapUsd": 23130130699
   },
   "poste-italiane": {
    "ticker": "PST.MI",
    "listedAs": "Poste Italiane",
-   "marketCapUsd": 41653474747
+   "marketCapUsd": 41740145733
   },
   "ctbc-bank": {
    "ticker": "2891.TW",
@@ -911,7 +911,7 @@
   "btg-pactual": {
    "ticker": "BPAC3.SA",
    "listedAs": "BTG Pactual",
-   "marketCapUsd": 40245196581
+   "marketCapUsd": 40591613211
   },
   "banco-inter": {
    "ticker": "INTR",
@@ -931,37 +931,37 @@
   "ing-bank-slaski": {
    "ticker": "ING.WA",
    "listedAs": "ING Bank Slaski",
-   "marketCapUsd": 14405382748
+   "marketCapUsd": 14418102654
   },
   "akbank": {
    "ticker": "AKBNK.IS",
    "listedAs": "Akbank",
-   "marketCapUsd": 5706823877
+   "marketCapUsd": 5681369615
   },
   "halkbank": {
    "ticker": "HALKB.IS",
    "listedAs": "Halkbank",
-   "marketCapUsd": 4957523958
+   "marketCapUsd": 4960337060
   },
   "national-bank-of-greece": {
    "ticker": "ETE.AT",
    "listedAs": "National Bank of Greece",
-   "marketCapUsd": 16118348862
+   "marketCapUsd": 16209931130
   },
   "piraeus-bank": {
    "ticker": "TPEIR.AT",
    "listedAs": "Piraeus Financial Holdings",
-   "marketCapUsd": 12788066876
+   "marketCapUsd": 12841640142
   },
   "alpha-bank": {
    "ticker": "ALPHA.AT",
    "listedAs": "Alpha Services and Holdings",
-   "marketCapUsd": 10686960025
+   "marketCapUsd": 10730899966
   },
   "eurobank": {
    "ticker": "EUROB.AT",
    "listedAs": "Eurobank Ergasias Services and Holdings",
-   "marketCapUsd": 18942432662
+   "marketCapUsd": 18989098744
   },
   "banca-transilvania": {
    "ticker": "TLV.RO",
@@ -1016,7 +1016,7 @@
   "tel-aviv-stock-exchange": {
    "ticker": "TASE.TA",
    "listedAs": "The Tel-Aviv Stock Exchange",
-   "marketCapUsd": 4013992480
+   "marketCapUsd": 4008351170
   },
   "boursa-kuwait": {
    "ticker": "BOURSA.KW",
