@@ -229,7 +229,7 @@ let tracker = null;
 try {
   const t = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/tracker.json"), "utf8"));
   const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const alias = { hyperliquid: "hyperevm", xrpl: "xrpl" };
+  const alias = { xrpl: "xrpl" };
   const byName = new Map();
   for (const e of entities) if (e.sector !== "asset") { const k = norm(e.name); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); }
   const rows = t.rows.map((r) => {

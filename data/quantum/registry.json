@@ -88,7 +88,7 @@
    "llama": "Gnosis"
   },
   {
-   "id": "hyperevm",
+   "id": "hyperliquid",
    "name": "Hyperliquid",
    "chainId": 999,
    "status": "secondary",
@@ -4658,6 +4658,7 @@
   }
  ],
  "institutionAliases": {
-  "upbit": "upbit-dunamu"
+  "upbit": "upbit-dunamu",
+  "hyperevm": "hyperliquid"
  }
 }

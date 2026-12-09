@@ -202,7 +202,7 @@
   },
   {
    "name": "Hyperliquid L1",
-   "entity": "hyperevm",
+   "entity": "hyperliquid",
    "curves": [
     "secp256k1"
    ],
@@ -910,7 +910,7 @@
    "algorand",
    "bittensor"
   ],
-  "leastPrepared": "hyperevm",
+  "leastPrepared": "hyperliquid",
   "largestPool": "bitcoin"
  }
 }
