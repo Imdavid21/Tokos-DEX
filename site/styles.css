@@ -3,21 +3,21 @@
   --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --font-serif:"Instrument Serif",Georgia,serif;
-  --rc:20px;--r:10px;--accent:#ee6a1f;
+  --rc:20px;--r:10px;
 }
 :root[data-theme="light"]{
-  --accent-ink:#b4471a;--bg:#f2f1ec;--surface:#ffffff;--surface-2:#f8f7f3;
-  --text:#16201b;--text-soft:#3f4b45;--muted:#4f5b55;--muted-2:#5c6862;
-  --border:rgba(22,32,27,.1);--border-strong:rgba(22,32,27,.26);--fill:rgba(22,32,27,.035);--fill-2:rgba(22,32,27,.06);
-  --verdigris:#276b4a;--amber:#966618;--ember:#b4474b;--deep:#0f2e24;
-  --glass:rgba(242,241,236,.86);--glass-line:rgba(22,32,27,.1);--on-grade:#fff;
+  --accent:#3C4A8A;--accent-ink:#26306A;--bg:#DDE2EC;--surface:#F5F7F9;--surface-2:#E9EDF4;
+  --text:#0C1233;--text-soft:#26306A;--muted:#3C4A8A;--muted-2:#46549A;
+  --border:rgba(12,18,51,.12);--border-strong:rgba(12,18,51,.3);--fill:rgba(12,18,51,.04);--fill-2:rgba(12,18,51,.07);
+  --verdigris:#276b4a;--amber:#966618;--ember:#a53c40;--deep:#0C1233;--halftone:60,74,138;
+  --glass:rgba(221,226,236,.86);--glass-line:rgba(12,18,51,.12);--on-grade:#fff;
 }
 :root[data-theme="dark"]{
-  --accent-ink:#f4a272;--bg:#0b110e;--surface:#121a16;--surface-2:#18221d;
-  --text:#e9efea;--text-soft:#d3dcd5;--muted:#a3b0a8;--muted-2:#8f9d95;
-  --border:#24302a;--border-strong:#415047;--fill:rgba(233,239,234,.04);--fill-2:rgba(233,239,234,.08);
-  --verdigris:#7fc79c;--amber:#e3bb70;--ember:#e8898d;--deep:#e9efea;
-  --glass:rgba(11,17,14,.84);--glass-line:#24302a;--on-grade:#000;
+  --accent:#8A96CC;--accent-ink:#BCC3E1;--bg:#0C1233;--surface:#121A40;--surface-2:#19224F;
+  --text:#DDE2EC;--text-soft:#BCC3E1;--muted:#AEBBD6;--muted-2:#8F9BC4;
+  --border:#26306A;--border-strong:#3C4A8A;--fill:rgba(221,226,236,.05);--fill-2:rgba(221,226,236,.09);
+  --verdigris:#7fc79c;--amber:#e3bb70;--ember:#e8898d;--deep:#DDE2EC;--halftone:138,150,204;
+  --glass:rgba(12,18,51,.84);--glass-line:#26306A;--on-grade:#000;
 }
 :root{--panel:var(--surface);--ink:var(--text);--dim:var(--muted);--line:var(--border);--soft:var(--fill-2);
   --arrive:var(--text);--arrive-a:var(--fill-2);--expo:var(--accent);--loss:var(--ember);--ok:var(--verdigris);--focus:var(--accent);
