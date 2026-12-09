@@ -219,7 +219,6 @@
     const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
         const w1 = weighted(state.scn);
     return [
-      ["Backed by evidence", `${ents.filter((e) => e.stageStatus !== "default").length} of ${ents.length}`, `${ents.filter((e) => e.stageStatus === "default").length} at default stage 0`, "", U.home],
       ["Value tracked", money(w1.value), "coins and stablecoins, live", "live", U.sector("asset")],
       ["Value exposed", money(w1.exposed), `${scnName(state.scn).toLowerCase()} arrival, rate times value`, "", U.sector("asset")],
     ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span title="${esc(TIPS[t] ?? "")}">${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
@@ -247,7 +246,7 @@
   const KEYS = { name: (e) => e.name.toLowerCase(), grade: (e) => e.gradeFine ?? e.grade ?? "~", qel: (e) => e.qel?.[state.scn] ?? 9, value: (e) => val(e) ?? -1, exposed: (e) => (e.qel && val(e) ? val(e) * e.qel[state.scn] : -1), stage: (e) => e.stage ?? -1, stageStatus: (e) => e.stageStatus };
   const filtered = () => {
     const needle = state.q.trim().toLowerCase();
-    return Q.entities.filter((e) => (!state.sector || e.sector === state.sector) && (!state.ratedOnly || e.rated)
+    return Q.entities.filter((e) => (!state.sector || e.sector === state.sector) && (!state.ratedOnly || e.stageStatus !== "default")
       && (!state.grade || (state.grade === "none" ? !e.rated : e.grade === state.grade)) && (!state.evidence || e.stageStatus === state.evidence)
       && (state.stage === "" || String(e.stage) === state.stage) && (!state.country || e.country === state.country) && (!state.kind || e.assetKind === state.kind)
       && (!needle || `${e.name} ${e.symbol ?? ""} ${e.country ?? ""}`.toLowerCase().includes(needle)));
@@ -283,10 +282,7 @@
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
-    <div class="dlstrip" id="dlstrip">${liveStrip()}</div>
-    <p class="finding">${findingText()}</p>
-    <div class="trio">
-      <div class="panel"><div class="ph"><h3>Evidence mix</h3>${arrowBtn(U.method, "How evidence is graded")}</div><div id="evmix">${evmixHTML()}</div></div>
+    <div class="duo">
       <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
       <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
     </div>
@@ -295,18 +291,19 @@
     <div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="${U.home}">All <span>${ents.length}</span></a>${sectorCards}</div>
     <div class="filters">
       <input type="search" id="q" placeholder="Search by name, symbol or country" aria-label="Search entities" value="${esc(state.q)}">
-      <select id="fgrade" aria-label="Grade"><option value="">Any grade</option>${Q.gradeBands.map((b) => `<option value="${b.grade}"${sel(b.grade, state.grade)}>${b.grade}</option>`).join("")}<option value="none"${sel("none", state.grade)}>Not rated</option></select>
+      <select id="fgrade" aria-label="Grade"><option value="">Any grade</option>${Q.gradeBands.map((b) => `<option value="${b.grade}"${sel(b.grade, state.grade)}>${b.grade}</option>`).join("")}</select>
       <select id="fev" aria-label="Evidence"><option value="">Any evidence</option>${Object.keys(Q.statusKey).map((k) => `<option value="${k}"${sel(k, state.evidence)}>${k}</option>`).join("")}</select>
       <select id="fstage" aria-label="Migration stage"><option value="">Any stage</option>${Array.from({ length: stageCount }, (_, i) => `<option value="${i}"${sel(i, state.stage)}>Stage ${i}</option>`).join("")}</select>
       <select id="fkind" aria-label="Asset type"><option value="">Any asset type</option>${kinds.map((k) => `<option value="${esc(k)}"${sel(k, state.kind)}>${esc(k)}</option>`).join("")}</select>
       <select id="fcountry" aria-label="Country or region"><option value="">Any country</option>${countries.map((c) => `<option value="${esc(c)}"${sel(c, state.country)}>${esc(c)}</option>`).join("")}</select>
-      <label class="check"><input type="checkbox" id="ro"${state.ratedOnly ? " checked" : ""}> Graded only</label>
+      <label class="check"><input type="checkbox" id="ro"${state.ratedOnly ? " checked" : ""}> Backed by evidence only</label>
       <button type="button" class="ghost" id="clear">Clear filters</button>
       ${seg("Scenario for the table", state.scn, "data-s")}
     </div>
     <div class="table-wrap"><table id="tbl"><thead><tr>${th("name", "Entity", "l sortable")}${th("grade", "Grade", "l sortable")}${th("qel", "Expected loss", "sortable")}${th("value", "Value, live", "sortable")}${th("exposed", "Value exposed", "sortable hide-s")}${th("stage", "Migration stage", "l hide-s sortable")}${th("stageStatus", "Evidence", "l hide-s sortable")}</tr></thead><tbody id="rows">${r.rows}</tbody></table></div>
     <div class="more"><button type="button" class="pillbtn" id="more"${r.more ? "" : " hidden"}>Show more</button></div>
-    <p class="note-s" id="count" hidden>${r.count}</p>`;
+    <p class="note-s" id="count" hidden>${r.count}</p>
+    <p class="disclaimer">Every entity has a grade. ${ents.filter((e) => e.stageStatus !== "default").length} of ${ents.length} rest on a public document. The other ${ents.filter((e) => e.stageStatus === "default").length} are marked default: no public plan was found, so the model assumes stage 0. A default is not a finding that no programme exists, and it moves up when a plan, pilot or rollout is linked. Institution grades are indicative.</p>`;
   };
 
   // Entity

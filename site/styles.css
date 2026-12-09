@@ -233,7 +233,7 @@ code{font:13px var(--font-mono);color:var(--text);background:var(--fill-2);paddi
 @media (max-width:640px){.qlab .legend{gap:6px 12px;font-size:12px}}
 
 /* UX pass */
-.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile b{font-size:38px}.finding{margin:4px 2px 18px;color:var(--text);font-size:15px;font-weight:500}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile b{font-size:44px}.finding{margin:4px 2px 18px;color:var(--text);font-size:15px;font-weight:500}
 .trio{align-items:stretch}h2{margin-top:72px}
 .muted-fix{color:var(--muted)}
 .cards{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}.cards .card{flex:none;white-space:nowrap}
@@ -301,3 +301,8 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .dlstrip{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;margin:14px 2px 0;font-size:14px}.dlstrip:empty{display:none}
 .dlstrip .dls-t{font-weight:600}.dlstrip small{color:var(--muted);margin-right:8px;font-size:13px}.dlstrip b{font-family:var(--font-mono);font-weight:500}
 i.up{font-style:normal;color:var(--verdigris)}i.dn{font-style:normal;color:var(--ember)}
+
+/* Home: two tiles and two panels share one two column grid */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.disclaimer{margin:28px 2px 0;max-width:72ch;color:var(--muted);font-size:13px;line-height:1.55}
+@media (max-width:640px){.tiles{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
