@@ -290,3 +290,6 @@ td.who{white-space:normal}td.who .thumb{float:left;margin-top:2px}
 .qcv{cursor:pointer}.qcv:focus{outline:none}.qcv:focus-visible path:nth-child(2){stroke-width:4}
 .qmk{cursor:pointer}.qmk:focus{outline:none}.qmk:hover circle:first-child,.qmk.on circle:first-child,.qmk:focus-visible circle:first-child{fill:var(--ok)}
 .qtip{pointer-events:auto;width:min(280px,86%)}.qtip a{color:var(--text)}.qtip a:hover{text-decoration:underline;color:var(--accent-ink)}
+.qnums{display:flex;gap:2px}.qnums button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:3px 7px;color:var(--muted);font:500 13px var(--font-mono);cursor:pointer}
+.qnums button:hover{color:var(--text)}.qnums button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--ok)}
+.qlbl{cursor:help;text-decoration:underline dotted var(--muted-2);text-underline-offset:3px}

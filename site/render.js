@@ -142,7 +142,7 @@
     const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}" aria-pressed="${s === st}">${s === 3 ? "3+" : s}</button>`).join("");
     return `<div class="qtop"><div id="qread">${qRead()}</div></div>
       <div class="qmain">${svg}<div class="qtip" id="qtip" hidden></div></div>
-      <div class="qfoot"><div class="qpick"><span class="qlbl">Migration stage</span><div class="seg" role="group" aria-label="Migration stage">${seg}</div></div><div id="qgrade">${qGrade()}</div></div>`;
+      <div class="qfoot"><div class="qpick"><span class="qlbl" title="How far an entity has moved to post-quantum signatures: 0 no plan, 1 draft proposals, 2 testnet or accepted spec, 3 opt-in on mainnet. It sets when the green exposure starts to fall.">Migration stage</span><div class="qnums" role="group" aria-label="Migration stage">${seg}</div></div><div id="qgrade">${qGrade()}</div></div>`;
   };
   const hudStats = () => ({ median: yr(Q.scenarios.baseline.medianYears), p35: Math.round(cdf(qYear(2035), Q.scenarios.baseline) * 100), early: yr(Q.scenarios.early.medianYears) });
   const qTip = (i) => { const m = QMILE[i]; return `<b>${m.when}</b><a href="${m.href}" rel="noopener">${esc(m.text)}</a>`; };
