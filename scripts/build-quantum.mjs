@@ -193,7 +193,16 @@ for (const e of [...chains, ...assets]) {
 // Institutions: official website from Wikidata (scripts/sync-logos.mjs), shown as that site's icon.
 let instLogos = {};
 try { instLogos = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/logos.json"), "utf8")).institutions ?? {}; } catch { /* not synced yet */ }
-for (const e of insts) { const l = instLogos[e.id]; if (l?.domain) { e.logo = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(l.domain)}&sz=128`; e.website = `https://${l.domain}`; e.wikidata = l.qid; } }
+// Hand checked official sites (data/quantum/logo-domains.json) fill in where Wikidata found no match, and win over it.
+let handDomains = {};
+try { handDomains = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/logo-domains.json"), "utf8")).institutions ?? {}; } catch { /* none */ }
+const fav = (d) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=128`;
+for (const e of insts) {
+  const h = handDomains[e.id];
+  if (h?.domain) { e.website = `https://${h.domain}`; if (h.icon) e.logo = fav(h.icon); continue; }
+  const l = instLogos[e.id];
+  if (l?.domain) { e.logo = fav(l.domain); e.website = `https://${l.domain}`; e.wikidata = l.qid; }
+}
 const SECTORS = [
   ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
   ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
@@ -282,7 +291,7 @@ if (prev) {
     const by = {}; added.forEach((e) => { by[e.sector] = (by[e.sector] || 0) + 1; });
     fresh.push({ date: today, kind: "added", id: null, name: null, text: `${added.length} entities added: ${SECTORS.filter(([id]) => by[id]).map(([id, l]) => `${by[id]} ${l.toLowerCase()}`).join(", ")}.` });
   } else added.forEach((e) => fresh.push({ date: today, kind: "added", id: e.id, name: e.name, text: `${e.name} added to ${SECTORS.find(([id]) => id === e.sector)[1].toLowerCase()}.` }));
-  const removed = [...pm.keys()].filter((id) => !cur.has(id));
+  const removed = [...pm.keys()].filter((id) => !cur.has(id) && !aliases?.[id]).map((id) => pm.get(id).name ?? id);
   if (removed.length) fresh.push({ date: today, kind: "removed", id: null, name: null, text: `${removed.length === 1 ? "1 entity left" : `${removed.length} entities left`} the universe: ${removed.slice(0, 6).join(", ")}${removed.length > 6 ? " and more" : ""}.` });
   changes.unshift(...fresh);
 }

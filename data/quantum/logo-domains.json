@@ -1,0 +1,762 @@
+{
+ "note": "Official websites checked by hand for institutions Wikidata did not match. icon is the host whose favicon Google serves, null when it serves none.",
+ "checked": "2026-12-09",
+ "institutions": {
+  "nacha": {
+   "domain": "nacha.org",
+   "icon": "nacha.org"
+  },
+  "dtcc": {
+   "domain": "dtcc.com",
+   "icon": "dtcc.com"
+  },
+  "circle": {
+   "domain": "circle.com",
+   "icon": "circle.com"
+  },
+  "bbva": {
+   "domain": "bbva.com",
+   "icon": "bbva.com"
+  },
+  "mufg": {
+   "domain": "mufg.jp",
+   "icon": "www.mufg.jp"
+  },
+  "state-street": {
+   "domain": "statestreet.com",
+   "icon": "statestreet.com"
+  },
+  "ocbc": {
+   "domain": "ocbc.com",
+   "icon": "ocbc.com"
+  },
+  "itau-unibanco": {
+   "domain": "itau.com.br",
+   "icon": "itau.com.br"
+  },
+  "julius-baer": {
+   "domain": "juliusbaer.com",
+   "icon": "juliusbaer.com"
+  },
+  "block": {
+   "domain": "block.xyz",
+   "icon": "block.xyz"
+  },
+  "fis": {
+   "domain": "fisglobal.com",
+   "icon": "fisglobal.com"
+  },
+  "zelle": {
+   "domain": "zellepay.com",
+   "icon": "zellepay.com"
+  },
+  "the-clearing-house": {
+   "domain": "theclearinghouse.org",
+   "icon": "theclearinghouse.org"
+  },
+  "t2": {
+   "domain": "ecb.europa.eu",
+   "icon": "ecb.europa.eu"
+  },
+  "chaps": {
+   "domain": "bankofengland.co.uk",
+   "icon": "bankofengland.co.uk"
+  },
+  "sepa-epc": {
+   "domain": "europeanpaymentscouncil.eu",
+   "icon": "europeanpaymentscouncil.eu"
+  },
+  "upi-npci": {
+   "domain": "npci.org.in",
+   "icon": "npci.org.in"
+  },
+  "pix": {
+   "domain": "bcb.gov.br",
+   "icon": null
+  },
+  "fednow": {
+   "domain": "frbservices.org",
+   "icon": "frbservices.org"
+  },
+  "worldline": {
+   "domain": "worldline.com",
+   "icon": "worldline.com"
+  },
+  "cboe": {
+   "domain": "cboe.com",
+   "icon": "cboe.com"
+  },
+  "broadridge": {
+   "domain": "broadridge.com",
+   "icon": "broadridge.com"
+  },
+  "mas": {
+   "domain": "mas.gov.sg",
+   "icon": "www.mas.gov.sg"
+  },
+  "hkma": {
+   "domain": "hkma.gov.hk",
+   "icon": "www.hkma.gov.hk"
+  },
+  "riksbank": {
+   "domain": "riksbank.se",
+   "icon": "riksbank.se"
+  },
+  "banxico": {
+   "domain": "banxico.org.mx",
+   "icon": "www.banxico.org.mx"
+  },
+  "gemini": {
+   "domain": "gemini.com",
+   "icon": "gemini.com"
+  },
+  "fireblocks": {
+   "domain": "fireblocks.com",
+   "icon": "fireblocks.com"
+  },
+  "anchorage-digital": {
+   "domain": "anchorage.com",
+   "icon": "anchorage.com"
+  },
+  "grayscale": {
+   "domain": "grayscale.com",
+   "icon": "grayscale.com"
+  },
+  "upbit-dunamu": {
+   "domain": "upbit.com",
+   "icon": "upbit.com"
+  },
+  "first-digital": {
+   "domain": "firstdigitallabs.com",
+   "icon": "firstdigitallabs.com"
+  },
+  "central-bank-of-nigeria": {
+   "domain": "cbn.gov.ng",
+   "icon": "cbn.gov.ng"
+  },
+  "bank-of-the-republic-colombia": {
+   "domain": "banrep.gov.co",
+   "icon": "banrep.gov.co"
+  },
+  "bank-of-portugal": {
+   "domain": "bportugal.pt",
+   "icon": "www.bportugal.pt"
+  },
+  "central-bank-of-qatar": {
+   "domain": "qcb.gov.qa",
+   "icon": "www.qcb.gov.qa"
+  },
+  "central-bank-of-bahrain": {
+   "domain": "cbb.gov.bh",
+   "icon": "cbb.gov.bh"
+  },
+  "bank-of-morocco": {
+   "domain": "bkam.ma",
+   "icon": "www.bkam.ma"
+  },
+  "kbc": {
+   "domain": "kbc.com",
+   "icon": "kbc.com"
+  },
+  "mercado-pago": {
+   "domain": "mercadopago.com",
+   "icon": "mercadopago.com"
+  },
+  "bank-leumi": {
+   "domain": "leumi.co.il",
+   "icon": "www.leumi.co.il"
+  },
+  "nedbank": {
+   "domain": "nedbank.co.za",
+   "icon": "nedbank.co.za"
+  },
+  "nasdaq-nordic": {
+   "domain": "nasdaqomxnordic.com",
+   "icon": "nasdaqomxnordic.com"
+  },
+  "ccil": {
+   "domain": "ccilindia.com",
+   "icon": null
+  },
+  "chips": {
+   "domain": "theclearinghouse.org",
+   "icon": "theclearinghouse.org"
+  },
+  "sepa-instant": {
+   "domain": "europeanpaymentscouncil.eu",
+   "icon": "europeanpaymentscouncil.eu"
+  },
+  "faster-payments": {
+   "domain": "wearepay.uk",
+   "icon": "wearepay.uk"
+  },
+  "alipay": {
+   "domain": "alipay.com",
+   "icon": "alipay.com"
+  },
+  "m-pesa": {
+   "domain": "safaricom.co.ke",
+   "icon": "safaricom.co.ke"
+  },
+  "flutterwave": {
+   "domain": "flutterwave.com",
+   "icon": "flutterwave.com"
+  },
+  "grab-financial": {
+   "domain": "grab.com",
+   "icon": "grab.com"
+  },
+  "moneygram": {
+   "domain": "moneygram.com",
+   "icon": "moneygram.com"
+  },
+  "dlocal": {
+   "domain": "dlocal.com",
+   "icon": "dlocal.com"
+  },
+  "ebanx": {
+   "domain": "ebanx.com",
+   "icon": "ebanx.com"
+  },
+  "gate": {
+   "domain": "gate.io",
+   "icon": "gate.io"
+  },
+  "coindcx": {
+   "domain": "coindcx.com",
+   "icon": "coindcx.com"
+  },
+  "luno": {
+   "domain": "luno.com",
+   "icon": "luno.com"
+  },
+  "trezor": {
+   "domain": "trezor.io",
+   "icon": "trezor.io"
+  },
+  "phantom": {
+   "domain": "phantom.com",
+   "icon": "phantom.com"
+  },
+  "city-union-bank": {
+   "domain": "cityunionbank.com",
+   "icon": "cityunionbank.com"
+  },
+  "jammu-and-kashmir-bank": {
+   "domain": "jkbank.com",
+   "icon": null
+  },
+  "sidbi": {
+   "domain": "sidbi.in",
+   "icon": null
+  },
+  "standard-chartered-india": {
+   "domain": "sc.com",
+   "icon": "sc.com"
+  },
+  "clearing-corporation-of-india": {
+   "domain": "ccilindia.com",
+   "icon": null
+  },
+  "nse-clearing": {
+   "domain": "nseindia.com",
+   "icon": "nseindia.com"
+  },
+  "indian-clearing-corporation": {
+   "domain": "bseindia.com",
+   "icon": null
+  },
+  "nse-ix": {
+   "domain": "nseix.com",
+   "icon": "nseix.com"
+  },
+  "sebi": {
+   "domain": "sebi.gov.in",
+   "icon": null
+  },
+  "npci-international": {
+   "domain": "npci.org.in",
+   "icon": "npci.org.in"
+  },
+  "bharat-billpay": {
+   "domain": "bharatbillpay.com",
+   "icon": null
+  },
+  "neft": {
+   "domain": "rbi.org.in",
+   "icon": null
+  },
+  "rtgs": {
+   "domain": "rbi.org.in",
+   "icon": null
+  },
+  "google-pay-india": {
+   "domain": "pay.google.com",
+   "icon": "pay.google.com"
+  },
+  "ccavenue": {
+   "domain": "ccavenue.com",
+   "icon": "ccavenue.com"
+  },
+  "freecharge": {
+   "domain": "freecharge.in",
+   "icon": "freecharge.in"
+  },
+  "amazon-pay-india": {
+   "domain": "amazon.in",
+   "icon": "amazon.in"
+  },
+  "digital-rupee-e-rupee": {
+   "domain": "rbi.org.in",
+   "icon": null
+  },
+  "mudrex": {
+   "domain": "mudrex.com",
+   "icon": "mudrex.com"
+  },
+  "zebpay": {
+   "domain": "zebpay.com",
+   "icon": "zebpay.com"
+  },
+  "giottus": {
+   "domain": "giottus.com",
+   "icon": "giottus.com"
+  },
+  "bitbns": {
+   "domain": "bitbns.com",
+   "icon": "bitbns.com"
+  },
+  "coinswitch": {
+   "domain": "coinswitch.co",
+   "icon": "coinswitch.co"
+  },
+  "polygon-labs": {
+   "domain": "polygon.technology",
+   "icon": "polygon.technology"
+  },
+  "central-bank-of-the-republic-of-china-taiwan": {
+   "domain": "cbc.gov.tw",
+   "icon": "www.cbc.gov.tw"
+  },
+  "national-bank-of-ethiopia": {
+   "domain": "nbe.gov.et",
+   "icon": "nbe.gov.et"
+  },
+  "national-bank-of-slovakia": {
+   "domain": "nbs.sk",
+   "icon": "nbs.sk"
+  },
+  "bank-of-lithuania": {
+   "domain": "lb.lt",
+   "icon": "lb.lt"
+  },
+  "bank-of-slovenia": {
+   "domain": "bsi.si",
+   "icon": "bsi.si"
+  },
+  "daiwa-securities": {
+   "domain": "daiwa.jp",
+   "icon": "www.daiwa.jp"
+  },
+  "natixis": {
+   "domain": "natixis.com",
+   "icon": "www.natixis.com"
+  },
+  "tinkoff-t-bank": {
+   "domain": "tbank.ru",
+   "icon": "tbank.ru"
+  },
+  "cathay-financial": {
+   "domain": "cathayholdings.com",
+   "icon": "www.cathayholdings.com"
+  },
+  "e-sun-bank": {
+   "domain": "esunbank.com",
+   "icon": "www.esunbank.com"
+  },
+  "taishin-financial": {
+   "domain": "taishinholdings.com.tw",
+   "icon": null
+  },
+  "landbank-of-the-philippines": {
+   "domain": "landbank.com",
+   "icon": "landbank.com"
+  },
+  "united-bank-limited": {
+   "domain": "ubldigital.com",
+   "icon": null
+  },
+  "islami-bank-bangladesh": {
+   "domain": "islamibankbd.com",
+   "icon": null
+  },
+  "commercial-bank-of-qatar": {
+   "domain": "cbq.qa",
+   "icon": "cbq.qa"
+  },
+  "banco-de-credito-del-peru": {
+   "domain": "viabcp.com",
+   "icon": "www.viabcp.com"
+  },
+  "banco-estado": {
+   "domain": "bancoestado.cl",
+   "icon": "www.bancoestado.cl"
+  },
+  "santander-brasil": {
+   "domain": "santander.com.br",
+   "icon": "santander.com.br"
+  },
+  "piraeus-bank": {
+   "domain": "piraeusbank.gr",
+   "icon": "piraeusbank.gr"
+  },
+  "kaspi-kz": {
+   "domain": "kaspi.kz",
+   "icon": "kaspi.kz"
+  },
+  "ally": {
+   "domain": "ally.com",
+   "icon": "ally.com"
+  },
+  "china-securities-depository-and-clearing": {
+   "domain": "chinaclear.cn",
+   "icon": null
+  },
+  "japan-securities-depository-center": {
+   "domain": "jasdec.com",
+   "icon": "www.jasdec.com"
+  },
+  "boj-net": {
+   "domain": "boj.or.jp",
+   "icon": "www.boj.or.jp"
+  },
+  "nairobi-securities-exchange": {
+   "domain": "nse.co.ke",
+   "icon": "nse.co.ke"
+  },
+  "athens-exchange": {
+   "domain": "athexgroup.gr",
+   "icon": "athexgroup.gr"
+  },
+  "euronext-lisbon": {
+   "domain": "euronext.com",
+   "icon": "euronext.com"
+  },
+  "astana-international-exchange": {
+   "domain": "aix.kz",
+   "icon": "aix.kz"
+  },
+  "taiwan-depository-and-clearing": {
+   "domain": "tdcc.com.tw",
+   "icon": "www.tdcc.com.tw"
+  },
+  "ficc": {
+   "domain": "dtcc.com",
+   "icon": "dtcc.com"
+  },
+  "nscc": {
+   "domain": "dtcc.com",
+   "icon": "dtcc.com"
+  },
+  "target-instant-payment-settlement": {
+   "domain": "ecb.europa.eu",
+   "icon": "ecb.europa.eu"
+  },
+  "elo": {
+   "domain": "elo.com.br",
+   "icon": "elo.com.br"
+  },
+  "picpay": {
+   "domain": "picpay.com",
+   "icon": "picpay.com"
+  },
+  "stone": {
+   "domain": "stone.com.br",
+   "icon": "stone.com.br"
+  },
+  "spei": {
+   "domain": "banxico.org.mx",
+   "icon": "www.banxico.org.mx"
+  },
+  "codi": {
+   "domain": "banxico.org.mx",
+   "icon": "www.banxico.org.mx"
+  },
+  "ovo": {
+   "domain": "ovo.id",
+   "icon": null
+  },
+  "dana": {
+   "domain": "dana.id",
+   "icon": "dana.id"
+  },
+  "paynow": {
+   "domain": "abs.org.sg",
+   "icon": "abs.org.sg"
+  },
+  "fast": {
+   "domain": "abs.org.sg",
+   "icon": "abs.org.sg"
+  },
+  "duitnow": {
+   "domain": "paynet.my",
+   "icon": "paynet.my"
+  },
+  "touch-n-go": {
+   "domain": "touchngo.com.my",
+   "icon": "www.touchngo.com.my"
+  },
+  "maya": {
+   "domain": "maya.ph",
+   "icon": "maya.ph"
+  },
+  "napas": {
+   "domain": "napas.com.vn",
+   "icon": "napas.com.vn"
+  },
+  "momo": {
+   "domain": "momo.vn",
+   "icon": "momo.vn"
+  },
+  "tenpay": {
+   "domain": "tenpay.com",
+   "icon": "www.tenpay.com"
+  },
+  "kakao-pay": {
+   "domain": "kakaopay.com",
+   "icon": "kakaopay.com"
+  },
+  "naver-pay": {
+   "domain": "naver.com",
+   "icon": "naver.com"
+  },
+  "rakuten-pay": {
+   "domain": "rakuten.co.jp",
+   "icon": "rakuten.co.jp"
+  },
+  "zengin": {
+   "domain": "zengin-net.jp",
+   "icon": "www.zengin-net.jp"
+  },
+  "npp-australia": {
+   "domain": "nppa.com.au",
+   "icon": "nppa.com.au"
+  },
+  "tyro": {
+   "domain": "tyro.com",
+   "icon": "tyro.com"
+  },
+  "interac": {
+   "domain": "interac.ca",
+   "icon": "interac.ca"
+  },
+  "shopify-payments": {
+   "domain": "shopify.com",
+   "icon": "shopify.com"
+  },
+  "bacs": {
+   "domain": "bacs.co.uk",
+   "icon": "bacs.co.uk"
+  },
+  "pay-uk": {
+   "domain": "wearepay.uk",
+   "icon": "wearepay.uk"
+  },
+  "epi-wero": {
+   "domain": "epicompany.eu",
+   "icon": "epicompany.eu"
+  },
+  "target2-securities": {
+   "domain": "ecb.europa.eu",
+   "icon": "ecb.europa.eu"
+  },
+  "paystack": {
+   "domain": "paystack.com",
+   "icon": "paystack.com"
+  },
+  "nibss": {
+   "domain": "nibss-plc.com.ng",
+   "icon": "nibss-plc.com.ng"
+  },
+  "payshap": {
+   "domain": "payshap.co.za",
+   "icon": "payshap.co.za"
+  },
+  "yoco": {
+   "domain": "yoco.com",
+   "icon": "yoco.com"
+  },
+  "mtn-momo": {
+   "domain": "mtn.com",
+   "icon": "mtn.com"
+  },
+  "ghipss": {
+   "domain": "ghipss.net",
+   "icon": "ghipss.net"
+  },
+  "fawry": {
+   "domain": "fawry.com",
+   "icon": "fawry.com"
+  },
+  "instapay-egypt": {
+   "domain": "ipn.eg",
+   "icon": null
+  },
+  "mada": {
+   "domain": "mada.com.sa",
+   "icon": null
+  },
+  "sarie": {
+   "domain": "sama.gov.sa",
+   "icon": null
+  },
+  "aani": {
+   "domain": "aani.ae",
+   "icon": null
+  },
+  "tabby": {
+   "domain": "tabby.ai",
+   "icon": "tabby.ai"
+  },
+  "fast-turkey": {
+   "domain": "tcmb.gov.tr",
+   "icon": "tcmb.gov.tr"
+  },
+  "mir": {
+   "domain": "nspk.ru",
+   "icon": "nspk.ru"
+  },
+  "raast": {
+   "domain": "sbp.org.pk",
+   "icon": "www.sbp.org.pk"
+  },
+  "jazzcash": {
+   "domain": "jazzcash.com.pk",
+   "icon": "jazzcash.com.pk"
+  },
+  "modo": {
+   "domain": "modo.com.ar",
+   "icon": "modo.com.ar"
+  },
+  "nequi": {
+   "domain": "nequi.com.co",
+   "icon": "nequi.com.co"
+  },
+  "yape": {
+   "domain": "yape.com.pe",
+   "icon": "yape.com.pe"
+  },
+  "plin": {
+   "domain": "plin.pe",
+   "icon": "plin.pe"
+  },
+  "sbi-vc-trade": {
+   "domain": "sbivc.co.jp",
+   "icon": "sbivc.co.jp"
+  },
+  "binance-japan": {
+   "domain": "binance.co.jp",
+   "icon": "www.binance.com"
+  },
+  "coinone": {
+   "domain": "coinone.co.kr",
+   "icon": "coinone.co.kr"
+  },
+  "korbit": {
+   "domain": "korbit.co.kr",
+   "icon": "korbit.co.kr"
+  },
+  "coinhako": {
+   "domain": "coinhako.com",
+   "icon": "coinhako.com"
+  },
+  "independent-reserve": {
+   "domain": "independentreserve.com",
+   "icon": "independentreserve.com"
+  },
+  "swyftx": {
+   "domain": "swyftx.com",
+   "icon": "swyftx.com"
+  },
+  "coinspot": {
+   "domain": "coinspot.com.au",
+   "icon": "coinspot.com.au"
+  },
+  "copper": {
+   "domain": "copper.co",
+   "icon": "copper.co"
+  },
+  "sygnum": {
+   "domain": "sygnum.com",
+   "icon": "sygnum.com"
+  },
+  "taurus": {
+   "domain": "taurushq.com",
+   "icon": "taurushq.com"
+  },
+  "paribu": {
+   "domain": "paribu.com",
+   "icon": "paribu.com"
+  },
+  "quidax": {
+   "domain": "quidax.com",
+   "icon": "quidax.com"
+  },
+  "busha": {
+   "domain": "busha.co",
+   "icon": "www.busha.co"
+  },
+  "lemon-cash": {
+   "domain": "lemon.me",
+   "icon": "lemon.me"
+  },
+  "ripio": {
+   "domain": "ripio.com",
+   "icon": "ripio.com"
+  },
+  "foxbit": {
+   "domain": "foxbit.com.br",
+   "icon": "foxbit.com.br"
+  },
+  "transfero": {
+   "domain": "transfero.com",
+   "icon": "transfero.com"
+  },
+  "rain": {
+   "domain": "rain.com",
+   "icon": "rain.com"
+  },
+  "bitoasis": {
+   "domain": "bitoasis.net",
+   "icon": "bitoasis.net"
+  },
+  "hashkey": {
+   "domain": "hashkey.com",
+   "icon": "hashkey.com"
+  },
+  "osl": {
+   "domain": "osl.com",
+   "icon": "osl.com"
+  },
+  "uniswap-labs": {
+   "domain": "uniswap.org",
+   "icon": "uniswap.org"
+  },
+  "chainlink-labs": {
+   "domain": "chainlinklabs.com",
+   "icon": "chainlinklabs.com"
+  },
+  "lido": {
+   "domain": "lido.fi",
+   "icon": "lido.fi"
+  },
+  "aave-labs": {
+   "domain": "aave.com",
+   "icon": "aave.com"
+  },
+  "bitbank": {
+   "domain": "bitbank.cc",
+   "icon": "bitbank.cc"
+  }
+ }
+}

@@ -245,7 +245,7 @@
     const bare = Q.sectors.filter((s) => !by[s.id]).sort((a, b) => b.count - a.count).slice(0, 3 - ranked.length)
       .map((s) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${s.rated} of ${s.count} graded</small></span></a>`).join("");
     return ranked
-      .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("") + bare;
+      .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded with live value, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("") + bare;
   };
   const KEYS = { name: (e) => e.name.toLowerCase(), grade: (e) => e.gradeFine ?? e.grade ?? "~", qel: (e) => e.qel?.[state.scn] ?? 9, value: (e) => val(e) ?? -1, exposed: (e) => (e.qel && val(e) ? val(e) * e.qel[state.scn] : -1), stage: (e) => e.stage ?? -1, stageStatus: (e) => e.stageStatus };
   const filtered = () => {
@@ -354,13 +354,14 @@
       <p class="src">Source: <a href="${esc(d.url)}" rel="noopener">DefiLlama quantum readiness</a>, as of ${dateLabel(d.asOf)}. Context and review leads. A stage set from it is marked secondary.</p>`;
   };
   const crumbFor = (e) => `<div class="crumb"><a href="${U.home}">Grades</a><i>/</i><a href="${U.sector(e.sector)}">${esc(sectorName(e))}</a><i>/</i>${esc(e.name)}</div>`;
+  const siteLink = (e) => (e.website ? `, <a class="site" href="${esc(e.website)}" rel="noopener nofollow">${esc(e.website.replace(/^https?:\/\//, ""))}</a>` : "");
   const entityHTML = (id) => {
     const e = Q.byId.get(id);
     if (!e) return `<p class="empty">No entity with that id. <a href="${U.home}">Back to the grades</a>.</p>`;
     const scale = scaleOf(e);
     const sub = [sectorName(e), e.assetKind, e.symbol, e.country].filter(Boolean).join(", ");
     if (!e.rated) {
-      return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}</p></div></div><div class="big">${grade(null)}</div></div>
+      return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
       <p class="sub">A grade needs at least one reviewed public document on the entity's migration plan.</p>${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
     }
@@ -378,7 +379,7 @@
       extra += e.issuer ? `<h2>Issuer</h2><p class="sub"><a href="${U.entity(e.issuer.id)}"><b>${esc(e.issuer.name)}</b></a> issues this asset. ${e.issuer.rated ? `Its own migration stage is ${e.issuer.stage} (${esc(e.issuer.stageStatus)}). The issuer's key surface is shown here and not scored.` : "Its migration plan has not been reviewed yet."}</p>` : `<h2>Issuer</h2><p class="sub">${e.assetKind === "native" ? "This asset has no issuer. Its keys sit with holders." : "No issuer is linked yet, so its key surface is not assessed."}</p>`;
     }
     const note = e.indicative ? `<div class="notice">Indicative grade. This institution is scored with the same arrival model as chains. The migration stage comes from public statements, and the exposed share is an assumption of 1. It says nothing about internal systems.</div>` : "";
-    return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}</p></div></div></div>
+    return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div></div>
       <p class="lede answer">${esc(answer(e))}</p>
       <div class="egrid"><div class="gauge-card" id="egauge">${egaugeHTML(e, state.scn)}</div><div class="side" id="side">${sideHTML(e)}</div></div>
       <figure class="figure"><div class="legend"><span><i style="background:var(--arrive-a);border:1px solid var(--arrive)"></i>Chance of arrival in each year</span><span><i style="background:var(--expo)"></i>Share still exposed</span><span><i style="background:var(--loss-a)"></i>Expected loss</span></div><div id="chart">${entityChart(e, state.scn)}</div>
