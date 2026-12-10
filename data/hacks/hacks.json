@@ -14,7 +14,7 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-10T08:36:06.793Z",
+ "syncedAt": "2026-12-10T22:45:59.982Z",
  "count": 979,
  "incidents": [
   {
@@ -2182,7 +2182,7 @@
    "bridge": false,
    "target": "NFTfi",
    "language": "Solidity",
-   "description": "A vulnerability in Limit Break’s Payment Processor allowed an attacker to abuse users’ existing token and NFT approvals to transfer assets without a legitimate marketplace purchase. Payment Processor V2 on Ethereum was exploited first, and V3 contained the same vulnerability. Limit Break paused V3 where possible, while whitehats transferred vulnerable NFTs to safe custody because V2 could not be paused and ApeChain V3 could not immediately be paused. The same underlying approval flaw could be used in reverse against WETH approvals, resulting in 660 WETH being stolen along with other tokens before whitehats could secure it ",
+   "description": "A vulnerability in Limit Break’s Payment Processor allowed an attacker to abuse users’ existing token and NFT approvals to transfer assets without a legitimate marketplace purchase. Payment Processor V2 on Ethereum was exploited first, and V3 contained the same vulnerability. Limit Break paused V3 where possible, while whitehats transferred vulnerable NFTs to safe custody because V2 could not be paused and ApeChain V3 could not immediately be paused. The same underlying approval flaw could be used in reverse against WETH approvals, resulting in 660 WETH being stolen along with other tokens before whitehats could secure it",
    "source": null,
    "defillamaId": null,
    "ai": null
@@ -4842,7 +4842,7 @@
    "bridge": false,
    "target": "DeFi Protocol",
    "language": "Solidity",
-   "description": " A deprecated Thetanuts Finance Index Vault was exploited through an integer-division rounding flaw in its mint accounting. Using a flash loan, the attacker reduced the index token supply to a minimal level and repeatedly minted replacement shares while required underlying-token deposits rounded to zero, allowing the attacker to retain assets redeemed from the vault. The attacker extracted 105,471.499078 USDC plus residual option-token positions. About one hour later, a whitehat used the same vulnerability to secure approximately $2M of assets from another vulnerable legacy vault",
+   "description": "A deprecated Thetanuts Finance Index Vault was exploited through an integer-division rounding flaw in its mint accounting. Using a flash loan, the attacker reduced the index token supply to a minimal level and repeatedly minted replacement shares while required underlying-token deposits rounded to zero, allowing the attacker to retain assets redeemed from the vault. The attacker extracted 105,471.499078 USDC plus residual option-token positions. About one hour later, a whitehat used the same vulnerability to secure approximately $2M of assets from another vulnerable legacy vault",
    "source": null,
    "defillamaId": "1085",
    "ai": null
@@ -11737,7 +11737,7 @@
    "name": "OcelotDex",
    "classification": "Token & Share Accounting",
    "technique": "Infinite Mint",
-   "amountUsd": 980000,
+   "amountUsd": 4900000,
    "returnedUsd": null,
    "chains": [
     "Ethereum"
@@ -11745,7 +11745,7 @@
    "bridge": false,
    "target": "DeFi Protocol",
    "language": "Solidity",
-   "description": "Shezmu's vault contract vulnerability allowed unauthorized minting of ShezUSD stablecoin without collateral, bypassing required checks and enabling attackers to mint unlimited ShezUSD and borrow assets to drain $4.9M. After negotiation, 80% was recovered.",
+   "description": "On September 20, 2024 OcelotDex (a DEX gateway on Zetachain) suffered an infinite mint exploit draining $4.9 million when attackers exploited a vulnerability in the smart contract minting functionality that failed to enforce supply caps, creating unbounded tokens to flood the market and exchange for stable assets.",
    "source": null,
    "defillamaId": "4095",
    "ai": null
@@ -11756,7 +11756,7 @@
    "name": "OcelotDex",
    "classification": "Token & Share Accounting",
    "technique": "Infinite Mint",
-   "amountUsd": 4900000,
+   "amountUsd": 980000,
    "returnedUsd": null,
    "chains": [
     "Ethereum"
@@ -11764,7 +11764,7 @@
    "bridge": false,
    "target": "DeFi Protocol",
    "language": "Solidity",
-   "description": "On September 20, 2024 OcelotDex (a DEX gateway on Zetachain) suffered an infinite mint exploit draining $4.9 million when attackers exploited a vulnerability in the smart contract minting functionality that failed to enforce supply caps, creating unbounded tokens to flood the market and exchange for stable assets.",
+   "description": "Shezmu's vault contract vulnerability allowed unauthorized minting of ShezUSD stablecoin without collateral, bypassing required checks and enabling attackers to mint unlimited ShezUSD and borrow assets to drain $4.9M. After negotiation, 80% was recovered.",
    "source": null,
    "defillamaId": "4095",
    "ai": null
