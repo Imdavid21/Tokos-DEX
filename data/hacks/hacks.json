@@ -14,7 +14,7 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-09T18:04:33.706Z",
+ "syncedAt": "2026-12-10T03:03:30.902Z",
  "count": 977,
  "incidents": [
   {
@@ -1363,7 +1363,7 @@
    "classification": "Frontend & Infrastructure",
    "technique": "Key Leaked via Infrastructure",
    "amountUsd": 6360000000,
-   "returnedUsd": null,
+   "returnedUsd": 6360000000,
    "chains": [
     "Ethereum",
     "Bitcoin",
