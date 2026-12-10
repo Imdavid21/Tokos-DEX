@@ -263,8 +263,8 @@
       const pips = e.stage == null ? '<span class="dim">n/a</span>' : `<span class="pips" title="Stage ${e.stage} of 5">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i <= e.stage ? "f" : ""}"></i>`).join("")}</span>`;
       const vc = v == null ? '<span class="dim">n/a</span>' : `${money(v)}<small class="kind">${MKIND[e.market.kind]}</small>`;
       const ex = v != null && e.qel ? money(v * q) : '<span class="dim">n/a</span>';
-      if (!e.rated) return `<tr class="nr-row" data-href="${U.entity(e.id)}"><td class="l who">${thumb(e)}<a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></td><td class="l">${grade(null)}</td><td class="l dim" colspan="5">No reviewed evidence yet</td></tr>`;
-      return `<tr data-href="${U.entity(e.id)}"><td class="l who">${thumb(e)}<a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></td><td class="l">${grade(g)}</td><td>${exp}</td><td>${vc}</td><td class="hide-s">${ex}</td><td class="l hide-s">${pips}</td><td class="l hide-s"><span class="ev ${KIND[e.stageStatus] ?? ""}"><i></i>${esc(e.stageStatus)}</span></td></tr>`;
+      if (!e.rated) return `<tr class="nr-row" data-href="${U.entity(e.id)}"><td class="l who"><div class="wh">${thumb(e)}<span class="wn"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></span></div></td><td class="l">${grade(null)}</td><td class="l dim" colspan="5">No reviewed evidence yet</td></tr>`;
+      return `<tr data-href="${U.entity(e.id)}"><td class="l who"><div class="wh">${thumb(e)}<span class="wn"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></span></div></td><td class="l">${grade(g)}</td><td>${exp}</td><td>${vc}</td><td class="hide-s">${ex}</td><td class="l hide-s">${pips}</td><td class="l hide-s"><span class="ev ${KIND[e.stageStatus] ?? ""}"><i></i>${esc(e.stageStatus)}</span></td></tr>`;
     }).join("") || '<tr><td class="l" colspan="7">No entity matches. <button type="button" class="ghost" data-reset>Reset filters</button></td></tr>';
     return { rows, more: xs.length > n, count: `${Math.min(xs.length, n)} of ${xs.length} matching` };
   };

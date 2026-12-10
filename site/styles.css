@@ -319,3 +319,6 @@ i.up{font-style:normal;color:var(--verdigris)}i.dn{font-style:normal;color:var(-
 h2{margin-top:44px}
 @media (max-width:640px){.tile{grid-template-columns:1fr}.tile small{text-align:left;max-width:none}}
 .duo .panel>div:last-child{gap:10px}.hero{padding-bottom:20px}
+
+/* Entity cell: logo beside a name and category block, so wrapped names stay indented */
+td.who .wh{display:flex;align-items:flex-start;gap:12px}td.who .wh .thumb{float:none;flex:none;margin:1px 0 0}td.who .wn{min-width:0;display:block}td.who .wn a{display:block;line-height:1.25}td.who .wn small{margin-top:2px}
