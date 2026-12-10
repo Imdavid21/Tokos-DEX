@@ -14,9 +14,47 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-10T03:03:30.902Z",
- "count": 977,
+ "syncedAt": "2026-12-10T08:36:06.793Z",
+ "count": 979,
  "incidents": [
+  {
+   "id": "astroport-2026-12-08",
+   "date": "2026-12-08",
+   "name": "Astroport",
+   "classification": "Oracle Manipulation",
+   "technique": "Spot Price Manipulation",
+   "amountUsd": 6850,
+   "returnedUsd": null,
+   "chains": [
+    "Terra2"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "On December 8, 2026, two Astroport concentrated-liquidity pools on Terra experienced an exploit involving their internal price oracles. A series of deposits and withdrawals introduced artificial price observations that were later incorporated into the pools' oracle calculations, causing liquidity to be repositioned around inaccurate valuations. Subsequent trades resulted in approximately $6,850 in reported liquidity-provider losses. Astroport upgraded its 166 Terra concentrated-liquidity pools on December 9 and announced plans to compensate affected liquidity providers",
+   "source": null,
+   "defillamaId": "3117",
+   "ai": null
+  },
+  {
+   "id": "skate-amm-2026-12-08",
+   "date": "2026-12-08",
+   "name": "Skate AMM",
+   "classification": null,
+   "technique": null,
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Skate"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "On December 8, 2026, Skate disclosed a security incident involving a configuration issue in Skate AMM's periphery infrastructure. The team reported that the issue had been resolved, affected liquidity pools had been replenished, and normal operations had resumed without losses to users. The precise technical cause, affected networks, and financial impact have not been publicly established",
+   "source": null,
+   "defillamaId": "6246",
+   "ai": null
+  },
   {
    "id": "dorkfi-2026-12-07",
    "date": "2026-12-07",
