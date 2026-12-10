@@ -237,8 +237,8 @@
   const topHTML = () => {
     const by = {};
     Q.entities.forEach((e) => { const v = e.rated && e.qel ? val(e) : null; if (!v) return; const r = (by[e.sector] ||= { n: 0, value: 0, x: 0 }); r.n++; r.value += v; r.x += v * e.qel[state.scn]; });
-    const ranked = Q.sectors.filter((s) => by[s.id]).map((s) => ({ s, ...by[s.id] })).sort((a, b) => b.x - a.x).slice(0, 3);
-    const bare = Q.sectors.filter((s) => !by[s.id]).sort((a, b) => b.count - a.count).slice(0, 3 - ranked.length)
+    const ranked = Q.sectors.filter((s) => by[s.id]).map((s) => ({ s, ...by[s.id] })).sort((a, b) => b.x - a.x).slice(0, 4);
+    const bare = Q.sectors.filter((s) => !by[s.id]).sort((a, b) => b.count - a.count).slice(0, 4 - ranked.length)
       .map((s) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${s.rated} of ${s.count} graded</small></span></a>`).join("");
     return ranked
       .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded with live value, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("") + bare;
@@ -278,7 +278,7 @@
     const sel = (v, cur) => (String(v) === String(cur) ? " selected" : "");
     const r = rowsPart();
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
-    return `<section class="hero"><canvas class="swarm" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
+    return `<section class="hero"><div class="hero-grid"><div class="hero-copy">
         <h1>Quantum readiness for <em>finance</em> and crypto</h1>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
