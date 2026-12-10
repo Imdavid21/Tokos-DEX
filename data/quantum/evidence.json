@@ -34,7 +34,7 @@
   }
  },
  "stageScale": [
-  "No plan",
+  "No plan found",
   "Draft proposals",
   "Testnet or accepted spec",
   "Opt-in on mainnet",
@@ -46,8 +46,7 @@
   "primary": "Stage from the entity's own or an official published document",
   "inherited": "Stage inherited from a parent stack's published plan",
   "secondary": "Stage from secondary reporting, primary link pending",
-  "default": "No evidence found, stage 0 assumed by default",
-  "unrated": "No evidence reviewed yet, no grade given"
+  "default": "No evidence found, stage 0 assumed by default"
  },
  "params": {
   "e0": {

@@ -143,11 +143,12 @@
    "id": "polygon",
    "name": "Polygon",
    "chainId": 137,
-   "status": "default",
-   "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
+   "status": "primary",
+   "stage": 1,
+   "basis": "Polygon's own blog of 3 December 2026 says native post-quantum signature verification is live on the Polygon devnet, with the Amoy testnet next and Polygon Chain mainnet after, and that the chain is on track to verify ML-DSA natively with SLH-DSA to follow. It is devnet only, with no testnet or mainnet path live, so this is stage 1.",
    "sector": "chain",
-   "llama": "Polygon"
+   "llama": "Polygon",
+   "source": "https://polygon.technology/blog/polygon-post-quantum-readiness"
   },
   {
    "id": "scroll",
@@ -458,6 +459,28 @@
    "basis": "DefiLlama's quantum readiness page for Monad (8 December 2026): MIP-24 (draft) adds an SLH-DSA-SHA2-128s verification precompile for recovery and rotation keys, with no activation date. Category Labs' Flexible Authentication draft would let an account add ML-DSA keys and retire its ECDSA key, but its implementation spec is deferred. No post-quantum precompile or wallet runs on mainnet yet. Usable today: None. Secondary, the primary document is still to be linked.",
    "source": "https://defillama.com/quantum-readiness",
    "llama": "Monad"
+  },
+  {
+   "id": "tempo",
+   "name": "Tempo",
+   "chainId": 4217,
+   "sector": "chain",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Tempo's own blog of 3 December 2026 commits to making the chain post-quantum secure by the end of Q1 2027, covering wallets, Tempo Zones and consensus, with post-quantum cryptography as the default and upgradeable components. It is a dated commitment with no code or testnet shown, so this is stage 1.",
+   "source": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+   "llama": "Tempo"
+  },
+  {
+   "id": "stacks",
+   "name": "Stacks",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Stacks' own blog says Stacks Labs has run post-quantum R&D through 2026, that a Clarity contract on mainnet required a quantum resistant signature before releasing sBTC funds, and that protocol level post-quantum block signing and a post-quantum vault are targeted for April 2027. Contract level verification on mainnet with no protocol path or audited account counts as stage 2, the same rule as Stellar and Starknet.",
+   "source": "https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027",
+   "llama": "Stacks"
   }
  ],
  "assets": [
