@@ -716,10 +716,10 @@
     // Hero: a sunflower of dots, one per error-corrected qubit the attack needs, with the reported ones lit.
     const hero = () => {
       const h = P0.hero; if (!h) return "";
-      const W = 960, H = 440, R = 205, c = R / Math.sqrt(h.total); let d = "";
-      for (let i = 0; i < h.total; i++) { const r = c * Math.sqrt(i + 0.5), a = i * 2.399963229728653, rad = 1.5 + ((i * 7919) % 11) / 10; d += `<circle cx="${(W / 2 + r * Math.cos(a)).toFixed(1)}" cy="${(H / 2 + r * Math.sin(a)).toFixed(1)}" r="${rad.toFixed(1)}"${i < h.lit ? ' class="on"' : ""}/>`; }
-      const lr = c * Math.sqrt(h.lit) + 10;
-      return `<figure class="phero"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(h.cap)}">${d}<circle cx="${W / 2}" cy="${H / 2}" r="${lr.toFixed(1)}" class="ring"/><path d="M${(W / 2 + lr * 0.71).toFixed(1)} ${(H / 2 - lr * 0.71).toFixed(1)}L${W / 2 + 250} ${H / 2 - 150}h60" class="ln"/><text x="${W / 2 + 318}" y="${H / 2 - 154}" class="big">${h.lit} exist</text><text x="${W / 2 + 318}" y="${H / 2 - 134}">${h.total.toLocaleString("en-US")} needed</text></svg><figcaption>${esc(h.cap)}</figcaption></figure>`;
+      const W = 720, H = 230, cx = 290, cy = H / 2, rx = 272, ry = 104, k = 1 / Math.sqrt(h.total); let d = "";
+      for (let i = 0; i < h.total; i++) { const r = k * Math.sqrt(i + 0.5), a = i * 2.399963229728653, rad = 1.2 + ((i * 7919) % 11) / 11; d += `<circle cx="${(cx + rx * r * Math.cos(a)).toFixed(1)}" cy="${(cy + ry * r * Math.sin(a)).toFixed(1)}" r="${rad.toFixed(1)}"${i < h.lit ? ' class="on"' : ""}/>`; }
+      const f = k * Math.sqrt(h.lit) * 1.12, lx = rx * f, ly = ry * f;
+      return `<figure class="phero"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(h.cap)}">${d}<ellipse cx="${cx}" cy="${cy}" rx="${lx.toFixed(1)}" ry="${ly.toFixed(1)}" class="ring"/><path d="M${(cx + lx * 0.6).toFixed(1)} ${(cy - ly * 0.8).toFixed(1)}L${cx + 290} 40h22" class="ln"/><text x="${cx + 318}" y="38" class="big">${h.lit} exist</text><text x="${cx + 318}" y="56">${h.total.toLocaleString("en-US")} needed</text></svg><figcaption>${esc(h.cap)}</figcaption></figure>`;
     };
     const url = (ctx.site ?? "") + U.research;
     const words = JSON.stringify([P0.abstract, P0.sections]).split(/\s+/).length, mins = Math.max(1, Math.round(words / 230));
@@ -730,10 +730,10 @@
     const secs = P0.sections.map((sec, i) => `<section id="s${i + 1}"><h2>${i + 1}. ${esc(sec.title)}</h2>${sec.blocks.map(block).join("")}</section>`).join("");
     const refs = [...num.keys()].map((k) => { const r = P0.refs[k]; let host = r.url; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch { /* keep the address */ } return `<li id="ref-${num.get(k)}">${esc(r.text)}. <a href="${esc(r.url)}" rel="noopener">${esc(host)}</a></li>`; }).join("");
     return `<article class="paper">
-    ${hero()}
     <header class="phead"><h1>${esc(P0.title)}</h1>
     <p class="psub">${esc(P0.subtitle)}</p>
-    <p class="pmeta"><span>Research note ${P0.number}</span><span><a href="${esc(P0.author.url)}" rel="noopener">${esc(P0.author.name)}</a></span><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span><span>Version ${esc(P0.version)}, updated <time datetime="${esc(P0.updated)}">${dateLabel(P0.updated)}</time></span><span>${mins} minute read</span></p></header>
+    <p class="pmeta"><span>Research note ${P0.number}</span><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span><span>${mins} minute read</span></p></header>
+    ${hero()}
     <section class="pabs" id="abstract"><h2>Abstract</h2>${abs}</section>
     ${finds}
     ${nums}
