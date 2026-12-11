@@ -322,3 +322,17 @@ h2{margin-top:44px}
 
 /* Entity cell: logo beside a name and category block, so wrapped names stay indented */
 td.who .wh{display:flex;align-items:flex-start;gap:12px}td.who .wh .thumb{float:none;flex:none;margin:1px 0 0}td.who .wn{min-width:0;display:block}td.who .wn a{display:block;line-height:1.25}td.who .wn small{margin-top:2px}
+
+/* Ethereum Foundation plan: milestone rail with a Today marker */
+.mtl{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border)}
+.mtl li{position:relative;padding:18px 14px 14px 0;font-size:13px;color:var(--muted)}
+.mtl li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--border);}
+.mtl li b{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--text);margin-bottom:4px}
+.mtl li span{display:block}
+.mtl li.past::before{background:var(--muted)}
+.mtl li.today::before{background:var(--text);box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 18%,transparent)}
+.mtl li.today{color:var(--text)}
+.mtl li em{display:inline-block;margin-top:6px;font-style:normal;font-size:11px;font-weight:600;border:1px solid var(--text);border-radius:99px;padding:1px 8px}
+.mtl li.next{color:var(--text)}
+table.lay td{vertical-align:top;font-size:13px}
+@media(max-width:720px){.mtl{grid-template-columns:repeat(2,1fr)}}

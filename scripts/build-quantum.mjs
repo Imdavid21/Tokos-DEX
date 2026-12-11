@@ -249,6 +249,10 @@ try {
   console.log(`tracker: ${rows.filter((r) => r.entity).length}/${rows.length} rows matched to entities`);
 } catch { /* no tracker file yet */ }
 
+// Ethereum Foundation post-quantum site (pq.ethereum.org): own-source plan for Ethereum. Context for the stage, never a grade input.
+let ethpq = null;
+try { ethpq = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/ethpq.json"), "utf8")); } catch { /* none */ }
+
 // Post-Quantum Index (pqi.fyi): third party scores for ten chains, matched by id. Context and review leads only, never moves a grade.
 let pqi = null;
 try {
@@ -323,7 +327,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, aliases, institutionLadder, defillama: dl, tracker, pqi, hacks,
+  sectors, entities, aliases, institutionLadder, defillama: dl, tracker, pqi, ethpq, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

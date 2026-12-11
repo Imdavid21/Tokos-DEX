@@ -1,0 +1,40 @@
+{
+ "source": "Ethereum Foundation, PQAI 27 (pq.ethereum.org)",
+ "url": "https://pq.ethereum.org/",
+ "checked": "2026-12-11",
+ "target": "H1 2027",
+ "note": "Facts copied by hand from the Ethereum Foundation's own post-quantum site as it stood on 11 December 2026. The site is a plan, so it is context for the stage and never a grade on its own.",
+ "milestones": [
+  {"when": "Mar 2014", "text": "Quantum safe accounts first proposed", "state": "past"},
+  {"when": "Mar 2024", "text": "Quantum emergency plan", "state": "past"},
+  {"when": "Oct 2026", "text": "Second post-quantum research workshop, Cambridge", "state": "past"},
+  {"when": "Nov 2026", "text": "Devcon 8 keynote on the post-quantum transition", "state": "past"},
+  {"when": "Dec 2026", "text": "Post-quantum devnets running on the consensus and execution layers", "state": "today"},
+  {"when": "Q1 2027", "text": "Hegotá on mainnet: opt-in post-quantum accounts, frame transactions", "state": "next"},
+  {"when": "Q1 or Q2 2027", "text": "Izar on mainnet: PQ Gasper or PQ Orbit, not chosen yet", "state": "next"},
+  {"when": "H1 2027", "text": "Target: Ethereum is post-quantum", "state": "next"}
+ ],
+ "layers": [
+  {"layer": "Execution", "today": "ECDSA", "plan": "Accounts gain programmable authentication so they can adopt post-quantum signatures, then retire ECDSA. Frame transactions (EIP-8141) are scheduled for Hegotá."},
+  {"layer": "Consensus", "today": "BLS", "plan": "Validators move to hash-based signatures. Key registration (EIP-8483) is scheduled for Hegotá. The consensus path, PQ Gasper with leanVM or PQ Orbit without it, was left open on 10 December."},
+  {"layer": "Data", "today": "KZG", "plan": "Blob commitments move to hash-based ones (EIP-8479). No step in Hegotá, leanDA sampling is listed for Izar."},
+  {"layer": "All layers", "today": "Code", "plan": "Client code is hardened with formal verification and client diversity, continuously."}
+ ],
+ "devnets": [
+  {"name": "pq-devnet-1", "text": "Running since 27 November 2026 with all eight consensus clients, validators sign with hash-based XMSS."},
+  {"name": "pq-devnet-2", "text": "Launched 8 December 2026 to test it at larger scale. pq-devnet-3 is next."},
+  {"name": "Daisugi", "text": "Persistent testnet since September 2026, the first devnet to make user transactions post-quantum."}
+ ],
+ "updates": [
+  {"date": "2026-12-10", "title": "FOCIL leaves Hegotá; key registration is scheduled", "text": "ACDC #193 declined FOCIL for Hegotá and scheduled validator post-quantum key registration (EIP-8483) and EIP-8365."},
+  {"date": "2026-12-10", "title": "pq-orbit: the fastest path to post-quantum consensus", "text": "An Ethlabs proposal for a minimal change to Gasper that does not wait on leanVM."},
+  {"date": "2026-12-08", "title": "PQAI #2: Hegotá on mainnet in Q1 2027", "text": "The Foundation favors releasing Hegotá in Q1 2027 and says the work is its first priority."}
+ ],
+ "calls": [
+  {"date": "2026-12-14", "time": "14:00 UTC", "title": "All Core Devs Testing #107"},
+  {"date": "2026-12-15", "time": "14:00 UTC", "title": "PQAI Community Call: App and Wallet Impact"},
+  {"date": "2026-12-16", "time": "09:00 UTC", "title": "P2P networking #13"},
+  {"date": "2026-12-17", "time": "14:00 UTC", "title": "All Core Devs Execution #251, final Hegotá scope"}
+ ],
+ "users": "Users need to do nothing today and no practical attack is known. The site says to ignore anyone asking you to migrate or register keys. Post-quantum accounts are being tested and arrive through existing wallets."
+}

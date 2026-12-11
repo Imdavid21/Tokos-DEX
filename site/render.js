@@ -412,7 +412,7 @@
     if (!e.rated) {
       return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div><div class="big">${grade(null)}</div></div>
       <p class="lede answer">${esc(answer(e))}</p>
-      <div id="dlive">${liveBox(e)}</div>${unratedBody(e)}${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
+      <div id="dlive">${liveBox(e)}</div>${unratedBody(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
     }
     const sc = Q.scenarios;
     const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
@@ -435,7 +435,7 @@
       <figcaption>Expected loss is the red area as a share of the blue area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early. Change the scenario to see how the answer moves.</figcaption></figure>
       <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
-      <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${roadBox(e)}${pqiBox(e)}
+      <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
       <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
   };
@@ -476,6 +476,21 @@
     return `<h2>Industry timeline</h2><p class="sub">Standards, research results and announcements that shaped post-quantum plans for chains, from the Post-Quantum Index. Context only.</p><ol class="tline">${tl}</ol>
       <h2>Reports and independent trackers</h2><ol class="tline">${tr}</ol>
       <p class="sub">Data from <span class="src"><a href="${esc(P.url)}" rel="noopener">${esc(P.source)}</a></span>, data of ${esc(P.generatedAt)}. It never sets a grade here.</p>`;
+  };
+  const ethBox = (e) => {
+    const P = Q.ethpq;
+    if (!P || e.id !== "ethereum") return "";
+    const ms = P.milestones.map((m) => `<li class="${esc(m.state)}"><b>${esc(m.when)}</b><span>${esc(m.text)}</span>${m.state === "today" ? "<em>Today</em>" : ""}</li>`).join("");
+    const ly = P.layers.map((l) => `<tr><td class="l"><b>${esc(l.layer)}</b></td><td>${esc(l.today)}</td><td class="l">${esc(l.plan)}</td></tr>`).join("");
+    const dv = P.devnets.map((d) => `<li><b>${esc(d.name)}</b><span>${esc(d.text)}</span></li>`).join("");
+    const up = P.updates.map((u) => `<li><time datetime="${esc(u.date)}">${esc(u.date)}</time><span>${esc(u.title)}<small>${esc(u.text)}</small></span></li>`).join("");
+    const cl = P.calls.map((c) => `<li><time datetime="${esc(c.date)}">${esc(c.date)}</time><span>${esc(c.title)}<small>${esc(c.time)}</small></span></li>`).join("");
+    return `<h2>Ethereum Foundation plan</h2><p class="sub">The Foundation targets ${esc(P.target)} for a post-quantum Ethereum. This is its own plan, so it supports the stage shown above and does not raise it until a path is live on mainnet.</p>
+      <ol class="mtl">${ms}</ol>
+      <div class="table-wrap"><table class="facts lay"><thead><tr><th class="l">Layer</th><th>Today</th><th class="l">Plan</th></tr></thead><tbody>${ly}</tbody></table></div>
+      <h3>Devnets</h3><ul class="pqsrc">${dv}</ul>
+      <div class="duo"><div><h3>Latest decisions</h3><ol class="tline">${up}</ol></div><div><h3>Upcoming public calls</h3><ol class="tline">${cl}</ol></div></div>
+      <p class="sub">${esc(P.users)} Source: <span class="src"><a href="${esc(P.url)}" rel="noopener">${esc(P.source)}</a></span>, checked ${esc(P.checked)}.</p>`;
   };
   const pqiBox = (e) => {
     const P = Q.pqi, p = P?.protocols.find((x) => x.entities.includes(e.id));
