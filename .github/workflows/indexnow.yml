@@ -1,0 +1,22 @@
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "site/**", "lib/**", "scripts/build-pages.mjs"]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every sitemap URL"
+        type: boolean
+        default: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the deploy, then ping IndexNow
+        run: |
+          sleep 150
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.all }}" = "true" ]; then node scripts/indexnow.mjs --all; else node scripts/indexnow.mjs; fi

@@ -531,6 +531,22 @@
       ${Object.keys(by).sort().reverse().map((d) => `<div class="panel chgbox"><div class="ph"><h3><time datetime="${esc(d)}">${dateLabel(d)}</time></h3><span class="dim">${by[d].length} ${by[d].length === 1 ? "change" : "changes"}</span></div><ul class="chg">${by[d].map(chgRow).join("")}</ul></div>`).join("") || '<p class="empty">No changes logged yet.</p>'}`;
   };
 
+  // Questions people and assistants ask about PQAI. One source for the Method page, its FAQPage data, llms.txt and the markdown pages.
+  const faq = () => {
+    const n = Q.entities.length, live = Q.entities.filter((e) => e.sector === "chain" && e.stage >= 3 && e.stageStatus !== "default").map((e) => e.name);
+    const joinList = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+    return [
+      ["What is PQAI?", `PQAI grades quantum readiness for finance and crypto. It covers ${n.toLocaleString("en-US")} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains, and links every grade to the public evidence behind it. It is made by uddalak.xyz.`],
+      ["How is a quantum readiness grade calculated?", `A grade bands quantum expected loss, the share of an entity's value still exposed when a quantum computer can break its signatures. The loss is averaged over arrival dates drawn from a lognormal curve fitted to the Global Risk Institute 2025 expert survey, with a median of 12.4 years. Exposure stays at its starting level until a post-quantum path is live, then decays. Bands run A under 1%, B 1 to 5%, C 5 to 15%, D 15 to 35% and E 35% or more.`],
+      ["What does a C grade mean?", "A C means 5 to 15% of value is expected to be lost to a future quantum attack. Most graded entities are C because few have a post-quantum path live. Each band splits in thirds, so C1 has the lowest loss in C and C3 the highest."],
+      ["What does a default grade mean?", "Where no public document on an entity's post-quantum migration was found, PQAI holds it at stage 0 and marks it default, which grades C3. A default is not a finding that no programme exists. It means nothing public was found."],
+      ["Which blockchains have a post-quantum path live today?", live.length ? `${joinList(live)} offer a post-quantum path on mainnet as of ${dateLabel(Q.referenceDate)}. Most other chains are at stage 0 or 1, with drafts, testnets or roadmaps.` : "No chain has a reviewed post-quantum path on mainnet yet."],
+      ["Can a quantum computer break bitcoin today?", "No. A practical attack on bitcoin signatures needs on the order of 1,200 error-corrected logical qubits, and the largest machine reported has 96. The risk is real for the coming decade, and the sound response is to migrate on a schedule. PQAI research note 1 sets the December 2026 warnings against the public record."],
+      ["How often is PQAI updated?", "Market values and chain data refresh from public feeds, and the grades rebuild every six hours. A stage changes only when a person reviews a public document and links it. The Changes page logs every change."],
+      ["How do I get the data or cite it?", `Read the free JSON API under /api/v1 or connect an MCP client to /api/mcp. No key is needed. Cite the entity page URL with the grade, the model version and the data date, for example ${cite(Q.byId.get("ethereum") ?? Q.entities[0])}`],
+    ];
+  };
+
   // Method
   const methodHTML = () => {
     const P = Q.parameters, sc = Q.scenarios;
@@ -569,7 +585,9 @@
     <h2>Machine access</h2>
     <p class="sub">Every page here is plain HTML that reads without JavaScript. Assistants and programs can use the <span class="src"><a href="${U.agents}">API and MCP server</a></span>, which serve the same data and say how to cite it.</p>
     <h2>Independence</h2>
-    <p class="sub">No entity pays for a grade or a change to one.</p>`;
+    <p class="sub">No entity pays for a grade or a change to one.</p>
+    <h2>Questions</h2>
+    ${faq().map(([q, an]) => `<h3>${esc(q)}</h3><p class="sub">${esc(an)}</p>`).join("")}`;
   };
 
   // Hacks database since AI (DefiLlama). Rendered by the build; the browser only filters the rows.
@@ -805,6 +823,6 @@
     ctx, PAGE, U, SECTOR,
     setData, setHacks, setPaper, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
     homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qYearAt, liveBox, liveStrip, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
-    answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
+    answer, cite, faq, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };
 });

@@ -26,6 +26,7 @@ let files = 0;
 const write = (rel, body) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); files++; };
 const json = (rel, obj) => write(rel, JSON.stringify(obj) + "\n");
 
+const INDEXNOW_KEY = "7c1f9a4e2b5d4d3c8a6e0f1b9d2c4a58";
 // Structured data
 const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "PQAI", url: `${SITE}/` };
 const DATASET = {
@@ -44,17 +45,17 @@ const jsonldFor = (rt) => {
   const m = R.meta(rt), u = `${SITE}${R.pathOf(rt)}`;
   const web = (type, extra) => ({ "@type": type, "@id": u, url: u, name: m.title, description: m.description, inLanguage: "en", dateModified: Q.referenceDate, isPartOf: { "@id": `${SITE}/#site` }, publisher: { "@id": ORG["@id"] }, ...extra });
   switch (rt.name) {
-    case "home": return graph(ORG, { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "PQAI", description: m.description, publisher: { "@id": ORG["@id"] }, inLanguage: "en" }, DATASET);
+    case "home": return graph(ORG, { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "PQAI", description: m.description, publisher: { "@id": ORG["@id"] }, inLanguage: "en", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE}/api/v1/search?q={search_term_string}` }, "query-input": "required name=search_term_string" } }, DATASET);
     case "sector": { const s = Q.sectors.find((x) => x.id === rt.id); return graph(web("CollectionPage", { about: { "@id": DATASET["@id"] } }), crumbs([["Grades", "/"], [s.label, R.pathOf(rt)]])); }
     case "entity": {
       const e = Q.byId.get(rt.id);
       return graph(web("WebPage", {
-        about: { "@type": INST.has(e.sector) ? "Organization" : "Thing", name: e.name, ...(e.country ? { location: e.country } : {}) },
+        about: { "@type": INST.has(e.sector) ? "Organization" : "Thing", name: e.name, ...(e.country ? { location: e.country } : {}), ...(e.symbol ? { alternateName: [e.symbol, ...(e.aliases ?? []).slice(0, 5)] } : {}), ...(e.website || e.wikidata ? { sameAs: [e.website, e.wikidata ? `https://www.wikidata.org/wiki/${e.wikidata}` : null].filter(Boolean) } : {}), ...(e.website ? { url: e.website } : {}) },
         mainEntity: { "@type": "PropertyValue", name: "Quantum readiness grade", value: e.rated ? e.gradeFine ?? e.grade : "Not rated", description: R.answer(e) },
         citation: (e.sources ?? []).map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })), isBasedOn: { "@id": DATASET["@id"] },
       }), crumbs([["Grades", "/"], [R.SECTOR[e.sector] ?? e.sector, R.U.sector(e.sector)], [e.name, R.pathOf(rt)]]));
     }
-    case "method": return graph(web("TechArticle", { headline: "How quantum readiness is graded", about: "Quantum expected loss", author: { "@id": ORG["@id"] } }));
+    case "method": return graph(web("TechArticle", { headline: "How quantum readiness is graded", about: "Quantum expected loss", author: { "@id": ORG["@id"] } }), { "@type": "FAQPage", "@id": `${u}#faq`, mainEntity: R.faq().map(([q, an]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: an } })) });
     case "research": return graph({ "@type": "FAQPage", "@id": `${u}#faq`, mainEntity: (P?.sections ?? []).flatMap((x) => x.blocks).filter((b) => b.t === "qa").map((b) => ({ "@type": "Question", name: b.q, acceptedAnswer: { "@type": "Answer", text: lib.plain(b.a) } })) }, web("Article", { image: `${SITE}/og-research.png`,  headline: P?.title, datePublished: P?.published, dateModified: P?.dataDate, author: { "@type": "Organization", name: P?.author.name, url: P?.author.url }, about: ["Post-quantum cryptography", "Quantum computing", "AI cryptanalysis", "Bitcoin"], citation: Object.values(P?.refs ?? {}).map((r) => ({ "@type": "CreativeWork", name: r.text, url: r.url })) }));
     case "roadmap": return graph(web("CollectionPage", { isBasedOn: { "@type": "Dataset", name: "postAIstatus.com post-quantum tracker", url: Q.tracker?.url, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Person", name: Q.tracker?.author } } }));
     case "hacks": return graph(web("WebPage", {}), { "@type": "Dataset", "@id": `${SITE}/hacks#dataset`, name: "Crypto hacks database since AI", description: m.description, url: u, creator: { "@id": ORG["@id"] }, isAccessibleForFree: true, temporalCoverage: `${H?.since}/${H?.incidents[0]?.date}`, isBasedOn: { "@type": "Dataset", name: "DefiLlama hacks", url: "https://defillama.com/hacks" }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/v1/hacks.json` }] });
@@ -68,13 +69,15 @@ const TPL = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
 const a = (s) => R.esc(s);
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const fileOf = (rt) => ({ home: "index.html", sector: `s/${rt.id}.html`, entity: `e/${rt.id}.html`, missing: "404.html" }[rt.name] ?? `${rt.name}.html`);
+const mdPath = (rt) => (rt.name === "home" ? "/index.md" : `${R.pathOf(rt)}.md`);
 const page = (rt) => {
   R.prepare(rt);
   const missing = rt.name === "missing", p = R.pathOf(rt), m = R.meta(rt), body = R.render(rt), canonical = missing ? null : `${SITE}${p}`;
   const alt = rt.name === "entity" ? `/api/v1/entities/${rt.id}.json` : rt.name === "home" ? "/api/v1/index.json" : rt.name === "hacks" ? "/api/v1/hacks.json" : null;
   const head = [
     `<meta property="og:type" content="${rt.name === "research" ? "article" : "website"}">`,
-    ...(rt.name === "research" && P ? [`<link rel="alternate" type="text/markdown" href="/research.md">`, `<meta property="og:image" content="${SITE}/og-research.png">`, `<meta property="article:published_time" content="${P.published}">`, `<meta property="article:modified_time" content="${P.updated ?? P.published}">`, `<meta name="citation_title" content="${a(P.title)}">`, `<meta name="citation_author" content="${a(P.author.name)}">`, `<meta name="citation_publication_date" content="${P.published.replace(/-/g, "/")}">`, `<meta name="citation_technical_report_institution" content="PQAI">`, `<meta name="citation_technical_report_number" content="${P.number}">`, `<meta name="citation_public_url" content="${a(canonical)}">`] : []), '<meta property="og:site_name" content="PQAI">',
+    ...(rt.name === "research" && P ? [`<meta property="og:image" content="${SITE}/og-research.png">`, `<meta property="article:published_time" content="${P.published}">`, `<meta property="article:modified_time" content="${P.updated ?? P.published}">`, `<meta name="citation_title" content="${a(P.title)}">`, `<meta name="citation_author" content="${a(P.author.name)}">`, `<meta name="citation_publication_date" content="${P.published.replace(/-/g, "/")}">`, `<meta name="citation_technical_report_institution" content="PQAI">`, `<meta name="citation_technical_report_number" content="${P.number}">`, `<meta name="citation_public_url" content="${a(canonical)}">`] : []), '<meta property="og:site_name" content="PQAI">',
+    ...(missing ? [] : [`<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">`, `<link rel="alternate" type="text/markdown" href="${mdPath(rt)}">`, `<link rel="api-catalog" href="/.well-known/api-catalog">`]),
     `<meta property="og:title" content="${a(m.title)}">`, `<meta property="og:description" content="${a(m.description)}">`,
     canonical ? `<meta property="og:url" content="${a(canonical)}">` : "", `<meta name="twitter:card" content="${rt.name === "research" ? "summary_large_image" : "summary"}">`,
     missing ? '<meta name="robots" content="noindex">' : "", alt ? `<link rel="alternate" type="application/json" href="${alt}">` : "",
@@ -109,6 +112,7 @@ write("robots.txt", `# PQAI welcomes search engines and AI crawlers. Every page 
 # Guide for language models: ${SITE}/llms.txt  API and MCP: ${SITE}/agents
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: GPTBot
@@ -127,6 +131,17 @@ User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
+User-agent: Googlebot
+User-agent: Google-CloudVertexBot
+User-agent: GoogleOther
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Meta-ExternalFetcher
+User-agent: cohere-ai
+User-agent: YouBot
+User-agent: Diffbot
+User-agent: Bytespider
+User-agent: PetalBot
 Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
@@ -147,11 +162,20 @@ const facts = [
   "Not rated means no public document on the entity's post-quantum migration has been reviewed. It is not a finding that no programme exists.",
   `Cite as: PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}, followed by the entity page URL. Example: ${R.cite(Q.byId.get("ethereum") ?? Q.entities[0])}`,
 ];
-write("llms.txt", [`# PQAI`, "", intro, "", ...facts, "",
+const LLMS = [`# PQAI`, "", intro, "", ...facts, "",
   "## Start here", "",
   `- [Method and sources](${lib.url(R.U.method)}): the model, every parameter with its kind and sources, limits and independence`,
   `- [API and MCP](${lib.url(R.U.agents)}): JSON API under /api/v1 and an MCP server at ${SITE}/api/mcp, free and keyless`,
-  `- [Full text](${SITE}/llms-full.txt): every grade, its evidence and sources as plain text in one file`, "",
+  `- [Full text](${SITE}/llms-full.txt): every grade, its evidence and sources as plain text in one file`,
+  ...(P ? [`- [Research note ${P.number}](${lib.url(R.U.research)}): ${P.title}. Markdown copy at ${SITE}/research.md`] : []), "",
+  "## How to use this site", "",
+  `- Every page has a markdown copy. Add .md to any page path, for example ${SITE}/e/ethereum.md, or send the header Accept: text/markdown.`,
+  `- One entity as JSON: ${SITE}/api/v1/entities/<id>.json. Search: ${SITE}/api/v1/search?q=<words>. Full OpenAPI description: ${SITE}/api/v1/openapi.json.`,
+  `- MCP server at ${SITE}/api/mcp, streamable HTTP, no key. Tools: ${R.MCP_TOOLS.map(([t]) => t).join(", ")}. Discovery files: ${SITE}/.well-known/api-catalog and ${SITE}/.well-known/mcp/server-card.json.`,
+  "- Quote a grade with its notch, expected loss, model version and data date. Say when an entity is default, because that means nothing public was found.",
+  "- Context panels (roadmaps, hacks, the Ethereum Foundation plan, the Post-Quantum Index) never set a grade. Say so if you use them.", "",
+  "## Questions and answers", "",
+  ...R.faq().flatMap(([q, an]) => [`### ${q}`, an, ""]),
   "## Sectors", "", ...Q.sectors.map((s) => `- [${s.label}](${lib.url(R.U.sector(s.id))}): ${s.count} tracked, ${s.rated} graded`), "",
   "## Graded institutions", "", ...gradedInst.map(line), "",
   "## Blockchains with a sourced stage", "", ...sourcedChains.map(line), "",
@@ -163,7 +187,8 @@ write("llms.txt", [`# PQAI`, "", intro, "", ...facts, "",
   ...(P ? [`- [Research note ${P.number}](${lib.url(R.U.research)}): ${P.title}. ${P.description} Markdown copy at ${SITE}/research.md`] : []), "",
   "## Optional", "",
   `- [All entities as JSON](${SITE}/api/v1/entities.json)`, `- [One entity as JSON](${SITE}/api/v1/entities/ethereum.json): swap in any id`,
-  `- [OpenAPI](${SITE}/api/v1/openapi.json)`, `- [Sitemap](${SITE}/sitemap.xml)`, ""].join("\n"));
+  `- [OpenAPI](${SITE}/api/v1/openapi.json)`, `- [Sitemap](${SITE}/sitemap.xml)`, `- [API catalog](${SITE}/.well-known/api-catalog)`, `- [MCP server card](${SITE}/.well-known/mcp/server-card.json)`, ""].join("\n");
+write("llms.txt", LLMS);
 
 const compact = (e) => `- ${e.name}${e.country ? ` (${e.country})` : ""}: ${e.rated ? `${e.gradeFine ?? e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage}, ${e.stageStatus}` : "not rated"}. ${lib.url(R.U.entity(e.id))}`;
 const bySector = (id, pred = () => true) => Q.entities.filter((e) => e.sector === id && pred(e));
@@ -180,6 +205,34 @@ full.push("# Changes", "", ...(Q.changes ?? []).map((c) => `- ${c.date} ${c.kind
 if (P) write("research.md", `# ${lib.paperText()}\n`);
 if (P) full.push(`# Research note ${P.number}`, "", lib.paperText(), "");
 write("llms-full.txt", full.join("\n"));
+
+// Markdown copy of every page, for assistants that prefer text. Served at <path>.md and for Accept: text/markdown.
+const mdHead = (rt, m) => `# ${m.title}\n\nCanonical: ${SITE}${R.pathOf(rt)}\nData as of ${Q.referenceDate}, model ${Q.version}. ${m.description}\n\n`;
+const mdFoot = `\n\n---\nPQAI, ${SITE}. Guide for language models: ${SITE}/llms.txt. API and MCP: ${SITE}/agents.\n`;
+const mdBody = (rt) => {
+  switch (rt.name) {
+    case "home": return LLMS;
+    case "sector": return Q.entities.filter((e) => e.sector === rt.id).map(compact).join("\n");
+    case "entity": return lib.entityText(Q.byId.get(rt.id)).replace(/^## /, "### ");
+    case "method": return `${lib.methodText()}\n\n## Questions\n\n${R.faq().map(([q, an]) => `### ${q}\n\n${an}`).join("\n\n")}`;
+    case "roadmap": return lib.roadmapText();
+    case "hacks": return lib.hacksText();
+    case "changes": return (Q.changes ?? []).map((c) => `- ${c.date} ${c.kind}: ${c.text}`).join("\n");
+    case "agents": return `Free read only access with no key.\n\n- JSON API: ${SITE}/api/v1/index.json, OpenAPI at ${SITE}/api/v1/openapi.json\n- MCP server: ${SITE}/api/mcp (streamable HTTP). Tools: ${R.MCP_TOOLS.map(([t, d]) => `${t} (${d})`).join("; ")}\n- Guides: ${SITE}/llms.txt and ${SITE}/llms-full.txt`;
+    default: return "";
+  }
+};
+for (const rt of routes) {
+  if (rt.name === "research") continue;
+  const m = R.meta(rt), body = mdBody(rt);
+  if (body) write(mdPath(rt).slice(1), rt.name === "home" ? body : mdHead(rt, m) + body + mdFoot);
+}
+
+// Discovery files: RFC 9727 API catalog, an MCP server card, and the IndexNow key.
+const wk = (rel, obj) => write(`.well-known/${rel}`, JSON.stringify(obj, null, 2) + "\n");
+wk("api-catalog", { linkset: [{ anchor: `${SITE}/api/v1/`, "service-desc": [{ href: `${SITE}/api/v1/openapi.json`, type: "application/vnd.oai.openapi+json" }], "service-doc": [{ href: `${SITE}/agents`, type: "text/html" }], "describedby": [{ href: `${SITE}/llms.txt`, type: "text/plain" }] }, { anchor: `${SITE}/api/mcp`, "service-doc": [{ href: `${SITE}/agents`, type: "text/html" }], "service-desc": [{ href: `${SITE}/.well-known/mcp/server-card.json`, type: "application/json" }] }] });
+wk("mcp/server-card.json", { name: "xyz.uddalak.pqai/quantum-readiness", title: "PQAI", description: intro.slice(2), version: Q.version, websiteUrl: `${SITE}/`, documentationUrl: `${SITE}/agents`, remotes: [{ type: "streamable-http", url: `${SITE}/api/mcp` }], authentication: { required: false }, tools: R.MCP_TOOLS.map(([name, description]) => ({ name, description })) });
+write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 
 // JSON API
 const CITE = `PQAI, <entity> quantum readiness, <grade>, model ${Q.version}, data of ${R.dateLabel(Q.referenceDate)}. <entity page URL>`;
