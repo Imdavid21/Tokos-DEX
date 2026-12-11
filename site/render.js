@@ -713,13 +713,23 @@
     };
     const block = (b) => (b.t === "p" ? `<p>${rich(b.x)}</p>` : b.t === "h3" ? `<h3>${esc(b.x)}</h3>` : b.t === "list" ? `<ul>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`
       : b.t === "olist" ? `<ol>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : b.t === "table" ? table(b) : b.t === "fig" ? fig(b.id) : b.t === "quote" ? `<p class="pq">${esc(b.x)}</p>` : b.t === "qa" ? `<h3>${esc(b.q)}</h3><p>${rich(b.a)}</p>` : "");
-    // Hero: a sunflower of dots, one per error-corrected qubit the attack needs, with the reported ones lit.
+    // Hero: character art, rings of glyphs whose weight follows distance from the centre. Decorative.
     const hero = () => {
-      const h = P0.hero; if (!h) return "";
-      const W = 720, H = 230, cx = 290, cy = H / 2, rx = 272, ry = 104, k = 1 / Math.sqrt(h.total); let d = "";
-      for (let i = 0; i < h.total; i++) { const r = k * Math.sqrt(i + 0.5), a = i * 2.399963229728653, rad = 1.2 + ((i * 7919) % 11) / 11; d += `<circle cx="${(cx + rx * r * Math.cos(a)).toFixed(1)}" cy="${(cy + ry * r * Math.sin(a)).toFixed(1)}" r="${rad.toFixed(1)}"${i < h.lit ? ' class="on"' : ""}/>`; }
-      const f = k * Math.sqrt(h.lit) * 1.12, lx = rx * f, ly = ry * f;
-      return `<figure class="phero"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(h.cap)}">${d}<ellipse cx="${cx}" cy="${cy}" rx="${lx.toFixed(1)}" ry="${ly.toFixed(1)}" class="ring"/><path d="M${(cx + lx * 0.6).toFixed(1)} ${(cy - ly * 0.8).toFixed(1)}L${cx + 290} 40h22" class="ln"/><text x="${cx + 318}" y="38" class="big">${h.lit} exist</text><text x="${cx + 318}" y="56">${h.total.toLocaleString("en-US")} needed</text></svg><figcaption>${esc(h.cap)}</figcaption></figure>`;
+      const C = 60, Rw = 15, W = 720, H = 240, px = W / C, py = H / Rw, ramp = " .-=+*#%@";
+      const rows = [];
+      for (let r = 0; r < Rw; r++) {
+        const main = { x: [], t: "" }, tint = { x: [], t: "" };
+        for (let c = 0; c < C; c++) {
+          const u = ((c + 0.5) / C - 0.5) * 2 * (W / H) * 0.62, v = ((r + 0.5) / Rw - 0.5) * 2;
+          const d = Math.pow(Math.pow(Math.abs(u), 3) + Math.pow(Math.abs(v), 3), 1 / 3), n = (((c * 73856093) ^ (r * 19349663)) >>> 0) % 100 / 100;
+          const k = Math.max(0, Math.min(1, 0.5 + 0.5 * Math.cos(d * 7.2) - (d > 1.75 ? (d - 1.75) * 2 : 0) + (n - 0.5) * 0.22));
+          const ch = ramp[Math.round(k * (ramp.length - 1))]; if (ch === " ") continue;
+          const g = k < 0.62 ? tint : main; g.x.push((c * px + px / 2).toFixed(0)); g.t += ch === "." ? "·" : ch;
+        }
+        const y = (r * py + py * 0.72).toFixed(0);
+        rows.push(`${main.t ? `<text y="${y}" x="${main.x.join(" ")}">${esc(main.t)}</text>` : ""}${tint.t ? `<text y="${y}" x="${tint.x.join(" ")}" class="v">${esc(tint.t)}</text>` : ""}`);
+      }
+      return `<figure class="phero" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" text-anchor="middle">${rows.join("")}</svg></figure>`;
     };
     const url = (ctx.site ?? "") + U.research;
     const words = JSON.stringify([P0.abstract, P0.sections]).split(/\s+/).length, mins = Math.max(1, Math.round(words / 230));

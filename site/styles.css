@@ -340,7 +340,7 @@ table.lay td{vertical-align:top;font-size:13px}
 
 /* research note: one narrow column set like a paper */
 .paper{max-width:720px;margin:0 auto;padding-top:34px;font:18px/1.66 var(--font-paper);color:var(--text)}
-.paper h1{font:600 clamp(30px,4.8vw,46px)/1.12 var(--font-paper);letter-spacing:-.018em;margin:0 0 14px;text-align:left}
+.paper h1{font:600 clamp(24px,4.9vw,37px)/1.16 var(--font-paper);letter-spacing:-.018em;margin:0 0 14px;text-align:left;text-wrap:balance}
 .paper .psub{font-size:20px;line-height:1.45;color:var(--muted);margin:0 0 20px}
 .paper .pmeta{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;padding:12px 0;border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border);font:13px/1.5 var(--font-mono);color:var(--muted)}
 .paper .pmeta span+span::before{content:"/";margin:0 10px;opacity:.5}.paper .pmeta a{text-decoration:underline;text-underline-offset:3px}
@@ -381,15 +381,12 @@ table.lay td{vertical-align:top;font-size:13px}
 .paper .pfind{margin:0 0 30px}.paper .pfind h2{font-size:15px;font-family:var(--font-sans);letter-spacing:0;margin:0 0 10px}.paper .pfind ol{font-size:17px;line-height:1.55}.paper .pfind li{margin-bottom:8px}
 .paper .pcite h2{font:600 15px var(--font-sans);letter-spacing:0;margin:0 0 8px;color:var(--text)}.paper .pcite p{margin:0 0 10px}.paper .pcite pre{font:12.5px/1.5 var(--font-mono);background:var(--fill);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:0 0 10px;color:var(--text)}
 .paper figure[id]{scroll-margin-top:96px}
-.paper .phero{margin:26px 0 0}.paper .phero svg{display:block;width:100%;height:auto;font:11px var(--font-mono);fill:var(--muted);color:var(--muted)}.phero circle{fill:var(--text);opacity:.2}.phero circle.on{opacity:1}
-.phero .ring{fill:none;stroke:var(--text);stroke-width:1;opacity:.55;stroke-dasharray:3 4}.phero .ln{fill:none;stroke:var(--text);stroke-width:1;opacity:.55}.phero .big{fill:var(--text);color:var(--text);font-weight:600;font-size:14px}
-.paper .phero figcaption{margin:8px 0 0}
+.paper .phero{margin:26px 0 0;background:#000;border-radius:12px;overflow:hidden}.paper .phero svg{display:block;width:100%;height:auto;font:600 13px var(--font-mono);fill:#fff;color:#fff}.phero .v{fill:#a78bfa;color:#a78bfa}
 .paper .pq{font:400 italic 27px/1.3 var(--font-paper);margin:34px 0;padding:22px 0;border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);text-wrap:balance}
 .pwaf{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;font:14px/1.5 var(--font-sans)}.pwg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.pwg i{aspect-ratio:1;border-radius:2px;background:var(--fill-2);border:1px solid var(--border)}.pwg i.on{background:var(--ember);border-color:var(--ember)}
 .paper .pwaf ul{list-style:none;margin:0;padding:0}.paper .pwaf li{display:grid;grid-template-columns:14px 1fr;gap:10px;margin:0 0 10px;padding:0}.pwaf li i{width:12px;height:12px;border-radius:2px;margin-top:4px;background:var(--fill-2);border:1px solid var(--border)}.pwaf li i.on{background:var(--ember);border-color:var(--ember)}
 .prail{display:grid;grid-template-columns:repeat(5,1fr);font:13.5px/1.4 var(--font-sans);border-top:1px solid var(--border-strong);margin-top:6px}.prail>div{position:relative;padding:16px 10px 0 0}.prail>div::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--text)}
 .prail>div.none::before{background:var(--bg);border:1px solid var(--border-strong);box-sizing:border-box}.prail b{display:block;font:600 15px var(--font-mono);margin-bottom:4px}.prail .none b{color:var(--muted);font-weight:400}.prail span{color:var(--muted)}
-@media(max-width:640px){.paper .phero svg{font-size:15px}.phero .big{font-size:19px}}
 .paper .refs{font:14px/1.55 var(--font-sans);padding-left:30px}.paper .refs li{margin:0 0 8px;overflow-wrap:anywhere}.paper .refs li:target{background:var(--fill-2);outline:6px solid var(--fill-2);border-radius:2px}
 .paper .refs a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}.paper .refs a:hover{color:var(--text)}
 .paper .pcite{font:13px/1.55 var(--font-sans);color:var(--muted);margin:34px 0 0;padding-top:16px;border-top:1px solid var(--border);overflow-wrap:anywhere}

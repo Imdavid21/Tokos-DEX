@@ -7,11 +7,6 @@
  "published": "2026-12-11",
  "version": "1.2",
  "updated": "2026-12-11",
- "hero": {
-  "total": 1200,
-  "lit": 96,
-  "cap": "Each dot is one error-corrected qubit that an attack on a bitcoin key needs. The 96 bright dots are what has been reported so far."
- },
  "findings": [
   "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.",
   "Breaking a bitcoin key needs about 1,200 error-corrected qubits. The most reported so far is 96, and IBM plans 200 for 2029.",
