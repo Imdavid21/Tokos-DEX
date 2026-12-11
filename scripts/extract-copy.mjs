@@ -42,7 +42,13 @@ export function extract() {
       push(w, sec.title);
       for (const b of sec.blocks) { if (b.t === "table") tab(w, b); else if (b.items) b.items.forEach((x) => push(w, x)); else if (b.x) push(w, b.x); }
     });
-    Object.entries(P.figures).forEach(([k, g]) => { push(k, g.cap); g.groups.forEach((gr) => { push(k, gr.label); gr.rows.forEach((r) => { push(k, r.when); push(k, r.text); }); }); });
+    (P.findings ?? []).forEach((x) => push("findings", x));
+    Object.entries(P.figures).forEach(([k, g]) => {
+      push(k, g.cap);
+      (g.groups ?? []).forEach((gr) => { push(k, gr.label); gr.rows.forEach((r) => { push(k, r.when); push(k, r.text); }); });
+      (g.rows ?? []).forEach((r) => { push(k, r.when); push(k, r.text); });
+      (g.cols ?? []).forEach((c) => { push(k, c.title); push(k, c.claim); c.cells.forEach((x) => push(k, x)); });
+    });
     Object.entries(P.refs).forEach(([k, r]) => push(`ref ${k}`, r.text));
   }
   return out;

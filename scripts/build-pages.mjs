@@ -73,7 +73,8 @@ const page = (rt) => {
   const missing = rt.name === "missing", p = R.pathOf(rt), m = R.meta(rt), body = R.render(rt), canonical = missing ? null : `${SITE}${p}`;
   const alt = rt.name === "entity" ? `/api/v1/entities/${rt.id}.json` : rt.name === "home" ? "/api/v1/index.json" : rt.name === "hacks" ? "/api/v1/hacks.json" : null;
   const head = [
-    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="PQAI">',
+    `<meta property="og:type" content="${rt.name === "research" ? "article" : "website"}">`,
+    ...(rt.name === "research" && P ? [`<meta name="citation_title" content="${a(P.title)}">`, `<meta name="citation_author" content="${a(P.author.name)}">`, `<meta name="citation_publication_date" content="${P.published.replace(/-/g, "/")}">`, `<meta name="citation_technical_report_institution" content="PQAI">`, `<meta name="citation_technical_report_number" content="${P.number}">`, `<meta name="citation_public_url" content="${a(canonical)}">`] : []), '<meta property="og:site_name" content="PQAI">',
     `<meta property="og:title" content="${a(m.title)}">`, `<meta property="og:description" content="${a(m.description)}">`,
     canonical ? `<meta property="og:url" content="${a(canonical)}">` : "", '<meta name="twitter:card" content="summary">',
     missing ? '<meta name="robots" content="noindex">' : "", alt ? `<link rel="alternate" type="application/json" href="${alt}">` : "",
@@ -169,7 +170,7 @@ const paperText = (p) => {
   const num = new Map();
   const t = (s) => String(s).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, "$1").replace(/\[([a-z0-9]+)\]/g, (m, k) => { if (!p.refs[k]) return m; if (!num.has(k)) num.set(k, num.size + 1); return `[${num.get(k)}]`; });
   const tab = (x) => [x.cap, ...x.rows.map((r) => `- ${r.map(t).join(" / ")}`)];
-  const out = [p.title, `${p.author.name}, ${R.dateLabel(p.published)}. Page: ${lib.url(R.U.research)}`, "", "## Abstract", "", ...p.abstract.map(t), "", ...tab(p.numbers), ""];
+  const out = [p.title, `${p.author.name}, ${R.dateLabel(p.published)}. Page: ${lib.url(R.U.research)}`, "", "## Abstract", "", ...p.abstract.map(t), "", "## Key findings", "", ...(p.findings ?? []).map((x, i) => `${i + 1}. ${t(x)}`), "", ...tab(p.numbers), ""];
   p.sections.forEach((sec, i) => {
     out.push(`## ${i + 1}. ${sec.title}`, "");
     for (const b of sec.blocks) {
@@ -177,7 +178,7 @@ const paperText = (p) => {
       else if (b.t === "h3") out.push(`### ${b.x}`, "");
       else if (b.t === "list" || b.t === "olist") out.push(...b.items.map((x, j) => `${b.t === "olist" ? `${j + 1}.` : "-"} ${t(x)}`), "");
       else if (b.t === "table") out.push(...tab(b), "");
-      else if (b.t === "fig") { const g = p.figures[b.id]; out.push(t(g.cap), ...g.groups.flatMap((gr) => gr.rows.map((r) => `- ${gr.label}, ${r.when}: ${r.text}${r.ref ? " " + t(r.ref) : ""}`)), ""); }
+      else if (b.t === "fig") { const g = p.figures[b.id]; out.push(t(g.cap + (g.ref ? " " + g.ref : "")), ...(g.groups ?? []).flatMap((gr) => gr.rows.map((r) => `- ${gr.label}, ${r.when}: ${r.text}${r.ref ? " " + t(r.ref) : ""}`)), ...(g.rows ?? []).map((r) => `- ${r.when}: ${t(r.text)}${r.ref ? " " + t(r.ref) : ""}`), ...(g.cols ?? []).map((c) => `- ${c.title}. ${c.claim} ${c.cells.map((x, i) => `${g.head[i]}: ${x}`).join(". ")}.`), ""); }
     }
   });
   out.push("## References", "", ...[...num.keys()].map((k) => `[${num.get(k)}] ${p.refs[k].text}. ${p.refs[k].url}`));
