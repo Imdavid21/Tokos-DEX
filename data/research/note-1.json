@@ -5,7 +5,7 @@
  "subtitle": "A reading of the evidence after the encryption scare of December 2026.",
  "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record and show what is broken, what is withheld and where this is heading.",
  "published": "2026-12-11",
- "version": "1.2",
+ "version": "1.3",
  "updated": "2026-12-11",
  "findings": [
   "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.",
@@ -274,6 +274,10 @@
     },
     {
      "t": "p",
+     "x": "Not every large institution framed it that way. BlackRock's digital assets research team calls post-quantum migration \"a manageable challenge from a technical perspective\" and writes that \"advantage remains decidedly with the Defense\" [blackrockq]. It also notes that \"quantum-negative\" headlines weigh on digital asset prices, though the drag is hard to measure [blackrockq]."
+    },
+    {
+     "t": "p",
      "x": "We do not claim intent. We do propose a test for any future warning. Either the result is published, or independent reviewers publish an assessment of it. The lattice papers met that test on 30 November, two weeks late. The withheld finding has not met it yet."
     }
    ]
@@ -322,7 +326,7 @@
      "t": "list",
      "items": [
       "**Recorded traffic.** The NSA says adversaries are already collecting encrypted data to decrypt later [f1202]. The fix is deployed at scale. 73% of browser connections to Cloudflare use post-quantum encryption, and about 70% of UK internet traffic is protected [cfleap] [register]. Internal networks lag behind.",
-      "**Signatures.** A forged signature cannot be repaired afterwards, and few systems have migrated. Cloudflare upgraded encryption first and left authentication for later, and now plans both by 2027 [cfleap]. Bitcoin has two draft proposals with no activation path, and 34.1% of its supply sits behind public keys already on chain [llamaq].",
+      "**Signatures.** A forged signature cannot be repaired afterwards, and few systems have migrated. Cloudflare upgraded encryption first and left authentication for later, and now plans both by 2027 [cfleap]. Bitcoin has two draft proposals with no activation path, and 34.1% of its supply sits behind public keys already on chain [llamaq]. BlackRock counts nearly 7 million bitcoin, about 35% of supply, in addresses open to this kind of attack, and cites Chainalysis for 2.3 to 3.7 million bitcoin that may be lost for good and so could never migrate [blackrockq].",
       "**Young replacements.** Rainbow, a finalist in the US standards contest, was broken on a laptop in 2022 [rainbow]. HAWK fell in 2026. Reviewers therefore ask for hybrids that pair a new scheme with an old one [cirg]."
      ]
     }
@@ -346,6 +350,10 @@
     {
      "t": "p",
      "x": "Four institutions report a post-quantum system in production. They are [Stripe](/e/stripe), [Toss](/e/toss), [Anchorage Digital](/e/anchorage-digital) and [Trezor](/e/trezor). Fifteen banks have published a plan or a pilot, and none has reported production use. Five central banks have run pilots. Among 427 blockchains, three offer a post-quantum path on mainnet, namely [Near](/e/near), [Algorand](/e/algorand) and [Bittensor](/e/bittensor)."
+    },
+    {
+     "t": "p",
+     "x": "BlackRock's review of seven large chains reads the same way. It finds plans in varying stages, none at completed network wide protection, and no adopted migration roadmap for Hyperliquid or Avalanche. In its words the plans show \"preparation for a longer-term risk, rather than completed network-wide protection\" [blackrocksc]."
     },
     {
      "t": "p",
@@ -1103,6 +1111,14 @@
   "g2029": {
    "text": "Google, a 2029 timeline for post-quantum cryptography migration, 2026",
    "url": "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/"
+  },
+  "blackrockq": {
+   "text": "BlackRock Digital Assets Research, quantum computing and blockchains, 2026",
+   "url": "https://www.blackrock.com/us/individual/literature/whitepaper/quantum-whitepaper.pdf"
+  },
+  "blackrocksc": {
+   "text": "BlackRock Digital Assets Research, smart contract blockchains, 2026",
+   "url": "https://www.blackrock.com/us/individual/literature/whitepaper/smart-contract-blockchains.pdf"
   }
  }
 }
