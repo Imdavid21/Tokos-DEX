@@ -302,8 +302,7 @@
     </div>
     <div class="table-wrap"><table id="tbl"><thead><tr>${th("name", "Entity", "l sortable")}${th("grade", "Grade", "l sortable")}${th("qel", "Expected loss", "sortable")}${th("value", "Value, live", "sortable")}${th("exposed", "Value exposed", "sortable hide-s")}${th("stage", "Migration stage", "l hide-s sortable")}${th("stageStatus", "Evidence", "l hide-s sortable")}</tr></thead><tbody id="rows">${r.rows}</tbody></table></div>
     <div class="more"><button type="button" class="pillbtn" id="more"${r.more ? "" : " hidden"}>Show more</button></div>
-    <p class="note-s" id="count" hidden>${r.count}</p>
-    <p class="disclaimer">Every entity has a grade. ${ents.filter((e) => e.stageStatus !== "default").length} of ${ents.length} rest on a public document. The other ${ents.filter((e) => e.stageStatus === "default").length} are marked default: no public plan was found, so the model assumes stage 0. A default is not a finding that no programme exists, and it moves up when a plan, pilot or rollout is linked. Institution grades are indicative.</p>`;
+    <p class="note-s" id="count" hidden>${r.count}</p>`;
   };
 
   // Entity
