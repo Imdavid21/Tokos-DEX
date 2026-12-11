@@ -30,6 +30,7 @@ const report = (kind, s, id, msg) => { console[kind === "ERROR" ? "error" : "log
 for (const s of extract()) {
   for (const [id, re] of banned) if (re.test(s.text.replace(/\{x\}/g, "x"))) report("ERROR", s, id, `matches ${re}`);
   const body = s.text.replace(/\{x\}/g, "x");
+  if (s.file.startsWith("data/research/") && !String(s.line).startsWith("ref ") && /:/.test(body)) report("ERROR", s, "R1", "no colons in research prose");
   if (/\b([A-Z][a-z]+ ){2,}[A-Z][a-z]+\b/.test(body) && ![...titleOk].some((t) => body.includes(t))) report("ERROR", s, "J1", "title case, use sentence case");
   if (/\b[A-Z]{4,}\b/.test(body) && !/\b(USDC|USDT|PYUSD|RLUSD|USDG|WBTC|WETH|APY|LLTV|AAA|IBM|CSV|DEFI|ETH|BTC)\b/.test(body)) report("WARN", s, "E21", "all caps word");
   for (const sent of body.split(/(?<=[.?!])\s+(?=[A-Z])/)) { const n = sent.split(/\s+/).length; if (n > 28) report("WARN", s, "B2", `${n} word sentence`); }

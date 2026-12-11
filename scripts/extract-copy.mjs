@@ -40,13 +40,15 @@ export function extract() {
     P.sections.forEach((sec, i) => {
       const w = `s${i + 1}`;
       push(w, sec.title);
-      for (const b of sec.blocks) { if (b.t === "table") tab(w, b); else if (b.items) b.items.forEach((x) => push(w, x)); else if (b.x) push(w, b.x); }
+      for (const b of sec.blocks) { if (b.t === "table") tab(w, b); else if (b.items) b.items.forEach((x) => push(w, x)); else if (b.t === "qa") { push(w, b.q); push(w, b.a); } else if (b.x) push(w, b.x); }
     });
+    if (P.hero) push("hero", P.hero.cap);
     (P.findings ?? []).forEach((x) => push("findings", x));
     Object.entries(P.figures).forEach(([k, g]) => {
       push(k, g.cap);
       (g.groups ?? []).forEach((gr) => { push(k, gr.label); gr.rows.forEach((r) => { push(k, r.when); push(k, r.text); }); });
       (g.rows ?? []).forEach((r) => { push(k, r.when); push(k, r.text); });
+      (g.legend ?? []).forEach((x) => push(k, x[1]));
       (g.cols ?? []).forEach((c) => { push(k, c.title); push(k, c.claim); c.cells.forEach((x) => push(k, x)); });
     });
     Object.entries(P.refs).forEach(([k, r]) => push(`ref ${k}`, r.text));

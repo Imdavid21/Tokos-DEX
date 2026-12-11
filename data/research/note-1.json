@@ -3,9 +3,15 @@
  "number": 1,
  "title": "What AI and quantum computers have broken, and what they have not",
  "subtitle": "A reading of the evidence after the encryption scare of December 2026.",
- "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record: what is broken, what is withheld and where this is heading.",
+ "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record and show what is broken, what is withheld and where this is heading.",
  "published": "2026-12-11",
- "version": "1.1",
+ "version": "1.2",
+ "updated": "2026-12-11",
+ "hero": {
+  "total": 1200,
+  "lit": 96,
+  "cap": "Each dot is one error-corrected qubit that an attack on a bitcoin key needs. The 96 bright dots are what has been reported so far."
+ },
  "findings": [
   "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.",
   "Breaking a bitcoin key needs about 1,200 error-corrected qubits. The most reported so far is 96, and IBM plans 200 for 2029.",
@@ -260,6 +266,10 @@
      "x": "None of these statements is false on its face. Their shared flaw is urgency without size. A warning that says \"a big deal\" and gives no detail leaves a reader nothing to measure, so a market prices the worst case."
     },
     {
+     "t": "quote",
+     "x": "Their shared flaw is urgency without size."
+    },
+    {
      "t": "p",
      "x": "The incentives are worth stating as facts. On the first trading day after the rumor, Cloudflare closed up 11.8%, Palo Alto Networks up 10.1% and Anthropic up 15.86% [f1201] (Figure 6). The companies that issue these warnings also sell the models, the network or the security products. Cloudflare says its post-quantum upgrades are free [cfleap]."
     },
@@ -307,7 +317,11 @@
    "blocks": [
     {
      "t": "p",
-     "x": "Calm about December is no reason for comfort about the decade. Three exposures are real now."
+     "x": "Calm about December is no reason for comfort about the decade. Three exposures are real now, and Figure 8 shows the one that is specific to bitcoin."
+    },
+    {
+     "t": "fig",
+     "id": "exposed"
     },
     {
      "t": "list",
@@ -324,11 +338,11 @@
    "blocks": [
     {
      "t": "p",
-     "x": "This part is for the banks, payment networks, exchanges and chains that appear in [our grades](/). The scare asked each of them one question in public: what have you done about this?"
+     "x": "This part is for the banks, payment networks, exchanges and chains that appear in [our grades](/). The scare asked each of them one question in public. What have you done about this?"
     },
     {
      "t": "p",
-     "x": "Most have not answered. We track 654 institutions. For 37 we found a public document that shows a plan, a pilot or a live system (Figure 8). The other 617 sit at a default grade. A default means we found nothing public. It does not mean nothing exists."
+     "x": "Most have not answered. We track 654 institutions. For 37 we found a public document that shows a plan, a pilot or a live system (Figure 9). The other 617 sit at a default grade. A default means we found nothing public. It does not mean nothing exists."
     },
     {
      "t": "fig",
@@ -336,15 +350,19 @@
     },
     {
      "t": "p",
-     "x": "Four institutions report a post-quantum system in production: [Stripe](/e/stripe), [Toss](/e/toss), [Anchorage Digital](/e/anchorage-digital) and [Trezor](/e/trezor). Fifteen banks have published a plan or a pilot, and none has reported production use. Five central banks have run pilots. Among 427 blockchains, three offer a post-quantum path on mainnet: [Near](/e/near), [Algorand](/e/algorand) and [Bittensor](/e/bittensor)."
+     "x": "Four institutions report a post-quantum system in production. They are [Stripe](/e/stripe), [Toss](/e/toss), [Anchorage Digital](/e/anchorage-digital) and [Trezor](/e/trezor). Fifteen banks have published a plan or a pilot, and none has reported production use. Five central banks have run pilots. Among 427 blockchains, three offer a post-quantum path on mainnet, namely [Near](/e/near), [Algorand](/e/algorand) and [Bittensor](/e/bittensor)."
     },
     {
      "t": "p",
-     "x": "The model shows why the early steps matter less than the late ones (Figure 9). A published plan trims expected loss from 14.8% to 11.2%. The large drop comes when post-quantum becomes the default for new systems, at 1.4%. Announcements move a grade a little. Deployment moves it a lot."
+     "x": "The model shows why the early steps matter less than the late ones (Figure 10). A published plan trims expected loss from 14.8% to 11.2%. The large drop comes when post-quantum becomes the default for new systems, at 1.4%."
     },
     {
      "t": "fig",
      "id": "ladder"
+    },
+    {
+     "t": "quote",
+     "x": "Announcements move a grade a little. Deployment moves it a lot."
     },
     {
      "t": "h3",
@@ -378,6 +396,10 @@
      ]
     },
     {
+     "t": "fig",
+     "id": "deadlines"
+    },
+    {
      "t": "h3",
      "x": "What would change this view"
     },
@@ -405,11 +427,52 @@
    ]
   },
   {
+   "title": "Questions people ask",
+   "faq": true,
+   "blocks": [
+    {
+     "t": "qa",
+     "q": "Can AI break bitcoin today?",
+     "a": "No public evidence says so. The AI attack that was published targets lattice schemes, needs a quantum computer and costs more than 2^1000 operations [cirg]. One finding is withheld, and no public source ties it to the curve bitcoin uses."
+    },
+    {
+     "t": "qa",
+     "q": "Can a quantum computer break bitcoin today?",
+     "a": "No. The best public estimate needs about 1,200 error-corrected qubits [google]. The most reported so far is 96 [quera]."
+    },
+    {
+     "t": "qa",
+     "q": "Did an AI lab crack RSA-2048?",
+     "a": "No. That was a rumor. The papers Anthropic published on 30 November 2026 concern lattices and say nothing about RSA [f1201]. The largest RSA number ever factored has 896 bits [weis]."
+    },
+    {
+     "t": "qa",
+     "q": "When could a quantum computer break the encryption in use today?",
+     "a": "Experts surveyed in 2025 put the chance within 10 years at 28% to 49% [gri]. Our fit to that survey gives about 3% by 2030, 28% by 2035 and a median of 2039."
+    },
+    {
+     "t": "qa",
+     "q": "Is post-quantum cryptography already broken?",
+     "a": "No. The published attack is far beyond any machine, and the review group of 21 cryptographers advises everyone to keep migrating [cirg]."
+    },
+    {
+     "t": "qa",
+     "q": "How much bitcoin is exposed to a future quantum attack?",
+     "a": "34.1% of the supply sits behind public keys that are already on chain [llamaq]. The rest shows a key only when it is spent."
+    },
+    {
+     "t": "qa",
+     "q": "What should a bank or an exchange do now?",
+     "a": "List where public key cryptography is used, turn on hybrid key exchange, plan the signature move and publish the plan. Deadlines fall between 2027 and 2031."
+    }
+   ]
+  },
+  {
    "title": "How this note was made",
    "blocks": [
     {
      "t": "p",
-     "x": "We read primary documents first: papers, agency statements, company statements and roadmaps. Press reports are used for events and for statements made in private, and the text names the outlet each time. Quotes are verbatim. Estimates of qubit counts rest on different hardware assumptions, so the figures compare orders of magnitude and nothing finer."
+     "x": "We read primary documents first. These are papers, agency statements, company statements and roadmaps. Press reports are used for events and for statements made in private, and the text names the outlet each time. Quotes are verbatim. Estimates of qubit counts rest on different hardware assumptions, so the figures compare orders of magnitude and nothing finer."
     },
     {
      "t": "p",
@@ -503,8 +566,51 @@
     }
    ]
   },
+  "exposed": {
+   "type": "waffle",
+   "filled": 34,
+   "cap": "Bitcoin supply by key exposure, as of 8 December 2026. Each square is 1% of supply.",
+   "ref": "[llamaq]",
+   "legend": [
+    [
+     "on",
+     "34.1% has its public key on chain. A quantum attacker could start on these coins at once."
+    ],
+    [
+     "off",
+     "65.9% shows a public key only when it is spent, which leaves a short window."
+    ]
+   ]
+  },
+  "deadlines": {
+   "type": "rail",
+   "cap": "Published dates for finishing the move to post-quantum cryptography.",
+   "ref": "[cfleap] [labs] [ethpq] [g2029] [cyberscoop] [register]",
+   "rows": [
+    {
+     "when": "2027",
+     "text": "Cloudflare, OpenAI, Anthropic, Ethereum Foundation"
+    },
+    {
+     "when": "2028",
+     "text": ""
+    },
+    {
+     "when": "2029",
+     "text": "Google"
+    },
+    {
+     "when": "2030",
+     "text": "US federal systems"
+    },
+    {
+     "when": "2031",
+     "text": "United Kingdom"
+    }
+   ]
+  },
   "logical": {
-   "cap": "Error-corrected qubits: what an attack on a 256-bit curve key needs, what has been reported and what IBM plans. Bars use a linear scale.",
+   "cap": "Error-corrected qubits. What an attack on a 256-bit curve key needs, what has been reported and what IBM plans. Bars use a linear scale.",
    "max": 2000,
    "linear": true,
    "groups": [
@@ -545,7 +651,7 @@
   },
   "arrival": {
    "type": "curve",
-   "cap": "Chance that a code-breaking quantum computer exists by the start of each year. The solid line is our fit to the Global Risk Institute survey. Dashed lines are an early and a late scenario. Vertical marks are migration deadlines: 2027 for Cloudflare, OpenAI, Anthropic and the Ethereum Foundation, 2029 for Google, 2030 for US federal systems and 2031 for the UK.",
+   "cap": "Chance that a code-breaking quantum computer exists by the start of each year. The solid line is our fit to the Global Risk Institute survey. Dashed lines are an early and a late scenario. Vertical marks are migration deadlines, 2027 for Cloudflare, OpenAI, Anthropic and the Ethereum Foundation, 2029 for Google, 2030 for US federal systems and 2031 for the UK.",
    "ref": "[gri]",
    "years": [
     2027,
@@ -588,27 +694,27 @@
     {
      "when": "Anthropic shares, 30 November",
      "value": 15.86,
-     "text": "+15.86%"
+     "text": "up 15.86%"
     },
     {
      "when": "Cloudflare shares, 30 November",
      "value": 11.8,
-     "text": "+11.8%"
+     "text": "up 11.8%"
     },
     {
      "when": "Palo Alto Networks shares, 30 November",
      "value": 10.1,
-     "text": "+10.1%"
+     "text": "up 10.1%"
     },
     {
      "when": "Bitcoin, 3 December",
      "value": -10,
-     "text": "-10%"
+     "text": "down 10%"
     },
     {
      "when": "Bitcoin, week to 5 December",
      "value": -28,
-     "text": "-28%"
+     "text": "down 28%"
     }
    ]
   },

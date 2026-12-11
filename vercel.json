@@ -5,8 +5,8 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "functions": {
-    "api/mcp.js": { "includeFiles": "{data/latest,data/hacks,site,lib}/**", "maxDuration": 30 },
-    "api/v1/search.js": { "includeFiles": "{data/latest,data/hacks,site,lib}/**", "maxDuration": 10 }
+    "api/mcp.js": { "includeFiles": "{data/latest,data/hacks,data/research,site,lib}/**", "maxDuration": 30 },
+    "api/v1/search.js": { "includeFiles": "{data/latest,data/hacks,data/research,site,lib}/**", "maxDuration": 10 }
   },
   "headers": [
     { "source": "/data/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },

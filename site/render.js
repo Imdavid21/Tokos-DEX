@@ -689,6 +689,8 @@
       const wrap = (cls, body) => `<figure class="pfig ${cls}" id="fig-${n}">${body}${cap}</figure>`;
       if (g.type === "timeline") return wrap("ptl", `<ol>${g.rows.map((r) => `<li><time>${esc(r.when)}</time><span>${rich(r.text)}${r.ref ? " " + rich(r.ref) : ""}</span></li>`).join("")}</ol>`);
       if (g.type === "routes") return wrap("prt", `<div class="proutes">${g.cols.map((c) => `<div><b>${esc(c.title)}</b><p>${esc(c.claim)}</p><dl>${c.cells.map((x, i) => `<dt>${esc(g.head[i])}</dt><dd>${esc(x)}</dd>`).join("")}</dl></div>`).join("")}</div>`);
+      if (g.type === "waffle") return wrap("pwf", `<div class="pwaf"><div class="pwg" aria-hidden="true">${Array.from({ length: 100 }, (_, i) => `<i${i < g.filled ? ' class="on"' : ""}></i>`).join("")}</div><ul>${g.legend.map(([k, t]) => `<li><i class="${k}"></i>${esc(t)}</li>`).join("")}</ul></div>`);
+      if (g.type === "rail") return wrap("prl", `<div class="prail">${g.rows.map((r) => `<div${r.text ? "" : ' class="none"'}><b>${esc(r.when)}</b><span>${esc(r.text)}</span></div>`).join("")}</div>`);
       if (g.type === "diverge") return wrap("pdv", `<div class="pbars">${g.rows.map((r) => `<div class="pbar ${r.value < 0 ? "neg" : "pos"}"><span class="pw">${esc(r.when)}</span><span class="pt"><i style="${r.value < 0 ? "right" : "left"}:50%;width:${((Math.abs(r.value) / g.max) * 50).toFixed(1)}%"></i></span><span class="pv">${esc(r.text)}</span></div>`).join("")}</div>`);
       if (g.type === "curve") {
         // Lognormal arrival curve, drawn from the frozen parameters in the note.
@@ -710,7 +712,15 @@
       return wrap(`pb-${id}`, `<div class="pbars">${groups}${axis}</div>`);
     };
     const block = (b) => (b.t === "p" ? `<p>${rich(b.x)}</p>` : b.t === "h3" ? `<h3>${esc(b.x)}</h3>` : b.t === "list" ? `<ul>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`
-      : b.t === "olist" ? `<ol>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : b.t === "table" ? table(b) : b.t === "fig" ? fig(b.id) : "");
+      : b.t === "olist" ? `<ol>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : b.t === "table" ? table(b) : b.t === "fig" ? fig(b.id) : b.t === "quote" ? `<p class="pq">${esc(b.x)}</p>` : b.t === "qa" ? `<h3>${esc(b.q)}</h3><p>${rich(b.a)}</p>` : "");
+    // Hero: a sunflower of dots, one per error-corrected qubit the attack needs, with the reported ones lit.
+    const hero = () => {
+      const h = P0.hero; if (!h) return "";
+      const W = 960, H = 440, R = 205, c = R / Math.sqrt(h.total); let d = "";
+      for (let i = 0; i < h.total; i++) { const r = c * Math.sqrt(i + 0.5), a = i * 2.399963229728653, rad = 1.5 + ((i * 7919) % 11) / 10; d += `<circle cx="${(W / 2 + r * Math.cos(a)).toFixed(1)}" cy="${(H / 2 + r * Math.sin(a)).toFixed(1)}" r="${rad.toFixed(1)}"${i < h.lit ? ' class="on"' : ""}/>`; }
+      const lr = c * Math.sqrt(h.lit) + 10;
+      return `<figure class="phero"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(h.cap)}">${d}<circle cx="${W / 2}" cy="${H / 2}" r="${lr.toFixed(1)}" class="ring"/><path d="M${(W / 2 + lr * 0.71).toFixed(1)} ${(H / 2 - lr * 0.71).toFixed(1)}L${W / 2 + 250} ${H / 2 - 150}h60" class="ln"/><text x="${W / 2 + 318}" y="${H / 2 - 154}" class="big">${h.lit} exist</text><text x="${W / 2 + 318}" y="${H / 2 - 134}">${h.total.toLocaleString("en-US")} needed</text></svg><figcaption>${esc(h.cap)}</figcaption></figure>`;
+    };
     const url = (ctx.site ?? "") + U.research;
     const words = JSON.stringify([P0.abstract, P0.sections]).split(/\s+/).length, mins = Math.max(1, Math.round(words / 230));
     // Built in reading order so references number by first use.
@@ -720,9 +730,10 @@
     const secs = P0.sections.map((sec, i) => `<section id="s${i + 1}"><h2>${i + 1}. ${esc(sec.title)}</h2>${sec.blocks.map(block).join("")}</section>`).join("");
     const refs = [...num.keys()].map((k) => { const r = P0.refs[k]; let host = r.url; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch { /* keep the address */ } return `<li id="ref-${num.get(k)}">${esc(r.text)}. <a href="${esc(r.url)}" rel="noopener">${esc(host)}</a></li>`; }).join("");
     return `<article class="paper">
+    ${hero()}
     <header class="phead"><h1>${esc(P0.title)}</h1>
     <p class="psub">${esc(P0.subtitle)}</p>
-    <p class="pmeta"><span>Research note ${P0.number}</span><span><a href="${esc(P0.author.url)}" rel="noopener">${esc(P0.author.name)}</a></span><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span><span>Version ${esc(P0.version)}</span><span>${mins} minute read</span></p></header>
+    <p class="pmeta"><span>Research note ${P0.number}</span><span><a href="${esc(P0.author.url)}" rel="noopener">${esc(P0.author.name)}</a></span><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span><span>Version ${esc(P0.version)}, updated <time datetime="${esc(P0.updated)}">${dateLabel(P0.updated)}</time></span><span>${mins} minute read</span></p></header>
     <section class="pabs" id="abstract"><h2>Abstract</h2>${abs}</section>
     ${finds}
     ${nums}

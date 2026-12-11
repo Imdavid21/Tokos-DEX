@@ -381,6 +381,15 @@ table.lay td{vertical-align:top;font-size:13px}
 .paper .pfind{margin:0 0 30px}.paper .pfind h2{font-size:15px;font-family:var(--font-sans);letter-spacing:0;margin:0 0 10px}.paper .pfind ol{font-size:17px;line-height:1.55}.paper .pfind li{margin-bottom:8px}
 .paper .pcite h2{font:600 15px var(--font-sans);letter-spacing:0;margin:0 0 8px;color:var(--text)}.paper .pcite p{margin:0 0 10px}.paper .pcite pre{font:12.5px/1.5 var(--font-mono);background:var(--fill);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:0 0 10px;color:var(--text)}
 .paper figure[id]{scroll-margin-top:96px}
+.paper .phero{margin:0 -120px 26px}.paper .phero svg{display:block;width:100%;height:auto;font:13px var(--font-mono);fill:var(--muted);color:var(--muted)}.phero circle{fill:var(--text);opacity:.2}.phero circle.on{opacity:1}
+.phero .ring{fill:none;stroke:var(--text);stroke-width:1;opacity:.55;stroke-dasharray:3 4}.phero .ln{fill:none;stroke:var(--text);stroke-width:1;opacity:.55}.phero .big{fill:var(--text);color:var(--text);font-weight:600;font-size:17px}
+.paper .phero figcaption{text-align:left;max-width:720px;margin:6px auto 0;padding:0 120px;box-sizing:content-box}
+.paper .pq{font:400 italic 27px/1.3 var(--font-paper);margin:34px 0;padding:22px 0;border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);text-wrap:balance}
+.pwaf{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;font:14px/1.5 var(--font-sans)}.pwg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.pwg i{aspect-ratio:1;border-radius:2px;background:var(--fill-2);border:1px solid var(--border)}.pwg i.on{background:var(--ember);border-color:var(--ember)}
+.paper .pwaf ul{list-style:none;margin:0;padding:0}.paper .pwaf li{display:grid;grid-template-columns:14px 1fr;gap:10px;margin:0 0 10px;padding:0}.pwaf li i{width:12px;height:12px;border-radius:2px;margin-top:4px;background:var(--fill-2);border:1px solid var(--border)}.pwaf li i.on{background:var(--ember);border-color:var(--ember)}
+.prail{display:grid;grid-template-columns:repeat(5,1fr);font:13.5px/1.4 var(--font-sans);border-top:1px solid var(--border-strong);margin-top:6px}.prail>div{position:relative;padding:16px 10px 0 0}.prail>div::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--text)}
+.prail>div.none::before{background:var(--bg);border:1px solid var(--border-strong);box-sizing:border-box}.prail b{display:block;font:600 15px var(--font-mono);margin-bottom:4px}.prail .none b{color:var(--muted);font-weight:400}.prail span{color:var(--muted)}
+@media(max-width:1000px){.paper .phero{margin:0 0 20px}.paper .phero figcaption{padding:0}.paper .phero svg{font-size:20px}.phero .big{font-size:26px}}
 .paper .refs{font:14px/1.55 var(--font-sans);padding-left:30px}.paper .refs li{margin:0 0 8px;overflow-wrap:anywhere}.paper .refs li:target{background:var(--fill-2);outline:6px solid var(--fill-2);border-radius:2px}
 .paper .refs a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}.paper .refs a:hover{color:var(--text)}
 .paper .pcite{font:13px/1.55 var(--font-sans);color:var(--muted);margin:34px 0 0;padding-top:16px;border-top:1px solid var(--border);overflow-wrap:anywhere}
@@ -394,6 +403,7 @@ table.lay td{vertical-align:top;font-size:13px}
   .paper .said td.l:not(:first-child)::before{content:attr(data-h);display:block;font:500 11.5px var(--font-mono);color:var(--muted);margin:6px 0 2px}
   .paper .ptab:not(.tl):not(.said) td.l,.paper .ptab:not(.tl):not(.said) th.l{padding:10px 10px}.paper .ptab:not(.tl):not(.said) td.l:nth-child(2){white-space:normal}
   .paper .pfig{padding:16px 14px 14px}
+  .pwaf{grid-template-columns:1fr;gap:16px}.pwg{max-width:200px}.prail{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--border-strong);margin:0 0 0 4px}.prail>div{padding:0 0 14px 18px}.prail>div::before{left:-5px;top:5px}.paper .pq{font-size:23px}
   .paper .pfig .pbar{grid-template-columns:1fr auto;gap:4px 10px}.paper .ptl li{grid-template-columns:1fr;gap:2px}.proutes{grid-template-columns:1fr}.proutes>div,.proutes>div:first-child,.proutes>div:last-child{padding:14px 0;border-left:0;border-top:1px solid var(--border)}.proutes>div:first-child{border-top:0;padding-top:0}
   .pbar .pt{grid-column:1/-1;grid-row:2}.pbar.pax .pw,.pbar.pax .pv{display:none}.pbar.pax .pt{grid-row:1}
 }
