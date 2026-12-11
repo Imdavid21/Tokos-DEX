@@ -455,9 +455,10 @@
    "chainId": 143,
    "sector": "chain",
    "stage": 1,
-   "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for Monad (8 December 2026): MIP-24 (draft) adds an SLH-DSA-SHA2-128s verification precompile for recovery and rotation keys, with no activation date. Category Labs' Flexible Authentication draft would let an account add ML-DSA keys and retire its ECDSA key, but its implementation spec is deferred. No post-quantum precompile or wallet runs on mainnet yet. Usable today: None. Secondary, the primary document is still to be linked.",
-   "source": "https://defillama.com/quantum-readiness",
+   "status": "primary",
+   "basis": "Monad Foundation's own post of 9 December 2026 targets post-quantum signature verification precompiles for January 2027, Flexible Account Authentication (add a post-quantum key, retire the ECDSA key, keep the address) for Q1 2027 and post-quantum consensus for H1 2027, starting with ML-DSA and SLH-DSA. MIP-24 (SLH-DSA precompile) is a proposal and the account design is still under review. In a Category Labs simulation of 200 validators the consensus design reached finality in about 200 ms. Dated targets and draft proposals, no testnet or mainnet path live, so stage 1.",
+   "source": "https://monad.xyz/blog/pqai-readiness-q1-2027",
+   "source2": "https://mips.monad.xyz/MIPs/MIP-24",
    "llama": "Monad"
   },
   {
