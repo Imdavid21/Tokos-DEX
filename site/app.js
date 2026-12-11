@@ -65,63 +65,49 @@
     try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
   };
 
-  // Hero swarm: agents fly in ordered lanes, funnel toward a dotted firewall and break on it as ripples. The headline is the obstacle: lanes pass behind its lines and fade there. Decorative only.
+  // Hero field: dot columns trace the arrival density f(t) the grades integrate against (lognormal, median 12.36 years, sigma 0.7257), with a slow scan across them. Decorative only. The headline word rolls in once.
   let swarmRaf = 0, swarmBound = false;
   const swarm = () => {
     cancelAnimationFrame(swarmRaf);
-    const cv = document.querySelector(".swarm");
+    const cv = document.querySelector(".hcv");
     if (!cv) return;
-    const cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, wx = 0, bow = 0, lanes = [], wall = [], rects = [];
-    const wallX = (y) => { const k = (y - h / 2) / (h * 0.43); return wx - (1 - Math.min(1, k * k)) * bow; };
-    const textRects = () => {
-      const h1 = document.querySelector(".hero h1"); if (!h1) return [];
-      const r = document.createRange(); r.selectNodeContents(h1); const o = cv.getBoundingClientRect();
-      return [...r.getClientRects()].map((q) => ({ l: q.left - o.left, t: q.top - o.top, r: q.right - o.left, b: q.bottom - o.top })).filter((q) => q.r - q.l > 4);
-    };
-    const nearText = (x, y) => { let d = 1e9; for (const q of rects) { const dx = Math.max(q.l - x, 0, x - q.r), dy = Math.max(q.t - y, 0, y - q.b); d = Math.min(d, Math.hypot(dx, dy)); } return d; };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const roll = document.querySelector(".hero h1 .roll");
+    if (roll && !roll.dataset.on && !still) {
+      roll.dataset.on = "1"; const w0 = roll.textContent;
+      roll.setAttribute("aria-label", w0);
+      roll.innerHTML = [...w0].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
+    }
+    const cx = cv.getContext("2d");
+    let w = 0, h = 0, cols = [], step = 13;
+    const mu = Math.log(12.36), sg = 0.7257, span = 42;
+    const pdf = (y) => y <= 0 ? 0 : Math.exp(-Math.pow(Math.log(y) - mu, 2) / (2 * sg * sg)) / (y * sg);
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wx = w * (w < 700 ? 0.86 : 0.8); bow = h * 0.14; rects = textRects();
-      const n = Math.max(8, Math.round(h / 24)), gap = w < 700 ? 96 : 78;
-      lanes = Array.from({ length: n }, (_, i) => ({ i, y: h * 0.1 + (h * 0.8) * i / (n - 1), v: 62 + 26 * Math.sin(i * 0.6), gap, off: (i * 29) % gap, hit: 0, ring: -9 }));
-      wall = [];
-      for (let y = h * 0.07; y < h * 0.93; y += 8) for (let c = 0; c < 4; c++) wall.push({ x: wallX(y) + c * 6, y, c });
+      step = w < 700 ? 11 : 13; const n = Math.ceil(w / step), peak = pdf(Math.exp(mu - sg * sg));
+      cols = Array.from({ length: n }, (_, i) => ({ x: i * step + step / 2, v: pdf(Math.max(0, ((i + 0.5) / n - 0.5) / 0.5) * span) / peak }));
     };
-    const rgb = () => getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "223,138,91";
-    let last = 0;
+    const rgb = () => getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "255,255,255";
     const frame = (ts) => {
       if (!cv.isConnected) return;
-      const t = ts / 1000, dt = Math.min(0.05, t - last || 0.016); last = t; const col = rgb();
+      const t = still ? 6 : ts / 1000, col = rgb(), rows = Math.floor(h / step), scan = ((t * 0.07) % 1.25) * w * 1.2 - w * 0.1;
       cx.clearRect(0, 0, w, h);
-      for (const L of lanes) {
-        L.hit *= Math.pow(0.04, dt);
-        const C = wallX(L.y) + 40, n = Math.max(2, Math.floor(C / L.gap));
-        for (let j = 0; j < n; j++) {
-          const pos = (t * L.v + L.off + j * L.gap) % C, x = pos - 30, f = Math.max(0, Math.min(1, x / wx));
-          const y = h / 2 + (L.y - h / 2) * (1 - 0.2 * f * f * (3 - 2 * f)) + 3 * Math.sin(x * 0.012 + L.i * 0.9 + t * 1.1);
-          const hx = wallX(y) - 4, rem = hx - x;
-          if (rem < 0) { if (t - L.ring > 0.7) { L.ring = t; L.hy = y; } L.hit = 1; continue; }
-          const fade = Math.min(1, Math.max(0, (x + 30) / (w * 0.12)), rem / 16), veil = 0.1 + 0.9 * Math.min(1, nearText(x, y) / 26);
-          const a = fade * veil * 0.9, r = 1.5 + (L.i % 3) * 0.45;
-          const g = cx.createLinearGradient(x - 26, y, x, y); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${col},${a * 0.55})`);
-          cx.strokeStyle = g; cx.lineWidth = r * 0.9; cx.beginPath(); cx.moveTo(x - 26, y); cx.lineTo(x, y); cx.stroke();
-          cx.fillStyle = `rgba(${col},${a})`; cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill();
+      for (const c of cols) {
+        const hi = c.v * rows * 0.86, d = Math.abs(c.x - scan), near = Math.exp(-d * d / 9000);
+        for (let r = 0; r < rows; r++) {
+          const y = h - (r + 0.5) * step, fadeTop = Math.pow(1 - r / rows, 1.6);
+          const lit = r < hi, edge = lit ? Math.max(0, 1 - (hi - r) / 3) : 0;
+          let a = lit ? 0.14 + 0.5 * (1 - r / Math.max(hi, 1)) * 0.6 + 0.4 * edge : 0.05;
+          a += near * (lit ? 0.4 : 0.14) + (lit ? 0.05 * Math.sin(t * 1.3 + c.x * 0.05 + r * 0.7) : 0);
+          a *= 0.35 + 0.65 * fadeTop;
+          cx.fillStyle = `rgba(${col},${Math.min(0.9, a)})`; cx.beginPath(); cx.arc(c.x, y, lit ? 1.5 : 1, 0, 6.2832); cx.fill();
         }
-        const age = t - L.ring; // one smooth ring per impact
-        if (age >= 0 && age < 0.9) { cx.strokeStyle = `rgba(${col},${0.5 * (1 - age / 0.9)})`; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(wallX(L.hy) + 8, L.hy, 6 + age * 34, -1.2, 1.2); cx.stroke(); }
-      }
-      for (const d of wall) {
-        let glow = 0; for (const L of lanes) { const dy = (d.y - L.y) / 15; if (dy > -2.4 && dy < 2.4) glow = Math.max(glow, L.hit * Math.exp(-dy * dy)); }
-        const a = 0.3 + 0.08 * Math.sin(t * 1.2 + d.y * 0.05 + d.c) + glow * 0.65;
-        cx.fillStyle = `rgba(${col},${Math.min(0.95, a)})`; cx.beginPath(); cx.arc(d.x, d.y, 1.35 + (d.c === 1 || d.c === 2 ? 0.3 : 0) + glow * 1.5, 0, 6.2832); cx.fill();
       }
       if (!still && !document.hidden) swarmRaf = requestAnimationFrame(frame);
     };
     size();
-    if (document.fonts) document.fonts.ready.then(() => { rects = textRects(); });
-    if (still) { frame(9000); return; }
+    if (still) { frame(0); return; }
     swarmRaf = requestAnimationFrame(frame);
     if (!swarmBound) {
       swarmBound = true; let rt;

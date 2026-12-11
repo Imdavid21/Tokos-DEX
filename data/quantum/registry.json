@@ -17,7 +17,7 @@
    "chainId": 43114,
    "stage": 0,
    "status": "secondary",
-   "basis": "Community ACP proposal AIP-QR-001 (PR #278) was opened on the Avalanche ACP repository. DefiLlama (8 December 2026) reports it closed unmerged and that a Post-Quantum Working Group has formed with no ACP, dates or chosen scheme. No live proposal, so stage 0, secondary until the working group publishes.",
+   "basis": "Community ACP proposal AIP-QR-001 (PR #278) was opened on the Avalanche ACP repository. DefiLlama (8 December 2026) reports it closed unmerged and that a Post-Quantum Working Group has formed with no ACP, dates or chosen scheme. No live proposal, so stage 0, secondary until the working group publishes. BlackRock's smart contract blockchains paper found no adopted migration roadmap for Avalanche C-Chain, which agrees with stage 0.",
    "source": "https://github.com/avalanche-foundation/ACPs/pull/278",
    "sector": "chain",
    "llama": "Avalanche",
@@ -93,10 +93,11 @@
    "chainId": 999,
    "status": "secondary",
    "stage": 0,
-   "basis": "DefiLlama's quantum readiness page for HyperEVM (8 December 2026): Hyperliquid calls post-quantum migration a priority (user and validator signatures); technical proposal due Q1 2027, testnet/mainnet after. No scheme chosen; aim to match Ethereum/EVM ecosystem standard. Usable today: Third-party qVAULT claims Falcon protection but publishes no audit or on-chain verifier spec. Secondary, the primary document is still to be linked.",
+   "basis": "DefiLlama's quantum readiness page for HyperEVM (8 December 2026): Hyperliquid calls post-quantum migration a priority (user and validator signatures); technical proposal due Q1 2027, testnet/mainnet after. No scheme chosen; aim to match Ethereum/EVM ecosystem standard. Usable today: Third-party qVAULT claims Falcon protection but publishes no audit or on-chain verifier spec. Secondary, the primary document is still to be linked. BlackRock's smart contract blockchains paper found no adopted migration roadmap for Hyperliquid, which agrees with stage 0.",
    "sector": "chain",
    "llama": "Hyperliquid L1",
-   "source": "https://defillama.com/quantum-readiness"
+   "source": "https://defillama.com/quantum-readiness",
+   "source2": "https://www.blackrock.com/us/individual/literature/whitepaper/smart-contract-blockchains.pdf"
   },
   {
    "id": "katana",
@@ -224,8 +225,9 @@
    "sector": "chain",
    "stage": 2,
    "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for XRPL (8 December 2026): Draft XLS-295 specifies ML-DSA-44 accounts. On Dec 3, 2026, AlphaNet rotated all 21 network keys to ML-DSA-44 without interruption. Falcon-512 also tested for validators and wallet payment. Mainnet has no post-quantum amendment enabled; Ripple targets full readiness by 2028. Usable today: AlphaNet only (ML-DSA-44, Falcon-512). Secondary, the primary document is still to be linked.",
+   "basis": "DefiLlama's quantum readiness page for XRPL (8 December 2026): Draft XLS-295 specifies ML-DSA-44 accounts. On Dec 3, 2026, AlphaNet rotated all 21 network keys to ML-DSA-44 without interruption. Falcon-512 also tested for validators and wallet payment. Mainnet has no post-quantum amendment enabled; Ripple targets full readiness by 2028. Usable today: AlphaNet only (ML-DSA-44, Falcon-512). Secondary, the primary document is still to be linked. BlackRock's smart contract blockchains paper reports XRP Ledger testing hybrid signatures with a 2028 post-quantum migration target.",
    "source": "https://defillama.com/quantum-readiness",
+   "source2": "https://www.blackrock.com/us/individual/literature/whitepaper/smart-contract-blockchains.pdf",
    "llama": "XRPL"
   },
   {
@@ -235,8 +237,9 @@
    "sector": "chain",
    "stage": 2,
    "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for Tron (8 December 2026): TIP-899 (draft) adds Falcon-512 and ML-DSA-44. Both ship in Nile testnet builds behind governance flags; nothing enabled on mainnet. External cryptographic and implementation audit planned before Super Representative vote. Usable today: Nile testnet only. Secondary, the primary document is still to be linked.",
+   "basis": "DefiLlama's quantum readiness page for Tron (8 December 2026): TIP-899 (draft) adds Falcon-512 and ML-DSA-44. Both ship in Nile testnet builds behind governance flags; nothing enabled on mainnet. External cryptographic and implementation audit planned before Super Representative vote. Usable today: Nile testnet only. Secondary, the primary document is still to be linked. BlackRock's smart contract blockchains paper lists Tron post-quantum signatures as implemented on testnet, which agrees.",
    "source": "https://defillama.com/quantum-readiness",
+   "source2": "https://www.blackrock.com/us/individual/literature/whitepaper/smart-contract-blockchains.pdf",
    "llama": "Tron"
   },
   {

@@ -278,8 +278,9 @@
     const sel = (v, cur) => (String(v) === String(cur) ? " selected" : "");
     const r = rowsPart();
     const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
-    return `<section class="hero"><div class="hero-grid"><div class="hero-copy">
-        <h1>Quantum readiness for <em>finance</em> and crypto</h1>
+    return `<section class="hero"><canvas class="hcv" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
+        <h1>Quantum readiness for <em class="roll">finance</em> and crypto</h1>
+        <p class="lede">Grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.</p>
       </div></div></section>
     <div class="tiles" id="tiles">${tilesHTML()}</div>
     <div class="duo">
