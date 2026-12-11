@@ -26,6 +26,25 @@ export function extract() {
       }
     });
   }
+  // Research notes: our own prose only. Verbatim quotes, reference keys and link targets are left out.
+  for (const f of fs.existsSync("data/research") ? fs.readdirSync("data/research").filter((x) => x.endsWith(".json")) : []) {
+    const P = JSON.parse(fs.readFileSync(`data/research/${f}`, "utf8"));
+    const push = (where, text) => {
+      const t = String(text ?? "").replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\s*\[[a-z0-9]+\]/g, "").replace(/"[^"]*"/g, "quoted words").replace(/\s+/g, " ").trim();
+      if (t.length >= 12) out.push({ file: `data/research/${f}`, line: where, text: t });
+    };
+    const tab = (where, t) => { push(where, t.cap); t.head.forEach((h) => push(where, h)); t.rows.forEach((r) => r.forEach((c) => push(where, c))); };
+    [P.title, P.subtitle, P.description].forEach((x) => push("head", x));
+    P.abstract.forEach((x) => push("abstract", x));
+    tab("numbers", P.numbers);
+    P.sections.forEach((sec, i) => {
+      const w = `s${i + 1}`;
+      push(w, sec.title);
+      for (const b of sec.blocks) { if (b.t === "table") tab(w, b); else if (b.items) b.items.forEach((x) => push(w, x)); else if (b.x) push(w, b.x); }
+    });
+    Object.entries(P.figures).forEach(([k, g]) => { push(k, g.cap); g.groups.forEach((gr) => { push(k, gr.label); gr.rows.forEach((r) => { push(k, r.when); push(k, r.text); }); }); });
+    Object.entries(P.refs).forEach(([k, r]) => push(`ref ${k}`, r.text));
+  }
   return out;
 }
 if (import.meta.url === `file://${process.argv[1]}`) for (const s of extract()) console.log(`${s.file}:${s.line}\t${s.text}`);

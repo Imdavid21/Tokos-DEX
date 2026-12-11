@@ -63,7 +63,7 @@ def bucket(n):
     return "heavy" if n >= 4 else "mild" if n >= 2 else "clean"
 
 
-def run(page, base, targets=("", "s/chain", "e/ethereum", "e/jpmorgan", "changes", "roadmap", "method", "hacks", "agents")):
+def run(page, base, targets=("", "s/chain", "e/ethereum", "e/jpmorgan", "changes", "roadmap", "method", "hacks", "agents", "research")):
     results = []
     for theme in ("light", "dark"):
         for t in targets:

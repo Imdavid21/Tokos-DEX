@@ -15,7 +15,7 @@ const OUT = path.resolve(oi > 0 ? process.argv[oi + 1] : path.join(root, "dist")
 const lib = require("../lib/indenture.js");
 const { R } = lib;
 const SITE = lib.SITE();
-const { Q, H } = lib.data();
+const { Q, H, P } = lib.data();
 const t0 = Date.now();
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -55,6 +55,7 @@ const jsonldFor = (rt) => {
       }), crumbs([["Grades", "/"], [R.SECTOR[e.sector] ?? e.sector, R.U.sector(e.sector)], [e.name, R.pathOf(rt)]]));
     }
     case "method": return graph(web("TechArticle", { headline: "How quantum readiness is graded", about: "Quantum expected loss", author: { "@id": ORG["@id"] } }));
+    case "research": return graph(web("Article", { headline: P?.title, datePublished: P?.published, dateModified: P?.dataDate, author: { "@type": "Organization", name: P?.author.name, url: P?.author.url }, about: ["Post-quantum cryptography", "Quantum computing", "AI cryptanalysis", "Bitcoin"], citation: Object.values(P?.refs ?? {}).map((r) => ({ "@type": "CreativeWork", name: r.text, url: r.url })) }));
     case "roadmap": return graph(web("CollectionPage", { isBasedOn: { "@type": "Dataset", name: "postAIstatus.com post-quantum tracker", url: Q.tracker?.url, license: "https://creativecommons.org/licenses/by/4.0/", creator: { "@type": "Person", name: Q.tracker?.author } } }));
     case "hacks": return graph(web("WebPage", {}), { "@type": "Dataset", "@id": `${SITE}/hacks#dataset`, name: "Crypto hacks database since AI", description: m.description, url: u, creator: { "@id": ORG["@id"] }, isAccessibleForFree: true, temporalCoverage: `${H?.since}/${H?.incidents[0]?.date}`, isBasedOn: { "@type": "Dataset", name: "DefiLlama hacks", url: "https://defillama.com/hacks" }, distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/v1/hacks.json` }] });
     case "agents": return graph(web("TechArticle", { headline: "API and MCP server" }));
@@ -89,7 +90,7 @@ const page = (rt) => {
   write(fileOf(rt), h);
 };
 const routes = [
-  { name: "home" }, { name: "method" }, { name: "roadmap" }, { name: "changes" }, { name: "hacks" }, { name: "agents" },
+  { name: "home" }, { name: "method" }, { name: "roadmap" }, { name: "changes" }, { name: "hacks" }, { name: "agents" }, ...(P ? [{ name: "research" }] : []),
   ...Q.sectors.map((s) => ({ name: "sector", id: s.id })), ...Q.entities.map((e) => ({ name: "entity", id: e.id })),
 ];
 routes.forEach(page);
@@ -157,11 +158,31 @@ write("llms.txt", [`# PQAI`, "", intro, "", ...facts, "",
   "## Other pages", "",
   `- [Roadmap](${lib.url(R.U.roadmap)}): post-quantum roadmaps for chains and infrastructure, from postAIstatus.com under CC BY 4.0`,
   `- [Hacks database since AI](${lib.url(R.U.hacks)}): ${H ? `${H.count} crypto hacks and exploits since ${H.since}, from DefiLlama, with AI mentions reviewed by hand` : "crypto hacks since the public release of ChatGPT"}`,
-  `- [Changes](${lib.url(R.U.changes)}): every stage, evidence and grade change`, "",
+  `- [Changes](${lib.url(R.U.changes)}): every stage, evidence and grade change`,
+  ...(P ? [`- [Research note ${P.number}](${lib.url(R.U.research)}): ${P.title}. ${P.description}`] : []), "",
   "## Optional", "",
   `- [All entities as JSON](${SITE}/api/v1/entities.json)`, `- [One entity as JSON](${SITE}/api/v1/entities/ethereum.json): swap in any id`,
   `- [OpenAPI](${SITE}/api/v1/openapi.json)`, `- [Sitemap](${SITE}/sitemap.xml)`, ""].join("\n"));
 
+// The research note as plain text, with references numbered by first use as on the page.
+const paperText = (p) => {
+  const num = new Map();
+  const t = (s) => String(s).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, "$1").replace(/\[([a-z0-9]+)\]/g, (m, k) => { if (!p.refs[k]) return m; if (!num.has(k)) num.set(k, num.size + 1); return `[${num.get(k)}]`; });
+  const tab = (x) => [x.cap, ...x.rows.map((r) => `- ${r.map(t).join(" / ")}`)];
+  const out = [p.title, `${p.author.name}, ${R.dateLabel(p.published)}. Page: ${lib.url(R.U.research)}`, "", "## Abstract", "", ...p.abstract.map(t), "", ...tab(p.numbers), ""];
+  p.sections.forEach((sec, i) => {
+    out.push(`## ${i + 1}. ${sec.title}`, "");
+    for (const b of sec.blocks) {
+      if (b.t === "p") out.push(t(b.x), "");
+      else if (b.t === "h3") out.push(`### ${b.x}`, "");
+      else if (b.t === "list" || b.t === "olist") out.push(...b.items.map((x, j) => `${b.t === "olist" ? `${j + 1}.` : "-"} ${t(x)}`), "");
+      else if (b.t === "table") out.push(...tab(b), "");
+      else if (b.t === "fig") { const g = p.figures[b.id]; out.push(t(g.cap), ...g.groups.flatMap((gr) => gr.rows.map((r) => `- ${gr.label}, ${r.when}: ${r.text}${r.ref ? " " + t(r.ref) : ""}`)), ""); }
+    }
+  });
+  out.push("## References", "", ...[...num.keys()].map((k) => `[${num.get(k)}] ${p.refs[k].text}. ${p.refs[k].url}`));
+  return out.join("\n");
+};
 const compact = (e) => `- ${e.name}${e.country ? ` (${e.country})` : ""}: ${e.rated ? `${e.gradeFine ?? e.grade}, ${pct1(e.qel.baseline)} baseline expected loss, stage ${e.stage}, ${e.stageStatus}` : "not rated"}. ${lib.url(R.U.entity(e.id))}`;
 const bySector = (id, pred = () => true) => Q.entities.filter((e) => e.sector === id && pred(e));
 const full = [`# PQAI: quantum readiness grades in full`, "", intro, "", ...facts, "", lib.methodText(), ""];
@@ -174,6 +195,7 @@ for (const s of Q.sectors) {
 full.push("# Roadmaps", "", lib.roadmapText(), "", "# Hacks database since AI", "", lib.hacksText(), "");
 if (H) full.push("## Largest incidents", "", ...[...H.incidents].sort((x, y) => (y.amountUsd ?? 0) - (x.amountUsd ?? 0)).slice(0, 60).map((x) => `- ${x.date} ${x.name}: ${R.money(x.amountUsd)}, ${x.classification ?? "unclassified"}${x.technique ? `, ${x.technique}` : ""}. ${x.chains.join(", ")}`), "");
 full.push("# Changes", "", ...(Q.changes ?? []).map((c) => `- ${c.date} ${c.kind}: ${c.text}`), "");
+if (P) full.push(`# Research note ${P.number}`, "", paperText(P), "");
 write("llms-full.txt", full.join("\n"));
 
 // JSON API

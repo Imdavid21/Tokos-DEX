@@ -1,0 +1,716 @@
+{
+ "id": "note-1",
+ "number": 1,
+ "title": "What AI and quantum computers have broken, and what they have not",
+ "subtitle": "A reading of the evidence after the encryption scare of December 2026.",
+ "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record: what is broken, what is withheld and where this is heading.",
+ "published": "2026-12-11",
+ "dataDate": "2026-12-11",
+ "author": {
+  "name": "uddalak.xyz",
+  "url": "https://uddalak.xyz"
+ },
+ "abstract": [
+  "In the first week of December 2026 bitcoin lost 28% of its value in seven days [ynet]. The fall followed warnings from AI companies and US agencies about the cryptography that protects the internet. We read the primary documents behind that week and set each claim against the public record.",
+  "No public key system at a recommended key size has been publicly broken. The published AI attack on the new standards needs more computation than any machine could supply. A quantum attack on bitcoin's signature needs about 1,200 error-corrected qubits, and the largest count reported so far is 96. A withheld finding does exist, and two governments say it is no immediate threat.",
+  "We conclude that the direction is real and that the panic ran ahead of the evidence. The sound response is to move to post-quantum cryptography on a schedule, and to size each warning by what its author publishes."
+ ],
+ "numbers": {
+  "cap": "The numbers in one place, as of 11 December 2026.",
+  "head": [
+   "Measure",
+   "Value",
+   "Source"
+  ],
+  "rows": [
+   [
+    "Logical qubits needed to break a 256-bit curve key",
+    "about 1,200",
+    "[google]"
+   ],
+   [
+    "Largest error-corrected machine reported",
+    "96 logical qubits",
+    "[quera]"
+   ],
+   [
+    "Physical qubits needed on superconducting hardware",
+    "under 500,000",
+    "[google]"
+   ],
+   [
+    "Largest superconducting chip",
+    "1,121 qubits",
+    "[condor]"
+   ],
+   [
+    "Atoms needed in a neutral-atom design",
+    "10,000 to 26,000",
+    "[oratomic]"
+   ],
+   [
+    "Largest atom array trapped",
+    "6,100 atoms",
+    "[caltech]"
+   ],
+   [
+    "Largest RSA number factored",
+    "896 bits of 2,048",
+    "[weis]"
+   ],
+   [
+    "Expert odds of a code-breaking quantum computer within 10 years",
+    "28% to 49%",
+    "[gri]"
+   ],
+   [
+    "Crypto hack losses since 30 November 2022",
+    "$14.9B in 979 incidents",
+    "[hacks]"
+   ],
+   [
+    "Of which from a broken signature or hash algorithm",
+    "$0",
+    "[hacks]"
+   ],
+   [
+    "Bitcoin supply with its public key already on chain",
+    "34.1%",
+    "[llamaq]"
+   ],
+   [
+    "Browser connections to Cloudflare with post-quantum encryption",
+    "73%",
+    "[cfleap]"
+   ]
+  ]
+ },
+ "sections": [
+  {
+   "title": "What happened in three weeks",
+   "blocks": [
+    {
+     "t": "table",
+     "cap": "The sequence, from the first private briefing to the market low.",
+     "cls": "tl",
+     "head": [
+      "Date",
+      "Event",
+      "Source"
+     ],
+     "rows": [
+      [
+       "16 November",
+       "Anthropic shares unpublished results on lattice cryptography with outside cryptographers.",
+       "[cirg]"
+      ],
+      [
+       "25 November",
+       "Scott Aaronson writes that AI labs are \"sitting on one or more bombshells\" in cryptography.",
+       "[aar]"
+      ],
+      [
+       "27 to 29 November",
+       "A rumor spreads that a lab has cracked RSA-2048. Elon Musk says he \"heard this\" from \"a few people\".",
+       "[reuters]"
+      ],
+      [
+       "30 November",
+       "Cloudflare shares close up 11.8% and Anthropic up 15.86%. That night Anthropic publishes the papers. They concern lattices and say nothing about RSA.",
+       "[f1201]"
+      ],
+      [
+       "2 December",
+       "The NSA tells national security systems to speed up their post-quantum move, citing undisclosed AI discoveries. Three US agencies add that there is no \"immediate and widespread threat\". Eight companies back the call.",
+       "[nsa] [usjoint] [cojoint]"
+      ],
+      [
+       "2 December",
+       "Cloudflare's chief executive posts \"Do not ignore this. Do not underestimate it.\"",
+       "[f1203]"
+      ],
+      [
+       "3 December",
+       "The UK cyber agency confirms an undisclosed finding, says there is no immediate threat and keeps its 2031 deadline. Bitcoin falls 10% in a day to about $52,700.",
+       "[register] [protos]"
+      ],
+      [
+       "5 December",
+       "OpenAI and Anthropic say the weaknesses \"aren't an immediate threat to the public\". Bitcoin touches a low under $41,000 and trades about 66% below its October 2025 peak.",
+       "[labs] [ynet]"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three facts stand out. The rumor named the wrong algorithm. The loudest statements carried no detail. The market moved before any document said a system in use was broken."
+    }
+   ]
+  },
+  {
+   "title": "Three claims travelled under one headline",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The coverage merged three separate claims into one sentence, that AI can now crack bitcoin. Each claim rests on different evidence, and each is at a different stage."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Quantum computers will break RSA and elliptic curve signatures. This has been known since 1994, and it waits on a machine nobody has built.",
+      "AI will find new mathematics against cryptography. This became real in 2026. Part of it is published and part is withheld.",
+      "Attackers use AI against software and people. This is happening now, and it is where money is lost."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The quantum route still waits on a machine",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Start with what an attack means. Bitcoin is signed, and nothing in it is encrypted. An attacker has to work out a private key from a public key and then forge the owner's signature."
+    },
+    {
+     "t": "p",
+     "x": "In March 2026, Google's quantum team published the best public estimate for breaking the curve that bitcoin and Ethereum sign with [google]. The attack needs at most 1,200 logical qubits and 90 million Toffoli gates. On superconducting hardware that means fewer than 500,000 physical qubits running for minutes."
+    },
+    {
+     "t": "p",
+     "x": "The same month, Oratomic estimated that a neutral-atom design could run the attack with as few as 10,000 atoms, or in a few days with 26,000 [oratomic]. Its authors add that \"substantial engineering challenges remain\"."
+    },
+    {
+     "t": "p",
+     "x": "Against that, the largest error-corrected machine reported so far ran 96 logical qubits [quera]. The largest superconducting chip has 1,121 physical qubits [condor]. The largest atom array holds 6,100 atoms and has run no computation of that size [caltech]. Current machines make about one error in every thousand gates, and the attack runs billions of gates [gidney]."
+    },
+    {
+     "t": "p",
+     "x": "Public demonstrations do not close this gap. In April 2026 a 15-bit curve key was reported broken on public quantum hardware, in a contest with a prize of one bitcoin. Craig Gidney of Google had already shown that problems this small are solved just as fast when a random number generator replaces the quantum computer [gidney]. Bitcoin keys have 256 bits."
+    },
+    {
+     "t": "p",
+     "x": "Classical computing is no closer. The largest RSA number ever factored has 896 bits. It fell in September 2026, with Claude running about 30 GPU-years of work [weis]. Its author writes that the method is no faster than before and that RSA-2048 keys are unaffected. He adds that RSA-1024, which standards bodies retired years ago, is now within reach of large GPU fleets."
+    },
+    {
+     "t": "p",
+     "x": "The gap is closing all the same, and from both ends (Figure 1). The machine estimated for RSA-2048 fell from a billion qubits in 2012 to 20 million in 2019, under a million in 2025 and under 100,000 in February 2026 [gfactor] [gidney25] [pinnacle]. Counting the neutral-atom design, two of those factors of ten arrived within ten months. Hardware grew from 53 qubits in 2019 to 1,121 in 2023 [sycamore] [condor]."
+    },
+    {
+     "t": "fig",
+     "id": "converge"
+    },
+    {
+     "t": "p",
+     "x": "Forecasts reflect this. In the Global Risk Institute survey for 2025, 26 experts put the chance of a code-breaking quantum computer within 10 years at 28% to 49% [gri]. [Our model](/method) is fitted to that survey. It gives about 3% by 2030, 28% by 2035 and a median of 2039."
+    },
+    {
+     "t": "p",
+     "x": "IBM's public roadmap plans 200 logical qubits in 2029 and 2,000 in 2033 or later [ibm]. On that plan, the first machine with enough logical qubits for a 256-bit curve arrives after 2029. A break this year or next would need a machine far ahead of anything its builders have announced."
+    }
+   ]
+  },
+  {
+   "title": "The AI route is new, and part of it is withheld",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This is the part of the scare with substance. In 2026 AI systems began to produce new cryptanalysis, and three results matter."
+    },
+    {
+     "t": "p",
+     "x": "The first is published. On 30 November Anthropic released a quantum algorithm against the lattice problems behind two new post-quantum standards [cirg]. A group of 21 cryptographers reviewed it. Against the real standards it needs \"vastly more computation than the best previously known attacks\", and it still needs a quantum computer. One reviewer described the hardware as \"a computer much larger than the observable universe\" [f1202]."
+    },
+    {
+     "t": "p",
+     "x": "The same papers found no better classical attack and made a second family of lattices look stronger. The reviewers advise everyone to keep migrating, to use the highest security level and to combine schemes built on different mathematics [cirg]."
+    },
+    {
+     "t": "p",
+     "x": "The second is a real break of a scheme nobody had deployed. In July 2026, Anthropic researchers used an AI model to recover keys in HAWK, a signature candidate in the US standards process [hawk]. Its designers withdrew it the next day [rsa896]. Candidates are meant to break before they ship, and this one did."
+    },
+    {
+     "t": "p",
+     "x": "The third is withheld. OpenAI and Anthropic say that unreleased models found weaknesses in \"some of the cryptography that protects the internet\" [labs]. They say the weaknesses have always existed, do not affect the new standards and \"aren't an immediate threat to the public\". Three US agencies and the UK cyber agency say the same about timing [usjoint] [register]."
+    },
+    {
+     "t": "p",
+     "x": "Press reports add a little, each from unnamed sources. NBC reports that the work shortens the timeline for two elliptic curves, curve25519 and P-256 [nbc]. Bitcoin and Ethereum sign with a third curve, secp256k1. No public source says that curve is affected, and no public source can rule it out."
+    },
+    {
+     "t": "p",
+     "x": "That last sentence is the honest position. The claim that AI has cracked bitcoin has no evidence behind it. The claim that AI cannot weaken elliptic curves is also unproven now. Anyone who states either with confidence is ahead of the record."
+    }
+   ]
+  },
+  {
+   "title": "What was said, against the record",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Much of what executives said in those weeks spread fear faster than facts. Each statement below is set against what the documents show."
+    },
+    {
+     "t": "table",
+     "cap": "The loudest public statements, each set against the documents.",
+     "cls": "said",
+     "head": [
+      "Who and when",
+      "What was said",
+      "What the record shows"
+     ],
+     "rows": [
+      [
+       "Elon Musk, 29 November",
+       "Said he \"heard this (about the RSA break) from a few people\" [reuters].",
+       "The papers released a day later do not concern RSA [f1201]."
+      ],
+      [
+       "Matthew Prince, Cloudflare, 2 December",
+       "\"Do not ignore this. Do not underestimate it.\" He told one reader to \"assume anything that uses RSA or Elliptic Curve cryptography\". A reply he later deleted said \"there are things worse than that\" [f1203] [register].",
+       "Three US agencies said the same day that there is no \"immediate and widespread threat\" [usjoint]. Rob Joyce, a former NSA official, called it \"a strategic call to arms\" and \"not a tactical emergency\" [nbc]."
+      ],
+      [
+       "Anthropic, 16 to 30 November",
+       "Held its lattice results for two weeks while the rumor grew, then said they \"lower our long-term confidence in structured lattices\" [f1201].",
+       "Against the standards the attack costs more than 2^1000 quantum operations [cirg]. Ben Recht called the episode \"a scare campaign around four useless crypto theory papers\" [recht]. The review group welcomed the research and its responsible disclosure [cirg]."
+      ],
+      [
+       "Mark Chen, OpenAI, 12 November",
+       "Told staff that a breakthrough could \"melt the internet\", according to The Information [chen].",
+       "The company's own statement three weeks later says the weaknesses \"aren't an immediate threat to the public\" [labs]."
+      ],
+      [
+       "Sam Altman, OpenAI, December",
+       "Expects models that are strong at mathematics to find serious flaws in current cryptography, and knows of no immediate crisis [altman].",
+       "A forecast that fits the record. It is no evidence of a break."
+      ],
+      [
+       "SemiAnalysis, 30 November",
+       "Wrote that \"we're headed there in weeks or months, not years\" [reuters].",
+       "Agencies that received the briefings kept deadlines years away, 2030 for US federal systems and 2031 in the UK [cyberscoop] [register]."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "None of these statements is false on its face. Their shared flaw is urgency without size. A warning that says \"a big deal\" and gives no detail leaves a reader nothing to measure, so a market prices the worst case."
+    },
+    {
+     "t": "p",
+     "x": "The incentives are worth stating as facts. On the first trading day after the rumor, Cloudflare closed up 11.8%, Palo Alto Networks up 10.1% and Anthropic up 15.86% [f1201]. The companies that issue these warnings also sell the models, the network or the security products. Cloudflare says its post-quantum upgrades are free [cfleap]."
+    },
+    {
+     "t": "p",
+     "x": "We do not claim intent. We do propose a test for any future warning. Either the result is published, or independent reviewers publish an assessment of it. The lattice papers met that test on 30 November, two weeks late. The withheld finding has not met it yet."
+    }
+   ]
+  },
+  {
+   "title": "What the losses say",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Our [hacks database](/hacks) holds every incident DefiLlama has recorded since 30 November 2022, the day ChatGPT opened to the public [hacks]. It lists 979 incidents and $14.9 billion in losses (Figure 2)."
+    },
+    {
+     "t": "fig",
+     "id": "losses"
+    },
+    {
+     "t": "p",
+     "x": "No incident is attributed to a broken signature or hash algorithm. The money went to stolen and leaked keys, deceived signers and contract bugs. Six incidents, $124 million in all, came from weak key generation, where a wallet or tool produced keys that could be guessed. That is an engineering failure with a known fix."
+    },
+    {
+     "t": "p",
+     "x": "AI appears in 13 incidents. In one, attackers used AI-assisted social engineering and took $0.1 million. In one, AI-generated code was blamed for a $1.8 million loss. In one, a hostile proposal was dressed up as an AI project. Ten are AI-branded projects that were hacked in ordinary ways."
+    },
+    {
+     "t": "p",
+     "x": "This record has limits. It rests on DefiLlama's descriptions, it covers crypto only, and attackers do not announce their tools. AI is also finding flaws in widely used software such as PHP [reuters]. That is the nearer risk, and it calls for patching and no change of algorithm."
+    },
+    {
+     "t": "p",
+     "x": "The scare itself was costly. A 28% fall in bitcoin over one week removed about $330 billion of market value, more than 20 times every loss in the database [ynet]. Rising interest rates weighed on the price too, so the whole fall cannot be assigned to the warnings [ibt]."
+    }
+   ]
+  },
+  {
+   "title": "What is exposed today",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Calm about December is no reason for comfort about the decade. Three exposures are real now."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Recorded traffic.** The NSA says adversaries are already collecting encrypted data to decrypt later [f1202]. The fix is deployed at scale. 73% of browser connections to Cloudflare use post-quantum encryption, and about 70% of UK internet traffic is protected [cfleap] [register]. Internal networks lag behind.",
+      "**Signatures.** A forged signature cannot be repaired afterwards, and few systems have migrated. Cloudflare upgraded encryption first and left authentication for later, and now plans both by 2027 [cfleap]. Bitcoin has two draft proposals with no activation path, and 34.1% of its supply sits behind public keys already on chain [llamaq].",
+      "**Young replacements.** Rainbow, a finalist in the US standards contest, was broken on a laptop in 2022 [rainbow]. HAWK fell in 2026. Reviewers therefore ask for hybrids that pair a new scheme with an old one [cirg]."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Our own grades show how early the move is. Of [1,201 entities we grade](/), 175 have a public document behind the grade and 7 have a post-quantum path in production. All but 4 sit in band C."
+    }
+   ]
+  },
+  {
+   "title": "Where this is heading",
+   "blocks": [
+    {
+     "t": "olist",
+     "items": [
+      "The quantum date did not move in December. No hardware result was part of the scare. Public roadmaps and expert surveys still point to the early 2030s, with a small chance before 2030.",
+      "AI is the new variable, and qubit counts do not capture it. In one year it produced a theoretical attack, a broken candidate and a withheld finding. More will follow, and the withheld finding already concerns systems in use.",
+      "Deadlines are converging on 2027 to 2031. Cloudflare, OpenAI, Anthropic and the Ethereum Foundation target 2027 [cfleap] [labs] [ethpq]. Google targets 2029, US federal systems 2030 and the UK 2031 [g2029] [cyberscoop] [register].",
+      "The first losses will fall on exposed keys with no upgrade path. That means old bitcoin outputs, dormant coins and devices that cannot be patched. Systems that have migrated will not notice the day.",
+      "Warnings will keep coming from firms that hold the evidence and sell the remedy. Size each one by what is published and by who reviewed it."
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "What would change this view"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A published classical speed-up against elliptic curves or factoring at deployed key sizes.",
+      "An error-corrected machine above 1,000 logical qubits, or one that runs millions of logical gates.",
+      "Long-dormant coins with exposed keys moving in a pattern no owner explains.",
+      "A change in the review group's advice to keep migrating."
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "What to do"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Holders.** No practical attack is known, and nothing needs doing today. Avoid reusing addresses. Ignore anyone who asks you to register or migrate keys, as the Ethereum Foundation warns [ethpq].",
+      "**Institutions.** List where public key cryptography is used, turn on hybrid key exchange now and plan the signature move. Buy systems whose algorithms can be swapped.",
+      "**Chains.** Ship an opt-in post-quantum path, make it the default, then retire the old keys. Those are [the stages we grade](/method)."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Limits of this note",
+   "blocks": [
+    {
+     "t": "list",
+     "items": [
+      "We could not open the NSA and agency pages directly. Their words are quoted through Fortune, CyberScoop, Cloudflare and OpenAI, which link them [nsa] [usjoint].",
+      "The report naming two curves rests on one unnamed source [nbc]. Altman's view comes from a published summary of his interview, and Chen's words from a news report [altman] [chen].",
+      "The 96 logical qubit figure is company-reported [quera]. Qubit estimates use different hardware assumptions and are not strictly comparable.",
+      "Hack causes rest on DefiLlama's descriptions. The $330 billion figure is our arithmetic from a 28% fall to $43,000 and 20.1 million coins.",
+      "Estimates fell tenfold twice in a year. This note is dated 11 December 2026 and will be revised when the record changes. Nothing here is investment advice."
+     ]
+    }
+   ]
+  }
+ ],
+ "figures": {
+  "converge": {
+   "cap": "Physical qubits needed to break keys in use, by year of estimate, against the largest devices built. Bars use a log scale, so each tick is a factor of 1,000. The first four estimates are for RSA-2048. The fifth is a neutral-atom design, and the 6,100 atom array has run no computation of that size.",
+   "max": 1000000000,
+   "ticks": [
+    {
+     "value": 1,
+     "text": "1"
+    },
+    {
+     "value": 1000,
+     "text": "1,000"
+    },
+    {
+     "value": 1000000,
+     "text": "1 million"
+    },
+    {
+     "value": 1000000000,
+     "text": "1 billion"
+    }
+   ],
+   "groups": [
+    {
+     "label": "Estimated need",
+     "kind": "need",
+     "rows": [
+      {
+       "when": "2012",
+       "value": 1000000000,
+       "text": "1,000,000,000",
+       "ref": "[gfactor]"
+      },
+      {
+       "when": "2019",
+       "value": 20000000,
+       "text": "20,000,000",
+       "ref": "[gfactor]"
+      },
+      {
+       "when": "May 2025",
+       "value": 1000000,
+       "text": "under 1,000,000",
+       "ref": "[gidney25]"
+      },
+      {
+       "when": "Feb 2026",
+       "value": 100000,
+       "text": "under 100,000",
+       "ref": "[pinnacle]"
+      },
+      {
+       "when": "Mar 2026",
+       "value": 10000,
+       "text": "10,000 atoms",
+       "ref": "[oratomic]"
+      }
+     ]
+    },
+    {
+     "label": "Largest built",
+     "kind": "built",
+     "rows": [
+      {
+       "when": "2019",
+       "value": 53,
+       "text": "53",
+       "ref": "[sycamore]"
+      },
+      {
+       "when": "2023",
+       "value": 1121,
+       "text": "1,121",
+       "ref": "[condor]"
+      },
+      {
+       "when": "2024",
+       "value": 6100,
+       "text": "6,100 atoms",
+       "ref": "[caltech]"
+      }
+     ]
+    }
+   ]
+  },
+  "losses": {
+   "cap": "Where $14.9 billion of crypto hack losses went, 30 November 2022 to 11 December 2026, by DefiLlama classification. Bars use a linear scale.",
+   "max": 7.2,
+   "groups": [
+    {
+     "label": "Loss by cause",
+     "kind": "built",
+     "rows": [
+      {
+       "when": "Frontend and infrastructure",
+       "value": 7.14,
+       "text": "$7.1B in 70 incidents"
+      },
+      {
+       "when": "Social engineering",
+       "value": 2.36,
+       "text": "$2.4B in 43"
+      },
+      {
+       "when": "Key compromise",
+       "value": 2,
+       "text": "$2.0B in 106"
+      },
+      {
+       "when": "Token and share accounting",
+       "value": 1.03,
+       "text": "$1.0B in 133"
+      },
+      {
+       "when": "Bridges",
+       "value": 0.73,
+       "text": "$0.7B in 44"
+      },
+      {
+       "when": "Access control",
+       "value": 0.69,
+       "text": "$0.7B in 173"
+      },
+      {
+       "when": "All other causes",
+       "value": 0.98,
+       "text": "$1.0B in 410"
+      },
+      {
+       "when": "Broken signature or hash algorithm",
+       "value": 0,
+       "text": "$0 in 0"
+      }
+     ]
+    }
+   ],
+   "linear": true,
+   "ref": "[hacks]"
+  }
+ },
+ "refs": {
+  "ynet": {
+   "text": "Ynet News, bitcoin crashes 66% from its record high as security concerns mount, 5 December 2026",
+   "url": "https://www.ynetnews.com/article/rkv8qhblxl"
+  },
+  "google": {
+   "text": "Babbush and others, Google, resource estimates for breaking secp256k1 and mitigations, ePrint 2026/625, March 2026",
+   "url": "https://eprint.iacr.org/2026/625"
+  },
+  "quera": {
+   "text": "QuEra Computing, year in review with the 96 logical qubit result, press release",
+   "url": "https://www.quera.com/press-releases/quera-computing-marks-record-2025-as-the-year-of-fault-tolerance-and-over-230m-of-new-capital-to-accelerate-industrial-deployment"
+  },
+  "condor": {
+   "text": "IBM, the 1,121 qubit Condor processor and the roadmap to 2033, December 2023",
+   "url": "https://www.ibm.com/quantum/blog/quantum-roadmap-2033"
+  },
+  "oratomic": {
+   "text": "Oratomic and Caltech authors, Shor's algorithm with as few as 10,000 reconfigurable atomic qubits, arXiv 2603.28627, March 2026",
+   "url": "https://arxiv.org/abs/2603.28627"
+  },
+  "caltech": {
+   "text": "Caltech authors, a tweezer array with 6,100 atomic qubits, arXiv 2403.12021",
+   "url": "https://arxiv.org/abs/2403.12021"
+  },
+  "weis": {
+   "text": "Stephen Weis, factoring RSA-896 with Claude, September 2026",
+   "url": "https://saweis.net/posts/rsa-896.html"
+  },
+  "gri": {
+   "text": "Global Risk Institute and evolutionQ, quantum threat timeline report 2025",
+   "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+  },
+  "hacks": {
+   "text": "PQAI hacks database since AI, from DefiLlama, as of 11 December 2026",
+   "url": "https://pqai.uddalak.xyz/hacks"
+  },
+  "llamaq": {
+   "text": "DefiLlama, quantum readiness table, Bitcoin, as of 8 December 2026",
+   "url": "https://defillama.com/quantum-readiness"
+  },
+  "cfleap": {
+   "text": "Cloudflare, Project Quantum Leap, fully post-quantum in 2027, 3 December 2026",
+   "url": "https://blog.cloudflare.com/project-quantum-leap/"
+  },
+  "aar": {
+   "text": "Scott Aaronson, Shtetl-Optimized, post of 25 November 2026",
+   "url": "https://scottaaronson.blog/?p=10379"
+  },
+  "cirg": {
+   "text": "Cryptography Incident Review Group, initial assessment of Anthropic's findings on lattice cryptography, 30 November 2026",
+   "url": "https://cirg.org/statements/1/"
+  },
+  "f1201": {
+   "text": "Fortune, how a rumor about cracked RSA spread before Anthropic's lattice papers, 1 December 2026",
+   "url": "https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/"
+  },
+  "reuters": {
+   "text": "Reuters, AI encryption scare ebbs but new security fears emerge, 30 November 2026",
+   "url": "https://whbl.com/2026/11/30/ai-encryption-scare-ebbs-but-new-security-fears-emerge/"
+  },
+  "nsa": {
+   "text": "NSA, advisory on immediate transition to post-quantum cryptography, 2 December 2026",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+  },
+  "usjoint": {
+   "text": "ONCD, NSA and CISA, joint statement on recent advances in cryptographic capabilities, 2 December 2026",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+  },
+  "cojoint": {
+   "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, joint statement on the transition to post-quantum cryptography, 2 December 2026",
+   "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+  },
+  "f1203": {
+   "text": "Fortune, tech companies urge stronger encryption in a rare joint statement, 3 December 2026",
+   "url": "https://fortune.com/2026/12/03/amazon-apple-openai-anthropic-and-other-top-ai-and-tech-companies-urge-moving-to-stronger-encryption-as-soon-as-possible-in-rare-joint-statement/"
+  },
+  "register": {
+   "text": "The Register, UK cyber agency confirms an undisclosed issue and no immediate threat, 3 December 2026",
+   "url": "https://www.theregister.com/security/2026/12/03/cto-at-uk-cyber-agency-there-is-an-undisclosed-issue-with-current-cryptography-but-no-immediate-threat/5314346"
+  },
+  "protos": {
+   "text": "Protos, bitcoin sell-off as old wallets move amid the cryptography panic, 3 December 2026",
+   "url": "https://protos.com/live-bitcoin-sell-off-intensifies-as-2009-wallets-wake-amid-ai-cryptography-panic/"
+  },
+  "labs": {
+   "text": "OpenAI and Anthropic, joint statement on recent advances in cryptography, 5 December 2026",
+   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+  },
+  "gidney": {
+   "text": "Craig Gidney, on the prize for breaking small curve keys with quantum hardware, April 2026",
+   "url": "https://algassert.com/post/2601"
+  },
+  "gfactor": {
+   "text": "Google, tracking the cost of quantum factoring, with the 2012 and 2019 estimates, May 2025",
+   "url": "https://blog.google/security/tracking-cost-of-quantum-factori/"
+  },
+  "gidney25": {
+   "text": "Craig Gidney, factoring 2048 bit RSA integers with less than a million noisy qubits, arXiv 2505.15917, May 2025",
+   "url": "https://arxiv.org/abs/2505.15917"
+  },
+  "pinnacle": {
+   "text": "The Pinnacle architecture, RSA-2048 with fewer than 100,000 physical qubits, arXiv 2602.11457, February 2026",
+   "url": "https://arxiv.org/abs/2602.11457"
+  },
+  "sycamore": {
+   "text": "Google, quantum supremacy using a programmable superconducting processor of 53 qubits, Nature, 2019",
+   "url": "https://www.nature.com/articles/s41586-019-1666-5"
+  },
+  "ibm": {
+   "text": "IBM, quantum roadmap, with 200 logical qubits in 2029 and 2,000 in 2033 or later",
+   "url": "https://www.ibm.com/roadmaps/quantum/"
+  },
+  "f1202": {
+   "text": "Fortune, the NSA urges faster upgrades, with five members of the review group, 2 December 2026",
+   "url": "https://fortune.com/2026/12/02/days-after-anthropics-cryptography-breakthrough-the-nsa-urges-national-security-systems-to-speed-up-quantum-safe-upgrades/"
+  },
+  "hawk": {
+   "text": "Straznickas and Weis, Anthropic, a key recovery attack on the HAWK signature scheme, ePrint 2026/1593, July 2026",
+   "url": "https://eprint.iacr.org/2026/1593"
+  },
+  "rsa896": {
+   "text": "PostQuantum.com, RSA-896 factored with Claude, with the HAWK withdrawal, 19 September 2026",
+   "url": "https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/"
+  },
+  "nbc": {
+   "text": "NBC News, tech giants urge an encryption upgrade after AI advances, 3 December 2026",
+   "url": "https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556"
+  },
+  "recht": {
+   "text": "Ben Recht, arg min, on the lattice papers and the week of rumor, December 2026",
+   "url": "https://www.argmin.net/p/cryptopocalypse"
+  },
+  "chen": {
+   "text": "The Next Web, OpenAI tells researchers to steer clear of mathematics that could break encryption, citing The Information, December 2026",
+   "url": "https://thenextweb.com/news/openai-mark-chen-cryptography-ai-melt-the-internet"
+  },
+  "altman": {
+   "text": "Dealroom, takeaways from an a16z interview with Sam Altman, December 2026",
+   "url": "https://dealroom.co/news/talk-oXqDllZfe5g-sam-altman-cap-ai-relative-to-people-and-start-the-post-quantum-shift-no/"
+  },
+  "cyberscoop": {
+   "text": "CyberScoop, the NSA advisory and the federal deadline of 2030, 2 December 2026",
+   "url": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/"
+  },
+  "ibt": {
+   "text": "IBTimes, the bitcoin fall, with rates and yields as other pressures, 5 December 2026",
+   "url": "https://www.ibtimes.com/bitcoin-falls-ai-quantum-crypto-security-fears-3810556"
+  },
+  "rainbow": {
+   "text": "Ward Beullens, breaking Rainbow takes a weekend on a laptop, ePrint 2022/214",
+   "url": "https://eprint.iacr.org/2022/214"
+  },
+  "ethpq": {
+   "text": "Ethereum Foundation, post-quantum plan and advice for holders, as of 11 December 2026",
+   "url": "https://pq.ethereum.org/"
+  },
+  "g2029": {
+   "text": "Google, a 2029 timeline for post-quantum cryptography migration, 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/"
+  }
+ }
+}

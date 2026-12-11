@@ -23,7 +23,7 @@ const banned = [
   ["I17", /\bzombie\b/i], ["I18", /\bdegenerate\b/i], ["I19", /\bingest\b/i], ["I22", /\bLending open data\b/],
   ["E13", /\s\|\s/],
 ];
-const titleOk = new Set(["Global Risk Institute", "Morpho Blue", "Aave V3", "Spark Lend", "Indenture PSL", "Monte Carlo", "Fraunces", "IBM Plex Mono"]);
+const titleOk = new Set(["Global Risk Institute", "Morpho Blue", "Aave V3", "Spark Lend", "Indenture PSL", "Monte Carlo", "Fraunces", "IBM Plex Mono", "Palo Alto Networks", "Project Quantum Leap", "Cryptography Incident Review Group", "The Next Web"]);
 let errors = 0, warns = 0;
 const report = (kind, s, id, msg) => { console[kind === "ERROR" ? "error" : "log"](`${kind} ${id} ${s.file}:${s.line}  ${msg}\n    "${s.text.slice(0, 140)}"`); kind === "ERROR" ? errors++ : warns++; };
 

@@ -29,7 +29,7 @@
   const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply", equity: "Market cap" };
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const dateLabel = (d) => { const [y, m, dd] = String(d).slice(0, 10).split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
-  const U = { home: "/", sector: (s) => `/s/${encodeURIComponent(s)}`, entity: (id) => `/e/${encodeURIComponent(id)}`, roadmap: "/roadmap", changes: "/changes", method: "/method", hacks: "/hacks", agents: "/agents" };
+  const U = { home: "/", sector: (s) => `/s/${encodeURIComponent(s)}`, entity: (id) => `/e/${encodeURIComponent(id)}`, roadmap: "/roadmap", changes: "/changes", method: "/method", hacks: "/hacks", agents: "/agents", research: "/research" };
 
   // Market values: live feed values when the browser has them, else the build snapshot.
   const val = (e) => {
@@ -666,6 +666,49 @@
     <h2>Third party data</h2>
     <p class="sub">Roadmap rows come from postAIstatus.com under CC BY 4.0 and carry that credit in every response. Hacks come from DefiLlama. Market values come from DefiLlama and CoinGecko. Grades rest only on documents reviewed here.</p>`;
   };
+  // Research note: long form page drawn at build time from data/research/note-1.json. The browser leaves it as served.
+  const setPaper = (p) => { ctx.P = p; return p; };
+  const researchHTML = () => {
+    const P0 = ctx.P;
+    if (!P0) return '<h1>Research</h1><p class="empty">The research note is not in this build.</p>';
+    const num = new Map();
+    const cite = (k) => {
+      if (!P0.refs[k]) return `[${esc(k)}]`;
+      if (!num.has(k)) num.set(k, num.size + 1);
+      const n = num.get(k);
+      return `<a class="cite" href="#ref-${n}">[${n}]</a>`;
+    };
+    // Verbatim quotes get curly marks, [key] becomes a numbered reference, [text](/path) a site link.
+    const rich = (s) => esc(s).replace(/&quot;(.+?)&quot;/g, "“$1”").replace(/&#39;/g, "’").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/2\^(\d+)/g, "2<sup>$1</sup>")
+      .replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '<a class="in" href="$2">$1</a>').replace(/\s+(?=\[[a-z0-9]+\])/g, "").replace(/\[([a-z0-9]+)\]/g, (_, k) => cite(k));
+    let tn = 0, fn = 0;
+    const table = (t) => `<figure class="ptab${t.cls ? " " + t.cls : ""}"><figcaption><b>Table ${++tn}.</b> ${rich(t.cap)}</figcaption><div class="table-wrap"><table><thead><tr>${t.head.map((h) => `<th class="l" scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => `<td class="l" data-h="${esc(t.head[i])}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></figure>`;
+    const fig = (id) => {
+      const g = P0.figures[id]; if (!g) return "";
+      const w = (v) => (v <= 0 ? 0 : g.linear ? (v / g.max) * 100 : (Math.log10(v) / Math.log10(g.max)) * 100);
+      const axis = g.linear ? "" : `<div class="pbar pax" aria-hidden="true"><span class="pw"></span><span class="pt">${g.ticks.map((t) => `<em style="left:${w(t.value).toFixed(1)}%">${esc(t.text)}</em>`).join("")}</span><span class="pv"></span></div>`;
+      const groups = g.groups.map((gr) => `${g.groups.length > 1 ? `<p class="pgl">${esc(gr.label)}</p>` : ""}${gr.rows.map((r) => `<div class="pbar ${gr.kind}${r.value <= 0 ? " zero" : ""}"><span class="pw">${esc(r.when)}</span><span class="pt"><i style="width:${w(r.value).toFixed(1)}%"></i></span><span class="pv">${esc(r.text)}${r.ref ? " " + rich(r.ref) : ""}</span></div>`).join("")}`).join("");
+      return `<figure class="pfig" id="fig-${++fn}"><div class="pbars">${groups}${axis}</div><figcaption><b>Figure ${fn}.</b> ${rich(g.cap)}${g.ref ? " " + rich(g.ref) : ""}</figcaption></figure>`;
+    };
+    const block = (b) => (b.t === "p" ? `<p>${rich(b.x)}</p>` : b.t === "h3" ? `<h3>${esc(b.x)}</h3>` : b.t === "list" ? `<ul>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`
+      : b.t === "olist" ? `<ol>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : b.t === "table" ? table(b) : b.t === "fig" ? fig(b.id) : "");
+    const words = JSON.stringify([P0.abstract, P0.sections]).split(/\s+/).length, mins = Math.max(1, Math.round(words / 230));
+    // Built in reading order so references number by first use.
+    const abs = P0.abstract.map((x) => `<p>${rich(x)}</p>`).join("");
+    const nums = table(P0.numbers);
+    const secs = P0.sections.map((sec, i) => `<section id="s${i + 1}"><h2>${i + 1}. ${esc(sec.title)}</h2>${sec.blocks.map(block).join("")}</section>`).join("");
+    const refs = [...num.keys()].map((k) => { const r = P0.refs[k]; let host = r.url; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch { /* keep the address */ } return `<li id="ref-${num.get(k)}">${esc(r.text)}. <a href="${esc(r.url)}" rel="noopener">${esc(host)}</a></li>`; }).join("");
+    return `<article class="paper">
+    <header class="phead"><h1>${esc(P0.title)}</h1>
+    <p class="psub">${esc(P0.subtitle)}</p>
+    <p class="pmeta"><span>Research note ${P0.number}</span><span><a href="${esc(P0.author.url)}" rel="noopener">${esc(P0.author.name)}</a></span><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span><span>${mins} minute read</span></p></header>
+    <section class="pabs" id="abstract"><h2>Abstract</h2>${abs}</section>
+    ${nums}
+    ${secs}
+    <section id="references"><h2>References</h2><ol class="refs">${refs}</ol></section>
+    <p class="pcite">Cite as: PQAI research note ${P0.number}, ${esc(P0.title)}, ${dateLabel(P0.published)}. ${esc((ctx.site ?? "") + U.research)}</p>
+    </article>`;
+  };
   const missingHTML = () => `<h1>Page not found</h1><p class="lede">There is no page at this address. <span class="src"><a href="${U.home}">Back to the grades</a></span></p>`;
 
   // Routes
@@ -675,10 +718,10 @@
     const [a, b, c] = s.split("/");
     if (!a || (a === "index" && !b)) return { name: "home" };
     if ((a === "s" || a === "e") && b && !c) return { name: a === "s" ? "sector" : "entity", id: decodeURIComponent(b) };
-    if (["roadmap", "changes", "method", "hacks", "agents"].includes(a) && !b) return { name: a };
+    if (["roadmap", "changes", "method", "hacks", "agents", "research"].includes(a) && !b) return { name: a };
     return { name: "missing" };
   };
-  const pathOf = (rt) => ({ home: U.home, sector: U.sector(rt.id), entity: U.entity(rt.id), roadmap: U.roadmap, changes: U.changes, method: U.method, hacks: U.hacks, agents: U.agents }[rt.name] ?? "/404");
+  const pathOf = (rt) => ({ home: U.home, sector: U.sector(rt.id), entity: U.entity(rt.id), roadmap: U.roadmap, changes: U.changes, method: U.method, hacks: U.hacks, agents: U.agents, research: U.research }[rt.name] ?? "/404");
   const fromHash = (h) => "/" + String(h).replace(/^#\/?/, "").replace(/\/+$/, "");
   const prepare = (rt) => {
     if (rt.name === "home") Object.assign(state, { sector: "", full: false, shown: PAGE });
@@ -694,10 +737,11 @@
       case "method": return methodHTML();
       case "hacks": return hacksHTML();
       case "agents": return agentsHTML();
+      case "research": return researchHTML();
       default: return missingHTML();
     }
   };
-  const navOn = (rt) => (rt.name === "method" || rt.name === "roadmap" ? rt.name : ["home", "sector", "entity"].includes(rt.name) ? "home" : "");
+  const navOn = (rt) => (["method", "roadmap", "research"].includes(rt.name) ? rt.name : ["home", "sector", "entity"].includes(rt.name) ? "home" : "");
   const firstSentences = (s, n) => s.split(/(?<=\.)\s+/).slice(0, n).join(" ");
   const meta = (rt) => {
     const n = Q.entities.length, site = "PQAI";
@@ -709,13 +753,14 @@
     if (rt.name === "method") return { title: `How quantum readiness is graded · ${site}`, description: "The quantum expected loss model, its arrival scenarios, parameters with kinds and sources, grade bands, limits and independence." };
     if (rt.name === "hacks") { const H0 = ctx.H; return { title: `Crypto hacks database since AI · ${site}`, description: H0 ? `${H0.incidents.length} crypto hacks and exploits since the public release of ChatGPT on 30 November 2022, ${money(H0.incidents.reduce((a, x) => a + (x.amountUsd ?? 0), 0))} reported lost, from DefiLlama, with AI mentions reviewed by hand.` : "Crypto hacks since the public release of ChatGPT." }; }
     if (rt.name === "agents") return { title: `API and MCP server for AI assistants · ${site}`, description: "Connect Claude, ChatGPT or any MCP client to quantum readiness grades, or read the JSON API. Free, no key, with citations." };
+    if (rt.name === "research") { const P0 = ctx.P; return { title: `${P0 ? P0.title : "Research"} · ${site}`, description: P0 ? P0.description : "Research notes on AI, quantum computers and cryptography." }; }
     return { title: `Page not found · ${site}`, description: "There is no page at this address." };
   };
   const footMeta = () => `Grades are ${Q.status}. ${Q.version}, built ${Q.generatedAt.slice(0, 10)}, ${Q.entities.length} entities.`;
 
   return {
     ctx, PAGE, U, SECTOR,
-    setData, setHacks, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
+    setData, setHacks, setPaper, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
     homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qYearAt, liveBox, liveStrip, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
     answer, cite, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
   };

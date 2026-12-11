@@ -155,16 +155,19 @@ def main():
     check(st == 200 and html.count('<details class="hrow"') == len(hk["incidents"]) and "defillama.com/hacks" in html, "hacks page lists every incident and credits DefiLlama")
     st, html, _ = fetch(base + "method")
     check(st == 200, "method page is served in plain HTML")
-    for path in ("roadmap", "changes", "agents"):
+    for path in ("roadmap", "changes", "agents", "research"):
         st, html, _ = fetch(base + path)
         check(st == 200 and f'<link rel="canonical" href="{base}{path}">' in html and "<h1>" in html, f"{path} page is served at a clean path")
+    st, html, _ = fetch(base + "research")
+    cites = set(re.findall(r'class="cite" href="#(ref-\d+)"', html)); refs = set(re.findall(r'<li id="(ref-\d+)"', html))
+    check(st == 200 and len(refs) >= 30 and cites == refs and '"@type":"Article"' in html and html.count("<figure") >= 5, "research note is in plain HTML and every citation resolves to a reference", f"{len(cites)} cites, {len(refs)} refs")
     st, html, _ = fetch(base + "no/such/page")
     check(st == 404 and "Page not found" in html and '<meta name="robots" content="noindex">' in html, "unknown paths get a 404 page that is not indexed")
     st, txt, _ = fetch(base + "robots.txt")
     check(st == 200 and f"Sitemap: {base}sitemap.xml" in txt and all(f"User-agent: {b}" in txt for b in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot")) and "Disallow" not in txt, "robots.txt welcomes AI crawlers and names the sitemap")
     st, txt, _ = fetch(base + "sitemap.xml")
     locs = re.findall(r"<loc>(.*?)</loc>", txt)
-    check(len(locs) == len(ents) + len(q["sectors"]) + 6 and len(set(locs)) == len(locs) and all(l.startswith(base) for l in locs), "sitemap lists every page once", str(len(locs)))
+    check(len(locs) == len(ents) + len(q["sectors"]) + 7 and len(set(locs)) == len(locs) and all(l.startswith(base) for l in locs), "sitemap lists every page once", str(len(locs)))
     st, txt, _ = fetch(base + "llms.txt")
     inst = [e for e in ents if e["rated"] and e["sector"] not in ("chain", "asset")]
     check(st == 200 and txt.startswith("# PQAI") and "llms-full.txt" in txt and all(e["name"] in txt for e in inst), "llms.txt maps the site and names every graded institution")
@@ -203,7 +206,7 @@ def main():
         check(pg.locator("#rows tr").count() == min(120, len(ents)), "show more adds a page")
         check("Value tracked" in pg.inner_text("#tiles") and "Value exposed" in pg.inner_text("#tiles"), "tiles show value tracked and exposed")
         check(pg.locator(".cards .card").count() == len(q["sectors"]) + 1, "one card per sector plus all")
-        check(pg.locator("#nav a").count() == 3 and pg.locator("#nav a.on").inner_text() == "Grades", "header lists three pages and marks the current one")
+        check(pg.locator("#nav a").count() == 4 and pg.locator("#nav a.on").inner_text() == "Grades", "header lists four pages and marks the current one")
         # filters
         pg.click('.cards .card[href="/s/bank"]'); pg.wait_for_timeout(200)
         check(f"of {nb} matching" in cnt() and pg.evaluate("location.pathname") == "/s/bank", "sector filter shows banks only and moves to the sector path", cnt()[:60])
@@ -303,7 +306,7 @@ def main():
         check(vis() == neth, "an entity link filters the hacks to that entity", f"{vis()} vs {neth}")
         go("agents")
         check("/api/mcp" in pg.inner_text("#view") and pg.locator("#view table").first.locator("tbody tr").count() == 10, "agents page gives the MCP address and every tool")
-        for path in ["", "e/ethereum", "e/jpmorgan", "s/bank", "roadmap", "changes", "method", "hacks", "agents"]:
+        for path in ["", "e/ethereum", "e/jpmorgan", "s/bank", "roadmap", "changes", "method", "hacks", "agents", "research"]:
             pg.set_viewport_size({"width": 390, "height": 800}); go(path)
             check(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"no page overflow at 390px for /{path}")
             check(pg.evaluate("document.getElementById('theme').getBoundingClientRect().right <= document.getElementById('topbar').getBoundingClientRect().right"), f"header fits at 390px for /{path}")

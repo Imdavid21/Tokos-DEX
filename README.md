@@ -10,7 +10,7 @@ Quantum expected loss (QEL) is the share of an entity's value still exposed on t
 
 ## For people, crawlers and AI assistants
 
-Every page is prerendered HTML at a plain path, such as `/e/ethereum`, `/s/bank`, `/method`, `/roadmap`, `/changes`, `/hacks` and `/agents`, so it reads without JavaScript. The same data is served to software:
+Every page is prerendered HTML at a plain path, such as `/e/ethereum`, `/s/bank`, `/method`, `/roadmap`, `/changes`, `/hacks`, `/agents` and `/research`, so it reads without JavaScript. `/research` is a research note drawn from `data/research/note-1.json`, with numbered references to primary sources. The same data is served to software:
 
 - `/llms.txt` and `/llms-full.txt`: a guide for language models and every grade as plain text.
 - `/sitemap.xml` and `/robots.txt`: every page, and AI crawlers welcomed by name.
