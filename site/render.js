@@ -739,10 +739,6 @@
     ${nums}
     ${secs}
     <section id="references"><h2>References</h2><ol class="refs">${refs}</ol></section>
-    <section class="pcite" id="cite"><h2>How to cite</h2>
-    <p>${esc(P0.author.name)} (${P0.published.slice(0, 4)}). ${esc(P0.title)}. PQAI research note ${P0.number}, version ${esc(P0.version)}, ${dateLabel(P0.published)}. ${esc(url)}</p>
-    <pre>${esc(`@techreport{pqai${P0.published.slice(0, 4)}note${P0.number},\n  author = {{${P0.author.name}}},\n  title = {${P0.title}},\n  institution = {PQAI},\n  type = {Research note},\n  number = {${P0.number}},\n  year = {${P0.published.slice(0, 4)}},\n  month = dec,\n  note = {Version ${P0.version}},\n  url = {${url}}\n}`)}</pre>
-    <p>Figures and tables can be cited by number. Each has its own address, such as ${esc(url)}#fig-4.</p></section>
     </article>`;
   };
   const missingHTML = () => `<h1>Page not found</h1><p class="lede">There is no page at this address. <span class="src"><a href="${U.home}">Back to the grades</a></span></p>`;
