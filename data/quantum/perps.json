@@ -29,7 +29,7 @@
   {
    "id": "perp-aster",
    "name": "Aster",
-   "openInterestUsd": 831182373,
+   "openInterestUsd": 830824934,
    "change7dPct": -3.4,
    "chains": [
     "Off Chain"
@@ -37,7 +37,7 @@
    "products": [
     {
      "name": "Aster Perps",
-     "openInterestUsd": 831182373,
+     "openInterestUsd": 830824934,
      "chains": [
       "Off Chain"
      ]
@@ -51,15 +51,15 @@
   {
    "id": "perp-variational",
    "name": "Variational",
-   "openInterestUsd": 542544174,
-   "change7dPct": 3.7,
+   "openInterestUsd": 545321429,
+   "change7dPct": 4.2,
    "chains": [
     "Arbitrum"
    ],
    "products": [
     {
      "name": "Variational",
-     "openInterestUsd": 542544174,
+     "openInterestUsd": 545321429,
      "chains": [
       "Arbitrum"
      ]
@@ -73,8 +73,8 @@
   {
    "id": "perp-lighter",
    "name": "Lighter",
-   "openInterestUsd": 447076052,
-   "change7dPct": -0.3,
+   "openInterestUsd": 450142904,
+   "change7dPct": 0.4,
    "chains": [
     "zkLighter",
     "Robinhood Chain"
@@ -82,7 +82,7 @@
    "products": [
     {
      "name": "Lighter Perps",
-     "openInterestUsd": 329095071,
+     "openInterestUsd": 331726064,
      "chains": [
       "zkLighter",
       "Robinhood Chain"
@@ -90,7 +90,7 @@
     },
     {
      "name": "Lighter Robinhood Perps",
-     "openInterestUsd": 117980981,
+     "openInterestUsd": 118416840,
      "chains": [
       "Robinhood Chain"
      ]
@@ -104,15 +104,15 @@
   {
    "id": "perp-grvt",
    "name": "Grvt",
-   "openInterestUsd": 259230394,
-   "change7dPct": 3.1,
+   "openInterestUsd": 259980141,
+   "change7dPct": 3.4,
    "chains": [
     "GRVT"
    ],
    "products": [
     {
      "name": "Grvt Perps",
-     "openInterestUsd": 259230394,
+     "openInterestUsd": 259980141,
      "chains": [
       "GRVT"
      ]
@@ -126,15 +126,15 @@
   {
    "id": "perp-antarctic",
    "name": "Antarctic",
-   "openInterestUsd": 229577920,
-   "change7dPct": -2,
+   "openInterestUsd": 230225065,
+   "change7dPct": -1.7,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "Antarctic",
-     "openInterestUsd": 229577920,
+     "openInterestUsd": 230225065,
      "chains": [
       "Off Chain"
      ]
@@ -148,8 +148,8 @@
   {
    "id": "perp-gmx",
    "name": "GMX",
-   "openInterestUsd": 147091851,
-   "change7dPct": -17.8,
+   "openInterestUsd": 146876637,
+   "change7dPct": -17.9,
    "chains": [
     "Solana",
     "Arbitrum",
@@ -159,14 +159,14 @@
    "products": [
     {
      "name": "GMX Solana",
-     "openInterestUsd": 116707541,
+     "openInterestUsd": 116670572,
      "chains": [
       "Solana"
      ]
     },
     {
      "name": "GMX EVM",
-     "openInterestUsd": 30384310,
+     "openInterestUsd": 30206065,
      "chains": [
       "Arbitrum",
       "Avalanche",
@@ -204,15 +204,15 @@
   {
    "id": "perp-popdex",
    "name": "PopDEX",
-   "openInterestUsd": 122227097,
-   "change7dPct": 2.9,
+   "openInterestUsd": 121771430,
+   "change7dPct": 2.5,
    "chains": [
     "Morph Tachyon"
    ],
    "products": [
     {
      "name": "PopDEX Perps",
-     "openInterestUsd": 122227097,
+     "openInterestUsd": 121771430,
      "chains": [
       "Morph Tachyon"
      ]
@@ -226,15 +226,15 @@
   {
    "id": "perp-edgex-v2",
    "name": "edgeX V2",
-   "openInterestUsd": 112061960,
-   "change7dPct": 5.4,
+   "openInterestUsd": 112795522,
+   "change7dPct": 6.1,
    "chains": [
     "edgeX L1"
    ],
    "products": [
     {
      "name": "edgeX V2",
-     "openInterestUsd": 112061960,
+     "openInterestUsd": 112795522,
      "chains": [
       "edgeX L1"
      ]
@@ -248,15 +248,15 @@
   {
    "id": "perp-ondo",
    "name": "Ondo",
-   "openInterestUsd": 102435417,
-   "change7dPct": 36.6,
+   "openInterestUsd": 102590461,
+   "change7dPct": 36.8,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "Ondo Perps",
-     "openInterestUsd": 102435417,
+     "openInterestUsd": 102590461,
      "chains": [
       "Off Chain"
      ]
@@ -270,15 +270,15 @@
   {
    "id": "perp-phoenix",
    "name": "Phoenix",
-   "openInterestUsd": 88869722,
-   "change7dPct": 96,
+   "openInterestUsd": 89007397,
+   "change7dPct": 96.3,
    "chains": [
     "Solana"
    ],
    "products": [
     {
      "name": "Phoenix Perp",
-     "openInterestUsd": 88869722,
+     "openInterestUsd": 89007397,
      "chains": [
       "Solana"
      ]
@@ -314,15 +314,15 @@
   {
    "id": "perp-derive-v3",
    "name": "Derive V3",
-   "openInterestUsd": 71625114,
-   "change7dPct": -0.7,
+   "openInterestUsd": 71759628,
+   "change7dPct": -0.5,
    "chains": [
     "Derive V3"
    ],
    "products": [
     {
      "name": "Derive V3 Perps",
-     "openInterestUsd": 71625114,
+     "openInterestUsd": 71759628,
      "chains": [
       "Derive V3"
      ]
@@ -336,15 +336,15 @@
   {
    "id": "perp-vest-markets",
    "name": "Vest Markets",
-   "openInterestUsd": 66106034,
-   "change7dPct": -8.7,
+   "openInterestUsd": 66185873,
+   "change7dPct": -8.6,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "Vest Markets",
-     "openInterestUsd": 66106034,
+     "openInterestUsd": 66185873,
      "chains": [
       "Off Chain"
      ]
@@ -358,15 +358,15 @@
   {
    "id": "perp-arcus",
    "name": "Arcus",
-   "openInterestUsd": 50371230,
-   "change7dPct": -30.1,
+   "openInterestUsd": 49447344,
+   "change7dPct": -31.4,
    "chains": [
     "Robinhood Chain"
    ],
    "products": [
     {
      "name": "Arcus Perps",
-     "openInterestUsd": 50371230,
+     "openInterestUsd": 49447344,
      "chains": [
       "Robinhood Chain"
      ]
@@ -380,15 +380,15 @@
   {
    "id": "perp-azverse",
    "name": "AZverse",
-   "openInterestUsd": 49013863,
-   "change7dPct": 9.9,
+   "openInterestUsd": 49179226,
+   "change7dPct": 10.3,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "AZverse Perps",
-     "openInterestUsd": 49013863,
+     "openInterestUsd": 49179226,
      "chains": [
       "Off Chain"
      ]
@@ -468,15 +468,15 @@
   {
    "id": "perp-pacifica",
    "name": "Pacifica",
-   "openInterestUsd": 32438584,
-   "change7dPct": 2.7,
+   "openInterestUsd": 32508329,
+   "change7dPct": 2.9,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "Pacifica Perps",
-     "openInterestUsd": 32438584,
+     "openInterestUsd": 32508329,
      "chains": [
       "Off Chain"
      ]
@@ -516,15 +516,15 @@
   {
    "id": "perp-dydx-v4",
    "name": "dYdX V4",
-   "openInterestUsd": 29242985,
-   "change7dPct": 69.4,
+   "openInterestUsd": 29380127,
+   "change7dPct": 70.2,
    "chains": [
     "dYdX"
    ],
    "products": [
     {
      "name": "dYdX V4",
-     "openInterestUsd": 29242985,
+     "openInterestUsd": 29380127,
      "chains": [
       "dYdX"
      ]
@@ -538,15 +538,15 @@
   {
    "id": "perp-polymarket",
    "name": "Polymarket",
-   "openInterestUsd": 28944686,
-   "change7dPct": -29,
+   "openInterestUsd": 28918602,
+   "change7dPct": -29.1,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "Polymarket Perps",
-     "openInterestUsd": 28944686,
+     "openInterestUsd": 28918602,
      "chains": [
       "Off Chain"
      ]
@@ -560,15 +560,15 @@
   {
    "id": "perp-risex",
    "name": "RISEx",
-   "openInterestUsd": 23890646,
-   "change7dPct": -4.7,
+   "openInterestUsd": 23854116,
+   "change7dPct": -4.9,
    "chains": [
     "RISE"
    ],
    "products": [
     {
      "name": "RISEx",
-     "openInterestUsd": 23890646,
+     "openInterestUsd": 23854116,
      "chains": [
       "RISE"
      ]
@@ -604,15 +604,15 @@
   {
    "id": "perp-orderly",
    "name": "Orderly",
-   "openInterestUsd": 17814867,
-   "change7dPct": -8.1,
+   "openInterestUsd": 17873164,
+   "change7dPct": -7.8,
    "chains": [
     "Orderly Network"
    ],
    "products": [
     {
      "name": "Orderly Perps",
-     "openInterestUsd": 17814867,
+     "openInterestUsd": 17873164,
      "chains": [
       "Orderly Network"
      ]
@@ -648,15 +648,15 @@
   {
    "id": "perp-bulk",
    "name": "BULK",
-   "openInterestUsd": 10333621,
-   "change7dPct": 4.1,
+   "openInterestUsd": 10234040,
+   "change7dPct": 3.1,
    "chains": [
     "BULK"
    ],
    "products": [
     {
      "name": "BULK",
-     "openInterestUsd": 10333621,
+     "openInterestUsd": 10234040,
      "chains": [
       "BULK"
      ]
@@ -670,15 +670,15 @@
   {
    "id": "perp-bullbit-perp-dex",
    "name": "Bullbit PERP DEX",
-   "openInterestUsd": 9764276,
-   "change7dPct": -45.4,
+   "openInterestUsd": 10055085,
+   "change7dPct": -43.8,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "Bullbit PERP DEX",
-     "openInterestUsd": 9764276,
+     "openInterestUsd": 10055085,
      "chains": [
       "Off Chain"
      ]
@@ -692,15 +692,15 @@
   {
    "id": "perp-paradex",
    "name": "Paradex",
-   "openInterestUsd": 9037396,
-   "change7dPct": 5.4,
+   "openInterestUsd": 9074769,
+   "change7dPct": 5.8,
    "chains": [
     "Paradex"
    ],
    "products": [
     {
      "name": "Paradex Perps",
-     "openInterestUsd": 9037396,
+     "openInterestUsd": 9074769,
      "chains": [
       "Paradex"
      ]
@@ -714,15 +714,15 @@
   {
    "id": "perp-aevo",
    "name": "Aevo",
-   "openInterestUsd": 7466502,
-   "change7dPct": 3.1,
+   "openInterestUsd": 7479568,
+   "change7dPct": 3.3,
    "chains": [
     "Ethereum"
    ],
    "products": [
     {
      "name": "Aevo Perps",
-     "openInterestUsd": 7466502,
+     "openInterestUsd": 7479568,
      "chains": [
       "Ethereum"
      ]
@@ -780,15 +780,15 @@
   {
    "id": "perp-sunx",
    "name": "SunX",
-   "openInterestUsd": 5581682,
-   "change7dPct": -6.5,
+   "openInterestUsd": 5608438,
+   "change7dPct": -6,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "SunX",
-     "openInterestUsd": 5581682,
+     "openInterestUsd": 5608438,
      "chains": [
       "Off Chain"
      ]
@@ -802,7 +802,7 @@
   {
    "id": "perp-layerzero-atlas",
    "name": "LayerZero ATLAS",
-   "openInterestUsd": 4581379,
+   "openInterestUsd": 4595387,
    "change7dPct": null,
    "chains": [
     "Zero"
@@ -810,7 +810,7 @@
    "products": [
     {
      "name": "LayerZero ATLAS",
-     "openInterestUsd": 4581379,
+     "openInterestUsd": 4595387,
      "chains": [
       "Zero"
      ]
@@ -822,32 +822,10 @@
    "defillama": "https://defillama.com/protocol/layerzero-atlas"
   },
   {
-   "id": "perp-reya",
-   "name": "Reya",
-   "openInterestUsd": 3037242,
-   "change7dPct": 11.1,
-   "chains": [
-    "ReyaChain"
-   ],
-   "products": [
-    {
-     "name": "Reya Perps",
-     "openInterestUsd": 3037242,
-     "chains": [
-      "ReyaChain"
-     ]
-    }
-   ],
-   "url": "https://app.reya.xyz",
-   "twitter": "reya_xyz",
-   "logo": "https://icons.llamao.fi/icons/protocols/reya-perps",
-   "defillama": "https://defillama.com/protocol/reya-perps"
-  },
-  {
    "id": "perp-gains-network",
    "name": "Gains Network",
-   "openInterestUsd": 3035711,
-   "change7dPct": 38.7,
+   "openInterestUsd": 3060764,
+   "change7dPct": 39.9,
    "chains": [
     "MegaETH",
     "Base",
@@ -858,7 +836,7 @@
    "products": [
     {
      "name": "Gains Network",
-     "openInterestUsd": 3035711,
+     "openInterestUsd": 3060764,
      "chains": [
       "MegaETH",
       "Base",
@@ -874,10 +852,32 @@
    "defillama": "https://defillama.com/protocol/gains-network"
   },
   {
+   "id": "perp-reya",
+   "name": "Reya",
+   "openInterestUsd": 3049947,
+   "change7dPct": 11.5,
+   "chains": [
+    "ReyaChain"
+   ],
+   "products": [
+    {
+     "name": "Reya Perps",
+     "openInterestUsd": 3049947,
+     "chains": [
+      "ReyaChain"
+     ]
+    }
+   ],
+   "url": "https://app.reya.xyz",
+   "twitter": "reya_xyz",
+   "logo": "https://icons.llamao.fi/icons/protocols/reya-perps",
+   "defillama": "https://defillama.com/protocol/reya-perps"
+  },
+  {
    "id": "perp-bullet",
    "name": "Bullet",
-   "openInterestUsd": 2491800,
-   "change7dPct": -1.3,
+   "openInterestUsd": 2475679,
+   "change7dPct": -1.9,
    "chains": [
     "Solana",
     "Bullet"
@@ -885,7 +885,7 @@
    "products": [
     {
      "name": "Bullet Perps",
-     "openInterestUsd": 2491800,
+     "openInterestUsd": 2475679,
      "chains": [
       "Solana",
       "Bullet"
@@ -922,15 +922,15 @@
   {
    "id": "perp-gum",
    "name": "GUM",
-   "openInterestUsd": 1773251,
-   "change7dPct": 62.7,
+   "openInterestUsd": 1758159,
+   "change7dPct": 61.3,
    "chains": [
     "Jupnet"
    ],
    "products": [
     {
      "name": "GUM Perps",
-     "openInterestUsd": 1773251,
+     "openInterestUsd": 1758159,
      "chains": [
       "Jupnet"
      ]
@@ -944,15 +944,15 @@
   {
    "id": "perp-uxuy-wallet-perps-v2",
    "name": "UXUY Wallet Perps V2",
-   "openInterestUsd": 1448434,
-   "change7dPct": 370343.5,
+   "openInterestUsd": 1479373,
+   "change7dPct": 378256.3,
    "chains": [
     "Off Chain"
    ],
    "products": [
     {
      "name": "UXUY Wallet Perps V2",
-     "openInterestUsd": 1448434,
+     "openInterestUsd": 1479373,
      "chains": [
       "Off Chain"
      ]
@@ -966,15 +966,15 @@
   {
    "id": "perp-katana",
    "name": "Katana",
-   "openInterestUsd": 1244295,
-   "change7dPct": 20.4,
+   "openInterestUsd": 1251666,
+   "change7dPct": 21.1,
    "chains": [
     "Katana"
    ],
    "products": [
     {
      "name": "Katana Perps",
-     "openInterestUsd": 1244295,
+     "openInterestUsd": 1251666,
      "chains": [
       "Katana"
      ]
