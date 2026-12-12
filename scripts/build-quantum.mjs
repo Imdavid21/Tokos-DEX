@@ -97,7 +97,7 @@ const uniq = (id) => { if (usedIds.has(id)) throw new Error(`duplicate entity id
 for (const c of reg.chains) {
   const u = c.llama ? uni.chains.find((x) => x.llama === c.llama) : null;
   const has = c.stage != null;
-  const sources = [c.source, c.source2].filter(Boolean).map(src);
+  const sources = [c.source, c.source2, c.source3].filter(Boolean).map(src);
   const r = row({ id: uniq(c.id), name: c.name, sector: "chain", chainId: c.chainId ?? null, symbol: u?.symbol ?? null, market: u ? { kind: "tvl", value: u.tvl } : null, geckoId: u?.geckoId ?? c.gecko ?? null, llama: c.llama ?? null },
     { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : ev.defaults.stage.basis, sources, e0Key: "e0", measured: c.measured, scale: "chain", rotate: dlBy.get(c.id)?.rotateInPlace });
   chainRows.push(r); if (u) llamaToChain.set(u.llama, r);

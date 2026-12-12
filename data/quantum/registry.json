@@ -459,9 +459,10 @@
    "sector": "chain",
    "stage": 1,
    "status": "primary",
-   "basis": "Monad Foundation's own post of 9 December 2026 targets post-quantum signature verification precompiles for January 2027, Flexible Account Authentication (add a post-quantum key, retire the ECDSA key, keep the address) for Q1 2027 and post-quantum consensus for H1 2027, starting with ML-DSA and SLH-DSA. MIP-24 (SLH-DSA precompile) is a proposal and the account design is still under review. In a Category Labs simulation of 200 validators the consensus design reached finality in about 200 ms. Dated targets and draft proposals, no testnet or mainnet path live, so stage 1.",
+   "basis": "Monad Foundation's own post of 9 December 2026 targets post-quantum signature verification precompiles for January 2027, Flexible Account Authentication (add a post-quantum key, retire the ECDSA key, keep the address) for Q1 2027 and post-quantum consensus for H1 2027, starting with ML-DSA and SLH-DSA. MIP-24 (SLH-DSA precompile) and MIP-27 (ML-DSA-44, 65 and 87 verification precompiles at 0x1004 to 0x1006, posted 11 December 2026, pull request open) are proposals and the account design is still under review. In a Category Labs simulation of 200 validators the consensus design reached finality in about 200 ms. Dated targets and draft proposals, no testnet or mainnet path live, so stage 1.",
    "source": "https://monad.xyz/blog/pqai-readiness-q1-2027",
    "source2": "https://mips.monad.xyz/MIPs/MIP-24",
+   "source3": "https://forum.monad.xyz/t/mip-27-ml-dsa-verification-precompiles/677",
    "llama": "Monad"
   },
   {
