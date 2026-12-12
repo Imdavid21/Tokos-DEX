@@ -98,7 +98,7 @@ def main():
     unrated = [e for e in ents if not e["rated"]]
     check(all(e["grade"] in valid for e in rated), "rated entities carry a valid grade")
     check(len(unrated) == 0, "every entity is graded, evidence or default")
-    check(all(e["stageStatus"] == "default" for e in ents if e["rated"] and e["stage"] == 0 and e["sector"] not in ("chain", "asset")), "institutions at stage 0 are marked default")
+    check(all(e["stageStatus"] == "default" for e in ents if e["rated"] and e["stage"] == 0 and e["sector"] not in ("chain", "asset", "perp_dex")), "institutions at stage 0 are marked default")
     check(all(e["sector"] in {s["id"] for s in q["sectors"]} for e in ents), "every entity sector is declared")
     check(sum(s["count"] for s in q["sectors"]) == len(ents), "sector counts add up to the entities")
     check(all(s["rated"] == len([e for e in ents if e["sector"] == s["id"] and e["rated"]]) for s in q["sectors"]), "sector graded counts match")
@@ -109,7 +109,7 @@ def main():
     check(all(e["sources"] and all(s["url"].startswith("https://") for s in e["sources"]) for e in rated if e["stageStatus"] not in ("default",)), "every evidenced entity links https sources")
     check(all(not e["sources"] for e in rated if e["stageStatus"] == "default" and e["sector"] == "chain" and e.get("discovered")), "discovered chains claim no sources")
     check(all(e["stageStatus"] in q["statusKey"] for e in ents), "every status is in the status key")
-    check(all(e["indicative"] for e in rated if e["sector"] not in ("chain", "asset")), "institution grades are flagged indicative")
+    check(all(e["indicative"] for e in rated if e["sector"] not in ("chain", "asset", "perp_dex")), "institution grades are flagged indicative")
     by = {e["id"]: e for e in ents}
     check(all(c["id"] in by for e in ents if e["sector"] == "asset" for c in e["chains"]), "every asset chain resolves to an entity")
     check(all(len(e["breakdown"]) == 5 for e in rated), "five breakdown rows per graded entity")
@@ -169,7 +169,7 @@ def main():
     locs = re.findall(r"<loc>(.*?)</loc>", txt)
     check(len(locs) == len(ents) + len(q["sectors"]) + 7 and len(set(locs)) == len(locs) and all(l.startswith(base) for l in locs), "sitemap lists every page once", str(len(locs)))
     st, txt, _ = fetch(base + "llms.txt")
-    inst = [e for e in ents if e["rated"] and e["sector"] not in ("chain", "asset")]
+    inst = [e for e in ents if e["rated"] and e["sector"] not in ("chain", "asset", "perp_dex")]
     check(st == 200 and txt.startswith("# PQAI") and "llms-full.txt" in txt and all(e["name"] in txt for e in inst), "llms.txt maps the site and names every graded institution")
     st, txt, _ = fetch(base + "llms-full.txt")
     check(st == 200 and all(e["name"] in txt for e in ents) and "CC BY 4.0" in txt, "llms-full.txt holds every entity with credits")

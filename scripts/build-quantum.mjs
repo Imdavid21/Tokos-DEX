@@ -194,6 +194,27 @@ for (let i = assets.length - 1; i >= 0; i--) {
   aliases[a.id] = c.id;
   assets.splice(i, 1);
 }
+
+// Perpetual futures DEXs (DefiLlama open interest, scripts/sync-perps.mjs). A venue takes the worst QEL among the tracked chains it runs on,
+// like an asset. A venue on no tracked chain (off chain matching, own app chain) takes the default stage 0. Open interest is its value.
+let perpsFile = null;
+try { perpsFile = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/perps.json"), "utf8")); } catch { /* not synced yet */ }
+const chainByLlama = new Map([...llamaToChain].map(([k, c]) => [k.toLowerCase(), c]));
+const perps = (perpsFile?.perps ?? []).map((v) => {
+  const cs = [...new Set(v.chains.map((n) => chainByLlama.get(n.toLowerCase())).filter(Boolean))];
+  const untracked = v.chains.filter((n) => !chainByLlama.has(n.toLowerCase()));
+  const market = { kind: "oi", value: v.openInterestUsd, change7dPct: v.change7dPct, asOf: perpsFile.asOf };
+  const common = { id: uniq(v.id), name: v.name, sector: "perp_dex", assetKind: "perp dex", symbol: null, country: null, market, logo: v.logo, website: v.url, perp: { defillama: v.defillama, products: v.products, chains: v.chains, untracked, twitter: v.twitter } };
+  if (!cs.length) {
+    const basis = `${v.name} runs on ${v.chains.join(", ")}, which PQAI does not track as a chain with its own evidence, so the venue takes the default stage 0. This is a default under the model, not a finding that no programme exists. Venue level key handling (API keys, session keys, withdrawal signers) is shown on the page and not scored.`;
+    return { ...row(common, { stage: 0, status: "default", basis, sources: [], e0Key: "e0", scale: "chain" }), chains: [], worstChain: null,
+      note: "No tracked chain, so the venue takes the default stage 0. Venue level keys are shown, not scored." };
+  }
+  const w = worstOf(cs);
+  return { ...w, ...common, llama: undefined, chainId: undefined, geckoId: undefined, discovered: undefined, token: undefined, tvl: undefined, feed: undefined, aliases: undefined,
+    worstChain: w.name, chains: cs.map((c) => ({ id: c.id })),
+    note: `The grade is the chain with the highest QEL among those the venue runs on${untracked.length ? ` (${untracked.join(", ")} not tracked)` : ""}. Venue level keys are shown, not scored.` };
+});
 // Thumbnails: DefiLlama chain icons, CoinGecko coin images, DefiLlama stablecoin icons. Institutions get a monogram in the page.
 const stableGecko = new Map(uni.stablecoins.map((s) => [`stable:${s.llamaId}`, s.geckoId]));
 let noLlamaIcon = new Set();
@@ -225,10 +246,10 @@ let instValues = null;
 try { instValues = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/values.json"), "utf8")); } catch { /* not synced yet */ }
 for (const e of insts) { const v = instValues?.institutions?.[e.id]; if (v?.marketCapUsd) e.market = { kind: "equity", value: v.marketCapUsd, ticker: v.ticker, asOf: instValues.asOf }; }
 const SECTORS = [
-  ["chain", "Blockchains"], ["asset", "Assets"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
+  ["chain", "Blockchains"], ["asset", "Assets"], ["perp_dex", "Perp DEXs"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
   ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
 ];
-const entities = [...chains, ...assets, ...insts];
+const entities = [...chains, ...assets, ...perps, ...insts];
 const sectors = SECTORS.map(([id, label]) => { const xs = entities.filter((e) => e.sector === id); return { id, label, count: xs.length, rated: xs.filter((e) => e.rated).length }; });
 
 // Roadmap tracker (postAIstatus.com, CC BY 4.0): third party rows matched to our entities by name. Never moves a grade.

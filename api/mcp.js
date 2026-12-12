@@ -4,7 +4,7 @@
 const lib = require("../lib/indenture.js");
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-const SECTORS = ["chain", "asset", "bank", "payments", "market_infra", "central_bank", "crypto_firm"];
+const SECTORS = ["chain", "asset", "perp_dex", "bank", "payments", "market_infra", "central_bank", "crypto_firm"];
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const INSTRUCTIONS = [
   "PQAI grades quantum readiness for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.",

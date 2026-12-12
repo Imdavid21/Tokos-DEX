@@ -45,6 +45,8 @@ jobs:
         run: node scripts/sync-logos.mjs || echo "Logo lookup failed, keeping the last copy."
       - name: Refresh market caps of listed institutions
         run: node scripts/sync-inst-values.mjs || echo "Market cap sync failed, keeping the last copy."
+      - name: Refresh market caps of listed institutions
+        run: node scripts/sync-perps.mjs || echo "Perps sync failed, keeping the last copy."
       - name: Build grades
         run: node scripts/build-quantum.mjs
       - name: Commit

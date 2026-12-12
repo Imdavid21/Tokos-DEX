@@ -26,7 +26,7 @@
   const thumb = (e, big) => `<span class="thumb${big ? " big" : ""}" aria-hidden="true">${mono(e.name)}${e.logo ? `<img${e.logo.includes("/s2/favicons") ? ' class="fav"' : ""} src="${esc(e.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
   const GC = { A: "var(--gA)", B: "var(--gB)", C: "var(--gC)", D: "var(--gD)", E: "var(--gE)" };
   const money = (n) => (n == null ? "n/a" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${Math.round(n)}`);
-  const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply", equity: "Market cap" };
+  const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply", equity: "Market cap", oi: "Open interest" };
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const dateLabel = (d) => { const [y, m, dd] = String(d).slice(0, 10).split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
   const U = { home: "/", sector: (s) => `/s/${encodeURIComponent(s)}`, entity: (id) => `/e/${encodeURIComponent(id)}`, roadmap: "/roadmap", changes: "/changes", method: "/method", hacks: "/hacks", agents: "/agents", research: "/research" };
@@ -204,7 +204,7 @@
     const sc = Q.scenarios.baseline, scale = scaleOf(e);
     const head = e.stage >= 3 ? `${e.name} has a post-quantum path live and is graded ${e.gradeFine ?? e.grade}.` : `${e.name} is not quantum safe yet and is graded ${e.gradeFine ?? e.grade}.`;
     const loss = `Under the baseline arrival scenario, median ${yr(sc.medianYears)}, its quantum expected loss is ${(e.qel.baseline * 100).toFixed(1)}% of value.`;
-    const w = e.sector === "asset" ? worstChain(e) : null;
+    const w = e.sector === "asset" || e.sector === "perp_dex" ? worstChain(e) : null;
     const stage = w ? `It takes the grade of its weakest tracked chain, ${w.name}, at stage ${w.stage} of 5.` : `Its migration stage is ${e.stage} of 5, ${String(scale[e.stage] ?? "").toLowerCase()}, based on ${EVID[e.stageStatus] ?? e.stageStatus}.`;
     return `${head} ${loss} ${stage} Early arrival makes it ${fineOf(e, "early")} and late arrival ${fineOf(e, "late")}.`;
   };
@@ -224,7 +224,7 @@
     ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span title="${esc(TIPS[t] ?? "")}">${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
   };
   const evmixHTML = () => {
-    const base = Q.entities.filter((e) => e.sector !== "asset"), n = (k) => base.filter((e) => e.stageStatus === k).length;
+    const base = Q.entities.filter((e) => e.sector !== "asset" && e.sector !== "perp_dex"), n = (k) => base.filter((e) => e.stageStatus === k).length;
     const parts = [["primary", "var(--verdigris)"], ["inherited", "var(--amber)"], ["secondary", "var(--accent)"], ["default", "var(--ember)"], ["unrated", "var(--muted-2)"]].map(([k, color]) => ({ k, color, n: n(k) }));
     const srcd = n("primary") + n("inherited");
     return `<div class="donutbox">${donut(parts, `${Math.round((srcd / base.length) * 100)}%`, "sourced")}<ul class="leg">${parts.map((p) => `<li><i style="background:${p.color}"></i>${p.k}<b>${p.n}</b></li>`).join("")}</ul></div>`;
@@ -325,7 +325,7 @@
     const v = val(e), q = quote(e), ex = v ? v * e.qel[state.scn] : null;
     const mcard = e.market && v != null ? `<div class="scard"><div class="sh"><span class="mark dark"></span><div><b>${esc(MKIND[e.market.kind])}</b><small>${e.market.kind === "equity" ? `Listed as ${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}` : q.price != null ? `Price $${q.price >= 1 ? q.price.toLocaleString("en-US", { maximumFractionDigits: 2 }) : q.price.toPrecision(3)}${q.change24h != null ? `, ${q.change24h >= 0 ? "up" : "down"} ${Math.abs(q.change24h).toFixed(1)}% in 24h` : ""}` : "Live market value"}</small></div></div>
         <div class="msum"><b>${money(ex)}</b><span>exposed</span><em>of ${money(v)}</em></div><div class="prog big"><i style="width:${Math.min(100, e.qel[state.scn] * 100).toFixed(1)}%"></i></div>
-        <p class="mini">${e.market.kind === "equity" ? `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the stock market value (${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}), a stand in for what the firm is worth. Client assets it holds are larger. It sizes the exposure and does not forecast a loss.` : `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the live value. It sizes the exposure and does not forecast a loss.`}</p></div>` : "";
+        <p class="mini">${e.market.kind === "equity" ? `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the stock market value (${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}), a stand in for what the firm is worth. Client assets it holds are larger. It sizes the exposure and does not forecast a loss.` : `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the ${e.market.kind === "oi" ? "open interest" : "live value"}. It sizes the exposure and does not forecast a loss.`}</p></div>` : "";
     return mcard + `<div class="scard row"><div class="ringbox">${ring(peers.length ? better / peers.length : 0)}</div><div><b>Lower expected loss than ${Math.round((peers.length ? better / peers.length : 0) * 100)}% of graded ${esc(sectorName(e).toLowerCase())}.</b><small>${peers.length} graded in this group, baseline arrival.</small></div></div>
         <div class="scard row"><span class="mark lime">${nextStage < scale.length ? nextStage : "+"}</span><div><small>Next stage</small><b>${nextStage < scale.length ? esc(scale[nextStage]) : "Top of the scale"}</b>${nextQ != null && (nextStage <= 3 || hlStep < 1) ? `<small>Reaches baseline loss of ${(nextQ * 100).toFixed(1)}%, from ${(e.qel.baseline * 100).toFixed(1)}%.</small>` : ""}</div></div>`;
   };
@@ -431,16 +431,27 @@
       kids = cs.map(({ c, share }) => xKid(c, { weak: !tied && c.qel.baseline >= top - 1e-9, flag: !tied && c.qel.baseline >= top - 1e-9 ? "Sets the grade" : "", line: `${share == null ? "" : `${Math.round(share * 100)}% of supply${usd ? `, ${money(usd * share)}` : ""}, `}stage ${c.stage}, ${(c.qel.baseline * 100).toFixed(1)}% expected loss` })).join("");
       if (e.issuer) { const i = Q.byId.get(e.issuer.id); tail = i ? `<li class="xt-kid issuer"><a href="${U.entity(i.id)}">${thumb(i)}<span class="xk-n"><b>${esc(i.name)}</b><small>Issuer, stage ${e.issuer.stage ?? 0}, key surface shown and not scored</small></span><span class="xk-g"><i>Issuer</i>${grade(i.gradeFine ?? i.grade)}</span></a></li>` : ""; }
       lead = `${esc(e.name)} takes the grade of its weakest tracked chain${tied ? ", and every chain below grades the same today" : ""}. The chains below are every chain that holds at least 5% of its supply.`;
+    } else if (e.sector === "perp_dex") {
+      const cs = (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean);
+      if (!cs.length) return "";
+      const top = Math.max(...cs.map((c) => c.qel.baseline)), tied = cs.every((c) => c.qel.baseline >= top - 1e-9);
+      rootRows = row("Venue type", "Perp DEX") + row("Chains tracked", String(cs.length)) + (e.market?.value ? row("Open interest", money(e.market.value)) : "");
+      kids = cs.map((c) => xKid(c, { weak: !tied && c.qel.baseline >= top - 1e-9, flag: !tied && c.qel.baseline >= top - 1e-9 ? "Sets the grade" : "", line: `stage ${c.stage}, ${(c.qel.baseline * 100).toFixed(1)}% expected loss` })).join("");
+      lead = `${esc(e.name)} takes the grade of its weakest tracked chain${tied && cs.length > 1 ? ", and every chain below grades the same today" : ""}.`;
     } else if (e.sector === "chain") {
+      const ps = Q.entities.filter((a) => a.sector === "perp_dex" && (a.chains ?? []).some((c) => c.id === e.id)).sort((a, b) => (b.market?.value ?? 0) - (a.market?.value ?? 0));
       const as = Q.entities.filter((a) => a.sector === "asset" && (a.chains ?? []).some((c) => c.id === e.id));
-      if (!as.length) return "";
+      if (!as.length && !ps.length) return "";
       const val = (a) => (a.market?.value ?? 0) * ((a.chains.find((c) => c.id === e.id)?.share) ?? 0);
       as.sort((a, b) => val(b) - val(a));
       const shown = as.slice(0, 8), sum = as.reduce((t, a) => t + val(a), 0), follow = (a) => e.qel.baseline >= Math.max(...a.chains.map((c) => Q.byId.get(c.id)?.qel.baseline ?? 0)) - 1e-9;
-      rootRows = (e.token ? row("Native token", esc(`${e.token.name} (${e.token.symbol})`)) : "") + row("Stage", `${e.stage} of ${Q.stageScale.length - 1}`) + row("Assets tracked here", String(as.length)) + (sum ? row("Stablecoin supply here", money(sum)) : "");
-      kids = shown.map((a) => xKid(a, { weak: follow(a), flag: follow(a) ? "Grade follows this chain" : "", line: `${esc(a.assetKind ?? "asset")}${val(a) ? `, ${money(val(a))} on this chain` : ""}, ${(a.chains.length)} ${a.chains.length === 1 ? "chain" : "chains"}` })).join("");
-      if (as.length > shown.length) tail = `<li class="xt-more">and ${as.length - shown.length} more assets tracked on ${esc(e.name)}</li>`;
-      lead = `Assets that hold at least 5% of their supply on ${esc(e.name)}. A stablecoin takes the grade of its weakest chain, so a weak chain holds back everything built on it.`;
+      const pShown = ps.slice(0, 8), oiSum = ps.reduce((t, a) => t + (a.market?.value ?? 0), 0);
+      rootRows = (e.token ? row("Native token", esc(`${e.token.name} (${e.token.symbol})`)) : "") + row("Stage", `${e.stage} of ${Q.stageScale.length - 1}`) + (as.length ? row("Assets tracked here", String(as.length)) : "") + (sum ? row("Stablecoin supply here", money(sum)) : "") + (ps.length ? row("Perp DEXs here", String(ps.length)) : "") + (oiSum ? row("Perp open interest here", money(oiSum)) : "");
+      kids = pShown.map((a) => xKid(a, { weak: follow(a), flag: follow(a) ? "Grade follows this chain" : "", line: `perp dex${a.market?.value ? `, ${money(a.market.value)} open interest` : ""}, ${a.chains.length} ${a.chains.length === 1 ? "chain" : "chains"}` })).join("")
+        + shown.map((a) => xKid(a, { weak: follow(a), flag: follow(a) ? "Grade follows this chain" : "", line: `${esc(a.assetKind ?? "asset")}${val(a) ? `, ${money(val(a))} on this chain` : ""}, ${(a.chains.length)} ${a.chains.length === 1 ? "chain" : "chains"}` })).join("");
+      const moreA = as.length - shown.length, moreP = ps.length - pShown.length;
+      if (moreA > 0 || moreP > 0) tail = `<li class="xt-more">and ${[moreP > 0 ? `${moreP} more perp DEXs` : "", moreA > 0 ? `${moreA} more assets` : ""].filter(Boolean).join(" and ")} tracked on ${esc(e.name)}</li>`;
+      lead = `${as.length ? `Assets that hold at least 5% of their supply on ${esc(e.name)}. A stablecoin takes the grade of its weakest chain, so a weak chain holds back everything built on it.` : ""}${ps.length ? ` Perp DEXs that run on ${esc(e.name)} take its grade unless another chain they use is weaker.` : ""}`.trim();
     } else return "";
     return `<section class="xtree" aria-label="Dependency map"><h2>Dependency map</h2><p class="sub">${lead}</p>
       <div class="xt"><div class="xt-root">${thumb(e, true)}<div class="xr-h"><b>${esc(e.name)}</b>${e.symbol ? `<small>${esc(e.symbol)}</small>` : ""}</div>${grade(e.gradeFine ?? e.grade)}<dl>${rootRows}</dl></div><ul class="xt-kids">${kids}${tail}</ul></div></section>`;
@@ -464,6 +475,12 @@
     const s = e.sensitivity, rng = (a) => `${pct(a[0])} to ${pct(a[1])}`;
     const sens = `<p class="sub">Baseline expected loss when one input moves to the end of its published range: years per stage ${rng(s.yearsPerStage)}, half-life ${rng(s.halfLifeYears)}, dormant floor ${rng(s.dormant)}${s.e0 ? `, exposed share ${rng(s.e0)}` : ""}.</p>`;
     let extra = "";
+    if (e.sector === "perp_dex") {
+      const cs = e.chains.map((c) => Q.byId.get(c.id)).filter(Boolean), pf = e.perp ?? {};
+      extra = `<h2>Chains tracked</h2><p class="sub">${esc(e.note)}</p>${cs.length ? `<div class="table-wrap"><table><thead><tr><th class="l">Chain</th><th class="l">Grade</th><th>Expected loss</th><th>Stage</th><th class="l">Evidence</th></tr></thead><tbody>${cs.map((c) => `<tr><td class="l who"><a href="${U.entity(c.id)}">${esc(c.name)}</a></td><td class="l">${grade(c.gradeFine ?? c.grade)}</td><td>${pct(c.qel.baseline)}</td><td>${c.stage}</td><td class="l"><span class="ev ${KIND[c.stageStatus] ?? ""}"><i></i>${esc(c.stageStatus)}</span></td></tr>`).join("")}</tbody></table></div>` : ""}`;
+      if (pf.products?.length) extra += `<h2>Markets</h2><p class="sub">${esc(e.name)} reports ${pf.products.length === 1 ? "one product" : `${pf.products.length} products`} to DefiLlama${e.market?.asOf ? `, open interest as of ${dateLabel(e.market.asOf)}` : ""}. <a href="${esc(pf.defillama)}" rel="noopener">DefiLlama page</a>.</p><div class="table-wrap"><table><thead><tr><th class="l">Product</th><th class="l">Chains</th><th>Open interest</th></tr></thead><tbody>${pf.products.map((x) => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.chains.join(", "))}</td><td>${money(x.openInterestUsd)}</td></tr>`).join("")}</tbody></table></div>`;
+      extra += `<h2>Venue keys</h2><p class="sub">A perp venue also holds keys that sit outside its chain, such as API and session keys, withdrawal signers and bridge or custody keys. They are shown here and not scored, because no public document describing them was reviewed.</p>`;
+    }
     if (e.sector === "asset") {
       const cs = e.chains.map((c) => ({ ...Q.byId.get(c.id), share: c.share }));
       extra = `<h2>Chains tracked</h2><p class="sub">${esc(e.note)}</p><div class="table-wrap"><table><thead><tr><th class="l">Chain</th><th class="l">Grade</th><th>Expected loss</th><th>Stage</th><th>Share of supply</th><th class="l">Evidence</th></tr></thead><tbody>${cs.map((c) => `<tr><td class="l who"><a href="${U.entity(c.id)}">${esc(c.name)}</a></td><td class="l">${grade(c.gradeFine ?? c.grade)}</td><td>${pct(c.qel.baseline)}</td><td>${c.stage}</td><td>${c.share == null ? '<span class="dim">n/a</span>' : pct(c.share)}</td><td class="l"><span class="ev ${KIND[c.stageStatus] ?? ""}"><i></i>${esc(c.stageStatus)}</span></td></tr>`).join("")}</tbody></table></div>`;
