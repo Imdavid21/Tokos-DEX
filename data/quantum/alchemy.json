@@ -1,0 +1,1251 @@
+{
+ "source": "Alchemy post-quantum tracker",
+ "url": "https://www.alchemy.com/quantum-readiness",
+ "asOf": "2026-12-10",
+ "syncedAt": "2026-12-12T06:06:44.576Z",
+ "note": "A third party tracker of 100 networks. We keep its stage, signature facts, dated milestones and short status lines, and link to its source documents. It never sets a grade here. A stage changes only when we read the primary document.",
+ "tracked": 100,
+ "noPlan": 53,
+ "documented": 47,
+ "stageScale": [
+  "No public plan found",
+  "Research",
+  "Proposal",
+  "Testnet",
+  "Mainnet opt-in",
+  "Mainnet default"
+ ],
+ "chains": [
+  {
+   "entity": "algorand",
+   "name": "Algorand",
+   "stage": "Mainnet opt-in",
+   "signing": "native",
+   "capability": "Account signatures",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "Falcon-1024"
+   ],
+   "schemes": [
+    "Falcon-1024",
+    "Falcon-512",
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "Native ML-DSA accounts",
+    "timing": "Early Q1 2027 target"
+   },
+   "target": null,
+   "changed": "Set native ML-DSA accounts for early Q1 2027.",
+   "progress": "Falcon-1024 accounts are live on mainnet as an opt-in.",
+   "source": {
+    "title": "Algorand: PQ matters, December 2026",
+    "url": "https://algorand.co/blog/pq-matters-december-2026"
+   }
+  },
+  {
+   "entity": "starknet",
+   "name": "Starknet",
+   "stage": "Mainnet opt-in",
+   "signing": "smartAccount",
+   "capability": "Account signatures",
+   "curves": [
+    "STARK curve",
+    "P-256"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "Falcon-512",
+    "ML-DSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "Post-quantum L1 testnet",
+    "timing": "By mid-January 2027"
+   },
+   "target": {
+    "timing": "Q1 2027 target",
+    "scope": "Proposed PQ L1 mainnet launch"
+   },
+   "changed": "Proposed the post-quantum L1 it floated in October.",
+   "progress": "Falcon-512 accounts run on mainnet as an opt-in.",
+   "source": {
+    "title": "Starknet: the Starknet L1",
+    "url": "https://www.starknet.io/L1/"
+   }
+  },
+  {
+   "entity": "stellar",
+   "name": "Stellar",
+   "stage": "Mainnet opt-in",
+   "signing": "smartAccount",
+   "capability": "Contract account signatures",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "FN-DSA"
+   ],
+   "keyExposure": "Always exposed",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "ML-DSA signatures for all accounts",
+    "timing": "Q1 2027 target"
+   },
+   "target": {
+    "timing": "Q1 2027 target",
+    "scope": "ML-DSA signatures for all accounts; next phase in Q2 2027"
+   },
+   "changed": "Pulled ML-DSA signatures for all accounts forward.",
+   "progress": "ML-DSA contract accounts are live on mainnet as an opt-in.",
+   "source": null
+  },
+  {
+   "entity": "sui",
+   "name": "Sui",
+   "stage": "Mainnet opt-in",
+   "signing": "native",
+   "capability": "Account signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1",
+    "P-256"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA",
+    "ML-DSA-65"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "ML-DSA-44",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "Slush post-quantum addresses in Developer Mode",
+    "timing": "Dec 2026"
+   },
+   "target": {
+    "timing": "Feb 2027 target",
+    "scope": "Validator consensus and checkpoint signatures (ML-DSA-44)"
+   },
+   "changed": "Turned on opt-in post-quantum account signatures on mainnet on Dec 9, 2026.",
+   "progress": "ML-DSA-65 account signatures are live on mainnet as an opt-in. Addresses and recovery phrases stay the same.",
+   "source": {
+    "title": "Sui Foundation: post-quantum signatures on mainnet",
+    "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet"
+   }
+  },
+  {
+   "entity": "near",
+   "name": "NEAR",
+   "stage": "Mainnet opt-in",
+   "signing": "native",
+   "capability": "Account signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA",
+    "ML-DSA-65"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "Yes",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "ML-DSA-65 keys are live on mainnet as an opt-in.",
+   "source": null
+  },
+  {
+   "entity": "arc",
+   "name": "Arc",
+   "stage": "Mainnet opt-in",
+   "signing": null,
+   "capability": "Signature verification",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "PQ signature verification live on mainnet: contracts can verify SLH-DSA signatures. Post-quantum transaction signing is a future milestone.",
+   "source": null
+  },
+  {
+   "entity": "bittensor",
+   "name": "Bittensor",
+   "stage": "Mainnet opt-in",
+   "signing": "native",
+   "capability": "Account signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "sr25519",
+    "Ed25519",
+    "ECDSA",
+    "ML-DSA-65",
+    "Falcon-512",
+    "Falcon-1024"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "Falcon-512",
+    "Falcon-1024"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "ML-DSA-65 and Falcon accounts are live on mainnet as an opt-in.",
+   "source": null
+  },
+  {
+   "entity": "tron",
+   "name": "TRON",
+   "stage": "Testnet",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "Falcon-512",
+    "ML-DSA-44"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "Yes",
+   "nextMilestone": null,
+   "target": {
+    "timing": "Q1 2027 target",
+    "scope": "Full post-quantum solution, as promised by Justin Sun"
+   },
+   "changed": "Shipped a new post-quantum build to the Nile testnet on Dec 7, 2026.",
+   "progress": "Post-quantum builds run on the Nile testnet, not on mainnet.",
+   "source": null
+  },
+  {
+   "entity": "xrpl",
+   "name": "XRP Ledger",
+   "stage": "Testnet",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1",
+    "Curve25519"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Ed25519"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "Falcon-512"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "Yes",
+   "nextMilestone": null,
+   "target": {
+    "timing": "2027 target",
+    "scope": "Post-quantum readiness, per Ripple's CEO (was 2028)"
+   },
+   "changed": "Ripple moved its post-quantum target up by a year.",
+   "progress": "ML-DSA-44 and Falcon-512 accounts are tested on AlphaNet.",
+   "source": null
+  },
+  {
+   "entity": "aptos",
+   "name": "Aptos",
+   "stage": "Testnet",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1",
+    "P-256"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA"
+   ],
+   "schemes": [
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "Yes",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "SLH-DSA accounts run on testnet and devnet, not on mainnet.",
+   "source": null
+  },
+  {
+   "entity": "ethereum",
+   "name": "Ethereum",
+   "stage": "Testnet",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "leanXMSS",
+    "leanSPHINCS",
+    "ML-DSA",
+    "Falcon-512"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Hegotá mainnet upgrade",
+    "timing": "Q1 2027 target"
+   },
+   "target": {
+    "timing": "Q1 2027 target",
+    "scope": "Post-quantum security on the execution layer; an Ethereum Foundation aim, not yet scheduled"
+   },
+   "changed": "The Ethereum Foundation backed a Q1 2027 mainnet upgrade, Hegotá, for post-quantum security on the execution layer.",
+   "progress": "leanSPHINCS accounts and leanXMSS validator signatures run on devnets only. The largest, pq-devnet-2, launched Dec 8, 2026 with 65,536 validators.",
+   "source": null
+  },
+  {
+   "entity": "tezos",
+   "name": "Tezos",
+   "stage": "Testnet",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1",
+    "P-256",
+    "BLS12-381"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA",
+    "BLS"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "XMSS",
+    "SLH-DSA",
+    "LMS"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": {
+    "timing": "Through 2027",
+    "scope": "Staged protocol proposals and a baker vote"
+   },
+   "changed": "Core teams are bringing their timeline forward.",
+   "progress": "ML-DSA-44 runs on testnet, with stateful accounts proposed.",
+   "source": null
+  },
+  {
+   "entity": "tempo",
+   "name": "Tempo",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1",
+    "P-256"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "SLH-DSA-SHAKE-128s",
+    "SLH-DSA-SHAKE-256s",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "SLH-DSA signers on mainnet",
+    "timing": "Jan 2027 target"
+   },
+   "target": {
+    "timing": "Q1 2027 target",
+    "scope": "Full post-quantum security"
+   },
+   "changed": "Made account keys replaceable on mainnet on Dec 8, 2026, ahead of post-quantum signers.",
+   "progress": "Accounts can swap keys on mainnet. SLH-DSA and ML-DSA signers are in open pull requests.",
+   "source": null
+  },
+  {
+   "entity": "canton",
+   "name": "Canton",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "Curve25519",
+    "P-256",
+    "secp256k1",
+    "P-384"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "Always exposed",
+   "rotation": "partly",
+   "nextMilestone": {
+    "name": "ML-DSA-65 mainnet activation",
+    "timing": "Dec 19, 2026, scheduled"
+   },
+   "target": null,
+   "changed": "Scheduled ML-DSA-65 signing on mainnet for Dec 19, 2026.",
+   "progress": "ML-DSA-65 is scheduled to activate on mainnet on Dec 19, 2026.",
+   "source": null
+  },
+  {
+   "entity": "zcash",
+   "name": "Zcash",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Spending conditions",
+   "curves": [
+    "secp256k1",
+    "Jubjub",
+    "Pallas"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "RedJubjub",
+    "RedPallas"
+   ],
+   "schemes": [
+    "Bonsai",
+    "SLH-DSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "NU8 with Bonsai transparent signatures on testnet",
+    "timing": "Around Dec 11, 2026"
+   },
+   "target": null,
+   "changed": "Set NU8, with Bonsai transparent signatures, to activate on testnet around Dec 11, 2026.",
+   "progress": "Bonsai transparent signatures activate on testnet with NU8 around Dec 11, 2026.",
+   "source": null
+  },
+  {
+   "entity": "bitcoin",
+   "name": "Bitcoin",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Spending conditions",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Schnorr"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA",
+    "SHRINCS"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Signature proposals due",
+    "timing": "End of Jan 2027"
+   },
+   "target": null,
+   "changed": "Ten developers proposed a post-quantum design built on SHRINCS signatures on Dec 7, 2026.",
+   "progress": "BIP-360 and BIP-361 are drafts, not live. A SHRINCS signature BIP was submitted on Dec 10, 2026.",
+   "source": null
+  },
+  {
+   "entity": "bnb-chain",
+   "name": "BNB Chain",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "First post-quantum testnet tools",
+    "timing": "Testnet in 4 to 8 weeks"
+   },
+   "target": null,
+   "changed": "Set a 4 to 8 week target for its first post-quantum testnet tools.",
+   "progress": "BEP-736 is drafted, not live.",
+   "source": null
+  },
+  {
+   "entity": "polygon",
+   "name": "Polygon",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Signature verification",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Post-quantum roadmap",
+    "timing": "Early 2027"
+   },
+   "target": null,
+   "changed": "Native post-quantum signature checks are live on devnet.",
+   "progress": "Post-quantum precompiles run on Polygon's devnet, with Amoy and mainnet next.",
+   "source": null
+  },
+  {
+   "entity": "solana",
+   "name": "Solana",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Recovery keys",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "schemes": [
+    "Falcon-512",
+    "ML-DSA-44",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "Always exposed",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Recovery-key registry on mainnet",
+    "timing": "Mar 31, 2027 target"
+   },
+   "target": {
+    "timing": "End of 2027 target",
+    "scope": "Post-quantum validator consensus"
+   },
+   "changed": "Set a mainnet date for post-quantum backup keys.",
+   "progress": "A recovery-key registry is specified for Q1 2027.",
+   "source": null
+  },
+  {
+   "entity": "bitcoincash",
+   "name": "Bitcoin Cash",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA",
+    "Schnorr"
+   ],
+   "schemes": [
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Chipnet activation, proposed",
+    "timing": "Nov 2027"
+   },
+   "target": {
+    "timing": "May 15, 2028, proposed",
+    "scope": "Hybrid secp256k1 and SLH-DSA keys on mainnet (CHIP-2026-06)"
+   },
+   "changed": "CHIP-2026-06 v0.2 limited the launch to hybrid secp256k1 and SLH-DSA-SHA2-128s keys on Dec 4, 2026.",
+   "progress": "CHIP-2026-06 is a draft for hybrid secp256k1 and SLH-DSA keys, with mainnet activation proposed for May 15, 2028.",
+   "source": null
+  },
+  {
+   "entity": "cardano",
+   "name": "Cardano",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "CIP-0206, for ML-DSA and SLH-DSA script checks, was merged as Proposed on Dec 8, 2026.",
+   "progress": "CIP-0206 adds ML-DSA and SLH-DSA checks for Plutus scripts. It needs a hard fork.",
+   "source": null
+  },
+  {
+   "entity": "ethereumclassic",
+   "name": "Ethereum Classic",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-65",
+    "leanSPHINCS"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "ECIP-1122 drafts an ML-DSA precompile. A Dec 2026 draft plans frame transactions as the route to post-quantum accounts.",
+   "source": null
+  },
+  {
+   "entity": "monad",
+   "name": "Monad",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA-SHA2-128s"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "Draft MIP-24 adds an SLH-DSA precompile. A separate draft lets accounts switch to ML-DSA keys without changing address.",
+   "source": null
+  },
+  {
+   "entity": "polkadot",
+   "name": "Polkadot",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "sr25519",
+    "Ed25519",
+    "ECDSA"
+   ],
+   "schemes": [
+    "SLH-DSA-SHAKE-128s",
+    "Falcon-512",
+    "ML-DSA-44"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "RFC 165 is drafted but not live.",
+   "source": null
+  },
+  {
+   "entity": "sei",
+   "name": "Sei",
+   "stage": "Proposal",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-44"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Sei Labs published SIP-5, a draft for post-quantum EVM accounts, in Jul 2026.",
+   "progress": "SIP-5 is a draft. EVM accounts would add an ML-DSA-44 key and keep their address.",
+   "source": null
+  },
+  {
+   "entity": "hedera",
+   "name": "Hedera",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "Curve25519",
+    "secp256k1"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-87",
+    "FN-DSA"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "ML-DSA-87 account keys on testnet",
+    "timing": "By end of Q1 2027"
+   },
+   "target": null,
+   "changed": "Chose ML-DSA-87 for its first post-quantum account keys on Dec 10, 2026.",
+   "progress": "ML-DSA-87 account keys are planned for testnet by the end of Q1 2027. There is no HIP yet.",
+   "source": null
+  },
+  {
+   "entity": "kaia",
+   "name": "Kaia",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA"
+   ],
+   "keyExposure": "Depends on address type",
+   "rotation": "Yes",
+   "nextMilestone": {
+    "name": "Post-quantum account keys on mainnet",
+    "timing": "End of Q1 2027 target"
+   },
+   "target": {
+    "timing": "End of 2027 target",
+    "scope": "Post-quantum validator consensus"
+   },
+   "changed": "Published a roadmap for post-quantum account keys and validator consensus on Dec 10, 2026.",
+   "progress": "Plans ML-DSA and SLH-DSA account keys through its existing key-replacement feature, so holders keep their address.",
+   "source": {
+    "title": "Kaia: how Kaia becomes post-quantum ready by Q1 2027",
+    "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/"
+   }
+  },
+  {
+   "entity": "ton",
+   "name": "TON",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum migration",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "Ed25519"
+   ],
+   "schemes": [],
+   "keyExposure": "After first spend",
+   "rotation": "partly",
+   "nextMilestone": {
+    "name": "Post-quantum keys in popular wallets",
+    "timing": "Dec 2026"
+   },
+   "target": null,
+   "changed": "TON Core said popular wallets will let users create post-quantum keys within two weeks.",
+   "progress": "Key registration is announced, with no spec yet.",
+   "source": null
+  },
+  {
+   "entity": "hyperliquid",
+   "name": "Hyperliquid",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum migration",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [],
+   "keyExposure": "After first spend",
+   "rotation": "partly",
+   "nextMilestone": {
+    "name": "Migration proposal",
+    "timing": "Q1 2027"
+   },
+   "target": null,
+   "changed": "Named post-quantum migration a top priority.",
+   "progress": "In research. A proposal is due in Q1 2027, with no specification yet.",
+   "source": null
+  },
+  {
+   "entity": "icp",
+   "name": "Internet Computer",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum migration",
+   "curves": [
+    "Curve25519",
+    "P-256",
+    "secp256k1",
+    "BLS12-381"
+   ],
+   "signsWith": [
+    "Ed25519",
+    "ECDSA",
+    "BLS",
+    "RSA"
+   ],
+   "schemes": [],
+   "keyExposure": "After first spend",
+   "rotation": "partly",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "Post-quantum work dates to a 2021 research motion, with no spec yet.",
+   "source": null
+  },
+  {
+   "entity": "rootstock",
+   "name": "Rootstock",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Signature verification",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "RSKIP and testnet precompiles",
+    "timing": "2026"
+   },
+   "target": {
+    "timing": "2027",
+    "scope": "ML-DSA and SLH-DSA precompiles on mainnet"
+   },
+   "changed": null,
+   "progress": "The roadmap plans ML-DSA and SLH-DSA precompiles, with no RSKIP yet.",
+   "source": null
+  },
+  {
+   "entity": "base",
+   "name": "Base",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Post-quantum signatures and account migration",
+    "timing": "Q1 2027 target"
+   },
+   "target": {
+    "timing": "H1 2027 target",
+    "scope": "Rest of the stack"
+   },
+   "changed": "Set dates for post-quantum signatures and migration.",
+   "progress": "Dates are set for post-quantum signatures and account migration. A technical spec is due in the coming weeks.",
+   "source": null
+  },
+  {
+   "entity": "stacks",
+   "name": "Stacks",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "SLH-DSA",
+    "FN-DSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Post-quantum vaults and block signing",
+    "timing": "April 2027 target"
+   },
+   "target": {
+    "timing": "H2 2027 target",
+    "scope": "Native post-quantum signing"
+   },
+   "changed": "Targeted post-quantum vault and block signing upgrades.",
+   "progress": "Vault and block signing are targeted for April 2027, with no SIP published.",
+   "source": null
+  },
+  {
+   "entity": "optimism",
+   "name": "OP Mainnet",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum migration",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": {
+    "timing": "Jan 2036 target",
+    "scope": "ECDSA-signed accounts retired on OP Stack chains; needs governance approval"
+   },
+   "changed": "OP Labs set a plan to retire ECDSA-signed accounts on OP Stack chains by Jan 2036.",
+   "progress": "A roadmap is published. No signature scheme, spec or testnet yet.",
+   "source": null
+  },
+  {
+   "entity": "arbitrum",
+   "name": "Arbitrum",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "SLH-DSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Offchain Labs set up a post-quantum working group on Dec 4, 2026.",
+   "progress": "Offchain Labs favors hash-based SLH-DSA-family signatures. No spec or testnet yet.",
+   "source": null
+  },
+  {
+   "entity": "avalanche",
+   "name": "Avalanche",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "SLH-DSA"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Ava Labs opened a draft ML-DSA precompile for EVM chains on Dec 5, 2026.",
+   "progress": "An ML-DSA precompile for EVM chains is a draft proof of concept, with no ACP yet.",
+   "source": null
+  },
+  {
+   "entity": "citrea",
+   "name": "Citrea",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-44"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Published its post-quantum plan on Apr 3, 2026.",
+   "progress": "A demo ML-DSA-44 smart account runs on testnet. Cheaper verification is in research.",
+   "source": null
+  },
+  {
+   "entity": "cosmoshub",
+   "name": "Cosmos Hub",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "ML-DSA-65 is in the upstream Cosmos SDK v0.55, with no Hub proposal yet.",
+   "source": null
+  },
+  {
+   "entity": "cronos",
+   "name": "Cronos",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Merged its Cosmos SDK v0.55 upgrade on Dec 9, 2026, with ML-DSA-65 tested for validator keys only.",
+   "progress": "The Cosmos SDK v0.55 upgrade is merged but not released. Post-quantum validator keys stay off.",
+   "source": null
+  },
+  {
+   "entity": "injective",
+   "name": "Injective",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Account signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA-65"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Said on Dec 4, 2026 that it plans to use ML-DSA-65 signatures.",
+   "progress": "A plan is announced, with keys changing without new addresses. No spec or testnet yet.",
+   "source": null
+  },
+  {
+   "entity": "kaspa",
+   "name": "Kaspa",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "Schnorr",
+    "ECDSA"
+   ],
+   "schemes": [],
+   "keyExposure": "Depends on address type",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": null,
+   "progress": "KIPs are drafted, with no scheme chosen yet.",
+   "source": null
+  },
+  {
+   "entity": "monero",
+   "name": "Monero",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum migration",
+   "curves": [
+    "Curve25519"
+   ],
+   "signsWith": [
+    "CLSAG"
+   ],
+   "schemes": [
+    "Raccoon"
+   ],
+   "keyExposure": "Always exposed",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Monero researchers called for faster work on a post-quantum protocol on Dec 5, 2026.",
+   "progress": "Migration is in research, with no spec yet.",
+   "source": null
+  },
+  {
+   "entity": "sonic",
+   "name": "Sonic",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Post-quantum signatures",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [
+    "ML-DSA",
+    "Falcon"
+   ],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": null,
+   "target": null,
+   "changed": "Sonic Labs outlined how it would move its signatures to a post-quantum scheme on Apr 20, 2026.",
+   "progress": "Sonic Labs has described adopting a standard post-quantum signature scheme, with no spec yet.",
+   "source": null
+  },
+  {
+   "entity": "zksync-era",
+   "name": "ZKsync",
+   "stage": "Research",
+   "signing": null,
+   "capability": "Batch proofs",
+   "curves": [
+    "secp256k1"
+   ],
+   "signsWith": [
+    "ECDSA"
+   ],
+   "schemes": [],
+   "keyExposure": "After first spend",
+   "rotation": "No, funds must move",
+   "nextMilestone": {
+    "name": "Airbender Prime built and proposed",
+    "timing": "End of 2026 target"
+   },
+   "target": null,
+   "changed": "Described Airbender Prime, a hash-based second proof for ZKsync Era batches, on Dec 8, 2026.",
+   "progress": "Batches are still verified on Ethereum through BN254. Airbender Prime adds a hash-based proof and needs governance approval.",
+   "source": {
+    "title": "ZKsync: Beyond BN254, Airbender Prime",
+    "url": "https://www.zksync.io/blog/beyond-bn254-airbender-prime"
+   }
+  }
+ ],
+ "untracked": [
+  {
+   "name": "Aster",
+   "stage": "Proposal"
+  },
+  {
+   "name": "Celestia",
+   "stage": "Proposal"
+  },
+  {
+   "name": "Dogecoin",
+   "stage": "Proposal"
+  }
+ ]
+}

@@ -451,3 +451,8 @@ body{overflow-x:clip}
   .xt-kid a{grid-template-columns:auto minmax(0,1fr)}.xk-g{grid-column:2;justify-content:flex-start}
 }
 .xt-kid:has(+.xt-more)::after{bottom:50%}
+
+/* Roadmap summary counts and their definition */
+.rstats{margin:18px 0 8px}.rstats .tile{grid-template-columns:1fr}.rstats .tile small{text-align:left;max-width:none}
+.rstats{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:860px){.rstats{grid-template-columns:1fr}}
+details.how{margin:0 0 18px}details.how>summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;width:max-content}details.how>summary::-webkit-details-marker{display:none}details.how>summary::after{content:" +"}details.how[open]>summary::after{content:" \2212"}details.how>summary:hover{color:var(--text)}

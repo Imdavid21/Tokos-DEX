@@ -5,7 +5,7 @@
  "subtitle": "A reading of the evidence after the encryption scare of December 2026.",
  "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record and show what is broken, what is withheld and where this is heading.",
  "published": "2026-12-11",
- "version": "1.3",
+ "version": "1.4",
  "updated": "2026-12-11",
  "findings": [
   "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.",
@@ -349,7 +349,7 @@
     },
     {
      "t": "p",
-     "x": "Four institutions report a post-quantum system in production. They are [Stripe](/e/stripe), [Toss](/e/toss), [Anchorage Digital](/e/anchorage-digital) and [Trezor](/e/trezor). Fifteen banks have published a plan or a pilot, and none has reported production use. Five central banks have run pilots. Among 427 blockchains, three offer a post-quantum path on mainnet, namely [Near](/e/near), [Algorand](/e/algorand) and [Bittensor](/e/bittensor)."
+     "x": "Four institutions report a post-quantum system in production. They are [Stripe](/e/stripe), [Toss](/e/toss), [Anchorage Digital](/e/anchorage-digital) and [Trezor](/e/trezor). Fifteen banks have published a plan or a pilot, and none has reported production use. Five central banks have run pilots. Among 427 blockchains, four offer a post-quantum path on mainnet, namely [Near](/e/near), [Algorand](/e/algorand), [Bittensor](/e/bittensor) and [Sui](/e/sui)."
     },
     {
      "t": "p",

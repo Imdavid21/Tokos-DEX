@@ -324,10 +324,10 @@
    "name": "Sui",
    "chainId": null,
    "sector": "chain",
-   "stage": 2,
-   "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for Sui (8 December 2026): Native ML-DSA-65 accounts run on testnet; mainnet targeted for Q1 2027. Mysten also plans SLH-DSA vaults in Move for H1 2027. Usable today: ML-DSA-65 on testnet only. Secondary, the primary document is still to be linked.",
-   "source": "https://defillama.com/quantum-readiness",
+   "stage": 3,
+   "status": "primary",
+   "basis": "Sui Foundation's own post of 9 December 2026 says post-quantum signatures using ML-DSA-65 are live on Sui mainnet, optional, and that an account can rotate its authorization key without changing its address or moving assets. ML-DSA-65 ran on devnet in October and testnet in November 2026 and has had internal audits. Consensus signatures are not covered by the post. Native opt-in on mainnet with rotation in place, so stage 3. DefiLlama (8 December 2026) had it at testnet, which the release overtakes.",
+   "source": "https://www.sui.io/blog/post-quantum-signatures-mainnet",
    "llama": "Sui"
   },
   {
@@ -402,9 +402,9 @@
    "chainId": null,
    "sector": "chain",
    "stage": 3,
-   "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for Algorand (8 December 2026): Native Falcon-1024 accounts live on mainnet since v5.0.0 (August 2026). Pera Wallet lets users create or upgrade to a Falcon account. Falcon-512, ML-DSA-44/65/87, and hybrid accounts ship in the node code (vFuture) but are not enabled. Usable today: Falcon-1024 accounts live on mainnet (opt-in). Secondary, the primary document is still to be linked.",
-   "source": "https://defillama.com/quantum-readiness",
+   "status": "primary",
+   "basis": "Algorand's own newsletter of 10 December 2026 lists native Falcon-1024 accounts as available now, with ML-DSA and Falcon-512 in the next consensus release and native ML-DSA accounts in early Q1 2027. DefiLlama (8 December 2026) reports the Falcon-1024 accounts live on mainnet since v5.0.0 in August 2026 as an opt-in, with Pera Wallet able to create or upgrade to one. Native opt-in on mainnet, so stage 3. Consensus signatures stay classical and a Q2 2027 step improves consensus readiness.",
+   "source": "https://algorand.co/blog/pq-matters-december-2026",
    "llama": "Algorand"
   },
   {
@@ -463,6 +463,17 @@
    "source": "https://monad.xyz/blog/pqai-readiness-q1-2027",
    "source2": "https://mips.monad.xyz/MIPs/MIP-24",
    "llama": "Monad"
+  },
+  {
+   "id": "kaia",
+   "name": "Kaia",
+   "chainId": 8217,
+   "sector": "chain",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Kaia's own post of 10 December 2026 targets post-quantum account keys on mainnet by the end of Q1 2027 through AccountUpdate, which already lets an account change its key and keep its address, with the consensus transition fully specified by then and on mainnet by the end of 2027. It will build on ML-DSA and SLH-DSA. Accounts and consensus still use secp256k1 ECDSA today. A dated plan with no code or testnet shown, so stage 1, the same rule as Tempo.",
+   "source": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+   "llama": "Kaia"
   },
   {
    "id": "tempo",

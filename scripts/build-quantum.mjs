@@ -263,6 +263,10 @@ try {
   console.log(`pqi: ${pqi.protocols.length} protocols, ${pqi.protocols.reduce((n, p) => n + p.entities.length, 0)} entity links`);
 } catch { /* no pqi file yet */ }
 
+// Alchemy post-quantum tracker: stage, signature facts and dated milestones for 44 tracked chains. Context and review leads, never moves a grade.
+let alchemy = null;
+try { alchemy = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/alchemy.json"), "utf8")); console.log(`alchemy: ${alchemy.chains.length} chains`); } catch { /* none */ }
+
 // Hacks (DefiLlama, from the public release of ChatGPT on): totals per chain and per crypto firm for entity pages.
 // Chains match on DefiLlama's chain name, firms on their exact name. Context only, never moves a grade.
 let hacks = null;
@@ -327,7 +331,7 @@ const out = {
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, aliases, institutionLadder, defillama: dl, tracker, pqi, ethpq, hacks,
+  sectors, entities, aliases, institutionLadder, defillama: dl, alchemy, tracker, pqi, ethpq, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

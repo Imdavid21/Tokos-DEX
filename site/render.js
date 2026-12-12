@@ -382,6 +382,19 @@
       ${r.plan ? `<div class="table-wrap"><table class="facts"><tbody>${[["Post-quantum plan", r.plan], ["Usable today", r.usableToday], ["Public keys exposed", r.exposedDetail], ["Transaction signatures", r.txSignatures], ["Validator signatures", r.validatorSignatures], ["Key rotation", r.rotateDetail], ["In short", r.highlight]].filter(([, v]) => v).map(([k, v]) => `<tr><th class="l" scope="row">${k}</th><td class="l wrap-cell">${esc(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
       <p class="src">Source: <a href="${esc(d.url)}" rel="noopener">DefiLlama quantum readiness</a>, as of ${dateLabel(d.asOf)}. Context and review leads. A stage set from it is marked secondary.</p>`;
   };
+  // Alchemy post-quantum tracker panel: its stage, next milestone and target, and signature facts. Context and review leads only.
+  const alBox = (e) => {
+    const A = Q.alchemy, r = A?.chains?.find((x) => x.entity === e.id);
+    if (!r) return "";
+    const J = (v) => (Array.isArray(v) ? v.join(", ") : v);
+    const cell = (k, v) => `<div><small>${k}</small><b>${esc(v || "n/a")}</b></div>`;
+    const ours = scaleOf(e)[e.stage];
+    const gap = e.stageStatus !== "default" ? "" : ` We hold this chain at stage 0 with no document read, so this is a lead.`;
+    const rows = [["Where it stands", r.progress], ["What changed", r.changed], ["Next milestone", r.nextMilestone ? `${r.nextMilestone.name}, ${r.nextMilestone.timing}` : null], ["Migration target", r.target ? `${r.target.timing}${r.target.scope ? `, ${r.target.scope}` : ""}` : null]].filter((x) => x[1]);
+    return `<h2>Alchemy tracker</h2><div class="infobox wide">${cell("Their stage", r.stage)}${cell("Signs with today", J(r.signsWith))}${cell("Key exposure", r.keyExposure)}${cell("Rotate keys in place", r.rotation)}${cell("Post-quantum schemes", J(r.schemes?.length ? r.schemes : ["Not chosen yet"]))}${cell("Account signing", r.signing === "native" ? "Native" : r.signing === "smartAccount" ? "Smart account" : null)}</div>
+      ${rows.length ? `<div class="table-wrap"><table class="facts"><tbody>${rows.map(([k, v]) => `<tr><th class="l" scope="row">${esc(k)}</th><td class="l wrap-cell">${esc(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      <p class="src">Source: <a href="${esc(A.url)}" rel="noopener">Alchemy post-quantum tracker</a>, as of ${dateLabel(A.asOf)}${r.source ? `, citing <a href="${esc(r.source.url)}" rel="noopener">${esc(r.source.title ?? "the team's post")}</a>` : ""}. Our stage is ${e.stage}, ${esc(String(ours ?? "").toLowerCase())}.${gap} Context and review leads. It never sets a grade here.</p>`;
+  };
   const crumbFor = (e) => `<div class="crumb"><a href="${U.home}">Grades</a><i>/</i><a href="${U.sector(e.sector)}">${esc(sectorName(e))}</a><i>/</i>${esc(e.name)}</div>`;
   const siteLink = (e) => (e.website ? `, <a class="site" href="${esc(e.website)}" rel="noopener nofollow">${esc(e.website.replace(/^https?:\/\//, ""))}</a>` : "");
   // Unrated institutions: what was checked, what the firm is worth, what each stage would earn, and graded peers.
@@ -465,7 +478,7 @@
       <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
       ${treeHTML(e)}
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
-      <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}
+      <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${alBox(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
       <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
   };
@@ -543,11 +556,23 @@
     return `<p class="sub">${rows.length} ${tab === "chain" ? "chains" : "companies and protocols"}, ${nlive} with post-quantum live in some form. The bar runs from the build date to the date each team has published. A name links to our entity page when we track it.</p>
         <div class="rbox"><div class="rhead"><span>${tab === "chain" ? "Chain" : "Company"}</span><span class="ryears"><b>2026</b><b>2027</b><b>2028</b><b>2029</b></span><span>Date</span><span>Status</span></div>${rows.map((r) => roadRow(r)).join("")}</div>`;
   };
+  // Roadmap summary counts, each with its definition one click away (after the Alchemy tracker).
+  const readyStats = () => {
+    const ch = Q.entities.filter((e) => e.sector === "chain"), n = ch.length;
+    const documented = ch.filter((e) => e.stageStatus !== "default" && e.stage >= 1), live = ch.filter((e) => e.stage >= 3 && e.stageStatus !== "default");
+    const capOf = (e) => (e.market?.kind === "cap" ? e.market.value : e.token && e.market?.value ? e.market.value : 0);
+    const withCap = ch.filter((e) => capOf(e) > 0), totalCap = withCap.reduce((t, e) => t + capOf(e), 0), liveCap = live.reduce((t, e) => t + capOf(e), 0);
+    const share = totalCap ? liveCap / totalCap : 0;
+    const card = (t, big, small) => `<div class="tile"><div class="th"><span>${t}</span></div><b>${big}</b><small>${small}</small></div>`;
+    return `<div class="tiles rstats">${card("Chains with a documented plan", `${Math.round(documented.length / n * 100)}%`, `${documented.length} of ${n} chains, backed by a public document`)}${card("Post-quantum path live on mainnet", `${live.length}`, esc(live.map((e) => e.name).join(", ")))}${card("Share of chain market value", `${(share * 100).toFixed(1)}%`, `${money(liveCap)} of ${money(totalCap)} across chains with a token market cap`)}</div>
+    <details class="how"><summary>How these counts are calculated</summary><p class="sub">A documented plan is any chain at stage 1 or later on a primary, secondary or inherited source. A chain held at the default stage 0 with nothing public found does not count. A path live on mainnet means stage 3 or later, where users can authorize real transactions with a post-quantum signature as an opt-in or by default. A testnet or a signature check inside a contract does not count. The market value share adds the market cap of those chains over the market cap of every chain we track with one. Every count measures availability, not the share of users or assets protected.</p></details>`;
+  };
   const roadmapHTML = () => {
     const T = Q.tracker;
     if (!T) return '<p class="empty">The roadmap is not available in this build.</p>';
     return `<h1>Roadmap</h1>
       <p class="lede">What each chain and infrastructure provider says is live and when the rest is planned. This is a third party tracker shown for context. It never changes a grade here, which moves only on a document we have reviewed.</p>
+      ${readyStats()}
       <div class="seg" role="group" aria-label="Roadmap group" id="rmtabs"><button type="button" data-t="chain" aria-pressed="true">Chains</button><button type="button" data-t="infra" aria-pressed="false">Infrastructure</button></div><div id="rmbody">${rmbodyHTML("chain")}</div>
       <p class="sub">Data from <span class="src"><a href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a></span> under ${esc(T.license)}.</p>${pqiIndustry()}`;
   };
