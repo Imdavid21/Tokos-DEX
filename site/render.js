@@ -404,6 +404,35 @@
     const v = e.market?.kind === "equity" ? `<div class="infobox vbox"><div><small>Market cap</small><b>${money(e.market.value)}</b></div><div><small>Listed as</small><b>${esc(e.market.ticker)}</b></div><div><small>As of</small><b>${esc(dateLabel(e.market.asOf))}</b></div></div><p class="mini">Stock market value from companiesmarketcap.com.</p>` : "";
     return v + rev;
   };
+  // Dependency map: one entity in the centre, what its grade depends on (asset) or what depends on it (chain) as branches.
+  const xKid = (c, o) => `<li class="xt-kid${o.weak ? " weak" : ""}"><a href="${U.entity(c.id)}">${thumb(c)}<span class="xk-n"><b>${esc(c.name)}</b><small>${o.line}</small></span><span class="xk-g">${o.flag ? `<i>${esc(o.flag)}</i>` : ""}${grade(c.gradeFine ?? c.grade)}</span></a></li>`;
+  const treeHTML = (e) => {
+    const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    let rootRows = "", kids = "", lead = "", tail = "";
+    if (e.sector === "asset") {
+      const cs = (e.chains ?? []).map((c) => ({ c: Q.byId.get(c.id), share: c.share })).filter((x) => x.c);
+      if (!cs.length) return "";
+      const top = Math.max(...cs.map((x) => x.c.qel.baseline)), tied = cs.every((x) => x.c.qel.baseline >= top - 1e-9), usd = e.market?.value;
+      cs.sort((a, b) => (b.share ?? 0) - (a.share ?? 0));
+      rootRows = row("Asset class", esc(e.assetKind ?? "asset")) + row("Chains tracked", String(cs.length)) + (usd ? row("Supply", money(usd)) : "") + (e.issuer ? row("Issuer", esc(e.issuer.name)) : "");
+      kids = cs.map(({ c, share }) => xKid(c, { weak: !tied && c.qel.baseline >= top - 1e-9, flag: !tied && c.qel.baseline >= top - 1e-9 ? "Sets the grade" : "", line: `${share == null ? "" : `${Math.round(share * 100)}% of supply${usd ? `, ${money(usd * share)}` : ""}, `}stage ${c.stage}, ${(c.qel.baseline * 100).toFixed(1)}% expected loss` })).join("");
+      if (e.issuer) { const i = Q.byId.get(e.issuer.id); tail = i ? `<li class="xt-kid issuer"><a href="${U.entity(i.id)}">${thumb(i)}<span class="xk-n"><b>${esc(i.name)}</b><small>Issuer, stage ${e.issuer.stage ?? 0}, key surface shown and not scored</small></span><span class="xk-g"><i>Issuer</i>${grade(i.gradeFine ?? i.grade)}</span></a></li>` : ""; }
+      lead = `${esc(e.name)} takes the grade of its weakest tracked chain${tied ? ", and every chain below grades the same today" : ""}. The chains below are every chain that holds at least 5% of its supply.`;
+    } else if (e.sector === "chain") {
+      const as = Q.entities.filter((a) => a.sector === "asset" && (a.chains ?? []).some((c) => c.id === e.id));
+      if (!as.length) return "";
+      const val = (a) => (a.market?.value ?? 0) * ((a.chains.find((c) => c.id === e.id)?.share) ?? 0);
+      as.sort((a, b) => val(b) - val(a));
+      const shown = as.slice(0, 8), sum = as.reduce((t, a) => t + val(a), 0), follow = (a) => e.qel.baseline >= Math.max(...a.chains.map((c) => Q.byId.get(c.id)?.qel.baseline ?? 0)) - 1e-9;
+      rootRows = (e.token ? row("Native token", esc(`${e.token.name} (${e.token.symbol})`)) : "") + row("Stage", `${e.stage} of ${Q.stageScale.length - 1}`) + row("Assets tracked here", String(as.length)) + (sum ? row("Stablecoin supply here", money(sum)) : "");
+      kids = shown.map((a) => xKid(a, { weak: follow(a), flag: follow(a) ? "Grade follows this chain" : "", line: `${esc(a.assetKind ?? "asset")}${val(a) ? `, ${money(val(a))} on this chain` : ""}, ${(a.chains.length)} ${a.chains.length === 1 ? "chain" : "chains"}` })).join("");
+      if (as.length > shown.length) tail = `<li class="xt-more">and ${as.length - shown.length} more assets tracked on ${esc(e.name)}</li>`;
+      lead = `Assets that hold at least 5% of their supply on ${esc(e.name)}. A stablecoin takes the grade of its weakest chain, so a weak chain holds back everything built on it.`;
+    } else return "";
+    return `<section class="xtree" aria-label="Dependency map"><h2>Dependency map</h2><p class="sub">${lead}</p>
+      <div class="xt"><div class="xt-root">${thumb(e, true)}<div class="xr-h"><b>${esc(e.name)}</b>${e.symbol ? `<small>${esc(e.symbol)}</small>` : ""}</div>${grade(e.gradeFine ?? e.grade)}<dl>${rootRows}</dl></div><ul class="xt-kids">${kids}${tail}</ul></div></section>`;
+  };
+
   const entityHTML = (id) => {
     const e = Q.byId.get(id);
     if (!e) return `<p class="empty">No entity with that id. <a href="${U.home}">Back to the grades</a>.</p>`;
@@ -434,6 +463,7 @@
       <figure class="figure"><div class="legend"><span><i style="background:var(--arrive-a);border:1px solid var(--arrive)"></i>Chance of arrival in each year</span><span><i style="background:var(--expo)"></i>Share still exposed</span><span><i style="background:var(--loss-a)"></i>Expected loss</span></div><div id="chart">${entityChart(e, state.scn)}</div>
       <figcaption>Expected loss is the red area as a share of the blue area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early. Change the scenario to see how the answer moves.</figcaption></figure>
       <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
+      ${treeHTML(e)}
       <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
       <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}
       <h2>Expected loss by arrival scenario</h2>${scen}
