@@ -45,7 +45,7 @@ jobs:
         run: node scripts/sync-logos.mjs || echo "Logo lookup failed, keeping the last copy."
       - name: Refresh market caps of listed institutions
         run: node scripts/sync-inst-values.mjs || echo "Market cap sync failed, keeping the last copy."
-      - name: Refresh market caps of listed institutions
+      - name: Refresh perp DEX open interest
         run: node scripts/sync-perps.mjs || echo "Perps sync failed, keeping the last copy."
       - name: Build grades
         run: node scripts/build-quantum.mjs
@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "pqai-build"
           git config user.email "noreply@github.com"
-          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json data/quantum/logos.json data/quantum/values.json
+          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json data/quantum/logos.json data/quantum/values.json data/quantum/perps.json
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "data: quantum readiness rebuild"
           git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true
