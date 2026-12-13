@@ -178,8 +178,9 @@
    "chainId": 146,
    "stage": 1,
    "status": "primary",
-   "basis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. No release date.",
-   "source": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
+   "basis": "Sonic Labs published a post-quantum design note in April 2026 describing a signature swap. Its documentation roadmap now sets Q1 2027 targets: ML-DSA-65 and SLH-DSA schemes in the client, post-quantum validator keys with a grace period at the next hard fork, then secp256k1 retired for consensus. Post-quantum smart accounts that keep the address (EIP-7702) and ECDSA key revocation wait for a later hard fork, and a benchmark testnet is planned for Q1 2027. The page says it describes planned work, not features you can use today, so stage 1.",
+   "source": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+   "source2": "https://blog.soniclabs.com/sonics-road-to-quantum-resistance/",
    "sector": "chain",
    "llama": "Sonic"
   },
@@ -302,10 +303,10 @@
    "name": "Canton",
    "chainId": null,
    "sector": "chain",
-   "stage": 0,
-   "status": "secondary",
-   "basis": "DefiLlama's quantum readiness page for Canton (8 December 2026): Digital Asset says ML-DSA signing exists behind an experimental flag, with PQ support planned within 6 to 12 months. No release or Global Synchronizer enablement announced. Usable today: Experimental flag only. Secondary, the primary document is still to be linked.",
-   "source": "https://defillama.com/quantum-readiness",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Canton Foundation post of 8 December 2026: ML-DSA-65 signing for node, wallet and party keys is built and available in experimental mode. MainNet activation is scheduled for 19 December 2026 by an extraordinary Logical Synchronizer Upgrade (Splice 0.10.6), after DevNet on 14 December and TestNet on 15 December. Later releases add ML-DSA-87, SLH-DSA, hybrid and ML-KEM encryption, with full MainNet algorithm support by July 2027. Dated activation on a schedule, nothing live on TestNet or MainNet yet, so stage 1. It moves to stage 2 once TestNet activates and to stage 3 once MainNet does.",
+   "source": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
    "llama": "Canton"
   },
   {
