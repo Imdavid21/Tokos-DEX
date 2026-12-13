@@ -823,7 +823,6 @@
       return `<figure class="phero" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" text-anchor="middle">${rows.join("")}</svg></figure>`;
     };
     const url = (ctx.site ?? "") + U.research;
-    const words = JSON.stringify([P0.abstract, P0.sections]).split(/\s+/).length, mins = Math.max(1, Math.round(words / 230));
     // Built in reading order so references number by first use.
     const abs = P0.abstract.map((x) => `<p>${rich(x)}</p>`).join("");
     const finds = `<section class="pfind" id="findings"><h2>Key findings</h2><ol>${P0.findings.map((x) => `<li>${rich(x)}</li>`).join("")}</ol></section>`;
@@ -833,7 +832,7 @@
     return `<article class="paper">
     <header class="phead"><h1>${esc(P0.title)}</h1>
     <p class="psub">${esc(P0.subtitle)}</p>
-    <p class="pmeta"><span>Research note ${P0.number}</span><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span><span>${mins} minute read</span></p></header>
+    <p class="pmeta"><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span></p></header>
     ${hero()}
     <section class="pabs" id="abstract"><h2>Abstract</h2>${abs}</section>
     ${finds}
