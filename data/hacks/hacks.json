@@ -14,9 +14,28 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-12T11:01:39.181Z",
- "count": 979,
+ "syncedAt": "2026-12-13T03:38:12.261Z",
+ "count": 981,
  "incidents": [
+  {
+   "id": "hylo-protocol-2026-12-11",
+   "date": "2026-12-11",
+   "name": "Hylo Protocol",
+   "classification": "Oracle Manipulation",
+   "technique": "Spot Price Manipulation",
+   "amountUsd": 5190000,
+   "returnedUsd": null,
+   "chains": [
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "On December 11, 2026, Hylo experienced an exploit on Solana involving a discrepancy between the live hyloSOL exchange rate and the rate periodically stored by the protocol. The attacker manipulated the underlying staking pool's exchange rate by approximately 13%, then executed eleven flash-loan-funded selling rounds over about 12 seconds to exchange hyloSOL at inflated valuations. The resulting rebalancing losses caused approximately 9.86 million hyUSD to be burned from the Earn Pool, with Hylo estimating approximately $5.19 million in net attacker proceeds. The protocol activated its emergency pause mechanism and began tracing the funds with security firms.",
+   "source": null,
+   "defillamaId": "6493",
+   "ai": null
+  },
   {
    "id": "astroport-2026-12-08",
    "date": "2026-12-08",
@@ -91,6 +110,25 @@
    "description": "On December 7, 2026, MSTFinance, associated with Mobius, experienced an exploit involving its subscription rewards and the MST/USDT liquidity pool on BNB Chain. A flash-loan-funded transaction altered the pool's token reserves before triggering a subscription reward calculated using an earlier average price. The reward-replenishment process removed additional MST from the pool and updated its reserves, enabling subsequent swaps against the distorted liquidity balance. Security researchers estimated approximately $1.37 million in net pool outflows",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "aquarius-stellar-2026-12-06",
+   "date": "2026-12-06",
+   "name": "Aquarius Stellar",
+   "classification": "Input Validation",
+   "technique": "Missing Input Validation",
+   "amountUsd": 119600,
+   "returnedUsd": null,
+   "chains": [
+    "Stellar"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "On December 6, 2026, six Aquarius pools containing Ultra Stellar yield tokens were exploited through a combination of missing swap input validation and incorrect token transfer handling. An oversized maximum payment in an exact-output swap was converted into a negative amount, which Ultra Token yield tokens accepted without transferring assets. Aquarius consequently treated the transactions as paid and released approximately $119,600 in pool assets. Ultra Stellar confirmed that all affected liquidity belonged to its own liquidity provider accounts, with no losses to other users or liquidity providers.",
+   "source": null,
+   "defillamaId": "5035",
    "ai": null
   },
   {
