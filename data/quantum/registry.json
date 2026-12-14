@@ -467,6 +467,18 @@
    "llama": "Monad"
   },
   {
+   "id": "arc",
+   "name": "Arc",
+   "chainId": 5042,
+   "sector": "chain",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Arc's documentation and Circle's post of 14 December 2026 say Arc mainnet already verifies SLH-DSA-SHA2-128s signatures onchain through the PQ Signature Verify precompile, so applications can use it alongside standard signatures today. Ordinary transactions and validator consensus still use classical signatures. Native post-quantum transaction signing (likely EIP-8141 frame transactions), post-quantum ecrecover (EIP-8151), ML-DSA-65 and post-quantum validator signatures are planned with no dates, and Arc Privacy is to launch with post-quantum encryption (X-Wing). Contract level verification live on mainnet with no native post-quantum accounts, the same rule as Stellar and Starknet, so stage 2.",
+   "source": "https://docs.arc.io/arc/concepts/post-quantum-security",
+   "source2": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+   "llama": "Arc"
+  },
+  {
    "id": "kaia",
    "name": "Kaia",
    "chainId": 8217,
@@ -731,8 +743,8 @@
    "country": "US",
    "stage": 2,
    "status": "primary",
-   "basis": "Circle says its Arc chain supports SLH-DSA, a NIST post-quantum signature, on mainnet today, so wallets can use post-quantum signatures, while ordinary transactions still use ECDSA until a final scheme is chosen and run in hybrid mode. USDC on other chains depends on those chains.",
-   "sources": [
+   "basis": "Circle says its Arc chain supports SLH-DSA, a NIST post-quantum signature, on mainnet today, so wallets can use post-quantum signatures, while ordinary transactions still use ECDSA until a final scheme is chosen and run in hybrid mode. USDC on other chains depends on those chains. Circle's post of 14 December 2026 sets a target of 31 March 2027 to harden its most sensitive keys (high value administration, minting and custody) across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC, with an open PQ Key Registry for account recovery due to launch that week. The target is a plan and Circle has not said which keys have moved.",
+   "sources": ["https://www.circle.com/blog/circles-post-quantum-readiness-targets", 
     "https://www.circle.com/blog/the-quantum-gap-is-closing",
     "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet"
    ]
