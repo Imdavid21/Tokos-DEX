@@ -14,7 +14,7 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-13T21:39:49.912Z",
+ "syncedAt": "2026-12-14T13:39:36.823Z",
  "count": 981,
  "incidents": [
   {
@@ -7522,7 +7522,7 @@
    "bridge": false,
    "target": "DeFi Protocol",
    "language": "Rust",
-   "description": "On January 17, 2026, Meteora DAMM V2 lost $1.5M when the team transferred funds to a fraudulent OTC counterparty impersonating a legitimate token buyer on Solana, which never delivered tokens.",
+   "description": "The Meteora team lost $1.5M to an OTC scam while attempting to buy back MET tokens.",
    "source": null,
    "defillamaId": "6288",
    "ai": null
