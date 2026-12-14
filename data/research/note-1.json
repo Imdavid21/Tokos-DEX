@@ -5,8 +5,8 @@
  "subtitle": "A reading of the evidence after the encryption scare of December 2026.",
  "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record and show what is broken, what is withheld and where this is heading.",
  "published": "2026-12-11",
- "version": "1.5",
- "updated": "2026-12-11",
+ "version": "1.6",
+ "updated": "2026-12-14",
  "findings": [
   "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.",
   "Breaking a bitcoin key needs about 1,200 error-corrected qubits. The most reported so far is 96, and IBM plans 200 for 2029.",
@@ -282,6 +282,10 @@
     },
     {
      "t": "p",
+     "x": "Grayscale Research took the same line in a Q&A for its clients on 9 December. Its first answer reads \"There has been no new cybersecurity incident, but blockchains need to migrate to post-quantum cryptography.\" It judges the new standards mostly unaffected and the timeline shorter, and closes the point with \"The challenge now is execution.\" [gsq]."
+    },
+    {
+     "t": "p",
      "x": "We do not claim intent. We do propose a test for any future warning. Either the result is published, or independent reviewers publish an assessment of it. The lattice papers met that test on 30 November, two weeks late. The withheld finding has not met it yet."
     }
    ]
@@ -330,9 +334,25 @@
      "t": "list",
      "items": [
       "**Recorded traffic.** The NSA says adversaries are already collecting encrypted data to decrypt later [f1202]. The fix is deployed at scale. 73% of browser connections to Cloudflare use post-quantum encryption, and about 70% of UK internet traffic is protected [cfleap] [register]. Internal networks lag behind.",
-      "**Signatures.** A forged signature cannot be repaired afterwards, and few systems have migrated. Cloudflare upgraded encryption first and left authentication for later, and now plans both by 2027 [cfleap]. Bitcoin has two draft proposals with no activation path, and 34.1% of its supply sits behind public keys already on chain [llamaq]. BlackRock counts nearly 7 million bitcoin, about 35% of supply, in addresses open to this kind of attack, and cites Chainalysis for 2.3 to 3.7 million bitcoin that may be lost for good and so could never migrate [blackrockq].",
+      "**Signatures.** A forged signature cannot be repaired afterwards, and few systems have migrated. Cloudflare upgraded encryption first and left authentication for later, and now plans both by 2027 [cfleap]. Bitcoin has two draft proposals with no activation path, and 34.1% of its supply sits behind public keys already on chain [llamaq]. BlackRock counts nearly 7 million bitcoin, about 35% of supply, in addresses open to this kind of attack, and cites Chainalysis for 2.3 to 3.7 million bitcoin that may be lost for good and so could never migrate [blackrockq]. Grayscale also puts about a third of bitcoin supply in quantum exposed addresses [gsq].",
       "**Young replacements.** Rainbow, a finalist in the US standards contest, was broken on a laptop in 2022 [rainbow]. HAWK fell in 2026. Reviewers therefore ask for hybrids that pair a new scheme with an old one [cirg]."
      ]
+    },
+    {
+     "t": "h3",
+     "x": "Coins that never move"
+    },
+    {
+     "t": "p",
+     "x": "Every chain still has to decide what happens to coins whose owners never move them to a quantum safe address. Grayscale expects each community to debate this in the coming weeks [gsq]."
+    },
+    {
+     "t": "p",
+     "x": "A Bitcoin draft, BIP-361, would freeze coins not moved by a deadline. Owners might get them back by proving they hold the original backup phrase. An alternative would only slow how fast old coins can move. Ethereum has a similar draft, EIP-8425 [gsq]."
+    },
+    {
+     "t": "p",
+     "x": "Other chains are trying lighter routes. Solana is testing a backup key that holders can add now. Sui is researching a later rescue through the backup phrase, and Bitcoin Cash has a proposal to claim old coins through a challenge [gsq]."
     }
    ]
   },
@@ -358,6 +378,18 @@
     {
      "t": "p",
      "x": "BlackRock's review of seven large chains reads the same way. It finds plans in varying stages, none at completed network wide protection, and no adopted migration roadmap for Hyperliquid or Avalanche. In its words the plans show \"preparation for a longer-term risk, rather than completed network-wide protection\" [blackrocksc]."
+    },
+    {
+     "t": "p",
+     "x": "Grayscale splits the chain work into two layers, the wallets people sign with and the validators that run the network [gsq]. Wallets are further along. It counts Near, Algorand and Bittensor as already letting users switch to quantum safe accounts. It expects Solana to follow in early 2027, and Ethereum and XRP in 2027 or 2028."
+    },
+    {
+     "t": "p",
+     "x": "Our grades also place Sui at a mainnet path, from the Sui Foundation post of the same day [suipq]. Network upgrades mostly fall in 2027 or later. Grayscale rates Zcash best placed, Ethereum complex but prepared, and Bitcoin the simplest but slowest to change."
+    },
+    {
+     "t": "p",
+     "x": "Bitcoin has one advantage here, since \"its mining doesn't rely on signatures\", so its upgrade is mostly in wallets [gsq]. Its developers made quantum safety their top priority in early December and plan full proposals by the end of January. Every chain pays in space, because quantum safe signatures are much larger than today's and could slow some networks [gsq]."
     },
     {
      "t": "p",
@@ -397,7 +429,7 @@
      "items": [
       "The quantum date did not move in December. No hardware result was part of the scare. Public roadmaps and expert surveys still point to the early 2030s, with a small chance before 2030.",
       "AI is the new variable, and qubit counts do not capture it. In one year it produced a theoretical attack, a broken candidate and a withheld finding. More will follow, and the withheld finding already concerns systems in use.",
-      "Deadlines are converging on 2027 to 2031. Cloudflare, OpenAI, Anthropic and the Ethereum Foundation target 2027 [cfleap] [labs] [ethpq]. Google targets 2029, US federal systems 2030 and the UK 2031 [g2029] [cyberscoop] [register].",
+      "Deadlines are converging on 2027 to 2031. Cloudflare, OpenAI, Anthropic and the Ethereum Foundation target 2027 [cfleap] [labs] [ethpq]. Grayscale reports that many chains have moved their plans forward to early 2027 [gsq]. Google targets 2029, US federal systems 2030 and the UK 2031 [g2029] [cyberscoop] [register].",
       "The first losses will fall on exposed keys with no upgrade path. That means old bitcoin outputs, dormant coins and devices that cannot be patched. Systems that have migrated will not notice the day.",
       "Warnings will keep coming from firms that hold the evidence and sell the remedy. Size each one by what is published and by who reviewed it."
      ]
@@ -466,6 +498,11 @@
      "t": "qa",
      "q": "How much bitcoin is exposed to a future quantum attack?",
      "a": "34.1% of the supply sits behind public keys that are already on chain [llamaq]. The rest shows a key only when it is spent."
+    },
+    {
+     "t": "qa",
+     "q": "What happens to bitcoin that is never moved to a quantum safe address?",
+     "a": "That is still open. A Bitcoin draft, BIP-361, would freeze coins not moved by a deadline, and Ethereum has a similar draft, EIP-8425. Each community is expected to debate it in the coming weeks [gsq]."
     },
     {
      "t": "qa",
@@ -1131,6 +1168,14 @@
   "blackrocksc": {
    "text": "BlackRock Digital Assets Research, smart contract blockchains, 2026",
    "url": "https://www.blackrock.com/us/individual/literature/whitepaper/smart-contract-blockchains.pdf"
+  },
+  "gsq": {
+   "text": "Grayscale Research, digital security and blockchains, a Q&A with Grayscale Research, 9 December 2026",
+   "url": "https://www.grayscale.com/the-stack/digital-security-and-blockchains-a-q-and-a-with-grayscale-research"
+  },
+  "suipq": {
+   "text": "Sui Foundation, post-quantum signatures live on Sui mainnet, 9 December 2026",
+   "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet"
   }
  }
 }
