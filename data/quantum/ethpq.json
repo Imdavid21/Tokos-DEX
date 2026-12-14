@@ -21,7 +21,7 @@
   {"layer": "All layers", "today": "Code", "plan": "Client code is hardened with formal verification and client diversity, continuously."}
  ],
  "devnets": [
-  {"name": "hegota-devnet-0", "text": "Live since 14 December 2026 at 11:20 UTC, the first joint execution and consensus devnet for Hegotá,. It tests unaggregated leanSPHINCS signatures in frame transactions (EIP-8141), moving an account off ECDSA (EIP-7851 and EIP-8151) and validator and builder post-quantum key registration (EIP-8483). The Heze consensus fork starts at epoch 20."},
+  {"name": "hegota-devnet-0", "text": "Live since 14 December 2026 at 11:20 UTC, the first joint execution and consensus devnet for Hegotá. It tests unaggregated leanSPHINCS signatures in frame transactions (EIP-8141), moving an account off ECDSA (EIP-7851 and EIP-8151) and validator and builder post-quantum key registration (EIP-8483). The Heze consensus fork starts at epoch 20."},
   {"name": "pq-devnet-1", "text": "Running since 27 November 2026 with all eight consensus clients, validators sign with hash-based XMSS."},
   {"name": "pq-devnet-2", "text": "Launched 8 December 2026 to test it at larger scale. pq-devnet-3 is next."},
   {"name": "Daisugi", "text": "Persistent testnet since September 2026, the first devnet to make user transactions post-quantum."}
