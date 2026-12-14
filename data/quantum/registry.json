@@ -478,6 +478,16 @@
    "llama": "Kaia"
   },
   {
+   "id": "avail",
+   "name": "Avail",
+   "chainId": null,
+   "sector": "chain",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Avail's own post on its post-quantum transition plan (December 2026) says user accounts use ed25519 and sr25519 and that it is testing SLH-DSA, ML-DSA and FALCON variants, that validators use BABE with ECVRF and GRANDPA with ed25519 and it is testing post-quantum signatures and hash based VRFs, and that blob commitments use KZG over BLS12-381 on mainnet and have moved to FRI based commitments on testnet. It is migrating its bridge and rollup verifier from BN254 to BLS12-381 in the short term and is waiting for clarity from Ethereum and tooling partners before long term decisions. Avail's pqc-bench repository (last merge 10 December 2026) benchmarks leanXMSS and SLH-DSA verification inside zkVMs for GRANDPA justifications and BABE header ranges. Testing and benchmarks with no dated mainnet path, so stage 1. The post is a screenshot supplied to PQAI, its link is still to be added.",
+   "source": "https://github.com/availproject/pqc-bench"
+  },
+  {
    "id": "tempo",
    "name": "Tempo",
    "chainId": 4217,
