@@ -166,10 +166,11 @@
    "name": "Solana",
    "chainId": null,
    "sector": "chain",
-   "stage": 1,
+   "stage": 2,
    "status": "primary",
-   "basis": "Solana Foundation roadmap of April 27, 2026: keep researching Falcon, adopt a post-quantum scheme for new wallets if the threat becomes credible, then migrate existing wallets. Anza and Firedancer have initial Falcon implementations. The Winternitz vault is an optional quantum resistant wallet feature already live. The Foundation says no change is required today.",
-   "source": "https://solana.com/news/quantum-readiness",
+   "basis": "Solana Foundation post of 14 December 2026 (following its 3 December plan): Anza runs a post-quantum prototype cluster on Agave with every signature post-quantum at 18k TPS, post-quantum signing already powers swaps, transfers and app upgrades on Devnet, Squads has a working Falcon-512 signing implementation on mainnet (ML-DSA is on devnet), and Blueshift tools support ML-DSA-44, Falcon-512, Winternitz and XMSS, with a STARK verifier for post-quantum proof of wallet ownership live on Devnet. Native post-quantum transaction signing and fee payment (SIMD-0759), larger transactions (SIMD-0742) and cheaper verification (SIMD-0714) are proposals, and fees still need an Ed25519 account. Targets are 31 March 2027 for post-quantum asset security on mainnet and the end of 2027 for the Quantumglow consensus upgrade. Working post-quantum signing on devnet and in a test cluster, with a mainnet wallet implementation at the application level and nothing native on mainnet, so stage 2. The Foundation says users should follow wallet and app guidance.",
+   "source": "https://solana.com/news/post-quantum-update-december-14",
+   "source2": "https://solana.com/news/quantum-readiness",
    "llama": "Solana"
   },
   {
