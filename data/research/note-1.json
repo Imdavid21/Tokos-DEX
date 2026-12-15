@@ -5,7 +5,7 @@
  "subtitle": "A reading of the evidence after the encryption scare of December 2026.",
  "description": "Bitcoin fell 28% in a week on warnings that AI threatens encryption. We set each claim against the public record and show what is broken, what is withheld and where this is heading.",
  "published": "2026-12-11",
- "version": "1.6",
+ "version": "1.7",
  "updated": "2026-12-14",
  "findings": [
   "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.",
@@ -381,7 +381,7 @@
     },
     {
      "t": "p",
-     "x": "Grayscale splits the chain work into two layers, the wallets people sign with and the validators that run the network [gsq]. Wallets are further along. It counts Near, Algorand and Bittensor as already letting users switch to quantum safe accounts. It expects Solana to follow in early 2027, and Ethereum and XRP in 2027 or 2028."
+     "x": "Grayscale splits the chain work into two layers, the wallets people sign with and the validators that run the network [gsq]. Wallets are further along. It counts Near, Algorand and Bittensor as already letting users switch to quantum safe accounts. It expects Solana to follow in early 2027, and Ethereum and XRP in 2027 or 2028. Solana's own update of 14 December is firmer on timing. It sets 31 March 2027 as the target for post quantum asset security on mainnet and the end of 2027 for a consensus upgrade, and says a prototype cluster already runs with every signature post quantum and a wallet maker has a working Falcon signing implementation on mainnet [solpq]."
     },
     {
      "t": "p",
@@ -1088,6 +1088,10 @@
   "cryptletter": {
    "text": "Cryptography researchers, a statement from cryptography researchers, 11 December 2026",
    "url": "https://cryptography-letter.ai/"
+  },
+  "solpq": {
+   "text": "Solana Foundation, post quantum update, 14 December 2026",
+   "url": "https://solana.com/news/post-quantum-update-december-14"
   },
   "gidney": {
    "text": "Craig Gidney, on the prize for breaking small curve keys with quantum hardware, April 2026",
