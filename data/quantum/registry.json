@@ -1712,7 +1712,13 @@
    "id": "gemini",
    "name": "Gemini",
    "sector": "crypto_firm",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Its chief information security officer wrote on 11 December 2026 that Gemini is hardening custody now and not waiting for each network to upgrade. Over the coming months it plans to roll out fresh change addresses across Bitcoin, Zcash and other UTXO chains so leftover funds never return to an address whose key is already public, to spread large balances across more addresses over time, and to support each chain's new signature schemes as they ship. It says this limits exposure and does not replace a network's move to post-quantum signatures. No dates, pilot or deployed post-quantum signing, so stage 1.",
+   "sources": [
+    "https://www.gemini.com/blog/a-security-manifesto-for-the-post-quantum-era"
+   ]
   },
   {
    "id": "bitstamp",
