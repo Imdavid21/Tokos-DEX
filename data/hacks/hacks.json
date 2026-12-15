@@ -14,9 +14,47 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-14T17:24:02.470Z",
- "count": 981,
+ "syncedAt": "2026-12-15T05:01:57.127Z",
+ "count": 983,
  "incidents": [
+  {
+   "id": "dymension-2026-12-14",
+   "date": "2026-12-14",
+   "name": "Dymension",
+   "classification": "Protocol Logic",
+   "technique": "Unknown",
+   "amountUsd": 379000,
+   "returnedUsd": null,
+   "chains": [
+    "Dymension"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": "Go",
+   "description": "On December 14, 2026, Dymension Hub experienced an exploit that resulted in unauthorized withdrawals of bridged assets from selected liquidity pools and Hub accounts. Approximately $379,000 in USDC, USDT and WETH was stolen. Dymension reported identifying the attack path and activating an eIBC circuit breaker to prevent further exploitation. The team confirmed that DYM tokens, staked assets and RollApp funds were unaffected, with a technical postmortem and remediation plan pending.",
+   "source": null,
+   "defillamaId": "chain#dymension",
+   "ai": null
+  },
+  {
+   "id": "choice-exchange-clmm-2026-12-13",
+   "date": "2026-12-13",
+   "name": "Choice Exchange CLMM",
+   "classification": "Protocol Logic",
+   "technique": "Unknown",
+   "amountUsd": 36800,
+   "returnedUsd": null,
+   "chains": [
+    "Injective"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "On December 13, 2026, Choice Exchange experienced an exploit affecting 15 v1 concentrated-liquidity pools on Injective. An attacker exploited a vulnerability shared by the v1 CLMM pool contracts, withdrawing approximately $36,800 in assets over a 19-minute period. Choice advised liquidity providers to withdraw from all v1 CLMM pools while the vulnerability remained unresolved. The team reported that Choice v2 uses separate contracts and was unaffected, with no evidence of exploitation involving its standard v1 XYK pools.",
+   "source": null,
+   "defillamaId": "9216",
+   "ai": null
+  },
   {
    "id": "hylo-protocol-2026-12-11",
    "date": "2026-12-11",
@@ -1511,7 +1549,7 @@
    "language": "Solidity",
    "description": "An attacker exploited zkLink’s Arbitrator contract, which failed to clear a previously authenticated message hash after processing a claim. By reusing that hash through the publicly accessible SyncL2TxHashRelayer, the attacker impersonated an authorized gateway message and installed a malicious L2 logs root. The attacker then submitted forged withdrawal proofs against the compromised root to drain approximately $783,100 from zkLink’s Ethereum bridge",
    "source": null,
-   "defillamaId": "4335",
+   "defillamaId": "chain#zklink",
    "ai": null
   },
   {
@@ -3463,7 +3501,7 @@
    "language": "Solidity",
    "description": "On August 11, 2026, the Harmony chain was affected by an infinite mint exploit, per a CertiK alert. The loss amount was not disclosed and no dedicated post-mortem has been published.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#harmony",
    "ai": null
   },
   {
@@ -3560,7 +3598,7 @@
    "language": "Solidity",
    "description": "On August 8, 2026, the Oraichain network was exploited via an unbacked cross-chain mint, allowing tokens to be minted without matching collateral on the origin chain. Flagged by the Oraichain team; the loss amount was not disclosed and no dedicated post-mortem has been published.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#orai",
    "ai": null
   },
   {
@@ -3579,7 +3617,7 @@
    "language": "C++",
    "description": "On August 7, 2026, the Ravencoin network was affected by a missing input validation issue. Flagged by the Ravencoin project; the loss amount was not disclosed and no dedicated post-mortem has been published.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#rvn",
    "ai": null
   },
   {
@@ -4046,7 +4084,7 @@
    "language": null,
    "description": "A buffer-copy error in the Zilliqa Ledger app's Schnorr signing code since 2019 fixed the top 64 bits of every nonce at zero. Attackers recovered private keys from ~5 on-chain signatures using lattice reduction and stole approximately 683.13M ZIL, with exploitation first spotted on July 19, 2026.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#zilliqa",
    "ai": null
   },
   {
@@ -4103,7 +4141,7 @@
    "language": "Haskell",
    "description": "On July 21, 2026, Wanchain's Cardano-BNB Chain bridge was drained of ~515M NIGHT tokens. The TreasuryCheck validator concatenated 14 variable-length fields without separators, allowing a signature authorizing ~3,110 NIGHT to be reused for vastly larger redemptions.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#wan",
    "ai": null
   },
   {
@@ -4787,7 +4825,7 @@
    "language": "Rust",
    "description": "The Axelar-Secret Network ICS-20 bridge was exploited on June 10, 2026. An attacker created a custom IBC channel and forged deposit packets, minting $4.67M in unbacked tokens without validating the packet source channel.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#secret",
    "ai": null
   },
   {
@@ -5517,7 +5555,7 @@
    "language": "Solidity",
    "description": "On May 20, 2026 MAP Protocol's Butter Bridge suffered a critical exploit enabling attackers to mint 1 quadrillion MAPO tokens via a collision in the bridge's retry message verification using keccak256(abi.encodePacked). The attacker triggered unauthorized minting on Ethereum and BSC, extracting approximately 52.2 ETH (~$110,000) in value before the MAPO token crashed 96%.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "chain#map",
    "ai": null
   },
   {
@@ -6195,7 +6233,7 @@
    "language": "Solidity",
    "description": "On April 26-27, 2026, ZetaChain's GatewayZEVM contract was exploited due to missing access control in call() and unrestricted external calls in GatewayEVM.execute(). Attacker drained $333,868 in USDC/USDT across four chains from team wallets by leveraging standing token approvals.",
    "source": null,
-   "defillamaId": "4556",
+   "defillamaId": "chain#zeta",
    "ai": null
   },
   {
@@ -6214,7 +6252,7 @@
    "language": "C++",
    "description": "A zero-day in Litecoin's MWEB transaction validation allowed attackers to craft malformed transactions that non-updated nodes accepted, enabling unauthorized peg-outs. Fixed via 13-block chain reorganization.",
    "source": null,
-   "defillamaId": "4499",
+   "defillamaId": "chain#litecoin",
    "ai": null
   },
   {
@@ -7258,9 +7296,9 @@
    "ai": null
   },
   {
-   "id": "iotex-2026-02-21",
+   "id": "iotube-2026-02-21",
    "date": "2026-02-21",
-   "name": "IoTeX",
+   "name": "ioTube",
    "classification": "Key Compromise",
    "technique": "Validator Key Compromised",
    "amountUsd": 4400000,
@@ -7273,7 +7311,7 @@
    "language": "Solidity",
    "description": "On February 21, 2026, ioTube bridge's Ethereum-side Validator contract private key was compromised via social engineering targeting an employee. The attacker performed a malicious upgrade bypassing validation and signature checks, gaining control of TokenSafe and MintPool. Approximately $4.3M in USDC, USDT, IOTX, WBTC, and BUSD were drained within hours. Attackers were credited to the same group behind the Infini exploit.",
    "source": null,
-   "defillamaId": "5486",
+   "defillamaId": "1272",
    "ai": null
   },
   {
@@ -7467,7 +7505,7 @@
    "language": "Solidity",
    "description": "On January 21, 2026, attackers exploited an inherited vulnerability in SagaEVM's Ethermint EVM precompile to bypass IBC messaging validation and mint unbacked Saga Dollars, causing a $7M exploit and protocol pause.",
    "source": null,
-   "defillamaId": "4639",
+   "defillamaId": "chain#saga",
    "ai": null
   },
   {
@@ -7733,7 +7771,7 @@
    "language": "Solidity",
    "description": "Flow's execution layer was exploited on December 27, allowing the attacker to mint FLOW tokens and bridge assets (WBTC, WETH, and stablecoins) via Celer and Debridge for $3.9M. The exploit was likely enabled by a compromised privileged admin key.",
    "source": null,
-   "defillamaId": "6104",
+   "defillamaId": "chain#flow",
    "ai": null
   },
   {
@@ -12470,7 +12508,7 @@
    "language": "Python",
    "description": "Bittensor suffered an $8M hack on July 2, 2024 via a supply chain attack. The PyPI package v6.12.2 was compromised with malware that stole coldkeys when users initiated staking, delegation, or transfer operations.",
    "source": null,
-   "defillamaId": "4547",
+   "defillamaId": "chain#bittensor",
    "ai": null
   },
   {
@@ -14508,9 +14546,9 @@
    "ai": null
   },
   {
-   "id": "saga-2024-01-25",
+   "id": "saga-dao-2024-01-25",
    "date": "2024-01-25",
-   "name": "Saga",
+   "name": "Saga DAO",
    "classification": "Key Compromise",
    "technique": "Private Key Compromised",
    "amountUsd": 65800,
@@ -14523,7 +14561,7 @@
    "language": null,
    "description": "Saga DAO, a community-run fan club for Solana's mobile phone, lost ~$60,000 (750 SOL) when zkRedDevil's personal wallet was compromised, allowing unauthorized drainage of both personal and DAO treasury funds. The multisig wallet had never been properly activated, requiring only 1 of 12 confirmations for fund transfers.",
    "source": null,
-   "defillamaId": "4639",
+   "defillamaId": null,
    "ai": null
   },
   {

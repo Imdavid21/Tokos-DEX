@@ -1,6 +1,6 @@
 {
  "source": "Wikidata official website (P856), icon served by Google's favicon service",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "institutions": {
   "jpmorgan": {
    "qid": "Q192314",
@@ -938,7 +938,11 @@
    "domain": "bok.or.kr"
   },
   "riksbank": {
-   "qid": null
+   "qid": "Q564652",
+   "label": "Sveriges Riksbank",
+   "description": "central bank of Sweden",
+   "website": "https://riksbank.se",
+   "domain": "riksbank.se"
   },
   "norges-bank": {
    "qid": "Q970769",
