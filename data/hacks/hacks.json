@@ -14,9 +14,28 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-16T16:25:21.094Z",
- "count": 988,
+ "syncedAt": "2026-12-16T21:05:03.987Z",
+ "count": 990,
  "incidents": [
+  {
+   "id": "initia-2026-12-16",
+   "date": "2026-12-16",
+   "name": "Initia",
+   "classification": "Access Control",
+   "technique": "Caller Impersonation",
+   "amountUsd": 3500000,
+   "returnedUsd": null,
+   "chains": [
+    "Initia"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": null,
+   "description": "On December 16, 2026, Initia experienced an exploit involving a vulnerability in its MoveVM that allowed unauthorized transactions to impersonate arbitrary on-chain addresses. The attacker used this capability to withdraw approximately 3.5 million USDC and impersonate the governance address to remove outbound transfer limits on the affected USDC route. The assets were subsequently transferred to Ethereum and converted into DAI. Initia halted its L1 and several rollups while coordinating an investigation with validators, security teams and exchanges.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
   {
    "id": "pooltogether-v3-2026-12-15",
    "date": "2026-12-15",
@@ -34,6 +53,25 @@
    "description": "On December 15, 2026, legacy PoolTogether v2 Pod contracts on Ethereum were exploited through an access-control failure involving an EIP-7702 authorization associated with an old deployer account. The authorization delegated the account to Multicall3, enabling unauthorized callers to exercise its remaining ProxyAdmin privileges and upgrade the Pod implementations. The modified contracts then used historical USDC and DAI allowances to transfer assets from users' wallets, with Revoke.cash reporting approximately $157,000 stolen from 478 wallets. The incident affected legacy Pod contracts rather than the current PoolTogether prize-pool implementation.",
    "source": null,
    "defillamaId": "239",
+   "ai": null
+  },
+  {
+   "id": "yyds-2026-12-15",
+   "date": "2026-12-15",
+   "name": "YYDS",
+   "classification": "Oracle Manipulation",
+   "technique": "Spot Price Manipulation",
+   "amountUsd": 69121.66,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 15, 2026, a trading proxy associated with the YYDS token on BNB Chain was exploited through manipulation of the YYDS/USDT spot price. The proxy executed opposing trades using assets held by an authorized Gnosis Safe, with trade amounts calculated from the liquidity pool's current reserves without an independent reference-price check. Using a flash loan, the attacker repeatedly traded through the proxy, altered the pool price through direct swaps, and subsequently executed additional proxy trades at distorted valuations. The transaction resulted in approximately $69,100 in extracted USDT.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
