@@ -14,9 +14,28 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-15T13:57:25.271Z",
- "count": 983,
+ "syncedAt": "2026-12-16T08:35:35.238Z",
+ "count": 988,
  "incidents": [
+  {
+   "id": "pooltogether-v3-2026-12-15",
+   "date": "2026-12-15",
+   "name": "PoolTogether V3",
+   "classification": "Access Control",
+   "technique": "Improper Access Control",
+   "amountUsd": 157000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 15, 2026, legacy PoolTogether v2 Pod contracts on Ethereum were exploited through an access-control failure involving an EIP-7702 authorization associated with an old deployer account. The authorization delegated the account to Multicall3, enabling unauthorized callers to exercise its remaining ProxyAdmin privileges and upgrade the Pod implementations. The modified contracts then used historical USDC and DAI allowances to transfer assets from users' wallets, with Revoke.cash reporting approximately $157,000 stolen from 478 wallets. The incident affected legacy Pod contracts rather than the current PoolTogether prize-pool implementation.",
+   "source": null,
+   "defillamaId": "239",
+   "ai": null
+  },
   {
    "id": "dymension-2026-12-14",
    "date": "2026-12-14",
@@ -37,6 +56,63 @@
    "ai": null
   },
   {
+   "id": "lavarage-2026-12-14",
+   "date": "2026-12-14",
+   "name": "Lavarage",
+   "classification": "Protocol Logic",
+   "technique": "Unknown",
+   "amountUsd": 262000,
+   "returnedUsd": null,
+   "chains": [
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "On December 14, 2026, Lavarage experienced an exploit affecting the lending portions of its SOL and USDC staking pools on Solana. Approximately $262,000 in assets was reportedly withdrawn through unauthorized transactions, although the underlying vulnerability has not yet been disclosed. Lavarage paused the protocol while keeping selling and loan repayments available, and began investigating with the Solana Incident Response Network. The team subsequently traced stolen assets to Ethereum, where portions were transferred through Tornado Cash and to centralized exchanges.",
+   "source": null,
+   "defillamaId": "5381",
+   "ai": null
+  },
+  {
+   "id": "niftyconnect-2026-12-14",
+   "date": "2026-12-14",
+   "name": "NiftyConnect",
+   "classification": "Input Validation",
+   "technique": "Signature Verification Flaw",
+   "amountUsd": 12900,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "NFT Marketplace",
+   "language": "Solidity",
+   "description": "On December 14, 2026, NiftyConnect's legacy NFT marketplace contract on Ethereum was exploited through an order authorization vulnerability. The contract permitted orders to execute without verifying that the NFT owner had authorized the sale, allowing attackers to transfer assets using collection-wide approvals granted by users several years earlier. Anceta initially identified 372 NFTs transferred from 78 owners, while subsequent research identified additional activity involving the marketplace and an older contract. Some NFTs were sold, while the purpose of a separate wallet's large-scale transfers remained unconfirmed.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "omnipair-2026-12-14",
+   "date": "2026-12-14",
+   "name": "Omnipair",
+   "classification": "Protocol Logic",
+   "technique": "Liquidation Logic Flaw",
+   "amountUsd": 165000,
+   "returnedUsd": null,
+   "chains": [
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "On December 14, 2026, Omnipair V1 experienced an exploit affecting its lending and trading pools on Solana. According to CertiK, the attacker liquidated their own borrowing positions, altering the reserves used to calculate swap prices and enabling trades at distorted valuations. Omnipair reported approximately $165,000 stolen from 26 pools, while CertiK independently estimated $155,000 across 27 pools. The protocol placed all V1 pools into reduce-only mode, disabling new borrowing and liquidity deposits while investigating the vulnerability.",
+   "source": null,
+   "defillamaId": "7566",
+   "ai": null
+  },
+  {
    "id": "choice-exchange-clmm-2026-12-13",
    "date": "2026-12-13",
    "name": "Choice Exchange CLMM",
@@ -53,6 +129,25 @@
    "description": "On December 13, 2026, Choice Exchange experienced an exploit affecting 15 v1 concentrated-liquidity pools on Injective. An attacker exploited a vulnerability shared by the v1 CLMM pool contracts, withdrawing approximately $36,800 in assets over a 19-minute period. Choice advised liquidity providers to withdraw from all v1 CLMM pools while the vulnerability remained unresolved. The team reported that Choice v2 uses separate contracts and was unaffected, with no evidence of exploitation involving its standard v1 XYK pools.",
    "source": null,
    "defillamaId": "9216",
+   "ai": null
+  },
+  {
+   "id": "bitpanda-2026-12-12",
+   "date": "2026-12-12",
+   "name": "Bitpanda",
+   "classification": "Key Compromise",
+   "technique": "Weak Key Generation",
+   "amountUsd": 37000000,
+   "returnedUsd": null,
+   "chains": [
+    "Kaspa"
+   ],
+   "bridge": false,
+   "target": "CEX",
+   "language": null,
+   "description": "On December 12, 2026, approximately 1.586 billion KAS was transferred without authorization from a Bitpanda custodial wallet on Kaspa in four transactions. Bitpanda attributed the transfer to the signing vulnerability in older Ledger applications, whose biased signing nonces allowed the wallet's private key to be reconstructed from previously published signatures; Bitpanda stated that its own custody systems and the Kaspa protocol were not compromised. The recipient publicly described the transfer as a protective rescue and said the assets would be returned after ownership verification. Bitpanda said customer KAS balances were unaffected and remained redeemable 1:1.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
@@ -489,7 +584,7 @@
    "bridge": false,
    "target": "DeFi Protocol",
    "language": null,
-   "description": "An attacker exploited an outdated third-party dependency to gain unauthorized access to DiversiFi's off-chain price-update infrastructure. The compromise enabled unauthorized activity that drained approximately $353K from Solana portfolio vaults between 03:41 and 07:46 UTC on November 27. The stolen proceeds were bridged and converted into ETH, with 191 ETH subsequently deposited into Tornado Cash. DiversiFi fixed the infrastructure vulnerability, paused the protocol, and offered the attacker a 40% bounty in exchange for returning the remaining funds",
+   "description": "An attacker exploited an outdated third-party dependency to gain unauthorized access to DiversiFi's off-chain price-update infrastructure. The compromise enabled unauthorized activity that drained approximately $353K from Solana portfolio vaults between 03:41 and 07:46 UTC on November 27. The stolen proceeds were bridged and converted into ETH, with 191 ETH subsequently deposited into Tornado Cash. DiversiFi fixed the infrastructure vulnerability, paused the protocol, and offered the attacker a 40% bounty in exchange for returning the remaining funds. On December 2, DiversiFi refilled 14 of the 15 affected vaults from its treasury, so every share is backed by the same tokens it held before the incident. The 15th vault was retired, and its holders can claim through a DiversiFi-funded claims process live since December 10",
    "source": null,
    "defillamaId": "8273",
    "ai": null
