@@ -1,7 +1,7 @@
 {
  "source": "Ethereum Foundation, PQAI 27 (pq.ethereum.org)",
  "url": "https://pq.ethereum.org/",
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "target": "H1 2027",
  "note": "Facts copied by hand from the Ethereum Foundation's own post-quantum site as it stood on 11 December 2026, with the hegota-devnet-0 facts added on 14 December from the ethPandaOps devnet spec and its live endpoints. The site is a plan, so it is context for the stage and never a grade on its own.",
  "milestones": [
@@ -30,7 +30,8 @@
   {"date": "2026-12-14", "title": "hegota-devnet-0 is live", "text": "The first joint Hegotá devnet started at 11:20 UTC and was producing blocks when checked. The 5,646 byte leanSPHINCS signature costs 21,200 gas to verify. The leanSPHINCS scheme is still under audit and no aggregation is in this devnet."},
   {"date": "2026-12-10", "title": "FOCIL leaves Hegotá; key registration is scheduled", "text": "ACDC #193 declined FOCIL for Hegotá and scheduled validator post-quantum key registration (EIP-8483) and EIP-8365."},
   {"date": "2026-12-10", "title": "pq-orbit: the fastest path to post-quantum consensus", "text": "An Ethlabs proposal for a minimal change to Gasper that does not wait on leanVM."},
-  {"date": "2026-12-08", "title": "PQAI #2: Hegotá on mainnet in Q1 2027", "text": "The Foundation favors releasing Hegotá in Q1 2027 and says the work is its first priority."}
+  {"date": "2026-12-08", "title": "PQAI #2: Hegotá on mainnet in Q1 2027", "text": "The Foundation favors releasing Hegotá in Q1 2027 and says the work is its first priority."},
+  {"date": "2026-12-06", "title": "BN254 should be treated as insecure", "text": "Justin Drake and Antonio Sanso warned that the BN254 curve behind Tornado Cash and other SNARK systems should now be treated as insecure, including against classical attackers. Ethereum L1 and ordinary wallets are not affected. Tornado Cash users are advised to withdraw calmly over the coming weeks. RAILGUN and Privacy Pools users should look to those apps for guidance, and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth."}
  ],
  "calls": [
   {"date": "2026-12-14", "time": "14:00 UTC", "title": "All Core Devs Testing #107"},
