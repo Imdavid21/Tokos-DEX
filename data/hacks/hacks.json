@@ -14,9 +14,66 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-17T13:07:57.788Z",
- "count": 990,
+ "syncedAt": "2026-12-17T19:03:25.719Z",
+ "count": 993,
  "incidents": [
+  {
+   "id": "cosmicsignaturegame-2026-12-17",
+   "date": "2026-12-17",
+   "name": "CosmicSignatureGame",
+   "classification": "Protocol Logic",
+   "technique": "Reward Logic Flaw",
+   "amountUsd": 17200,
+   "returnedUsd": null,
+   "chains": [
+    "Arbitrum"
+   ],
+   "bridge": false,
+   "target": "Gaming",
+   "language": "Solidity",
+   "description": "On December 17, 2026, CosmicSignatureGameV3 on Arbitrum was exploited through a flaw in its main-prize deadline extension logic. A bid submitted after the existing deadline extended the stored expiration time without resetting it relative to the current block timestamp, leaving the deadline expired. This allowed the new last bidder to immediately claim the main prize, resulting in an unauthorized payout of approximately 12.39 ETH.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "telos-evm-2026-12-17",
+   "date": "2026-12-17",
+   "name": "Telos EVM",
+   "classification": null,
+   "technique": null,
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Telos"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": null,
+   "description": "On December 17, 2026, Telos disclosed a security incident affecting its EVM environment. Block producers temporarily suspended certain EVM-related services and liquidity provision while security patches and remediation measures were prepared. Block production continued normally and Telos Zero services remained operational. The underlying cause, extent of the incident and any financial losses have not been disclosed.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "ammalgam-dlex-2026-12-16",
+   "date": "2026-12-16",
+   "name": "Ammalgam DLEX",
+   "classification": "Protocol Logic",
+   "technique": "Liquidation Logic Flaw",
+   "amountUsd": 13000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 16, 2026, Ammalgam experienced a liquidation exploit involving its wPLP siUSD/USDC market on Ethereum. A flaw in the protocol's liquidation logic allowed a position held by its USDC Vault to be liquidated prematurely, resulting in approximately $13,000 in reported losses. The incident was limited to a single vault position, and Ammalgam paused the protocol while investigating and addressing the issue.",
+   "source": null,
+   "defillamaId": "8278",
+   "ai": null
+  },
   {
    "id": "initia-2026-12-16",
    "date": "2026-12-16",
@@ -7780,15 +7837,15 @@
    "name": "IPOR Fusion",
    "classification": "Access Control",
    "technique": "Arbitrary External Call",
-   "amountUsd": 336000,
-   "returnedUsd": 336000,
+   "amountUsd": 336580,
+   "returnedUsd": 336580,
    "chains": [
     "Arbitrum"
    ],
    "bridge": false,
    "target": "DeFi Protocol",
    "language": "Solidity",
-   "description": "On January 6, 2026, Fusion PlasmaVault on Arbitrum was exploited via EIP-7702 delegation; missing instantWithdraw validation allowed malicious fuse contracts to execute arbitrary code and drain $336K USDC. ~$267K was moved to Tornado Cash.",
+   "description": "On January 6, 2026, Fusion PlasmaVault on Arbitrum was exploited via EIP-7702 delegation; missing instantWithdraw validation allowed malicious fuse contracts to execute arbitrary code and drain 336,580 USDC from the legacy IPOR USDC Lending Optimizer vault. The next day the attacker returned the funds as 92 ETH, keeping the agreed 10% bounty.",
    "source": null,
    "defillamaId": "5145",
    "ai": null
