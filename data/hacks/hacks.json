@@ -14,9 +14,66 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-18T12:47:14.479Z",
- "count": 994,
+ "syncedAt": "2026-12-18T22:00:47.791Z",
+ "count": 998,
  "incidents": [
+  {
+   "id": "auric-network-2026-12-18",
+   "date": "2026-12-18",
+   "name": "Auric Network",
+   "classification": "Access Control",
+   "technique": "Improper Access Control",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 18, 2026, Auric Network's AUSC token contract on Ethereum was exploited through an initialization vulnerability. The attacker repeatedly triggered rebases until the token's scaling factor reached zero, allowing the contract to be reinitialized and its governance authority reassigned. The attacker then modified the total supply and scaling factor to increase their effective token holdings before extracting AUSC from a liquidity pool and withdrawing WETH through liquidity operations. SlowMist reported approximately 26.2 million AUSC and 1.464 WETH involved in the exploit.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "stbnb-2026-12-18",
+   "date": "2026-12-18",
+   "name": "stBNB",
+   "classification": "Token & Share Accounting",
+   "technique": "Unbacked Mint",
+   "amountUsd": 43166,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "The stBNB contract allowed its token supply and liquidity pool balance to be adjusted based on the pool's WBNB reserves without independently verifying backing. An attacker used a flash loan to inflate the reserves, trigger the minting of unbacked stBNB, and extract WBNB from the liquidity pool through the withdrawal function.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "tokenworks-2026-12-18",
+   "date": "2026-12-18",
+   "name": "TokenWorks",
+   "classification": "Access Control",
+   "technique": "Arbitrary External Call",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 18, 2026, TokenWorks' FwogStrategy was exploited through the same arbitrary external call vulnerability in the buyTargetNFT() function used against its NFTStrategy contracts on December 5, 2026. Previously authorized Seaport orders allowed the attacker to bypass existing transfer restrictions and sell the strategy's NFT inventory. Approximately 335-336 Fwog NFTs were taken, five of which were sold before the remaining NFTs were permanently frozen in the attacker's wallet. The strategy was subsequently discontinued.",
+   "source": null,
+   "defillamaId": "6809",
+   "ai": null
+  },
   {
    "id": "cosmicsignaturegame-2026-12-17",
    "date": "2026-12-17",
@@ -53,6 +110,25 @@
    "description": "In December 2026, Drift's discontinued v1 program on Solana was exploited through a flaw in its legacy refund mechanism. The program reportedly allowed a refund to be withdrawn without clearing the associated account balance, enabling repeated claims against the same entitlement. Approximately 540,096 USDC was withdrawn from reserves designated for unclaimed refunds owed to former Drift v1 users, leaving around 162 USDC. The affected program had remained deployed after Drift v1 ceased operations in May 2022.",
    "source": null,
    "defillamaId": "970",
+   "ai": null
+  },
+  {
+   "id": "flex-2026-12-17",
+   "date": "2026-12-17",
+   "name": "Flex",
+   "classification": "Input Validation",
+   "technique": "Missing Input Validation",
+   "amountUsd": 1180.53,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "A missing validation check in Flex's exit router allowed an MEV bot to bypass the curator vault's liquidity buffer and trigger collateral redemptions in the ysyBOLD/USDC lending market. The redeemed collateral was sold above its capped oracle valuation, resulting in losses across 13 borrowing positions. Lenders were unaffected.",
+   "source": null,
+   "defillamaId": "7889",
    "ai": null
   },
   {
