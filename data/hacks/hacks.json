@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-17T22:06:42.033Z",
- "count": 993,
+ "syncedAt": "2026-12-18T05:25:16.245Z",
+ "count": 994,
  "incidents": [
   {
    "id": "cosmicsignaturegame-2026-12-17",
@@ -34,6 +34,25 @@
    "description": "On December 17, 2026, CosmicSignatureGameV3 on Arbitrum was exploited through a flaw in its main-prize deadline extension logic. A bid submitted after the existing deadline extended the stored expiration time without resetting it relative to the current block timestamp, leaving the deadline expired. This allowed the new last bidder to immediately claim the main prize, resulting in an unauthorized payout of approximately 12.39 ETH.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "drift-trade-2026-12-17",
+   "date": "2026-12-17",
+   "name": "Drift Trade",
+   "classification": "Protocol Logic",
+   "technique": "Withdrawal Logic Flaw",
+   "amountUsd": 540096,
+   "returnedUsd": null,
+   "chains": [
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "In December 2026, Drift's discontinued v1 program on Solana was exploited through a flaw in its legacy refund mechanism. The program reportedly allowed a refund to be withdrawn without clearing the associated account balance, enabling repeated claims against the same entitlement. Approximately 540,096 USDC was withdrawn from reserves designated for unclaimed refunds owed to former Drift v1 users, leaving around 162 USDC. The affected program had remained deployed after Drift v1 ceased operations in May 2022.",
+   "source": null,
+   "defillamaId": "970",
    "ai": null
   },
   {
