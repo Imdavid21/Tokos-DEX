@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-18T22:00:47.791Z",
- "count": 998,
+ "syncedAt": "2026-12-19T05:14:25.032Z",
+ "count": 999,
  "incidents": [
   {
    "id": "auric-network-2026-12-18",
@@ -72,6 +72,25 @@
    "description": "On December 18, 2026, TokenWorks' FwogStrategy was exploited through the same arbitrary external call vulnerability in the buyTargetNFT() function used against its NFTStrategy contracts on December 5, 2026. Previously authorized Seaport orders allowed the attacker to bypass existing transfer restrictions and sell the strategy's NFT inventory. Approximately 335-336 Fwog NFTs were taken, five of which were sold before the remaining NFTs were permanently frozen in the attacker's wallet. The strategy was subsequently discontinued.",
    "source": null,
    "defillamaId": "6809",
+   "ai": null
+  },
+  {
+   "id": "bfz-2026-12-17",
+   "date": "2026-12-17",
+   "name": "BFZ",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 127300,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "The BFZ (Blooming Future Zenith) token on BNB Chain was exploited in two reported attack transactions involving liquidity pools, resulting in approximately $127,300 in losses. Security monitoring identified flash loan activity associated with the exploit, although the underlying contract vulnerability remains unconfirmed.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
