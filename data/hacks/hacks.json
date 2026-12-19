@@ -14,9 +14,47 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-19T17:07:17.538Z",
- "count": 999,
+ "syncedAt": "2026-12-19T21:20:14.217Z",
+ "count": 1002,
  "incidents": [
+  {
+   "id": "evaa-protocol-2026-12-19",
+   "date": "2026-12-19",
+   "name": "EVAA Protocol",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 1171793,
+   "returnedUsd": null,
+   "chains": [
+    "TON"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "FunC",
+   "description": "EVAA Protocol reported a security incident involving approximately 796,299 USDT and 494,071 GRAM (formerly TON). The protocol was temporarily frozen while the team investigated the root cause and assessed the full extent of the losses.",
+   "source": null,
+   "defillamaId": "4198",
+   "ai": null
+  },
+  {
+   "id": "panoptic-v2-2026-12-19",
+   "date": "2026-12-19",
+   "name": "Panoptic V2",
+   "classification": "Token & Share Accounting",
+   "technique": "Incorrect Fee Accounting",
+   "amountUsd": 404500,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "Panoptic V2 was exploited through a discrepancy between estimated and collected trading fees in its options settlement mechanism. According to SlowMist, the inconsistent fee accounting resulted in an arithmetic underflow that inflated the collateral attributed to short option premiums, allowing the attacker to bypass solvency checks and withdraw assets from the protocol's vaults. Panoptic paused its V2 markets and temporarily disabled its trading interface following the incident.",
+   "source": null,
+   "defillamaId": "8039",
+   "ai": null
+  },
   {
    "id": "auric-network-2026-12-18",
    "date": "2026-12-18",
@@ -34,6 +72,25 @@
    "description": "On December 18, 2026, Auric Network's AUSC token contract on Ethereum was exploited through an initialization vulnerability. The attacker repeatedly triggered rebases until the token's scaling factor reached zero, allowing the contract to be reinitialized and its governance authority reassigned. The attacker then modified the total supply and scaling factor to increase their effective token holdings before extracting AUSC from a liquidity pool and withdrawing WETH through liquidity operations. SlowMist reported approximately 26.2 million AUSC and 1.464 WETH involved in the exploit.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "gala-bridge-2026-12-18",
+   "date": "2026-12-18",
+   "name": "Gala Bridge",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 4630000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "Gala Games' cross-chain bridge on Ethereum was exploited, resulting in the unauthorized minting of 3.5 billion GALA and the extraction of approximately $1.82 million in other assets held by the bridge. PeckShield reported that exploit-associated wallets subsequently deposited 2,974 ETH into Tornado Cash. The bridge was paused following the incident. The underlying vulnerability remains unconfirmed.",
+   "source": null,
+   "defillamaId": "9705",
    "ai": null
   },
   {
@@ -13291,9 +13348,9 @@
    "ai": null
   },
   {
-   "id": "gala-2024-05-20",
+   "id": "gala-games-2024-05-20",
    "date": "2024-05-20",
-   "name": "Gala",
+   "name": "Gala Games",
    "classification": "Token & Share Accounting",
    "technique": "Infinite Mint",
    "amountUsd": 22300000,
@@ -13306,7 +13363,7 @@
    "language": "Solidity",
    "description": "Gala Games minter private key was compromised on May 20, 2024, allowing minting of 5B GALA tokens (~$200M). The unused and unrotated key was likely stolen; attacker sold ~$200M before returning $22M (~11% recovery).",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "parent#gala-games",
    "ai": null
   },
   {
