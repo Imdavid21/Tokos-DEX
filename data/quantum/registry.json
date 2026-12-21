@@ -95,12 +95,13 @@
    "name": "Hyperliquid",
    "chainId": 999,
    "status": "primary",
-   "stage": 1,
-   "basis": "Hyperliquid's official statement of 4 December 2026 says the move to post-quantum cryptography is a top priority. The L1 depends on secp256k1 ECDSA for both user and validator signatures, and HyperBFT consensus does not use BLS or other signature aggregation. No replacement scheme is named. The goal is to match the standards Ethereum and the wider EVM ecosystem adopt. A technical proposal is expected in Q1 2027, followed by testnet and mainnet releases, with no activation date. Dated plan and no code, so stage 1. DefiLlama (8 December 2026) records the same plan and notes that a third party qVAULT claims Falcon protection with no audit or on chain verifier spec, which we do not count. BlackRock's smart contract blockchains paper found no adopted roadmap, which predates the statement.",
+   "stage": 2,
+   "basis": "Hyperliquid's official statement of 4 December 2026 says the move to post-quantum cryptography is a top priority. The L1 depends on secp256k1 ECDSA for both user and validator signatures, and HyperBFT consensus does not use BLS or other signature aggregation. Its developer docs now describe a /core write endpoint for HyperCore that supports user configurable post-quantum signature schemes, beginning with SLH-DSA, and say it is currently testnet only. Hyperliquid staff say HyperEVM, agents and other signers get similar support in later testnet upgrades. Mainnet has no date and the technical proposal was due in Q1 2027. Working code on testnet, so stage 2. DefiLlama (8 December 2026) records the plan and notes a third party qVAULT claim of Falcon protection with no audit or on chain verifier spec, which we do not count.",
    "sector": "chain",
    "llama": "Hyperliquid L1",
-   "source": "https://defillama.com/quantum-readiness",
-   "source2": "https://www.blackrock.com/us/individual/literature/whitepaper/smart-contract-blockchains.pdf"
+   "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
+   "source2": "https://x.com/HyperliquidX/status/2128757622732197970",
+   "source3": "https://defillama.com/quantum-readiness"
   },
   {
    "id": "katana",
