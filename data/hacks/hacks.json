@@ -14,9 +14,108 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-21T15:25:10.727Z",
- "count": 1002,
+ "syncedAt": "2026-12-22T00:37:44.681Z",
+ "count": 1010,
  "incidents": [
+  {
+   "id": "synfutures-v3-2026-12-21",
+   "date": "2026-12-21",
+   "name": "SynFutures V3",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 610000,
+   "returnedUsd": null,
+   "chains": [
+    "Base"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "SynFutures V3 was exploited on Base through manipulation of a perpetual market's price using a flash loan of approximately 116.5 million USDC. According to Blockaid, the attacker subsequently used 17 helper contracts, each depositing 25,000 USDC and withdrawing approximately 45,500 USDC. Approximately 610,000 USDC was extracted across two transactions. The exploit remained ongoing at the time of disclosure, and the underlying vulnerability has not been confirmed.",
+   "source": null,
+   "defillamaId": "4215",
+   "ai": null
+  },
+  {
+   "id": "tac-cross-chain-layer-2026-12-21",
+   "date": "2026-12-21",
+   "name": "TAC Cross Chain Layer",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 4970000,
+   "returnedUsd": null,
+   "chains": [
+    "TAC"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "The TON–TAC cross-chain bridge suffered a security incident involving the unauthorized extraction of TAC, USDT, cbBTC, WETH and Re7 vault tokens. According to PeckShield, a portion of the stolen assets was converted into 698.2 ETH and transferred to Ethereum. TAC suspended its bridge and cross-chain routing services while investigating the incident. The underlying vulnerability remains unconfirmed.",
+   "source": null,
+   "defillamaId": "6637",
+   "ai": null
+  },
+  {
+   "id": "dexfi-aggregator-2026-12-20",
+   "date": "2026-12-20",
+   "name": "DexFi Aggregator",
+   "classification": "Access Control",
+   "technique": "Proxy Upgrade Hijack",
+   "amountUsd": 1200000,
+   "returnedUsd": null,
+   "chains": [
+    "Base",
+    "Arbitrum",
+    "Robinhood Chain"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "DexFinance was exploited across Base, Arbitrum and Robinhood Chain through unauthorized upgrades to the beacon contracts controlling its user vault implementations. According to Blockaid, the upgraded implementations enabled the withdrawal of users' Uniswap V3 and Aerodrome liquidity positions to an attacker-controlled wallet. The exploit remained ongoing at the time of disclosure.",
+   "source": null,
+   "defillamaId": "7649",
+   "ai": null
+  },
+  {
+   "id": "doge-gay-bridge-2026-12-20",
+   "date": "2026-12-20",
+   "name": "Doge.gay Bridge",
+   "classification": "Bridge & Cross-Chain",
+   "technique": "Unbacked Cross-Chain Mint",
+   "amountUsd": 4900000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "BSC",
+    "Dogecoin"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "The Doge.gay cross-chain bridge was exploited through its mint authorization mechanism, resulting in the issuance of unbacked wrapped DOGE across Ethereum and BNB Chain. The attacker sold a portion of the unauthorized supply for ETH and BNB and reportedly redeemed additional tokens for 40 million native DOGE held in the bridge's reserves. SlowMist identified the joinParty function as the minting mechanism and suggested a possible compromise of the authorized signing key or signing service. The exact root cause remains under investigation.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "kai-finance-2026-12-20",
+   "date": "2026-12-20",
+   "name": "Kai Finance",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 448000,
+   "returnedUsd": null,
+   "chains": [
+    "Sui"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Move",
+   "description": "Kai Finance suffered an exploit involving a vulnerability in its lending contracts, resulting in losses across five vaults holding USDC, USDSUI, SUI, DEEP and wBTC. The protocol was paused at 17:05 UTC on December 20, suspending deposits, withdrawals, liquidity position management and liquidations. Kai Finance reported no losses in its remaining vaults and began developing a fix and assessing how to address the losses.",
+   "source": null,
+   "defillamaId": "3740",
+   "ai": null
+  },
   {
    "id": "evaa-protocol-2026-12-19",
    "date": "2026-12-19",
@@ -37,6 +136,23 @@
    "ai": null
   },
   {
+   "id": "gate-web3-2026-12-19",
+   "date": "2026-12-19",
+   "name": "Gate Web3",
+   "classification": "Access Control",
+   "technique": "Token Approval Abuse",
+   "amountUsd": 50000,
+   "returnedUsd": null,
+   "chains": [],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "Gate Web3 users suffered losses involving outstanding token approvals granted to a deprecated router contract. Gate reported that its wallet infrastructure, users' private keys and currently active router contracts were unaffected. The company committed to fully compensating affected users through direct token distributions to their addresses.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
    "id": "panoptic-v2-2026-12-19",
    "date": "2026-12-19",
    "name": "Panoptic V2",
@@ -53,6 +169,25 @@
    "description": "Panoptic V2 was exploited through a discrepancy between estimated and collected trading fees in its options settlement mechanism. According to SlowMist, the inconsistent fee accounting resulted in an arithmetic underflow that inflated the collateral attributed to short option premiums, allowing the attacker to bypass solvency checks and withdraw assets from the protocol's vaults. Panoptic paused its V2 markets and temporarily disabled its trading interface following the incident.",
    "source": null,
    "defillamaId": "8039",
+   "ai": null
+  },
+  {
+   "id": "quipuswap-v3-2026-12-19",
+   "date": "2026-12-19",
+   "name": "QuipuSwap V3",
+   "classification": null,
+   "technique": null,
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Tezos"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "LIGO",
+   "description": "QuipuSwap V3 suffered an exploit affecting its tzBTC/USDt liquidity pool. The protocol reported that losses were limited to the affected pool and that it was working with exchanges and Tether to freeze stolen funds. Trading across all V3 pools was temporarily paused as a precaution, while liquidity withdrawals remained available.",
+   "source": null,
+   "defillamaId": "3071",
    "ai": null
   },
   {
@@ -110,6 +245,25 @@
    "description": "The stBNB contract allowed its token supply and liquidity pool balance to be adjusted based on the pool's WBNB reserves without independently verifying backing. An attacker used a flash loan to inflate the reserves, trigger the minting of unbacked stBNB, and extract WBNB from the liquidity pool through the withdrawal function.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "supra-2026-12-18",
+   "date": "2026-12-18",
+   "name": "Supra",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 200000,
+   "returnedUsd": null,
+   "chains": [
+    "Supra"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": null,
+   "description": "Supra suffered a security incident involving a vulnerability in its mainnet's Native Automation functionality, allowing attackers to extract tokens from 25 accounts. Supra disabled Native Automation, suspended its cross-chain bridge and blocked the identified attacker accounts. The mainnet continued processing transactions normally. The specific underlying vulnerability has not been established.",
+   "source": null,
+   "defillamaId": "chain#supra",
    "ai": null
   },
   {
