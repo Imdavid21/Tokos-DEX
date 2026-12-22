@@ -14,9 +14,47 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-22T14:02:39.105Z",
- "count": 1010,
+ "syncedAt": "2026-12-22T23:08:23.417Z",
+ "count": 1012,
  "incidents": [
+  {
+   "id": "cotrader-bancor-lm-fund-2026-12-22",
+   "date": "2026-12-22",
+   "name": "CoTrader (Bancor LM fund)",
+   "classification": "Oracle Manipulation",
+   "technique": "Spot Price Manipulation",
+   "amountUsd": 13976.79,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "The Bancor LM fund (FND), a CoTrader smart fund and not the Bancor protocol itself, calculated deposit share issuance using asset valuations obtained through ExchangePortal and 1inch's getExpectedReturn function, which relied on manipulable Uniswap V2 spot reserves. The attacker used a Morpho flash loan to artificially reduce the valuation of an asset representing 99.99% of the fund's value, then deposited 0.002 ETH to acquire a disproportionate share of the fund and withdraw approximately 80% of its assets.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "jasper-vault-ppo-2026-12-22",
+   "date": "2026-12-22",
+   "name": "Jasper Vault PPO",
+   "classification": "Protocol Logic",
+   "technique": "Unknown",
+   "amountUsd": 21000,
+   "returnedUsd": null,
+   "chains": [
+    "Jasper Vault"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "An apparent pricing discrepancy in Jasper Vault's PPO options allowed four accounts to purchase BTC call options with a $1 strike at approximately 56% of their reported fair value and subsequently close them at higher valuations. Across 54 trades, the accounts generated approximately $21,000 in net proceeds by repeatedly reinvesting their returns. Approximately $15,500 in USDC was subsequently bridged to Base through Hyperlane. The incident and underlying pricing vulnerability have not been publicly confirmed by Jasper Vault.",
+   "source": null,
+   "defillamaId": "9714",
+   "ai": null
+  },
   {
    "id": "synfutures-v3-2026-12-21",
    "date": "2026-12-21",
