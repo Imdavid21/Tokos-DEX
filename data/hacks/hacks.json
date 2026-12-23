@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-23T06:01:58.316Z",
- "count": 1013,
+ "syncedAt": "2026-12-23T13:50:28.840Z",
+ "count": 1014,
  "incidents": [
   {
    "id": "cotrader-bancor-lm-fund-2026-12-22",
@@ -70,6 +70,25 @@
    "description": "Turkish cryptocurrency exchange Paribu reported a security incident involving a limited amount of funds held in a hot wallet. According to founder and CEO Yasin Oral, Paribu Custody's security mechanisms contained the incident, and user funds remained safe. The exchange identified the underlying cause and temporarily suspended deposits and withdrawals as a precaution. The technical details of the incident have not been publicly disclosed.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "symbiosis-2026-12-22",
+   "date": "2026-12-22",
+   "name": "Symbiosis",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 124993,
+   "returnedUsd": null,
+   "chains": [
+    "TON"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "Symbiosis experienced a security incident affecting its contracts on TON, resulting in the extraction of 124,993 USDT. The protocol activated Safe Mode and subsequently reported the full recovery of the affected funds. Swap users were unaffected, and Symbiosis committed to compensating all affected liquidity providers. Swap services resumed on other networks, while native Symbiosis routing on TON remained suspended pending remediation and a security review.",
+   "source": null,
+   "defillamaId": "1594",
    "ai": null
   },
   {
