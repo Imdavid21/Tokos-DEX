@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-22T23:08:23.417Z",
- "count": 1012,
+ "syncedAt": "2026-12-23T06:01:58.316Z",
+ "count": 1013,
  "incidents": [
   {
    "id": "cotrader-bancor-lm-fund-2026-12-22",
@@ -53,6 +53,23 @@
    "description": "An apparent pricing discrepancy in Jasper Vault's PPO options allowed four accounts to purchase BTC call options with a $1 strike at approximately 56% of their reported fair value and subsequently close them at higher valuations. Across 54 trades, the accounts generated approximately $21,000 in net proceeds by repeatedly reinvesting their returns. Approximately $15,500 in USDC was subsequently bridged to Base through Hyperlane. The incident and underlying pricing vulnerability have not been publicly confirmed by Jasper Vault.",
    "source": null,
    "defillamaId": "9714",
+   "ai": null
+  },
+  {
+   "id": "paribu-2026-12-22",
+   "date": "2026-12-22",
+   "name": "Paribu",
+   "classification": null,
+   "technique": null,
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [],
+   "bridge": false,
+   "target": "CEX",
+   "language": null,
+   "description": "Turkish cryptocurrency exchange Paribu reported a security incident involving a limited amount of funds held in a hot wallet. According to founder and CEO Yasin Oral, Paribu Custody's security mechanisms contained the incident, and user funds remained safe. The exchange identified the underlying cause and temporarily suspended deposits and withdrawals as a precaution. The technical details of the incident have not been publicly disclosed.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
