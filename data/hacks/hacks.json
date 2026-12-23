@@ -14,7 +14,7 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-23T13:50:28.840Z",
+ "syncedAt": "2026-12-23T21:38:35.640Z",
  "count": 1014,
  "incidents": [
   {
@@ -61,13 +61,15 @@
    "name": "Paribu",
    "classification": null,
    "technique": null,
-   "amountUsd": null,
+   "amountUsd": 13600000,
    "returnedUsd": null,
-   "chains": [],
+   "chains": [
+    "Chiliz"
+   ],
    "bridge": false,
    "target": "CEX",
    "language": null,
-   "description": "Turkish cryptocurrency exchange Paribu reported a security incident involving a limited amount of funds held in a hot wallet. According to founder and CEO Yasin Oral, Paribu Custody's security mechanisms contained the incident, and user funds remained safe. The exchange identified the underlying cause and temporarily suspended deposits and withdrawals as a precaution. The technical details of the incident have not been publicly disclosed.",
+   "description": "Turkish cryptocurrency exchange Paribu suffered a hot wallet security breach resulting in approximately $13.6 million in unauthorized withdrawals across 39 transactions within a 12-minute period. Paribu Custody's security policy engine blocked subsequent unauthorized transfer requests, preventing further losses. Approximately $9.9 million of the stolen assets was subsequently identified across 17 wallets on Ethereum. Paribu committed to covering the entire loss and began gradually restoring withdrawal services. The underlying attack mechanism remains undisclosed.",
    "source": null,
    "defillamaId": null,
    "ai": null

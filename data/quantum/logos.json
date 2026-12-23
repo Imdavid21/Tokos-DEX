@@ -4059,6 +4059,29 @@
   },
   "aave-labs": {
    "qid": null
+  },
+  "bharat-connect": {
+   "qid": "Q18579506",
+   "label": "Bharat Bill Payment System",
+   "description": "Integrated bill payment system in India",
+   "website": null,
+   "domain": null
+  },
+  "erste-bank-polska": {
+   "qid": null
+  },
+  "euronext-athens": {
+   "qid": null
+  },
+  "digital-x": {
+   "qid": null
+  },
+  "amina-bank": {
+   "qid": "Q130500972",
+   "label": "Amina Bank",
+   "description": "Swiss Bank",
+   "website": "https://aminagroup.com",
+   "domain": "aminagroup.com"
   }
  }
 }
