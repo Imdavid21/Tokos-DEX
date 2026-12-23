@@ -4071,7 +4071,11 @@
    "qid": null
   },
   "euronext-athens": {
-   "qid": null
+   "qid": "Q755341",
+   "label": "Euronext Athens",
+   "description": "stock exchange located in Athens, Greece",
+   "website": "https://athens.euronext.com/en",
+   "domain": "athens.euronext.com"
   },
   "digital-x": {
    "qid": null
