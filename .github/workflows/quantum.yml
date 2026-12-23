@@ -49,12 +49,27 @@ jobs:
         run: node scripts/sync-perps.mjs || echo "Perps sync failed, keeping the last copy."
       - name: Build grades
         run: node scripts/build-quantum.mjs
+      # The commit is made on top of the newest main, with the grades rebuilt there. A plain rebase once put an
+      # older registry build back over a newer one, so the feeds are carried across and nothing else is.
       - name: Commit
         run: |
           git config user.name "pqai-build"
           git config user.email "noreply@github.com"
-          git add data/latest/quantum.json data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json data/quantum/logos.json data/quantum/values.json data/quantum/perps.json
-          if git diff --cached --quiet; then echo "No change."; exit 0; fi
-          git commit -m "data: quantum readiness rebuild"
-          git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          FEEDS="data/quantum/universe.json data/quantum/tracker.json data/hacks/hacks.json data/quantum/logos.json data/quantum/values.json data/quantum/perps.json"
+          OUT="data/latest/quantum.json data/latest/changelog.json"
+          mkdir -p "$RUNNER_TEMP/feeds"
+          cp --parents $FEEDS "$RUNNER_TEMP/feeds"
+          for try in 1 2 3; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            cp -r "$RUNNER_TEMP/feeds/." .
+            packages/qel/node_modules/.bin/tsc -p packages/qel/tsconfig.build.json
+            node scripts/build-quantum.mjs
+            git add $FEEDS $OUT
+            if git diff --cached --quiet; then echo "No change."; exit 0; fi
+            git commit -q -m "data: quantum readiness rebuild"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            echo "The branch moved during the build. Trying again."
+          done
+          echo "Could not push after three tries."
+          exit 1

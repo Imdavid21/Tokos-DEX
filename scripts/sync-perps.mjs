@@ -40,6 +40,12 @@ for (const [k, ps] of groups) {
   });
 }
 rows.sort((a, b) => b.openInterestUsd - a.openInterestUsd);
+// A venue under the threshold or missing from the feed stays for 30 days with the first day it was missing.
+let old = [];
+try { old = JSON.parse(fs.readFileSync(out, "utf8")).perps; } catch { /* first run */ }
+if (rows.length < old.length / 2) throw new Error(`only ${rows.length} venues in the reply, keeping the last copy`);
+const today = new Date().toISOString().slice(0, 10), have = new Set(rows.map((r) => r.id));
+for (const o of old) if (!have.has(o.id)) { const gone = o.gone ?? today; if ((Date.parse(today) - Date.parse(gone)) / 864e5 < 30) rows.push({ ...o, gone }); }
 const ids = new Set(); for (const r of rows) { let i = r.id, n = 2; while (ids.has(r.id)) r.id = `${i}-${n++}`; ids.add(r.id); }
-fs.writeFileSync(out, JSON.stringify({ source: "https://defillama.com/open-interest", api: "https://api.llama.fi/overview/open-interest", asOf: new Date().toISOString().slice(0, 10), minOpenInterestUsd: MIN_OI, perps: rows }, null, 1) + "\n");
-console.log(`perps: ${rows.length} venues, total open interest $${(rows.reduce((a, r) => a + r.openInterestUsd, 0) / 1e9).toFixed(2)}B`);
+fs.writeFileSync(out, JSON.stringify({ source: "https://defillama.com/open-interest", api: "https://api.llama.fi/overview/open-interest", asOf: today, minOpenInterestUsd: MIN_OI, perps: rows }, null, 1) + "\n");
+console.log(`perps: ${rows.filter((r) => !r.gone).length} venues, ${rows.filter((r) => r.gone).length} on hold, total open interest $${(rows.filter((r) => !r.gone).reduce((a, r) => a + r.openInterestUsd, 0) / 1e9).toFixed(2)}B`);

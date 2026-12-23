@@ -1,5 +1,6 @@
 // Builds data/latest/quantum.json from data/quantum/registry.json, evidence.json and universe.json.
-// A parameter without evidence keeps its stated kind and is flagged. An entity with no reviewed stage gets no grade.
+// Also appends stage and evidence changes to data/latest/changelog.json.
+// A parameter without evidence keeps its stated kind and is flagged. An entity with no public document takes the default stage 0, marked default.
 // Entities that share a stage, scale and evidence status share one profile, which keeps the file small.
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +27,15 @@ const KIND_WEIGHT = { structural: 1, measured: 1, proxy: 0.5, assumption: 0 };
 const STAGE_WEIGHT = { primary: 1, inherited: 1, secondary: 0.5, default: 0 };
 const round = (n) => Math.round(n * 1e4) / 1e4;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-const src = (u) => ({ title: host(u), url: u });
+const readJson = (f, key) => { try { return JSON.parse(fs.readFileSync(path.join(root, f), "utf8"))[key] ?? {}; } catch { return {}; } };
+// Evidence pages: title, publisher and publication date for each link (data/quantum/sources.json). The host name stands in when a row is missing.
+const pages = readJson("data/quantum/sources.json", "sources");
+const src = (u) => { const s = pages[u]; return s ? { title: s.title, url: u, publisher: s.publisher, published: s.published ?? null } : { title: host(u), url: u }; };
+// Dated events per entity, past and planned (data/quantum/events.json). Context for the page and the timeline, never a grade input.
+const eventRows = readJson("data/quantum/events.json", "events");
+const eventsOf = (id) => { const xs = eventRows[id]; return xs?.length ? [...xs].sort((a, b) => a.date.localeCompare(b.date)) : undefined; };
+// Dated notes on what was searched where no document was found (data/quantum/reviews.json).
+const reviews = readJson("data/quantum/reviews.json", "reviews");
 
 // Scores one entity from a stage and an exposed share parameter key. The other parameters come from the registry.
 function score({ stage, e0Key, measured, rotate }) {
@@ -94,36 +103,35 @@ const curatedIds = new Set(reg.chains.map((c) => c.chainId).filter((x) => x != n
 const usedIds = new Set();
 const uniq = (id) => { if (usedIds.has(id)) throw new Error(`duplicate entity id ${id}`); usedIds.add(id); return id; };
 
+// Why an entity with no public document sits at stage 0. The date is there when someone looked.
+const defaultBasis = (id) => {
+  const rv = reviews[id];
+  return `${rv ? `No public document on its own post-quantum migration was found in our review of ${rv.checked}` : "No public document on its post-quantum migration has been reviewed yet"}, so it takes the default stage 0. This is a default under the model, not a finding that no programme exists. A published plan, pilot or rollout would raise it.`;
+};
 for (const c of reg.chains) {
   const u = c.llama ? uni.chains.find((x) => x.llama === c.llama) : null;
   const has = c.stage != null;
-  const sources = [c.source, c.source2, c.source3].filter(Boolean).map(src);
-  const r = row({ id: uniq(c.id), name: c.name, sector: "chain", chainId: c.chainId ?? null, symbol: u?.symbol ?? null, market: u ? { kind: "tvl", value: u.tvl } : null, geckoId: u?.geckoId ?? c.gecko ?? null, llama: c.llama ?? null },
-    { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : ev.defaults.stage.basis, sources, e0Key: "e0", measured: c.measured, scale: "chain", rotate: dlBy.get(c.id)?.rotateInPlace });
+  const sources = (c.sources ?? [c.source, c.source2, c.source3]).filter(Boolean).map(src);
+  const r = row({ id: uniq(c.id), name: c.name, aka: c.aka, sector: "chain", chainId: c.chainId ?? null, symbol: u?.symbol ?? null, market: u && !u.gone ? { kind: "tvl", value: u.tvl } : null, geckoId: u?.geckoId ?? c.gecko ?? null, llama: c.llama ?? null, gone: u?.gone },
+    { stage: has ? c.stage : ev.defaults.stage.value, status: has ? c.status : "default", basis: has ? c.basis : defaultBasis(c.id), sources, e0Key: "e0", measured: c.measured, scale: "chain", rotate: dlBy.get(c.id)?.rotateInPlace });
+  if (has) Object.assign(r, { headline: c.headline, checked: c.checked, why: c.why, events: eventsOf(c.id) });
   chainRows.push(r); if (u) llamaToChain.set(u.llama, r);
 }
 for (const u of uni.chains) {
   if (llamaToChain.has(u.llama) || (u.chainId != null && curatedIds.has(u.chainId))) continue;
-  const r = row({ id: uniq(u.id), name: u.name, sector: "chain", chainId: u.chainId, symbol: u.symbol, market: { kind: "tvl", value: u.tvl }, geckoId: u.geckoId, llama: u.llama, discovered: true },
-    { stage: ev.defaults.stage.value, status: "default", basis: ev.defaults.stage.basis, sources: [], e0Key: "e0", scale: "chain" });
+  const r = row({ id: uniq(u.id), name: u.name, sector: "chain", chainId: u.chainId, symbol: u.symbol, market: u.gone ? null : { kind: "tvl", value: u.tvl }, geckoId: u.geckoId, llama: u.llama, discovered: true, gone: u.gone },
+    { stage: ev.defaults.stage.value, status: "default", basis: defaultBasis(u.id), sources: [], e0Key: "e0", scale: "chain" });
   chainRows.push(r); llamaToChain.set(u.llama, r);
 }
 const chains = chainRows;
 const byId = new Map(chains.map((c) => [c.id, c]));
 
-let reviews = {};
-try { reviews = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/reviews.json"), "utf8")).reviews ?? {}; } catch { /* none */ }
 const insts = reg.institutions.map((i) => {
-  const base = { id: uniq(i.id), name: i.name, sector: i.sector, country: i.country ?? null };
+  const base = { id: uniq(i.id), name: i.name, aka: i.aka, sector: i.sector, country: i.country ?? null };
   // No public document found or reviewed: the model's default applies, stage 0 with status default, the same rule chains follow.
-  if (i.stage == null) {
-    const rv = reviews[i.id];
-    const basis = rv
-      ? `No public document on its own post-quantum migration was found in our review of ${rv.checked}, so it takes the default stage 0. This is a default under the model, not a finding that no programme exists. A published plan, pilot or rollout would raise it.`
-      : "No public document on its post-quantum migration has been reviewed yet, so it takes the default stage 0. This is a default under the model, not a finding that no programme exists. A published plan, pilot or rollout would raise it.";
-    return { ...row(base, { stage: 0, status: "default", basis, sources: [], e0Key: "e0Institution", scale: "institution" }), indicative: true };
-  }
-  return { ...row(base, { stage: i.stage, status: i.status, basis: i.basis, sources: i.sources.map(src), e0Key: "e0Institution", scale: "institution" }), indicative: true };
+  if (i.stage == null) return { ...row(base, { stage: 0, status: "default", basis: defaultBasis(i.id), sources: [], e0Key: "e0Institution", scale: "institution" }), indicative: true };
+  return { ...row(base, { stage: i.stage, status: i.status, basis: i.basis, sources: i.sources.map(src), e0Key: "e0Institution", scale: "institution" }), indicative: true,
+    headline: i.headline, evidenceType: i.evidenceType, checked: i.checked, why: i.why, events: eventsOf(i.id) };
 });
 
 // What each stage would earn an institution under the same model, for unrated pages. A reading aid, not a grade.
@@ -133,15 +141,25 @@ const pf = (c) => profiles[c.p];
 const worstOf = (cs) => cs.reduce((m, c) => (pf(c).qel.baseline > pf(m).qel.baseline ? c : m));
 const assetFrom = (a, cs, extra) => {
   const worst = worstOf(cs);
-  return { ...worst, ...extra, llama: undefined, id: uniq(a.id), name: a.name, symbol: a.symbol, sector: "asset", assetKind: a.kind, chainId: undefined, geckoId: undefined, discovered: undefined, country: null,
-    worstChain: worst.name, chains: cs.map((c) => ({ id: c.id, share: a.shares?.[c.id] })) };
+  return { ...worst, ...extra, llama: undefined, id: uniq(a.id), name: a.name, aka: a.aka, gone: a.gone, symbol: a.symbol, sector: "asset", assetKind: a.kind, chainId: undefined, geckoId: undefined, discovered: undefined, country: null,
+    headline: undefined, why: undefined, events: undefined, worstChain: worst.name, worstChainId: worst.id, chains: cs.map((c) => ({ id: c.id, share: a.shares?.[c.id] })) };
 };
 const usd = (n) => (Number.isFinite(n) ? Math.round(n) : null);
 const stableByGecko = new Map(uni.stablecoins.filter((s) => s.geckoId).map((s) => [s.geckoId, s]));
 const assets = [];
 const covered = new Set();
+// The chains a stablecoin is tracked on: every tracked chain that holds at least 5% of its supply.
+const MIN_SHARE = 0.05;
+const spread = (s) => {
+  const held = Object.entries(s.chains).map(([n, v]) => [llamaToChain.get(n), v]).filter(([c]) => c);
+  const total = s.circulating || 1, tracked = held.filter(([, v]) => v / total >= MIN_SHARE).sort((a, b) => b[1] - a[1]);
+  return { chains: tracked.map(([c]) => c), shares: Object.fromEntries(tracked.map(([c, v]) => [c.id, round(v / total)])), coverage: round(held.reduce((a, [, v]) => a + v, 0) / total) };
+};
 for (const a of reg.assets) {
-  const cs = a.chains.map((id) => { const c = byId.get(id); if (!c) throw new Error(`asset ${a.id} names unknown chain ${id}`); return c; });
+  // A stablecoin with a supply feed follows the 5% rule like every other stablecoin. The hand list is the fallback.
+  const sp = a.kind === "stablecoin" && stableByGecko.get(a.gecko) ? spread(stableByGecko.get(a.gecko)) : null;
+  if (sp?.chains.length) a.shares = sp.shares;
+  const cs = sp?.chains.length ? sp.chains : a.chains.map((id) => { const c = byId.get(id); if (!c) throw new Error(`asset ${a.id} names unknown chain ${id}`); return c; });
   const iss = a.issuer ? instById.get(a.issuer) : null;
   if (a.issuer && !iss) throw new Error(`asset ${a.id} names unknown issuer ${a.issuer}`);
   const co = coins[a.gecko], st = stableByGecko.get(a.gecko);
@@ -168,14 +186,11 @@ for (const c of chains) {
 // Stablecoins: tracked on every graded chain holding at least 5% of supply. Skipped when graded chains hold under half of supply.
 for (const s of uni.stablecoins) {
   if (s.geckoId && covered.has(s.geckoId)) continue;
-  const held = Object.entries(s.chains).map(([n, v]) => [llamaToChain.get(n), v]).filter(([c]) => c);
-  const total = s.circulating || 1, covg = held.reduce((a, [, v]) => a + v, 0) / total;
-  const tracked = held.filter(([, v]) => v / total >= 0.05);
+  const { chains: tracked, shares, coverage: covg } = spread(s);
   if (covg < 0.5 || !tracked.length) continue;
-  const shares = Object.fromEntries(tracked.map(([c, v]) => [c.id, round(v / total)]));
-  assets.push(assetFrom({ id: `stable-${s.id}`, name: s.name, symbol: s.symbol, kind: "stablecoin", shares }, tracked.map(([c]) => c), {
+  assets.push(assetFrom({ id: `stable-${s.id}`, name: s.name, symbol: s.symbol, kind: "stablecoin", shares, gone: s.gone }, tracked, {
     feed: `stable:${s.llamaId}`,
-    market: { kind: "supply", value: usd(s.circulating), price: null, change24h: null, rank: null, coverage: round(covg) }, issuer: null, issuerSurface: "unassessed",
+    market: s.gone ? null : { kind: "supply", value: usd(s.circulating), price: null, change24h: null, rank: null, coverage: covg }, issuer: null, issuerSurface: "unassessed",
     note: "The grade is the chain with the highest QEL among those holding at least 5% of supply. The issuer key surface is shown, not scored.",
   }));
 }
@@ -200,11 +215,14 @@ for (let i = assets.length - 1; i >= 0; i--) {
 let perpsFile = null;
 try { perpsFile = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/perps.json"), "utf8")); } catch { /* not synced yet */ }
 const chainByLlama = new Map([...llamaToChain].map(([k, c]) => [k.toLowerCase(), c]));
-const perps = (perpsFile?.perps ?? []).map((v) => {
+// A venue that shares its name with a tracked chain says what it is, so two pages never carry the same title.
+const chainNames = new Set(chains.map((c) => c.name.toLowerCase()));
+const perps = (perpsFile?.perps ?? []).map((v0) => {
+  const v = chainNames.has(v0.name.toLowerCase()) ? { ...v0, name: `${v0.name} perps` } : v0;
   const cs = [...new Set(v.chains.map((n) => chainByLlama.get(n.toLowerCase())).filter(Boolean))];
   const untracked = v.chains.filter((n) => !chainByLlama.has(n.toLowerCase()));
-  const market = { kind: "oi", value: v.openInterestUsd, change7dPct: v.change7dPct, asOf: perpsFile.asOf };
-  const common = { id: uniq(v.id), name: v.name, sector: "perp_dex", assetKind: "perp dex", symbol: null, country: null, market, logo: v.logo, website: v.url, perp: { defillama: v.defillama, products: v.products, chains: v.chains, untracked, twitter: v.twitter } };
+  const market = v.gone ? null : { kind: "oi", value: v.openInterestUsd, change7dPct: v.change7dPct, asOf: perpsFile.asOf };
+  const common = { id: uniq(v.id), name: v.name, aka: undefined, gone: v.gone, sector: "perp_dex", assetKind: "perp dex", symbol: null, country: null, market, logo: v.logo, website: v.url, perp: { defillama: v.defillama, products: v.products, chains: v.chains, untracked, twitter: v.twitter } };
   if (!cs.length) {
     const basis = `${v.name} runs on ${v.chains.join(", ")}, which PQAI does not track as a chain with its own evidence, so the venue takes the default stage 0. This is a default under the model, not a finding that no programme exists. Venue level key handling (API keys, session keys, withdrawal signers) is shown on the page and not scored.`;
     return { ...row(common, { stage: 0, status: "default", basis, sources: [], e0Key: "e0", scale: "chain" }), chains: [], worstChain: null,
@@ -212,7 +230,7 @@ const perps = (perpsFile?.perps ?? []).map((v) => {
   }
   const w = worstOf(cs);
   return { ...w, ...common, llama: undefined, chainId: undefined, geckoId: undefined, discovered: undefined, token: undefined, tvl: undefined, feed: undefined, aliases: undefined,
-    worstChain: w.name, chains: cs.map((c) => ({ id: c.id })),
+    headline: undefined, why: undefined, events: undefined, review: undefined, worstChain: w.name, worstChainId: w.id, chains: cs.map((c) => ({ id: c.id })),
     note: `The grade is the chain with the highest QEL among those the venue runs on${untracked.length ? ` (${untracked.join(", ")} not tracked)` : ""}. Venue level keys are shown, not scored.` };
 });
 // Thumbnails: DefiLlama chain icons, CoinGecko coin images, DefiLlama stablecoin icons. Institutions get a monogram in the page.
@@ -233,14 +251,15 @@ try { handDomains = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/log
 const fav = (d) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=128`;
 for (const e of insts) {
   const h = handDomains[e.id];
-  if (h?.domain) { e.website = `https://${h.domain}`; if (h.icon) e.logo = fav(h.icon); continue; }
+  // A hand row always wins. domain null means that no site is certain, and it blocks a wrong Wikidata match.
+  if (h && "domain" in h) { if (h.domain) e.website = `https://${h.domain}`; if (h.icon) e.logo = fav(h.icon); if (h.wikidata) e.wikidata = h.wikidata; continue; }
   const l = instLogos[e.id];
   if (l?.domain) { e.logo = fav(l.domain); e.website = `https://${l.domain}`; e.wikidata = l.qid; }
 }
 // Hand merged institution duplicates keep their old id as an alias.
 Object.assign(aliases, reg.institutionAliases ?? {});
-// Evidence reviews for institutions at the default stage: what was searched and what turned up. Context, never a grade input.
-for (const e of insts) { const r = reviews[e.id]; if (r && e.stageStatus === "default") e.review = r; }
+// Evidence reviews for entities at the default stage: what was searched and what turned up. Context, never a grade input.
+for (const e of [...chains, ...insts]) { const r = reviews[e.id]; if (r && e.stageStatus === "default") e.review = r; }
 // Listed institutions: market cap from companiesmarketcap.com (scripts/sync-inst-values.mjs, tickers in listings.json).
 let instValues = null;
 try { instValues = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/values.json"), "utf8")); } catch { /* not synced yet */ }
@@ -259,7 +278,7 @@ try {
   const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
   const alias = { xrpl: "xrpl" };
   const byName = new Map();
-  for (const e of entities) if (e.sector !== "asset") { const k = norm(e.name); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); }
+  for (const e of entities) if (e.sector !== "asset") for (const n of [e.name, ...(e.aka ?? [])]) { const k = norm(n); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); }
   const rows = t.rows.map((r) => {
     const want = r.kind === "chain" ? (e) => e.sector === "chain" : (e) => e.sector !== "chain";
     const direct = entities.find((e) => e.id === alias[r.id] && want(e));
@@ -297,7 +316,7 @@ try {
   const chainAlias = { "BNB Chain": "BSC", Binance: "BSC" };
   const chainBy = new Map();
   for (const e of entities) if (e.sector === "chain") { if (e.llama) chainBy.set(norm(e.llama), e); if (!chainBy.has(norm(e.name))) chainBy.set(norm(e.name), e); }
-  const firmBy = new Map(entities.filter((e) => e.sector === "crypto_firm").map((e) => [norm(e.name), e]));
+  const firmBy = new Map(entities.filter((e) => e.sector === "crypto_firm").flatMap((e) => [e.name, ...(e.aka ?? [])].map((n) => [norm(n), e])));
   const by = {}, links = {};
   for (const x of h.incidents) {
     const ids = new Set();
@@ -321,38 +340,104 @@ try {
   console.log(`hacks: ${h.count} incidents, ${Object.keys(by).length} entities with at least one`);
 } catch { /* no hacks file yet */ }
 
-// Change log: compare with the previous build and carry earlier entries forward.
+// Change log: every build compares itself with the last one. A stage or evidence change carries its reason and link from the registry.
+// Assets and venues that only follow a chain are counted on the chain's row, so one decision is one line.
+// The full log is data/latest/changelog.json. quantum.json keeps the newest rows.
 const prevFile = process.env.PREV_FILE ?? path.join(root, "data/latest/quantum.json");
+const logFile = process.env.LOG_FILE ?? path.join(root, "data/latest/changelog.json");
 let prev = null;
 try { prev = JSON.parse(fs.readFileSync(prevFile, "utf8")); } catch { /* first build */ }
+let log = prev?.changes ?? [];
+try { log = JSON.parse(fs.readFileSync(logFile, "utf8")).rows; } catch { /* first log */ }
 const today = new Date().toISOString().slice(0, 10);
-const changes = [...(prev?.changes ?? [])];
+const FOLLOWS = new Set(["asset", "perp_dex"]);
 if (prev) {
-  const pm = new Map(prev.entities.map((e) => [e.id, { ...e, ...(e.p ? prev.profiles[e.p] : {}) }]));
-  const cur = new Map(entities.map((e) => [e.id, { ...e, ...(e.p ? profiles[e.p] : {}) }]));
-  const added = entities.filter((e) => !pm.has(e.id)), fresh = [];
+  const flat = (list, prof) => new Map(list.map((e) => [e.id, { ...e, ...(e.p ? prof[e.p] : {}) }]));
+  const pm = flat(prev.entities, prev.profiles), cur = flat(entities, profiles);
+  // A renamed entity keeps its history: its old id is an alias, so the row before it is found under that id.
+  const renamed = new Map();
+  for (const [old, id] of Object.entries(aliases)) if (pm.has(old) && cur.has(id) && !pm.has(id)) { renamed.set(id, pm.get(old).name); pm.set(id, { ...pm.get(old), id }); }
+  const fresh = [], moved = new Map(), drift = new Map();
+  const REST = { primary: "its own published document", secondary: "outside reporting", inherited: "the published plan of its stack", default: "no document, so the default applies" };
+  const g = (o, e) => (o.gradeFine !== e.gradeFine ? `, grade ${o.gradeFine} to ${e.gradeFine}` : "");
   for (const e of cur.values()) {
-    const o = pm.get(e.id); if (!o) continue;
-    if (o.stage !== e.stage) fresh.push({ date: today, kind: "stage", id: e.id, name: e.name, text: `${e.name} moved from stage ${o.stage ?? "none"} to stage ${e.stage ?? "none"}.` });
-    else if (o.stageStatus !== e.stageStatus) fresh.push({ date: today, kind: "evidence", id: e.id, name: e.name, text: `${e.name} evidence changed from ${o.stageStatus} to ${e.stageStatus}.` });
-    const og = o.grade?.replace(/^Q-/, "") ?? null; // grades lost their Q- prefix in December 2026, which is not a change
-    if (og !== (e.grade ?? null)) fresh.push({ date: today, kind: "grade", id: e.id, name: e.name, text: `${e.name} grade changed from ${og ?? "not rated"} to ${e.grade ?? "not rated"}.` });
+    const o = pm.get(e.id); if (!o || FOLLOWS.has(e.sector)) continue;
+    const why = e.why && e.why !== o.why ? e.why : null;
+    const base = { date: today, id: e.id, name: e.name, gradeFrom: o.gradeFine ?? null, gradeTo: e.gradeFine ?? null, why, url: e.sources?.[0]?.url ?? null };
+    let r = null;
+    if (o.stage !== e.stage) r = { ...base, kind: "stage", from: o.stage ?? null, to: e.stage, text: `${e.name} moved from stage ${o.stage ?? "none"} to stage ${e.stage}${g(o, e)}.` };
+    else if (o.stageStatus !== e.stageStatus) r = { ...base, kind: "evidence", from: e.stage, to: e.stage, text: `${e.name} now rests on ${REST[e.stageStatus] ?? e.stageStatus}. Stage ${e.stage} is unchanged${g(o, e)}.` };
+    else if (why) r = { ...base, kind: "evidence", from: e.stage, to: e.stage, text: `${e.name} has new evidence. Stage ${e.stage} is unchanged${g(o, e)}.` };
+    if (r) { fresh.push(r); moved.set(e.id, r); }
+    else if (o.gradeFine !== e.gradeFine) { const k = `${o.gradeFine} ${e.gradeFine}`; if (!drift.has(k)) drift.set(k, []); drift.get(k).push(e); }
   }
+  for (const e of cur.values()) {
+    const o = pm.get(e.id); if (!o || !FOLLOWS.has(e.sector) || (o.stage === e.stage && o.gradeFine === e.gradeFine)) continue;
+    const by = moved.get(e.worstChainId) ?? moved.get(o.worstChainId);
+    if (by) { by.followers = (by.followers ?? 0) + 1; continue; }
+    if (o.stage === e.stage && o.worstChain === e.worstChain) { const k = `${o.gradeFine} ${e.gradeFine}`; if (!drift.has(k)) drift.set(k, []); drift.get(k).push(e); continue; }
+    fresh.push({ date: today, kind: "grade", id: e.id, name: e.name, gradeFrom: o.gradeFine ?? null, gradeTo: e.gradeFine ?? null, why: null, url: null,
+      text: `${e.name} now follows ${e.worstChain ?? "no tracked chain"}, the weakest chain it is tracked on${g(o, e)}.` });
+  }
+  // The same evidence can cross a notch as the reference date moves. Many at once share one line.
+  for (const [k, xs] of drift) {
+    const [from, to] = k.split(" ");
+    if (xs.length > 5) fresh.push({ date: today, kind: "grade", id: null, name: null, gradeFrom: from, gradeTo: to, count: xs.length, text: `${xs.length} entities moved from ${from} to ${to} on the same evidence, because the model counts from today.` });
+    else for (const e of xs) fresh.push({ date: today, kind: "grade", id: e.id, name: e.name, gradeFrom: from, gradeTo: to, text: `${e.name} moved from ${from} to ${to} on the same evidence, because the model counts from today.` });
+  }
+  for (const [id, was] of renamed) fresh.push({ date: today, kind: "renamed", id, name: cur.get(id).name, text: `${was} is now listed as ${cur.get(id).name}.`, url: cur.get(id).website ?? null });
+  const added = entities.filter((e) => !pm.has(e.id));
   if (added.length > 8) {
     const by = {}; added.forEach((e) => { by[e.sector] = (by[e.sector] || 0) + 1; });
     fresh.push({ date: today, kind: "added", id: null, name: null, text: `${added.length} entities added: ${SECTORS.filter(([id]) => by[id]).map(([id, l]) => `${by[id]} ${l.toLowerCase()}`).join(", ")}.` });
-  } else added.forEach((e) => fresh.push({ date: today, kind: "added", id: e.id, name: e.name, text: `${e.name} added to ${SECTORS.find(([id]) => id === e.sector)[1].toLowerCase()}.` }));
-  const removed = [...pm.keys()].filter((id) => !cur.has(id) && !aliases?.[id]).map((id) => pm.get(id).name ?? id);
-  if (removed.length) fresh.push({ date: today, kind: "removed", id: null, name: null, text: `${removed.length === 1 ? "1 entity left" : `${removed.length} entities left`} the universe: ${removed.slice(0, 6).join(", ")}${removed.length > 6 ? " and more" : ""}.` });
-  changes.unshift(...fresh);
+  } else added.forEach((e) => fresh.push({ date: today, kind: "added", id: e.id, name: e.name, text: `${e.name} added to ${SECTORS.find(([id]) => id === e.sector)[1].toLowerCase()}.`, why: e.why ?? null, url: e.sources?.[0]?.url ?? null }));
+  // Two entries for one body, folded into one.
+  const merged = Object.entries(aliases).filter(([old, id]) => pm.has(old) && cur.has(id) && !renamed.has(id));
+  if (merged.length) fresh.push({ date: today, kind: "removed", id: null, name: null, count: merged.length, text: `${merged.length === 1 ? "1 duplicate was" : `${merged.length} duplicates were`} merged: ${merged.slice(0, 12).map(([old, id]) => `${pm.get(old).name} into ${cur.get(id).name}`).join(", ")}${merged.length > 12 ? " and more" : ""}.` });
+  // An entry taken off by hand says why (registry.json removed). The rest left a feed.
+  const reasons = new Map((reg.removed ?? []).map((r) => [r.id, r]));
+  const left = [...pm.keys()].filter((id) => !cur.has(id) && !aliases[id]);
+  for (const id of left) { const r = reasons.get(id); if (r) fresh.push({ date: today, kind: "removed", id: null, name: r.name, text: `${r.name} left the list.`, why: r.why, url: r.url ?? null }); }
+  const removed = left.filter((id) => !reasons.has(id)).map((id) => pm.get(id).name ?? id);
+  if (removed.length) fresh.push({ date: today, kind: "removed", id: null, name: null, text: `${removed.length === 1 ? "1 entity left" : `${removed.length} entities left`} the list: ${removed.slice(0, 6).join(", ")}${removed.length > 6 ? " and more" : ""}.` });
+  // Stage rises first, then new evidence, then the rest.
+  const RANK = { stage: 0, evidence: 1, added: 2, renamed: 3, grade: 4, removed: 5 };
+  fresh.sort((a, b) => RANK[a.kind] - RANK[b.kind] || (b.to ?? 0) - (a.to ?? 0) || (b.followers ?? 0) - (a.followers ?? 0));
+  if (fresh.length) {
+    log = [...fresh, ...log];
+    fs.writeFileSync(logFile, `{"note":"Every logged change to a stage, its evidence, a grade or the list of entities, newest first.","rows":[\n${log.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`);
+  }
+  // updated: the day the evidence shown for an entity last changed. Prices and the moving reference date do not count.
+  const sig = (e) => JSON.stringify([e.stage, e.stageStatus, e.stageStatus === "default" ? null : e.stageBasis, e.stageStatus === "default" ? [] : (e.sources ?? []).map((s) => s.url), e.review ? [e.review.checked, e.review.note] : null, (e.events ?? []).map((x) => [x.date, x.text])]);
+  for (const e of entities) { const o = pm.get(e.id); e.updated = o && sig(o) === sig(e) ? o.updated ?? today : today; }
 }
+// changed: the day of the last stage change. history: every logged stage or evidence change, newest first.
+{
+  const byEntity = new Map();
+  for (const r of log) if (r.id && (r.kind === "stage" || r.kind === "evidence")) { const id = aliases[r.id] ?? r.id; if (!byEntity.has(id)) byEntity.set(id, []); byEntity.get(id).push(r); }
+  for (const e of entities) {
+    if (FOLLOWS.has(e.sector)) continue;
+    const xs = byEntity.get(e.id); if (!xs) continue;
+    e.changed = xs.find((r) => r.kind === "stage")?.date;
+    e.history = xs.map((r) => ({ date: r.date, kind: r.kind, from: r.from, to: r.to, gradeFrom: r.gradeFrom, gradeTo: r.gradeTo, why: r.why ?? null, url: r.url ?? null }));
+  }
+}
+// How much of the list rests on its own evidence. Every page that counts entities reads these numbers.
+const own = (e) => !FOLLOWS.has(e.sector) && (e.stageStatus === "primary" || e.stageStatus === "secondary");
+const summary = {
+  entities: entities.length, own: entities.filter(own).length, stack: entities.filter((e) => !FOLLOWS.has(e.sector) && e.stageStatus === "inherited").length,
+  follow: entities.filter((e) => FOLLOWS.has(e.sector) && e.stageStatus !== "default").length, default: entities.filter((e) => e.stageStatus === "default").length,
+  reviewed: entities.filter((e) => e.stageStatus === "default" && e.review).length,
+};
+let deadlines = null;
+try { deadlines = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/deadlines.json"), "utf8")); } catch { /* none */ }
 const out = {
-  changes: changes.slice(0, 80),
+  changes: log.slice(0, 120), summary,
   feeds: { syncedAt: uni.syncedAt ?? null, sources: Object.values(uni.feeds ?? {}) },
   version: ev.version, status: ev.status, referenceDate, evidenceDate: ev.evidenceDate, generatedAt: new Date().toISOString(), note: ev.note,
   scenarios, profiles, parameters: P, stageScale: ev.stageScale, institutionStageScale: ev.institutionStageScale, statusKey: ev.statusKey,
   gradeBands: eng.QEL_GRADES.map((g) => ({ grade: g.grade, below: g.below === Infinity ? null : g.below })),
-  sectors, entities, aliases, institutionLadder, defillama: dl, alchemy, tracker, pqi, ethpq, hacks,
+  sectors, entities, aliases, institutionLadder, deadlines, defillama: dl, alchemy, tracker, pqi, ethpq, hacks,
 };
 fs.mkdirSync(path.join(root, "data/latest"), { recursive: true });
 fs.writeFileSync(path.join(root, "data/latest/quantum.json"), JSON.stringify(out) + "\n");

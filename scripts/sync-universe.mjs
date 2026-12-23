@@ -22,6 +22,12 @@ const get = async (url) => {
 };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const feeds = {};
+// A row that drops out of a feed stays for 30 days with the first day it was missing, so a page never vanishes over one bad reply or a dip under a threshold.
+const today = new Date().toISOString().slice(0, 10), GRACE = 30;
+const keepGone = (fresh, old) => {
+  const have = new Set(fresh.map((x) => x.id)), days = (d) => (Date.parse(today) - Date.parse(d)) / 864e5;
+  return [...fresh, ...old.filter((x) => !have.has(x.id)).map((x) => ({ ...x, gone: x.gone ?? today })).filter((x) => days(x.gone) < GRACE)];
+};
 const out = { syncedAt: new Date().toISOString(), feeds, chains: prev.chains, coins: prev.coins, stablecoins: prev.stablecoins };
 
 // Chains
@@ -35,7 +41,8 @@ try {
     if (seen.has(dup)) continue; seen.add(dup);
     chains.push({ llama: c.name, id: slug(c.name), name: c.name, chainId: c.chainId ?? null, geckoId: c.gecko_id ?? null, symbol: c.tokenSymbol ?? null, tvl: Math.round(c.tvl ?? 0) });
   }
-  out.chains = chains; feeds.chains = { source: "DefiLlama chains", ok: true, count: chains.length };
+  if (chains.length < prev.chains.length / 2) throw new Error(`only ${chains.length} chains in the reply`);
+  out.chains = keepGone(chains, prev.chains); feeds.chains = { source: "DefiLlama chains", ok: true, count: chains.length };
 } catch (e) { feeds.chains = { source: "DefiLlama chains", ok: false, error: String(e.message) }; }
 
 // Coin market data for each chain's token and for curated assets
@@ -55,12 +62,14 @@ try {
   const j = await get("https://stablecoins.llama.fi/stablecoins?includePrices=false");
   const rows = j.peggedAssets.filter((a) => a.pegType === "peggedUSD" && (a.circulating?.peggedUSD ?? 0) >= 5e6)
     .sort((a, b) => b.circulating.peggedUSD - a.circulating.peggedUSD).slice(0, 120);
-  out.stablecoins = rows.map((a) => {
+  if (rows.length < prev.stablecoins.length / 2) throw new Error(`only ${rows.length} stablecoins in the reply`);
+  const fresh = rows.map((a) => {
     const chains = {};
     for (const [name, v] of Object.entries(a.chainCirculating ?? {})) { const n = v?.current?.peggedUSD ?? 0; if (n > 0) chains[name] = Math.round(n); }
     return { id: slug(a.name), llamaId: a.id, name: a.name, symbol: a.symbol, geckoId: a.gecko_id ?? null, mechanism: a.pegMechanism ?? null, circulating: Math.round(a.circulating.peggedUSD), chains };
   });
-  feeds.stablecoins = { source: "DefiLlama stablecoins", ok: true, count: out.stablecoins.length };
+  out.stablecoins = keepGone(fresh, prev.stablecoins);
+  feeds.stablecoins = { source: "DefiLlama stablecoins", ok: true, count: fresh.length };
 } catch (e) { feeds.stablecoins = { source: "DefiLlama stablecoins", ok: false, error: String(e.message) }; }
 
 fs.writeFileSync(outFile, JSON.stringify(out) + "\n");

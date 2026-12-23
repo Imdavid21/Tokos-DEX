@@ -84,9 +84,6 @@
    "id": "gnosis",
    "name": "Gnosis",
    "chainId": 100,
-   "status": "default",
-   "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "sector": "chain",
    "llama": "Gnosis"
   },
@@ -107,9 +104,6 @@
    "id": "katana",
    "name": "Katana",
    "chainId": 747474,
-   "status": "default",
-   "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "sector": "chain",
    "llama": "Katana"
   },
@@ -117,9 +111,6 @@
    "id": "linea",
    "name": "Linea",
    "chainId": 59144,
-   "status": "default",
-   "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "sector": "chain",
    "llama": "Linea"
   },
@@ -138,9 +129,6 @@
    "id": "plasma",
    "name": "Plasma",
    "chainId": 9745,
-   "status": "default",
-   "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "sector": "chain",
    "llama": "Plasma"
   },
@@ -159,9 +147,6 @@
    "id": "scroll",
    "name": "Scroll",
    "chainId": 534352,
-   "status": "default",
-   "stage": 0,
-   "basis": "No primary-source plan found in a December 2026 search. Treated as stage 0 until one is cited.",
    "sector": "chain",
    "llama": "Scroll"
   },
@@ -563,7 +548,7 @@
   },
   {
    "id": "usdc",
-   "name": "USD Coin",
+   "name": "USDC",
    "symbol": "USDC",
    "kind": "stablecoin",
    "chains": [
@@ -573,11 +558,14 @@
     "arbitrum"
    ],
    "issuer": "circle",
-   "gecko": "usd-coin"
+   "gecko": "usd-coin",
+   "aka": [
+    "USD Coin"
+   ]
   },
   {
    "id": "usdt",
-   "name": "Tether",
+   "name": "Tether USDT",
    "symbol": "USDT",
    "kind": "stablecoin",
    "chains": [
@@ -611,7 +599,7 @@
    "status": "primary",
    "basis": "Piloted post-quantum cryptography for tokenised gold transactions in September 2024 with Quantinuum and has tested a post-quantum VPN tunnel for distributed ledgers. Running a quantum programme since 2022. Production migration is not disclosed.",
    "sources": [
-    "https://hsbc.com/news-and-views/news/media-releases/2024/hsbc-pilots-quantum-safe-technology-for-tokenised-gold",
+    "https://www.hsbc.com/news-and-views/news/media-releases/2024/hsbc-pilots-quantum-safe-technology-for-tokenised-gold",
     "https://www.gbm.hsbc.com/-/media/media/gbm-global/pdf/articles/asset-tokenisation-in-the-quantum-age-future-proofing-gold-tokens-with-post-quantum-security.pdf?download=1"
    ]
   },
@@ -749,7 +737,9 @@
    "stage": 2,
    "status": "primary",
    "basis": "Circle says its Arc chain supports SLH-DSA, a NIST post-quantum signature, on mainnet today, so wallets can use post-quantum signatures, while ordinary transactions still use ECDSA until a final scheme is chosen and run in hybrid mode. USDC on other chains depends on those chains. Circle's post of 14 December 2026 sets a target of 31 March 2027 to harden its most sensitive keys (high value administration, minting and custody) across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC, with an open PQ Key Registry for account recovery due that week. The registry launched on 17 December 2026 as immutable contracts with no administrator, upgrade or pause function. It records a timestamped link between an existing wallet address and a post-quantum key as evidence of ownership, on 27 EVM chains including Arc, Base, Ethereum and Arbitrum, with a separate log on Arc for non-EVM and cold wallets. Circle says registration does not protect funds, make USDC quantum safe or guarantee recovery, and it has committed to no recovery route or USDC contract change. The 31 March target is a plan and Circle has not said which keys have moved.",
-   "sources": ["https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets", "https://www.circle.com/blog/circles-post-quantum-readiness-targets", 
+   "sources": [
+    "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets",
+    "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
     "https://www.circle.com/blog/the-quantum-gap-is-closing",
     "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet"
    ]
@@ -933,7 +923,10 @@
    "id": "groupe-bpce",
    "name": "Groupe BPCE",
    "sector": "bank",
-   "country": "France"
+   "country": "France",
+   "aka": [
+    "BPCE"
+   ]
   },
   {
    "id": "credit-agricole",
@@ -1234,7 +1227,10 @@
    "id": "american-express",
    "name": "American Express",
    "sector": "payments",
-   "country": "US"
+   "country": "US",
+   "aka": [
+    "American Express Bank"
+   ]
   },
   {
    "id": "paypal",
@@ -1438,7 +1434,10 @@
    "id": "asx",
    "name": "ASX",
    "sector": "market_infra",
-   "country": "Australia"
+   "country": "Australia",
+   "aka": [
+    "Australian Securities Exchange"
+   ]
   },
   {
    "id": "occ",
@@ -1590,13 +1589,19 @@
    "id": "banco-de-espana",
    "name": "Banco de España",
    "sector": "central_bank",
-   "country": "Spain"
+   "country": "Spain",
+   "aka": [
+    "Bank of Spain"
+   ]
   },
   {
    "id": "bcb",
    "name": "Banco Central do Brasil",
    "sector": "central_bank",
-   "country": "Brazil"
+   "country": "Brazil",
+   "aka": [
+    "Central Bank of Brazil"
+   ]
   },
   {
    "id": "bank-of-korea",
@@ -1650,7 +1655,10 @@
    "id": "banxico",
    "name": "Banco de México",
    "sector": "central_bank",
-   "country": "Mexico"
+   "country": "Mexico",
+   "aka": [
+    "Bank of Mexico"
+   ]
   },
   {
    "id": "bank-indonesia",
@@ -1668,7 +1676,10 @@
    "id": "banco-de-portugal",
    "name": "Banco de Portugal",
    "sector": "central_bank",
-   "country": "Portugal"
+   "country": "Portugal",
+   "aka": [
+    "Bank of Portugal"
+   ]
   },
   {
    "id": "oenb",
@@ -1857,18 +1868,6 @@
    "country": "Hong Kong"
   },
   {
-   "id": "central-bank-of-brazil",
-   "name": "Central Bank of Brazil",
-   "sector": "central_bank",
-   "country": "Brazil"
-  },
-  {
-   "id": "bank-of-mexico",
-   "name": "Bank of Mexico",
-   "sector": "central_bank",
-   "country": "Mexico"
-  },
-  {
    "id": "central-bank-of-nigeria",
    "name": "Central Bank of Nigeria",
    "sector": "central_bank",
@@ -1969,18 +1968,6 @@
    "name": "Central Bank of Argentina",
    "sector": "central_bank",
    "country": "Argentina"
-  },
-  {
-   "id": "bank-of-spain",
-   "name": "Bank of Spain",
-   "sector": "central_bank",
-   "country": "Spain"
-  },
-  {
-   "id": "bank-of-portugal",
-   "name": "Bank of Portugal",
-   "sector": "central_bank",
-   "country": "Portugal"
   },
   {
    "id": "bank-of-finland",
@@ -2361,12 +2348,6 @@
    "country": "South Korea"
   },
   {
-   "id": "australian-securities-exchange",
-   "name": "Australian Securities Exchange",
-   "sector": "market_infra",
-   "country": "Australia"
-  },
-  {
    "id": "borsa-italiana",
    "name": "Borsa Italiana",
    "sector": "market_infra",
@@ -2461,12 +2442,6 @@
    "name": "Japan Securities Clearing Corporation",
    "sector": "market_infra",
    "country": "Japan"
-  },
-  {
-   "id": "ccil",
-   "name": "CCIL",
-   "sector": "market_infra",
-   "country": "India"
   },
   {
    "id": "chips",
@@ -2614,7 +2589,7 @@
   },
   {
    "id": "bitflyer",
-   "name": "Bitflyer",
+   "name": "bitFlyer",
    "sector": "crypto_firm",
    "country": "Japan"
   },
@@ -2674,7 +2649,7 @@
   },
   {
    "id": "metamask",
-   "name": "Metamask",
+   "name": "MetaMask",
    "sector": "crypto_firm",
    "country": "US"
   },
@@ -2865,18 +2840,6 @@
    "country": "India"
   },
   {
-   "id": "hdfc-life",
-   "name": "HDFC Life",
-   "sector": "bank",
-   "country": "India"
-  },
-  {
-   "id": "lic-of-india",
-   "name": "LIC of India",
-   "sector": "bank",
-   "country": "India"
-  },
-  {
    "id": "standard-chartered-india",
    "name": "Standard Chartered India",
    "sector": "bank",
@@ -2898,7 +2861,10 @@
    "id": "clearing-corporation-of-india",
    "name": "Clearing Corporation of India",
    "sector": "market_infra",
-   "country": "India"
+   "country": "India",
+   "aka": [
+    "CCIL"
+   ]
   },
   {
    "id": "nse-clearing",
@@ -2943,10 +2909,13 @@
    "country": "India"
   },
   {
-   "id": "bharat-billpay",
-   "name": "Bharat BillPay",
+   "id": "bharat-connect",
+   "name": "Bharat Connect",
    "sector": "market_infra",
-   "country": "India"
+   "country": "India",
+   "aka": [
+    "Bharat BillPay"
+   ]
   },
   {
    "id": "npci",
@@ -3363,12 +3332,6 @@
    "country": "Germany"
   },
   {
-   "id": "bpce",
-   "name": "BPCE",
-   "sector": "bank",
-   "country": "France"
-  },
-  {
    "id": "credit-mutuel",
    "name": "Credit Mutuel",
    "sector": "bank",
@@ -3753,10 +3716,13 @@
    "country": "Brazil"
   },
   {
-   "id": "santander-bank-polska",
-   "name": "Santander Bank Polska",
+   "id": "erste-bank-polska",
+   "name": "Erste Bank Polska",
    "sector": "bank",
-   "country": "Poland"
+   "country": "Poland",
+   "aka": [
+    "Santander Bank Polska"
+   ]
   },
   {
    "id": "mbank",
@@ -3915,20 +3881,8 @@
    "country": "US"
   },
   {
-   "id": "american-express-bank",
-   "name": "American Express Bank",
-   "sector": "bank",
-   "country": "US"
-  },
-  {
    "id": "ally",
    "name": "Ally",
-   "sector": "bank",
-   "country": "US"
-  },
-  {
-   "id": "silvergate-capital",
-   "name": "Silvergate Capital",
    "sector": "bank",
    "country": "US"
   },
@@ -4071,10 +4025,13 @@
    "country": "Morocco"
   },
   {
-   "id": "athens-exchange",
-   "name": "Athens Exchange",
+   "id": "euronext-athens",
+   "name": "Euronext Athens",
    "sector": "market_infra",
-   "country": "Greece"
+   "country": "Greece",
+   "aka": [
+    "Athens Exchange"
+   ]
   },
   {
    "id": "budapest-stock-exchange",
@@ -4587,10 +4544,13 @@
    "country": "South Korea"
   },
   {
-   "id": "korbit",
-   "name": "Korbit",
+   "id": "digital-x",
+   "name": "Digital X",
    "sector": "crypto_firm",
-   "country": "South Korea"
+   "country": "South Korea",
+   "aka": [
+    "Korbit"
+   ]
   },
   {
    "id": "coinhako",
@@ -4602,7 +4562,7 @@
    "id": "independent-reserve",
    "name": "Independent Reserve",
    "sector": "crypto_firm",
-   "country": "Singapore"
+   "country": "Australia"
   },
   {
    "id": "swyftx",
@@ -4632,7 +4592,7 @@
    "id": "bitcoin-suisse",
    "name": "Bitcoin Suisse",
    "sector": "crypto_firm",
-   "country": "Germany"
+   "country": "Switzerland"
   },
   {
    "id": "boerse-stuttgart-digital",
@@ -4647,10 +4607,13 @@
    "country": "Switzerland"
   },
   {
-   "id": "seba-bank",
-   "name": "SEBA Bank",
+   "id": "amina-bank",
+   "name": "AMINA Bank",
    "sector": "crypto_firm",
-   "country": "Switzerland"
+   "country": "Switzerland",
+   "aka": [
+    "SEBA Bank"
+   ]
   },
   {
    "id": "taurus",
@@ -4746,17 +4709,53 @@
    "id": "lido",
    "name": "Lido",
    "sector": "crypto_firm",
-   "country": "US"
+   "country": null
   },
   {
    "id": "aave-labs",
    "name": "Aave Labs",
    "sector": "crypto_firm",
-   "country": "US"
+   "country": "UK"
   }
  ],
  "institutionAliases": {
   "upbit": "upbit-dunamu",
-  "hyperevm": "hyperliquid"
- }
+  "hyperevm": "hyperliquid",
+  "bpce": "groupe-bpce",
+  "central-bank-of-brazil": "bcb",
+  "bank-of-mexico": "banxico",
+  "bank-of-spain": "banco-de-espana",
+  "bank-of-portugal": "banco-de-portugal",
+  "ccil": "clearing-corporation-of-india",
+  "australian-securities-exchange": "asx",
+  "american-express-bank": "american-express",
+  "seba-bank": "amina-bank",
+  "santander-bank-polska": "erste-bank-polska",
+  "korbit": "digital-x",
+  "bharat-billpay": "bharat-connect",
+  "athens-exchange": "euronext-athens"
+ },
+ "removed": [
+  {
+   "id": "silvergate-capital",
+   "name": "Silvergate Capital",
+   "date": "2026-12-23",
+   "why": "Silvergate wound down. The Federal Reserve recorded in July 2024 that it had paid back all deposits.",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20240701a.htm"
+  },
+  {
+   "id": "hdfc-life",
+   "name": "HDFC Life",
+   "date": "2026-12-23",
+   "why": "HDFC Life is a life insurer and was listed under banks by mistake.",
+   "url": null
+  },
+  {
+   "id": "lic-of-india",
+   "name": "LIC of India",
+   "date": "2026-12-23",
+   "why": "LIC of India is a life insurer and was listed under banks by mistake.",
+   "url": null
+  }
+ ]
 }

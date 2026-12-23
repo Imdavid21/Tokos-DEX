@@ -1,6 +1,6 @@
 {
  "note": "Official websites checked by hand for institutions Wikidata did not match. icon is the host whose favicon Google serves, null when it serves none.",
- "checked": "2026-12-09",
+ "checked": "2026-12-23",
  "institutions": {
   "nacha": {
    "domain": "nacha.org",
@@ -138,10 +138,6 @@
    "domain": "banrep.gov.co",
    "icon": "banrep.gov.co"
   },
-  "bank-of-portugal": {
-   "domain": "bportugal.pt",
-   "icon": "www.bportugal.pt"
-  },
   "central-bank-of-qatar": {
    "domain": "qcb.gov.qa",
    "icon": "www.qcb.gov.qa"
@@ -173,10 +169,6 @@
   "nasdaq-nordic": {
    "domain": "nasdaqomxnordic.com",
    "icon": "nasdaqomxnordic.com"
-  },
-  "ccil": {
-   "domain": "ccilindia.com",
-   "icon": null
   },
   "chips": {
    "domain": "theclearinghouse.org",
@@ -219,8 +211,8 @@
    "icon": "ebanx.com"
   },
   "gate": {
-   "domain": "gate.io",
-   "icon": "gate.io"
+   "domain": "gate.com",
+   "icon": "www.gate.com"
   },
   "coindcx": {
    "domain": "coindcx.com",
@@ -277,10 +269,6 @@
   "npci-international": {
    "domain": "npci.org.in",
    "icon": "npci.org.in"
-  },
-  "bharat-billpay": {
-   "domain": "bharatbillpay.com",
-   "icon": null
   },
   "neft": {
    "domain": "rbi.org.in",
@@ -434,10 +422,6 @@
    "domain": "nse.co.ke",
    "icon": "nse.co.ke"
   },
-  "athens-exchange": {
-   "domain": "athexgroup.gr",
-   "icon": "athexgroup.gr"
-  },
   "euronext-lisbon": {
    "domain": "euronext.com",
    "icon": "euronext.com"
@@ -539,8 +523,8 @@
    "icon": "www.zengin-net.jp"
   },
   "npp-australia": {
-   "domain": "nppa.com.au",
-   "icon": "nppa.com.au"
+   "domain": "auspayplus.com.au",
+   "icon": "www.auspayplus.com.au"
   },
   "tyro": {
    "domain": "tyro.com",
@@ -662,10 +646,6 @@
    "domain": "coinone.co.kr",
    "icon": "coinone.co.kr"
   },
-  "korbit": {
-   "domain": "korbit.co.kr",
-   "icon": "korbit.co.kr"
-  },
   "coinhako": {
    "domain": "coinhako.com",
    "icon": "coinhako.com"
@@ -757,6 +737,117 @@
   "bitbank": {
    "domain": "bitbank.cc",
    "icon": "bitbank.cc"
+  },
+  "banco-de-portugal": {
+   "domain": "bportugal.pt",
+   "icon": "www.bportugal.pt"
+  },
+  "digital-x": {
+   "domain": "digitalx.miraeasset.com",
+   "icon": null
+  },
+  "bharat-connect": {
+   "domain": "bharat-connect.com",
+   "icon": "www.bharat-connect.com"
+  },
+  "euronext-athens": {
+   "domain": "athens.euronext.com",
+   "icon": "www.euronext.com"
+  },
+  "bpi": {
+   "domain": "bpi.com.ph",
+   "icon": "bpi.com.ph"
+  },
+  "banco-nacion": {
+   "domain": "bna.com.ar",
+   "icon": "www.bna.com.ar"
+  },
+  "banco-galicia": {
+   "domain": "galicia.ar",
+   "icon": "www.galicia.ar"
+  },
+  "bank-of-thailand": {
+   "domain": "bot.or.th",
+   "icon": "www.bot.or.th",
+   "wikidata": "Q806706"
+  },
+  "nets": {
+   "domain": "nets.com.sg",
+   "icon": "www.nets.com.sg"
+  },
+  "payu": {
+   "domain": "payu.in",
+   "icon": "payu.in"
+  },
+  "payments-canada": {
+   "domain": "payments.ca",
+   "icon": "www.payments.ca",
+   "wikidata": "Q5030459"
+  },
+  "bitcoin-suisse": {
+   "domain": "bitcoinsuisse.com",
+   "icon": "bitcoinsuisse.com",
+   "wikidata": "Q27494574"
+  },
+  "eurex": {
+   "domain": "eurex.com",
+   "icon": "www.eurex.com",
+   "wikidata": "Q702192"
+  },
+  "bank-of-tanzania": {
+   "domain": "bot.go.tz",
+   "icon": "www.bot.go.tz",
+   "wikidata": "Q2670842"
+  },
+  "metamask": {
+   "domain": "metamask.com",
+   "icon": "metamask.io",
+   "wikidata": "Q97175280"
+  },
+  "bangladesh-bank": {
+   "domain": "bb.org.bd",
+   "icon": "www.bb.org.bd",
+   "wikidata": "Q806532"
+  },
+  "banque-de-france": {
+   "domain": "banque-france.fr",
+   "icon": "www.banque-france.fr"
+  },
+  "cdsl": {
+   "domain": "cdslindia.com",
+   "icon": "www.cdslindia.com"
+  },
+  "bny": {
+   "domain": "bny.com",
+   "icon": "www.bny.com",
+   "wikidata": "Q589288"
+  },
+  "boursa-kuwait": {
+   "domain": "boursakuwait.com.kw",
+   "icon": "www.boursakuwait.com.kw",
+   "wikidata": "Q4164626"
+  },
+  "bre-b": {
+   "domain": "banrep.gov.co",
+   "icon": "www.banrep.gov.co"
+  },
+  "sbp": {
+   "domain": "sbp.nspk.ru",
+   "icon": null
+  },
+  "instapay": {
+   "domain": null,
+   "icon": null
+  },
+  "amina-bank": {
+   "domain": "aminagroup.com",
+   "icon": "aminagroup.com",
+   "wikidata": "Q130500972"
+  },
+  "erste-bank-polska": {
+   "domain": "erste.pl",
+   "icon": "www.erste.pl",
+   "wikidata": "Q806653"
   }
  }
 }
