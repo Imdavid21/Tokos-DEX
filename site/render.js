@@ -135,7 +135,7 @@ const HOME = { sector: "", ev: "own", sort: "stage", country: "", open: {} };
 const secs = (id) => `<nav class="secs" aria-label="Sectors"><a href="/"${id ? "" : ' aria-current="page"'}>Everyone</a>${V.ORDER.map((s) => `<a href="${U.sector(s)}"${s === id ? ' aria-current="page"' : ""}>${V.LABEL[s]} <small>${int(ROWS.filter((r) => r.sector === s).length)}</small></a>`).join("")}</nav>`;
 const lastMoves = (n) => (Q.changes ?? []).filter((c) => c.id && RBY.has(c.id) && ["stage", "grade", "evidence", "added"].includes(c.kind)).slice(0, n);
 const homeCopy = () => {
-  const n = ROWS.length, done = ROWS.filter((r) => r.stage === 5).length, live = ROWS.filter((r) => r.stage === 3 && V.own(r)), top = ROWS.filter((r) => r.stage > 3).length, last = lastMoves(1)[0];
+  const n = ROWS.length, done = ROWS.filter((r) => r.stage === 5).length, live = ROWS.filter((r) => r.stage === 3 && V.own(r)), top = ROWS.filter((r) => r.stage > 3).length, last = (Q.changes ?? []).find((c) => c.kind === "stage" && RBY.has(c.id));
   return `<div class="copy"><h1>${done ? `Only ${int(done)} of ${int(n)}` : `None of ${int(n)}`} banks, coins and blockchains ${done > 1 ? "have" : "has"} finished moving to <span class="nb">post-quantum</span> keys.</h1>
 <p>PQAI grades how ready each one is for quantum computers, from what it has published. ${word(live.length)} are live for some use on their own evidence. ${top ? `${word(top)} stand on the top two stages.` : "Nobody stands on the top two stages."}</p>${V.find("q")}
 <p class="fresh"><a href="#changes">Data of ${when(NOW)}.${last ? `<br>Latest move ${when(last.date, false)}, ${esc(last.name)}.` : ""}</a></p></div>`;
