@@ -214,7 +214,8 @@ def browser(pw):
 def watch(pg, base):
     """Collects page errors. The analytics script exists on Vercel only, and outside feeds may be unreachable here."""
     errs = []
-    pg.on("pageerror", lambda e: errs.append(str(e)))
+    # Chromium reports a page transition it skipped on a slow load. The page shows without the animation, and no script of ours is involved.
+    pg.on("pageerror", lambda e: errs.append(str(e)) if "Transition was aborted because of invalid state" not in str(e) else None)
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and (m.location.get("url") or base).startswith(base) and "_vercel" not in (m.location.get("url") or "") else None)
     return errs
 

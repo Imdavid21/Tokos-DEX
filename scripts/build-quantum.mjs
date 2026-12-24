@@ -405,8 +405,11 @@ if (prev) {
   // Stage rises first, then new evidence, then the rest.
   const RANK = { stage: 0, evidence: 1, added: 2, renamed: 3, grade: 4, removed: 5 };
   fresh.sort((a, b) => RANK[a.kind] - RANK[b.kind] || (b.to ?? 0) - (a.to ?? 0) || (b.followers ?? 0) - (a.followers ?? 0));
-  if (fresh.length) {
-    log = [...fresh, ...log];
+  // A rebuild against an older file (after a merge, say) must not log the same change twice.
+  const key = (r) => `${r.date} ${r.kind} ${r.id} ${r.text}`, seen = new Set(log.map(key));
+  const news = fresh.filter((r) => !seen.has(key(r)));
+  if (news.length) {
+    log = [...news, ...log];
     fs.writeFileSync(logFile, `{"note":"Every logged change to a stage, its evidence, a grade or the list of entities, newest first.","rows":[\n${log.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`);
   }
   // updated: the day the evidence shown for an entity last changed. Prices and the moving reference date do not count.
