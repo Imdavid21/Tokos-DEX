@@ -101,17 +101,17 @@
   "bank-of-china": {
    "ticker": "601988.SS",
    "listedAs": "Bank of China",
-   "marketCapUsd": 330056666395
+   "marketCapUsd": 329574848613
   },
   "china-construction-bank": {
    "ticker": "601939.SS",
    "listedAs": "China Construction Bank",
-   "marketCapUsd": 454569380977
+   "marketCapUsd": 454960566369
   },
   "agricultural-bank-of-china": {
    "ticker": "601288.SS",
    "listedAs": "Agricultural Bank of China",
-   "marketCapUsd": 393045315369
+   "marketCapUsd": 392521944675
   },
   "mufg": {
    "ticker": "MUFG",
@@ -251,7 +251,7 @@
   "westpac": {
    "ticker": "WBC.AX",
    "listedAs": "Westpac Banking",
-   "marketCapUsd": 75498918692
+   "marketCapUsd": 75432166886
   },
   "anz": {
    "ticker": "ANZ.AX",
@@ -261,17 +261,17 @@
   "nab": {
    "ticker": "NAB.AX",
    "listedAs": "National Australia Bank",
-   "marketCapUsd": 72769251764
+   "marketCapUsd": 72708434875
   },
   "dbs": {
    "ticker": "D05.SI",
    "listedAs": "DBS Group",
-   "marketCapUsd": 133528347356
+   "marketCapUsd": 133484563539
   },
   "ocbc": {
    "ticker": "O39.SI",
    "listedAs": "OCBC Bank",
-   "marketCapUsd": 85643674972
+   "marketCapUsd": 85816552954
   },
   "itau-unibanco": {
    "ticker": "ITUB",
@@ -401,12 +401,12 @@
   "sgx": {
    "ticker": "S68.SI",
    "listedAs": "Singapore Exchange",
-   "marketCapUsd": 16769403779
+   "marketCapUsd": 16785866847
   },
   "asx": {
    "ticker": "ASX.AX",
    "listedAs": "ASX",
-   "marketCapUsd": 9437398194
+   "marketCapUsd": 9400111490
   },
   "broadridge": {
    "ticker": "BR",
@@ -461,7 +461,7 @@
   "bank-of-communications": {
    "ticker": "601328.SS",
    "listedAs": "Bank of Communications",
-   "marketCapUsd": 115357069304
+   "marketCapUsd": 115489215406
   },
   "nomura": {
    "ticker": "NMR",
@@ -471,7 +471,7 @@
   "hana-financial-group": {
    "ticker": "086790.KS",
    "listedAs": "Hana Financial Group",
-   "marketCapUsd": 22839088094
+   "marketCapUsd": 22859105348
   },
   "woori-financial-group": {
    "ticker": "WF",
@@ -501,7 +501,7 @@
   "bangkok-bank": {
    "ticker": "BBL.BK",
    "listedAs": "Bangkok Bank",
-   "marketCapUsd": 10467486166
+   "marketCapUsd": 10495549488
   },
   "bdo-unibank": {
    "ticker": "BDOUY",
@@ -611,7 +611,7 @@
   "bursa-malaysia": {
    "ticker": "1818.KL",
    "listedAs": "Bursa Malaysia",
-   "marketCapUsd": 1578026017
+   "marketCapUsd": 1576075382
   },
   "paytm": {
    "ticker": "PAYTM.NS",
@@ -751,7 +751,7 @@
   "postal-savings-bank-of-china": {
    "ticker": "601658.SS",
    "listedAs": "Postal Savings Bank of China",
-   "marketCapUsd": 102725160278
+   "marketCapUsd": 102545571334
   },
   "industrial-bank": {
    "ticker": "601166.SS",
@@ -761,7 +761,7 @@
   "shanghai-pudong-development-bank": {
    "ticker": "600000.SS",
    "listedAs": "Shanghai Pudong Development Bank",
-   "marketCapUsd": 54287836584
+   "marketCapUsd": 54387445972
   },
   "china-minsheng-bank": {
    "ticker": "600016.SS",
@@ -821,7 +821,7 @@
   "cathay-financial": {
    "ticker": "2882.TW",
    "listedAs": "Cathay Financial Holding",
-   "marketCapUsd": 42246402216
+   "marketCapUsd": 42335060299
   },
   "e-sun-bank": {
    "ticker": "2884.TW",
@@ -831,22 +831,22 @@
   "fubon-financial": {
    "ticker": "2881.TW",
    "listedAs": "Fubon Financial",
-   "marketCapUsd": 51208774627
+   "marketCapUsd": 51002289980
   },
   "taishin-financial": {
    "ticker": "2887.TW",
    "listedAs": "Taishin Financial Holdings",
-   "marketCapUsd": 23907424556
+   "marketCapUsd": 23945372497
   },
   "bank-of-east-asia": {
    "ticker": "0023.HK",
    "listedAs": "Bank of East Asia",
-   "marketCapUsd": 5178481812
+   "marketCapUsd": 5181868699
   },
   "bidv": {
    "ticker": "BID.VN",
    "listedAs": "BIDV (Commercial Bank for Investment and Development of Vietnam)",
-   "marketCapUsd": 8238918666
+   "marketCapUsd": 8256523154
   },
   "national-bank-of-pakistan": {
    "ticker": "NBP.PK",
@@ -981,17 +981,17 @@
   "kasikornbank": {
    "ticker": "KBANK.BK",
    "listedAs": "Kasikornbank",
-   "marketCapUsd": 17277072893
+   "marketCapUsd": 17416405789
   },
   "macquarie-group": {
    "ticker": "MQG.AX",
    "listedAs": "Macquarie Group Limited",
-   "marketCapUsd": 58063455791
+   "marketCapUsd": 58073382901
   },
   "suncorp": {
    "ticker": "SUN.AX",
    "listedAs": "Suncorp",
-   "marketCapUsd": 14938374541
+   "marketCapUsd": 14952187100
   },
   "national-bank-of-canada": {
    "ticker": "NA.TO",
@@ -1026,7 +1026,7 @@
   "kakao-pay": {
    "ticker": "377300.KS",
    "listedAs": "Kakao Pay",
-   "marketCapUsd": 3351203744
+   "marketCapUsd": 3341063890
   },
   "paypay": {
    "ticker": "PAYP",
@@ -1051,7 +1051,7 @@
   "hkex": {
    "ticker": "0388.HK",
    "listedAs": "Hong Kong Exchanges & Clearing",
-   "marketCapUsd": 57806983258
+   "marketCapUsd": 57742465164
   },
   "nubank": {
    "ticker": "NU",
