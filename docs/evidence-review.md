@@ -37,6 +37,9 @@ Institutions
 - One post-quantum transaction on a live network through a supplier's wallet is a pilot when the institution announces it too (MoneyGram).
 - "Quantum-resistant" protection of stored data is normally symmetric encryption and not a migration, so it does not reach stage 3 (Fiserv).
 - An approved project in published board minutes is a plan (Central Bank of Costa Rica).
+- A finished inventory of its own systems, told by the institution itself, is stage 1 also when the next steps have no dates (Taiwan Depository and Clearing). Seminars for its members are guidance (Taiwan Stock Exchange).
+- A tender, a case study or a page that we saw only in a search preview is a lead in a review note until someone opens it (PayNet for DuitNow, Pay.UK for Faster Payments).
+- A parent's grade does not pass down to a subsidiary or a service that its document does not name (FICC and NSCC under DTCC, the Spanish exchange under SIX, Paystack under Stripe).
 - Moving coins to fresh addresses lowers exposure and is not a migration (Upbit, Bithumb).
 - A page we can no longer open is not evidence. Keep a review note until a lasting document is found (DBS).
 

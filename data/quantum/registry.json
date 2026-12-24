@@ -5425,7 +5425,17 @@
    "id": "taiwan-depository-and-clearing",
    "name": "Taiwan Depository and Clearing",
    "sector": "market_infra",
-   "country": "Taiwan"
+   "country": "Taiwan",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Taiwan's securities depository wrote in its newsletter of April 2026 that it has finished an inventory of the encryption in its classified systems. A project team from several departments meets every two weeks with the pilot group that the financial regulator set up for the move to post-quantum cryptography. Next it plans to assess the quantum risk of data that must stay secret for long, to make its encryption easier to replace and to check how ready its suppliers are. The article gives no dates and names no test, so this is stage 1. A dated plan or a pilot on one of its systems would move it up.",
+   "headline": "Finished an inventory of the encryption in its classified systems, April 2026",
+   "why": "First document about its own systems, an article in its newsletter of April 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.tdcc.com.tw/portal/zh/publication/special/285"
+   ]
   },
   {
    "id": "eurex",

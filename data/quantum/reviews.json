@@ -1913,6 +1913,974 @@
    "checked": "2026-12-24",
    "note": "A search of the TMX site on 24 December 2026 found only news about other companies, and no page about post-quantum work on the systems of the exchange.",
    "leads": []
+  },
+  "upi-npci": {
+   "checked": "2026-12-24",
+   "note": "NPCI runs UPI. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for UPI itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "rupay": {
+   "checked": "2026-12-24",
+   "note": "NPCI runs RuPay. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for RuPay itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "imps": {
+   "checked": "2026-12-24",
+   "note": "NPCI runs IMPS. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for IMPS itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "bhim": {
+   "checked": "2026-12-24",
+   "note": "BHIM belongs to the NPCI group. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for BHIM itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "bharat-connect": {
+   "checked": "2026-12-24",
+   "note": "Bharat Connect belongs to the NPCI group. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for Bharat Connect itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "neft": {
+   "checked": "2026-12-24",
+   "note": "The Reserve Bank of India runs NEFT. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for NEFT itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "rtgs": {
+   "checked": "2026-12-24",
+   "note": "The Reserve Bank of India runs RTGS. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for RTGS itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "digital-rupee-e-rupee": {
+   "checked": "2026-12-24",
+   "note": "The Reserve Bank of India issues the e-rupee. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for the e-rupee itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "clearing-corporation-of-india": {
+   "checked": "2026-12-24",
+   "note": "The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that the financial sector finish its move to post-quantum cryptography by the end of 2029. That is a proposal for the sector. We found no post-quantum plan for the Clearing Corporation of India itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, 9 December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "nsdl": {
+   "checked": "2026-12-24",
+   "note": "SEBI, the market regulator, says that it told the firms it supervises to keep an inventory of their cryptography and to assess post-quantum options. That is a rule for them and not a finding about what each has done. We found no statement of NSDL on 24 December 2026.",
+   "leads": [
+    {
+     "title": "SEBI annual report, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
+    }
+   ]
+  },
+  "cdsl": {
+   "checked": "2026-12-24",
+   "note": "SEBI, the market regulator, says that it told the firms it supervises to keep an inventory of their cryptography and to assess post-quantum options. That is a rule for them and not a finding about what each has done. We found no statement of CDSL on 24 December 2026.",
+   "leads": [
+    {
+     "title": "SEBI annual report, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
+    }
+   ]
+  },
+  "nse-clearing": {
+   "checked": "2026-12-24",
+   "note": "SEBI, the market regulator, says that it told the firms it supervises to keep an inventory of their cryptography and to assess post-quantum options. That is a rule for them and not a finding about what each has done. We found no statement of NSE Clearing on 24 December 2026.",
+   "leads": [
+    {
+     "title": "SEBI annual report, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
+    }
+   ]
+  },
+  "indian-clearing-corporation": {
+   "checked": "2026-12-24",
+   "note": "SEBI, the market regulator, says that it told the firms it supervises to keep an inventory of their cryptography and to assess post-quantum options. That is a rule for them and not a finding about what each has done. We found no statement of Indian Clearing Corporation on 24 December 2026.",
+   "leads": [
+    {
+     "title": "SEBI annual report, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
+    }
+   ]
+  },
+  "multi-commodity-exchange-of-india": {
+   "checked": "2026-12-24",
+   "note": "SEBI, the market regulator, says that it told the firms it supervises to keep an inventory of their cryptography and to assess post-quantum options. That is a rule for them and not a finding about what each has done. We found no statement of the Multi Commodity Exchange on 24 December 2026.",
+   "leads": [
+    {
+     "title": "SEBI annual report, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
+    }
+   ]
+  },
+  "nse-ix": {
+   "checked": "2026-12-24",
+   "note": "The regulator of GIFT City asks the exchanges there for a yearly risk assessment that covers quantum computers and for a roadmap toward post-quantum cryptography, in guidelines in force since 1 April 2026. We read a law firm summary of them. We found no roadmap published by NSE IX on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Summary of the IFSCA guidelines, Mondaq",
+     "url": "https://webiis08.mondaq.com/india/cybersecurity/1778118/regulatory-update-ifsca-issues-comprehensive-cyber-security-cyber-resilience-guidelines-for-miis-in-ifsc-april-2026"
+    }
+   ]
+  },
+  "india-international-exchange": {
+   "checked": "2026-12-24",
+   "note": "The regulator of GIFT City asks the exchanges there for a yearly risk assessment that covers quantum computers and for a roadmap toward post-quantum cryptography, in guidelines in force since 1 April 2026. We read a law firm summary of them. We found no roadmap published by India International Exchange on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Summary of the IFSCA guidelines, Mondaq",
+     "url": "https://webiis08.mondaq.com/india/cybersecurity/1778118/regulatory-update-ifsca-issues-comprehensive-cyber-security-cyber-resilience-guidelines-for-miis-in-ifsc-april-2026"
+    }
+   ]
+  },
+  "ficc": {
+   "checked": "2026-12-24",
+   "note": "FICC belongs to DTCC, which has a grade of its own. DTCC says that it is putting in place a new standard for connections between financial firms, partly because of post-quantum concerns. The article does not name FICC, and we found no separate plan for it.",
+   "leads": [
+    {
+     "title": "DTCC on X9 Financial PKI, 2026",
+     "url": "https://www.dtcc.com/insights/2026/from-industry-change-to-client-action-helping-clients-prepare-for-x9-financial-pki"
+    }
+   ]
+  },
+  "nscc": {
+   "checked": "2026-12-24",
+   "note": "NSCC belongs to DTCC, which has a grade of its own. DTCC says that it is putting in place a new standard for connections between financial firms, partly because of post-quantum concerns. The article does not name NSCC, and we found no separate plan for it.",
+   "leads": [
+    {
+     "title": "DTCC on X9 Financial PKI, 2026",
+     "url": "https://www.dtcc.com/insights/2026/from-industry-change-to-client-action-helping-clients-prepare-for-x9-financial-pki"
+    }
+   ]
+  },
+  "taiwan-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "The exchange held seminars for brokers about the move to post-quantum cryptography, on 21 May and 28 October 2026. That is guidance for its members. We found no plan, inventory or test for the systems of the exchange itself.",
+   "leads": [
+    {
+     "title": "Economic Daily News, October 2026, in Chinese",
+     "url": "https://money.udn.com/money/story/5607/9842895"
+    },
+    {
+     "title": "Economic Daily News, May 2026, in Chinese",
+     "url": "https://money.udn.com/money/story/5607/9517427"
+    }
+   ]
+  },
+  "duitnow": {
+   "checked": "2026-12-24",
+   "note": "PayNet, which runs DuitNow, asked for bids by 13 January 2026 for a consultant on a quantum security strategy for the payment industry. We saw this only in a search preview because the document did not open for us, so it is not graded. The document itself could move PayNet to stage 1.",
+   "leads": [
+    {
+     "title": "PayNet tender notice",
+     "url": "https://paynet.my/attachments/procurement/RFP%20-%20Appointment%20of%20Consultant%20for%20Quantum%20Security%20Strategy%20for%20the%20Payment%20Industry_RFP%20Notice.pdf"
+    }
+   ]
+  },
+  "faster-payments": {
+   "checked": "2026-12-24",
+   "note": "Pay.UK runs Faster Payments. Entrust, a supplier, has a case study that says it helps Pay.UK prepare for post-quantum cryptography. We saw it only in a search preview because the page did not open for us. We found no statement of Pay.UK itself.",
+   "leads": [
+    {
+     "title": "Entrust case study",
+     "url": "https://www.entrust.com/ja/resources/case-studies/pay-uk"
+    }
+   ]
+  },
+  "sbp": {
+   "checked": "2026-12-24",
+   "note": "NSPK runs SBP. It finished three post-quantum projects by September 2025, among them a payment app prototype built with Gazprombank, as ComNews reported. None of the reports names SBP, so the pilots count for Mir and not here.",
+   "leads": [
+    {
+     "title": "ComNews, 9 September 2025, in Russian",
+     "url": "https://www.comnews.ru/content/241126/2025-09-09/2025-w37/1008/postkvantovaya-kriptografiya-proshla-boevoe-kreschenie"
+    }
+   ]
+  },
+  "promptpay": {
+   "checked": "2026-12-24",
+   "note": "The Bank of Thailand said in July 2026 that post-quantum cryptography will be built into the new BAHTNET, its system for large payments. The paper does not say that for PromptPay. We found no post-quantum plan for PromptPay itself.",
+   "leads": [
+    {
+     "title": "BAHTNET consultation, July 2026",
+     "url": "https://www.bot.or.th/content/dam/bot/documents/th/our-roles/payment-systems/regulations-announcements/bahtnet-modernization-consultation-paper/Response%20Form%20to%20the%20Consultation%20Paper_072026.pdf"
+    }
+   ]
+  },
+  "target-instant-payment-settlement": {
+   "checked": "2026-12-24",
+   "note": "The Project Leap test of post-quantum signatures ran in a test environment of T2 and not of TIPS. We found no post-quantum plan for TIPS on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Project Leap phase 2 report",
+     "url": "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems.pdf"
+    }
+   ]
+  },
+  "sepa-instant": {
+   "checked": "2026-12-24",
+   "note": "SEPA Instant is a set of rules that banks follow, written by the European Payments Council. The council tells them to list their cryptography and to plan a move to schemes that combine classical and post-quantum algorithms, in its guidelines of June 2026. That is guidance, and we found no date in the SEPA Instant rules.",
+   "leads": [
+    {
+     "title": "Guidelines on cryptographic algorithms, June 2026",
+     "url": "https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2026-06/EPC342-08%20v16.0.1%20Approved%20-%20Guidelines%20on%20Cryptographic%20Algorithms%20Usage%20and%20Key%20Management.pdf"
+    }
+   ]
+  },
+  "bolsas-y-mercados-espanoles": {
+   "checked": "2026-12-24",
+   "note": "The exchange belongs to SIX, which has a grade of its own for its preparation in Switzerland. We found no statement on 24 December 2026 that covers the Spanish exchange.",
+   "leads": [
+    {
+     "title": "SIX, 9 April 2026",
+     "url": "https://www.six-group.com/en/blog/quantum-computers-post-quantum-security.html"
+    }
+   ]
+  },
+  "shanghai-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "A security lab for the industry that the exchange runs named quantum cryptography among its research topics on 7 September 2026. That is a call for research papers. We found no plan for the systems of the exchange.",
+   "leads": [
+    {
+     "title": "Call for research, 7 September 2026, in Chinese",
+     "url": "https://www.sse.com.cn/services/tradingtech/notice/c/c_20260907_10831546.shtml"
+    }
+   ]
+  },
+  "nasdaq-nordic": {
+   "checked": "2026-12-24",
+   "note": "Two Nasdaq staff published an educational paper in July 2026 on quantum computing and exchanges. It describes no migration at Nasdaq and does not mention its Nordic exchanges. We found no statement about them.",
+   "leads": [
+    {
+     "title": "Nasdaq paper, July 2026",
+     "url": "https://www.nasdaq.com/docs/2026/07/22/Entangled-Markets_Preparing-Exchanges-for-the-Quantum-Era.pdf"
+    }
+   ]
+  },
+  "eurex": {
+   "checked": "2026-12-24",
+   "note": "Eurex ended support for TLS 1.2 on its trading connections in April 2026 and now asks for TLS 1.3. That is a normal upgrade and not a post-quantum one. We found no statement of Eurex or Deutsche Börse about post-quantum work.",
+   "leads": [
+    {
+     "title": "Eurex circular on TLS 1.2",
+     "url": "https://www.eurex.com/ex-en/find/circulars/Eurex-Readiness-Newsflash-Important-Reminder-Decommissioning-of-support-for-TLS-1.2-5071308"
+    }
+   ]
+  },
+  "bursa-malaysia": {
+   "checked": "2026-12-24",
+   "note": "The Securities Commission of Malaysia writes in its annual report for 2025 that it works on the national move to post-quantum cryptography. That is the regulator. We found no statement of the exchange itself.",
+   "leads": [
+    {
+     "title": "Securities Commission, annual report 2025",
+     "url": "https://www.sc.com.my/annual-report-2025/regulatory-performance-and-outcomes/supervision"
+    }
+   ]
+  },
+  "npp-australia": {
+   "checked": "2026-12-24",
+   "note": "Australian Payments Plus runs the NPP. Its roadmap for 2026 plans a move from an old cipher to AES by 2030, which is not post-quantum work. We found no post-quantum plan for the NPP. The industry body AusPayNet has published a paper on the subject.",
+   "leads": [
+    {
+     "title": "AP+ roadmap 2026",
+     "url": "https://www.auspayplus.com.au/2026-ap-roadmap"
+    },
+    {
+     "title": "AusPayNet, The Quantum Threat to Payment Systems",
+     "url": "https://auspaynet.com.au/insights/papers/QuantumThreat"
+    }
+   ]
+  },
+  "aani": {
+   "checked": "2026-12-24",
+   "note": "The Central Bank of the UAE started a post-quantum initiative on 11 December 2026 for the institutions it regulates. It does not name Aani, and we found no plan for Aani itself.",
+   "leads": [
+    {
+     "title": "Central Bank of the UAE, 11 December 2026",
+     "url": "https://centralbank.ae/media/n1ccennm/cbuae-and-uae-csc-strengthen-financial-sector-readiness-for-post-quantum-cryptography-en.pdf"
+    }
+   ]
+  },
+  "mada": {
+   "checked": "2026-12-24",
+   "note": "The Saudi Central Bank told the firms it supervises to list their cryptographic assets by the end of 2026 and to assess their quantum risk by the end of March 2027. That is a rule for others. We found no post-quantum plan for Mada itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Saudi Central Bank circular, 27 August 2026",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
+    }
+   ]
+  },
+  "sarie": {
+   "checked": "2026-12-24",
+   "note": "The Saudi Central Bank told the firms it supervises to list their cryptographic assets by the end of 2026 and to assess their quantum risk by the end of March 2027. That is a rule for others. We found no post-quantum plan for SARIE itself on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Saudi Central Bank circular, 27 August 2026",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
+    }
+   ]
+  },
+  "chips": {
+   "checked": "2026-12-24",
+   "note": "The Clearing House runs CHIPS. A search of its site on 24 December 2026 found no page about post-quantum work on CHIPS. Leaders of two committees of the US House wrote to the financial industry on 22 December 2026 to ask for a faster move.",
+   "leads": [
+    {
+     "title": "House Financial Services Committee, news",
+     "url": "https://financialservices.house.gov/news/"
+    }
+   ]
+  },
+  "ant-group": {
+   "checked": "2026-12-24",
+   "note": "The blockchain unit of Ant released open source software for post-quantum proofs, as TMTPost reported. That is a tool for blockchains. We found no plan, test or date for the payment systems of the group on 24 December 2026.",
+   "leads": [
+    {
+     "title": "TMTPost on AntChain, in Chinese",
+     "url": "https://www.tmtpost.com/agent/ai-article/24220"
+    }
+   ]
+  },
+  "alipay": {
+   "checked": "2026-12-24",
+   "note": "Alipay belongs to Ant Group, whose blockchain unit released open source software for post-quantum proofs. We found no statement on 24 December 2026 that covers Alipay payments.",
+   "leads": [
+    {
+     "title": "TMTPost on AntChain, in Chinese",
+     "url": "https://www.tmtpost.com/agent/ai-article/24220"
+    }
+   ]
+  },
+  "wechat-pay": {
+   "checked": "2026-12-24",
+   "note": "WeChat Pay belongs to Tencent. Tencent Cloud plans post-quantum protection for its cloud products by 2029, as reported in December 2026. The report does not name WeChat Pay, and we found no statement that covers its payments.",
+   "leads": [
+    {
+     "title": "China Financial Information Network, 22 December 2026, in Chinese",
+     "url": "https://www.cnfin.com/gs-lb/detail/20261222/4512548_1.html"
+    }
+   ]
+  },
+  "tenpay": {
+   "checked": "2026-12-24",
+   "note": "Tenpay belongs to Tencent. Tencent Cloud plans post-quantum protection for its cloud products by 2029, as reported in December 2026. The report does not name Tenpay, and we found no statement that covers its payments.",
+   "leads": [
+    {
+     "title": "China Financial Information Network, 22 December 2026, in Chinese",
+     "url": "https://www.cnfin.com/gs-lb/detail/20261222/4512548_1.html"
+    }
+   ]
+  },
+  "flutterwave": {
+   "checked": "2026-12-24",
+   "note": "An outside scan in December 2026 saw a post-quantum key exchange on one Flutterwave address. A scan does not count as evidence here, and we found no statement of Flutterwave itself.",
+   "leads": [
+    {
+     "title": "API Tracker scan",
+     "url": "https://apitracker.io/post-quantum/flutterwave"
+    }
+   ]
+  },
+  "grab-financial": {
+   "checked": "2026-12-24",
+   "note": "An outside scan in December 2026 saw a post-quantum key exchange on one Grab address. A scan does not count as evidence here, and we found no statement of Grab itself.",
+   "leads": [
+    {
+     "title": "API Tracker scan",
+     "url": "https://apitracker.io/post-quantum/grab"
+    }
+   ]
+  },
+  "amazon-pay-india": {
+   "checked": "2026-12-24",
+   "note": "Amazon Web Services offers post-quantum connections for its own payment cryptography service since November 2025. That is a cloud product for others. We found no statement on 24 December 2026 that covers Amazon Pay in India.",
+   "leads": [
+    {
+     "title": "AWS, November 2025",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-payments-cryptography-post-quantum-data-transit"
+    }
+   ]
+  },
+  "paystack": {
+   "checked": "2026-12-24",
+   "note": "Paystack belongs to Stripe, which has a grade of its own. We found no statement on 24 December 2026 that covers the systems of Paystack.",
+   "leads": [
+    {
+     "title": "Stripe on post-quantum cryptography",
+     "url": "https://stripe.com/pqc"
+    }
+   ]
+  },
+  "afterpay": {
+   "checked": "2026-12-24",
+   "note": "Afterpay belongs to Block. We found no statement of either company about post-quantum work on 24 December 2026.",
+   "leads": []
+  },
+  "codi": {
+   "checked": "2026-12-24",
+   "note": "Banco de México runs CoDi. A search of the bank's site on 24 December 2026 found no document about post-quantum cryptography.",
+   "leads": []
+  },
+  "euronext-athens": {
+   "checked": "2026-12-24",
+   "note": "A search of the Euronext site on 24 December 2026 found only news about other companies, and no page about post-quantum work on the systems of the exchange in Athens.",
+   "leads": []
+  },
+  "euronext-dublin": {
+   "checked": "2026-12-24",
+   "note": "A search of the Euronext site on 24 December 2026 found only news about other companies, and no page about post-quantum work on the systems of the exchange in Dublin.",
+   "leads": []
+  },
+  "euronext-lisbon": {
+   "checked": "2026-12-24",
+   "note": "A search of the Euronext site on 24 December 2026 found only news about other companies, and no page about post-quantum work on the systems of the exchange in Lisbon.",
+   "leads": []
+  },
+  "borsa-italiana": {
+   "checked": "2026-12-24",
+   "note": "Borsa Italiana belongs to Euronext. A search of the Euronext site on 24 December 2026 found only news about other companies, and no page about post-quantum work on its exchange systems.",
+   "leads": []
+  },
+  "tokyo-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Japan Exchange Group, the owner, on 24 December 2026 found no page about post-quantum work on the systems of the Tokyo Stock Exchange.",
+   "leads": []
+  },
+  "osaka-exchange": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Japan Exchange Group, the owner, on 24 December 2026 found no page about post-quantum work on the systems of the Osaka Exchange.",
+   "leads": []
+  },
+  "japan-securities-clearing-corporation": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Japan Exchange Group, the owner, on 24 December 2026 found no page about post-quantum work on the systems of the clearing house.",
+   "leads": []
+  },
+  "paynow": {
+   "checked": "2026-12-24",
+   "note": "The Monetary Authority of Singapore and the banks published the plan for the next version of PayNow on 18 November 2026. The report has 195 pages and does not mention quantum computers. We found no other statement about PayNow.",
+   "leads": [
+    {
+     "title": "PayNow Generation 2 report, November 2026",
+     "url": "https://www.mas.gov.sg/-/media/PayNow-Gen2-Phase-2/PayNow-Gen2-Phase-2-report.pdf"
+    }
+   ]
+  },
+  "jcb": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of JCB about post-quantum work.",
+   "leads": []
+  },
+  "zelle": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Zelle or Early Warning Services about post-quantum work.",
+   "leads": []
+  },
+  "cips": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of CIPS about post-quantum work.",
+   "leads": []
+  },
+  "shenzhen-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Shenzhen Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "korea-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Korea Exchange about post-quantum work.",
+   "leads": []
+  },
+  "bolsa-mexicana-de-valores": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Bolsa Mexicana de Valores about post-quantum work.",
+   "leads": []
+  },
+  "johannesburg-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Johannesburg Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "saudi-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Saudi Exchange about post-quantum work.",
+   "leads": []
+  },
+  "abu-dhabi-securities-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Abu Dhabi Securities Exchange about post-quantum work.",
+   "leads": []
+  },
+  "dubai-financial-market": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Dubai Financial Market about post-quantum work.",
+   "leads": []
+  },
+  "borsa-istanbul": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Borsa Istanbul about post-quantum work.",
+   "leads": []
+  },
+  "indonesia-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Indonesia Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "stock-exchange-of-thailand": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Stock Exchange of Thailand about post-quantum work.",
+   "leads": []
+  },
+  "warsaw-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Warsaw Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "m-pesa": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of M-Pesa about post-quantum work.",
+   "leads": []
+  },
+  "gcash": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of GCash about post-quantum work.",
+   "leads": []
+  },
+  "checkout-com": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Checkout.com about post-quantum work.",
+   "leads": []
+  },
+  "rapyd": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Rapyd about post-quantum work.",
+   "leads": []
+  },
+  "dlocal": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of dLocal about post-quantum work.",
+   "leads": []
+  },
+  "ebanx": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of EBANX about post-quantum work.",
+   "leads": []
+  },
+  "npci-international": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of NPCI International about post-quantum work.",
+   "leads": []
+  },
+  "payu": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of PayU about post-quantum work.",
+   "leads": []
+  },
+  "cashfree": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Cashfree about post-quantum work.",
+   "leads": []
+  },
+  "ccavenue": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of CCAvenue about post-quantum work.",
+   "leads": []
+  },
+  "mobikwik": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Mobikwik about post-quantum work.",
+   "leads": []
+  },
+  "freecharge": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Freecharge about post-quantum work.",
+   "leads": []
+  },
+  "dalian-commodity-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Dalian Commodity Exchange about post-quantum work.",
+   "leads": []
+  },
+  "zhengzhou-commodity-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Zhengzhou Commodity Exchange about post-quantum work.",
+   "leads": []
+  },
+  "china-securities-depository-and-clearing": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of China Securities Depository and Clearing about post-quantum work.",
+   "leads": []
+  },
+  "shanghai-clearing-house": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Shanghai Clearing House about post-quantum work.",
+   "leads": []
+  },
+  "japan-securities-depository-center": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Japan Securities Depository Center about post-quantum work.",
+   "leads": []
+  },
+  "boj-net": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of BOJ-NET about post-quantum work.",
+   "leads": []
+  },
+  "nigerian-exchange-group": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Nigerian Exchange Group about post-quantum work.",
+   "leads": []
+  },
+  "nairobi-securities-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Nairobi Securities Exchange about post-quantum work.",
+   "leads": []
+  },
+  "egyptian-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Egyptian Exchange about post-quantum work.",
+   "leads": []
+  },
+  "tel-aviv-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Tel Aviv Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "bolsas-y-mercados-argentinos": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of BYMA, the Argentine exchange about post-quantum work.",
+   "leads": []
+  },
+  "bolsa-de-santiago": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Bolsa de Santiago about post-quantum work.",
+   "leads": []
+  },
+  "bolsa-de-valores-de-colombia": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Bolsa de Valores de Colombia about post-quantum work.",
+   "leads": []
+  },
+  "philippine-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Philippine Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "ho-chi-minh-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Ho Chi Minh Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "pakistan-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Pakistan Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "dhaka-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Dhaka Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "colombo-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Colombo Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "qatar-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Qatar Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "boursa-kuwait": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Boursa Kuwait about post-quantum work.",
+   "leads": []
+  },
+  "casablanca-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Casablanca Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "budapest-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Budapest Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "prague-stock-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of the Prague Stock Exchange about post-quantum work.",
+   "leads": []
+  },
+  "wiener-boerse": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Wiener Börse about post-quantum work.",
+   "leads": []
+  },
+  "astana-international-exchange": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Astana International Exchange about post-quantum work.",
+   "leads": []
+  },
+  "elo": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Elo about post-quantum work.",
+   "leads": []
+  },
+  "hipercard": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Hipercard about post-quantum work.",
+   "leads": []
+  },
+  "picpay": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of PicPay about post-quantum work.",
+   "leads": []
+  },
+  "pagseguro": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of PagSeguro about post-quantum work.",
+   "leads": []
+  },
+  "stone": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Stone about post-quantum work.",
+   "leads": []
+  },
+  "qris": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of QRIS about post-quantum work.",
+   "leads": []
+  },
+  "gopay": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of GoPay about post-quantum work.",
+   "leads": []
+  },
+  "ovo": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of OVO about post-quantum work.",
+   "leads": []
+  },
+  "dana": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of DANA about post-quantum work.",
+   "leads": []
+  },
+  "nets": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of NETS about post-quantum work.",
+   "leads": []
+  },
+  "fast": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of FAST about post-quantum work.",
+   "leads": []
+  },
+  "touch-n-go": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Touch 'n Go about post-quantum work.",
+   "leads": []
+  },
+  "maya": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Maya about post-quantum work.",
+   "leads": []
+  },
+  "instapay": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of InstaPay about post-quantum work.",
+   "leads": []
+  },
+  "napas": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of NAPAS about post-quantum work.",
+   "leads": []
+  },
+  "momo": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of MoMo about post-quantum work.",
+   "leads": []
+  },
+  "lakala": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Lakala about post-quantum work.",
+   "leads": []
+  },
+  "kakao-pay": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Kakao Pay about post-quantum work.",
+   "leads": []
+  },
+  "paypay": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of PayPay about post-quantum work.",
+   "leads": []
+  },
+  "rakuten-pay": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Rakuten Pay about post-quantum work.",
+   "leads": []
+  },
+  "zengin": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Zengin about post-quantum work.",
+   "leads": []
+  },
+  "tyro": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Tyro about post-quantum work.",
+   "leads": []
+  },
+  "interswitch": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Interswitch about post-quantum work.",
+   "leads": []
+  },
+  "nibss": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of NIBSS about post-quantum work.",
+   "leads": []
+  },
+  "payshap": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of PayShap about post-quantum work.",
+   "leads": []
+  },
+  "yoco": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Yoco about post-quantum work.",
+   "leads": []
+  },
+  "mtn-momo": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of MTN MoMo about post-quantum work.",
+   "leads": []
+  },
+  "ghipss": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of GhIPSS about post-quantum work.",
+   "leads": []
+  },
+  "fawry": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Fawry about post-quantum work.",
+   "leads": []
+  },
+  "instapay-egypt": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of InstaPay Egypt about post-quantum work.",
+   "leads": []
+  },
+  "tabby": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Tabby about post-quantum work.",
+   "leads": []
+  },
+  "papara": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Papara about post-quantum work.",
+   "leads": []
+  },
+  "fast-turkey": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of FAST Turkey about post-quantum work.",
+   "leads": []
+  },
+  "raast": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Raast about post-quantum work.",
+   "leads": []
+  },
+  "jazzcash": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of JazzCash about post-quantum work.",
+   "leads": []
+  },
+  "easypaisa": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Easypaisa about post-quantum work.",
+   "leads": []
+  },
+  "bkash": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of bKash about post-quantum work.",
+   "leads": []
+  },
+  "nagad": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Nagad about post-quantum work.",
+   "leads": []
+  },
+  "ual": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Ualá about post-quantum work.",
+   "leads": []
+  },
+  "modo": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Modo about post-quantum work.",
+   "leads": []
+  },
+  "nequi": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Nequi about post-quantum work.",
+   "leads": []
+  },
+  "bre-b": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Bre-B about post-quantum work.",
+   "leads": []
+  },
+  "yape": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Yape about post-quantum work.",
+   "leads": []
+  },
+  "plin": {
+   "checked": "2026-12-24",
+   "note": "Searched on 24 December 2026. We found no statement of Plin about post-quantum work.",
+   "leads": []
   }
  }
 }
