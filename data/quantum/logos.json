@@ -4100,6 +4100,109 @@
   },
   "bankid-sweden": {
    "qid": null
+  },
+  "huntington-bancshares": {
+   "qid": "Q798819",
+   "label": "Huntington Bancshares",
+   "description": "bank holding company headquartered in Ohio",
+   "website": "https://www.huntington.com/",
+   "domain": "huntington.com"
+  },
+  "zions-bancorporation": {
+   "qid": "Q205378",
+   "label": "Zions Bancorporation",
+   "description": "company",
+   "website": "http://www.zionsbancorporation.com/",
+   "domain": "zionsbancorporation.com"
+  },
+  "regions-financial": {
+   "qid": "Q917131",
+   "label": "Regions Financial Corporation",
+   "description": "American bank holding company",
+   "website": "https://www.regions.com/",
+   "domain": "regions.com"
+  },
+  "keycorp": {
+   "qid": null
+  },
+  "m-and-t-bank": {
+   "qid": "Q3272257",
+   "label": "M&T Bank",
+   "description": "American bank holding company",
+   "website": "https://www3.mtb.com/",
+   "domain": "www3.mtb.com"
+  },
+  "swissquote": {
+   "qid": "Q142437206",
+   "label": "Swissquote Bank Europe",
+   "description": "crypto asset service provider in EU",
+   "website": "https://www.swissquote.com/en-lu/private",
+   "domain": "swissquote.com"
+  },
+  "zerohash": {
+   "qid": "Q137779200",
+   "label": "zerohash europe",
+   "description": "crypto asset service provider in EU",
+   "website": "https://zerohash.com/eu",
+   "domain": "zerohash.com"
+  },
+  "securitize": {
+   "qid": "Q113003140",
+   "label": "Securitize, Inc.",
+   "description": "financial technology company",
+   "website": "https://securitize.io/",
+   "domain": "securitize.io"
+  },
+  "tangem": {
+   "qid": null
+  },
+  "trust-wallet": {
+   "qid": "Q136330662",
+   "label": "Trust Wallet",
+   "description": "cryptocurrency wallet",
+   "website": null,
+   "domain": null
+  },
+  "consensys": {
+   "qid": "Q24192769",
+   "label": "Consensys",
+   "description": "blockchain software technology company",
+   "website": "https://www.consensys.net/",
+   "domain": "consensys.net"
+  },
+  "bitmine": {
+   "qid": "Q137983503",
+   "label": "BitMine Immersion",
+   "description": "publicly traded cryptocurrency firm",
+   "website": "https://www.bitminetech.io/",
+   "domain": "bitminetech.io"
+  },
+  "fidelity-digital-assets": {
+   "qid": null
+  },
+  "figure": {
+   "qid": null
+  },
+  "21shares": {
+   "qid": "Q133539823",
+   "label": "21Shares",
+   "description": "Cryptocurrency company",
+   "website": "http://www.21shares.com/en-ch",
+   "domain": "21shares.com"
+  },
+  "ambire": {
+   "qid": "Q141549508",
+   "label": "Ambire Wallet",
+   "description": "Web3 wallet for Ethereum and EVM chains",
+   "website": null,
+   "domain": null
+  },
+  "nexi": {
+   "qid": "Q3803598",
+   "label": "Nexi",
+   "description": "Italian bank",
+   "website": "https://www.nexigroup.com/",
+   "domain": "nexigroup.com"
   }
  }
 }

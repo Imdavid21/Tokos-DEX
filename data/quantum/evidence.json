@@ -39,7 +39,7 @@
   "Testnet or accepted spec",
   "Opt-in on mainnet",
   "Default",
-  "Legacy sunset"
+  "Legacy keys switched off, or never accepted"
  ],
  "evidenceDate": "2026-12-04",
  "statusKey": {

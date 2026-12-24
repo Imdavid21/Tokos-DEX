@@ -33,20 +33,6 @@
     }
    ]
   },
-  "rbc": {
-   "checked": "2026-12-09",
-   "note": "RBC publishes thought leadership urging firms to start post-quantum migration and has a quantum technologies strategy. Search summaries describe an RBC quantum safe programme, but we could not find it stated on an RBC page we could read.",
-   "leads": [
-    {
-     "title": "Harvest now, decrypt later (RBC Thought Leadership)",
-     "url": "https://www.rbc.com/en/thought-leadership/disruptors/harvest-now-decrypt-later-the-quantum-eras-encryption-challenge/"
-    },
-    {
-     "title": "RBC quantum technologies strategy",
-     "url": "https://www.rbc.com/newsroom/news/article.html?article=126155"
-    }
-   ]
-  },
   "mufg": {
    "checked": "2026-12-09",
    "note": "A search of its group websites in English on 9 December 2026 found no document on a post-quantum migration programme.",
@@ -62,15 +48,15 @@
    "note": "A search of its group websites in English on 9 December 2026 found no document on a post-quantum migration programme.",
    "leads": []
   },
-  "american-express": {
-   "checked": "2026-12-09",
-   "note": "A search of americanexpress.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
-  },
   "charles-schwab": {
-   "checked": "2026-12-09",
-   "note": "Only market commentary on quantum risk turned up. A search of schwab.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-23",
+   "note": "Only market commentary turned up, where Schwab reports quantum news to investors. On 23 December 2026 its careers site returned no listing for quantum or cryptography, and SEC full text search showed no Schwab filing since December 2025 that contains the word quantum. A third party transcript of its talk at a Goldman Sachs conference on 8 December 2026 mentions neither quantum computing nor encryption. We found no statement on its own post-quantum migration.",
+   "leads": [
+    {
+     "title": "Charles Schwab at the Goldman Sachs conference, 8 December 2026, third party transcript",
+     "url": "https://stockanalysis.com/stocks/schw/transcripts/808110-goldman-sachs-2026-u-s-financial-services-conference/"
+    }
+   ]
   },
   "commonwealth-bank": {
    "checked": "2026-12-09",
@@ -78,12 +64,24 @@
    "leads": []
   },
   "td-bank": {
-   "checked": "2026-12-09",
-   "note": "Its client cyber trends report advises firms to inventory cryptography and pilot NIST post-quantum algorithms. It does not describe TD’s own programme.",
+   "checked": "2026-12-23",
+   "note": "TD's 2026 annual report says that advances in quantum computing may, over time, affect how well some cryptographic methods protect information and systems, which is risk language and not a plan. A TD report for commercial clients advises firms to inventory cryptographic assets and start piloting NIST-approved post-quantum algorithms, and it does not describe TD's own work. We found no statement on TD's own migration in a web search, its SEC filings or its careers board on 23 December 2026.",
    "leads": [
+    {
+     "title": "TD 2026 Annual Report",
+     "url": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2026/q4/2026-annual-report-en.pdf"
+    },
     {
      "title": "TD cyber trends report",
      "url": "https://stories.td.com/us/en/article/cyber-trends-report"
+    },
+    {
+     "title": "OSFI letter of 11 December 2026 on accelerating post-quantum migration",
+     "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration"
+    },
+    {
+     "title": "Third party scan of 100 banks for hybrid key exchange, 15 December 2026, not counted as evidence",
+     "url": "https://www.postquantumsecurity.org/trackers/bank-adoption.html"
     }
    ]
   },
@@ -163,19 +161,44 @@
    "leads": []
   },
   "bmo": {
-   "checked": "2026-12-09",
-   "note": "A search of bmo.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
-  },
-  "scotiabank": {
-   "checked": "2026-12-09",
-   "note": "A search of scotiabank.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-23",
+   "note": "BMO set up an Institute for Applied Artificial Intelligence & Quantum in April 2026 and says it was the first Canadian bank to join the IBM Quantum Network. The release is about AI and quantum computing and does not mention cryptography. We found no statement on BMO's own post-quantum migration in a web search, its SEC filings or its careers board on 23 December 2026. BMO's own website and newsroom refused our requests, so we read the release on PR Newswire.",
+   "leads": [
+    {
+     "title": "BMO Establishes Institute for Applied Artificial Intelligence & Quantum",
+     "url": "https://www.prnewswire.com/news-releases/bmo-establishes-institute-for-applied-artificial-intelligence--quantum-302737508.html"
+    },
+    {
+     "title": "OSFI letter of 11 December 2026 on accelerating post-quantum migration",
+     "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration"
+    },
+    {
+     "title": "Third party scan of 100 banks for hybrid key exchange, 15 December 2026, not counted as evidence",
+     "url": "https://www.postquantumsecurity.org/trackers/bank-adoption.html"
+    }
+   ]
   },
   "cibc": {
-   "checked": "2026-12-09",
-   "note": "CIBC Innovation Banking lists Keyfactor, a quantum safe PKI vendor, in its portfolio. That is a client relationship, not CIBC’s own plan. A search of cibc.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-23",
+   "note": "CIBC wrote on 2 November 2026 that it is considering cybersecurity as part of its quantum work, because a powerful quantum computer could break some of today's encryption. That is awareness and not a plan. The text of its 2026 annual report mentions neither quantum computing nor cryptography. We found no statement on CIBC's own post-quantum migration in a web search, its SEC filings or its careers board on 23 December 2026.",
+   "leads": [
+    {
+     "title": "As a world leader in quantum computing, Canada is well-positioned for the coming quantum revolution",
+     "url": "https://thoughtleadership.cibc.com/article/as-a-world-leader-in-quantum-computing-canada-is-well-positioned-for-the-coming-quantum-revolution/"
+    },
+    {
+     "title": "CIBC Annual Report 2026",
+     "url": "https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/2026/ar-26-en.pdf"
+    },
+    {
+     "title": "OSFI letter of 11 December 2026 on accelerating post-quantum migration",
+     "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration"
+    },
+    {
+     "title": "Third party scan of 100 banks for hybrid key exchange, 15 December 2026, not counted as evidence",
+     "url": "https://www.postquantumsecurity.org/trackers/bank-adoption.html"
+    }
+   ]
   },
   "westpac": {
    "checked": "2026-12-09",
@@ -257,15 +280,23 @@
    "note": "A search of robinhood.com on 9 December 2026 found no document on a post-quantum migration programme.",
    "leads": []
   },
-  "nubank": {
-   "checked": "2026-12-09",
-   "note": "A search of nubank.com.br on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
-  },
   "itau-unibanco": {
-   "checked": "2026-12-09",
-   "note": "A search of itau.com.br on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-23",
+   "note": "Itaú's head of quantum technologies, Samuraí Brito, said in a press interview published on 31 August 2026 that the bank is preparing its cryptographic inventory, mapping possible weaknesses and starting to adopt new cryptographic protocols. The interview with Convergência Digital was at the Febraban Tech 2026 event. The FAPESP news agency also reports that the bank's research institute has a university project on implementing post-quantum cryptography. We found no Itaú document that says this in a web search or its SEC filings on 23 December 2026, and several Itaú pages refused our request.",
+   "leads": [
+    {
+     "title": "Convergência Digital interview with the head of quantum technologies at Itaú (Portuguese)",
+     "url": "https://convergenciadigital.com.br/inovacao/itau-reforca-time-de-computacao-quantica-para-combate-as-fraudes/"
+    },
+    {
+     "title": "Agência FAPESP on quantum research at Itaú (Portuguese)",
+     "url": "https://agencia.fapesp.br/computacao-quantica-exige-preparacao-estrategica-antes-da-adocao-comercial/59094"
+    },
+    {
+     "title": "Third party scan of 100 banks for hybrid key exchange, 15 December 2026, not counted as evidence",
+     "url": "https://www.postquantumsecurity.org/trackers/bank-adoption.html"
+    }
+   ]
   },
   "nordea": {
    "checked": "2026-12-23",
@@ -337,16 +368,28 @@
    ]
   },
   "bank-of-england": {
-   "checked": "2026-12-09",
-   "note": "With the PRA and FCA, the Bank published effective practices on quantum cyber risk for firms in November 2026, and it co-chairs the G7 Cyber Expert Group behind a 2026 sector roadmap. A plan for its own systems, such as RTGS and CHAPS, was not found.",
+   "checked": "2026-12-23",
+   "note": "The Bank's annual update on RTGS and CHAPS of 1 December 2026 says it will engage participants further in early 2027 on changes they will need to make as it manages quantum threats to RTGS. It does not name post-quantum cryptography, a scope or a migration date, so it is not a plan yet. The rest is guidance to others, such as the Financial Policy Committee record of 26 November 2026, which calls an orderly move to quantum-resistant cryptography a priority and wants the firms with the greatest systemic impact ahead of the national dates of 2028, 2031 and 2035. We found no statement on a migration or a cryptographic inventory of the Bank's own systems.",
    "leads": [
     {
-     "title": "Effective practices: quantum computing (PRA, FCA, Bank of England)",
+     "title": "RTGS and CHAPS annual update 2026",
+     "url": "https://www.bankofengland.co.uk/report/2026/annual-update-2026"
+    },
+    {
+     "title": "Financial Policy Committee Record, November 2026",
+     "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2026/november-2026"
+    },
+    {
+     "title": "First meeting of the Systemic Resilience Council",
+     "url": "https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council"
+    },
+    {
+     "title": "Effective practices: Cyber risk and resilience management relating to quantum computing",
      "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-quantum-computing"
     },
     {
-     "title": "G7 Cyber Expert Group quantum roadmap",
-     "url": "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf"
+     "title": "The Bank of England's approach to innovation in artificial intelligence, distributed ledger technology, and quantum computing",
+     "url": "https://www.bankofengland.co.uk/report/2025/the-boes-approach-to-innovation-in-ai-dlt-quantum-computing"
     }
    ]
   },
@@ -373,16 +416,6 @@
     {
      "title": "Post-Quantum Cryptography Security Engineer at PNC, closed listing on a job board",
      "url": "https://builtin.com/job/cryptographic-key-management-hsm-security-engineer/6225178"
-    }
-   ]
-  },
-  "state-street": {
-   "checked": "2026-12-09",
-   "note": "State Street published a November 2026 article on post-quantum readiness for digital asset custodians and says it hosted an educational webinar in May. The article gives guidance to custodians and describes no State Street migration programme, so it is not graded. Job listings for a cryptographic agility engineer exist on third party boards.",
-   "leads": [
-    {
-     "title": "Post-quantum readiness: what digital asset custodians can do today, State Street, November 2026",
-     "url": "https://www.statestreet.com/au/en/insights/digital-digest-november-2026-post-quantum"
     }
    ]
   },
@@ -437,12 +470,20 @@
    "leads": []
   },
   "us-bancorp": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no U.S. Bancorp page, filing or release about a post-quantum programme. Sector level material exists, such as the Treasury quantum readiness task force and CSIS analysis of U.S. bank supervision, but it does not describe this bank.",
+   "checked": "2026-12-23",
+   "note": "A U.S. Bank careers listing of 21 December 2026 asks that one internal AI governance platform be designed for post-quantum readiness. That is a design requirement for one system and not a migration role, so there is no stage. Asked about risks from AI and quantum computing at a Goldman Sachs conference on 9 December 2026, its chief executive said the cyber programme had been upgraded in scope, scale, pace and funding, according to a third party transcript, and the answer does not mention encryption. We found no statement on its own post-quantum migration on its investor site, in its 2025 annual report or in its 2026 proxy statement.",
    "leads": [
     {
-     "title": "CSIS: Is the U.S. banking system ready for a post-quantum future?",
-     "url": "https://www.csis.org/analysis/us-banking-system-ready-post-quantum-future"
+     "title": "Agentic Governance Architect Lead, U.S. Bank careers, 21 December 2026",
+     "url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chicago-IL/Agentic-Governance-Architect-Lead_2026-0037721"
+    },
+    {
+     "title": "U.S. Bancorp at the Goldman Sachs conference, 9 December 2026, third party transcript",
+     "url": "https://stockanalysis.com/stocks/usb/transcripts/824696-goldman-sachs-2026-u-s-financial-services-conference/"
+    },
+    {
+     "title": "How JPMorgan, Wells Fargo and others prioritize cyber defenses, Banking Dive, 11 December 2026",
+     "url": "https://www.bankingdive.com/news/jpmorgan-wells-fargo-bofa-capital-one-cyber-defenses-spending-ai/877049/"
     }
    ]
   },
@@ -577,21 +618,34 @@
    ]
   },
   "truist": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Truist page, filing or release about a post-quantum programme.",
-   "leads": []
-  },
-  "national-bank-of-canada": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. A bank employee is listed as a contributor to the Europol report and an FS-ISAC timelines paper, which shows industry participation and not the bank's own migration status. Its regulator, OSFI, recommends quantum readiness across systems by 2035. We found no National Bank of Canada programme page.",
+   "checked": "2026-12-23",
+   "note": "We found no statement on its own post-quantum migration. On 23 December 2026 its careers site returned no listing for the word quantum, and SEC full text search showed no Truist filing since December 2025 with the words post-quantum. A third party transcript of its talk at a Goldman Sachs conference on 8 December 2026 mentions neither quantum computing nor encryption.",
    "leads": [
     {
-     "title": "OSFI technology risk bulletin on quantum readiness phases and timelines",
-     "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines"
+     "title": "Truist at the Goldman Sachs conference, 8 December 2026, third party transcript",
+     "url": "https://stockanalysis.com/stocks/tfc/transcripts/808393-goldman-sachs-2026-u-s-financial-services-conference/"
+    }
+   ]
+  },
+  "national-bank-of-canada": {
+   "checked": "2026-12-23",
+   "note": "The bank's 2026 annual report says it is developing strategic partnerships, notably in post-quantum cybersecurity, alongside its investment in academic research. The Université de Sherbrooke names the bank as a partner of its research chair in post-quantum cybersecurity, a five year project worth more than 1.8 million Canadian dollars. This is research and not a migration plan. We found no statement on a migration of the bank's own systems in a web search or on its careers site on 23 December 2026.",
+   "leads": [
+    {
+     "title": "National Bank of Canada 2026 Annual Report",
+     "url": "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/assemblee-annuelle/2026/annual-report-2026.pdf"
     },
     {
-     "title": "Europol report on prioritising post-quantum migration in financial services",
-     "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf"
+     "title": "Université de Sherbrooke research chair in post-quantum cybersecurity (French)",
+     "url": "https://www.usherbrooke.ca/pole-cybersecurite/recherche/chaire-de-recherche-en-cybersecurite-post-quantique"
+    },
+    {
+     "title": "OSFI letter of 11 December 2026 on accelerating post-quantum migration",
+     "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration"
+    },
+    {
+     "title": "Third party scan of 100 banks for hybrid key exchange, 15 December 2026, not counted as evidence",
+     "url": "https://www.postquantumsecurity.org/trackers/bank-adoption.html"
     }
    ]
   },
@@ -862,20 +916,6 @@
     }
    ]
   },
-  "bradesco": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. Brazilian press reports a 2023 IBM Quantum Safe Explorer pilot on its Open Finance application and a December 2026 solution built with the University of Sao Paulo that combines classical and post-quantum mechanisms, tested on Java, Android, iOS and web. We could not find a page on the bank's own site, so this stays a note.",
-   "leads": [
-    {
-     "title": "Convergencia Digital: Bradesco and USP develop post-quantum cryptography (Portuguese)",
-     "url": "https://convergenciadigital.com.br/inovacao/bradesco-e-usp-desenvolvem-solucao-de-criptografia-pos-quantica/"
-    },
-    {
-     "title": "MobileTime: Bradesco post-quantum (Portuguese)",
-     "url": "https://www.mobiletime.com.br/noticias/07/12/2026/bradesco-pos-quantica/"
-    }
-   ]
-  },
   "banorte": {
    "checked": "2026-12-09",
    "note": "Searched on 9 December 2026. We found no Banorte statement about post-quantum work.",
@@ -1063,6 +1103,280 @@
     {
      "title": "MetaMask Security: Is MetaMask Safe to Use?",
      "url": "https://metamask.com/security"
+    }
+   ]
+  },
+  "banco-do-brasil": {
+   "checked": "2026-12-23",
+   "note": "Banco do Brasil and the innovation centre CESAR held an event on cyber defence in the quantum era on 23 April 2026. In the announcement a bank executive says the bank has a responsibility to lead that debate. A digital security specialist of the bank also spoke in general terms about the post-quantum transition on a conference panel on 10 September 2026. We found no statement on a migration of the bank's own systems in a web search on 23 December 2026.",
+   "leads": [
+    {
+     "title": "CESAR on the quantum era security event with Banco do Brasil (Portuguese)",
+     "url": "https://cesar.org.br/w/cesar-e-banco-do-brasil-debatem-o-futuro-da-seguranca-digital-na-era-quantica-em-evento-inedito-em-brasilia/"
+    },
+    {
+     "title": "Convergência Digital on the Tech Bank Forum panel (Portuguese)",
+     "url": "https://convergenciadigital.com.br/inovacao/computacao-quantica-todo-cuidado-sera-pouco-para-evitar-ataques-em-escala/"
+    },
+    {
+     "title": "Third party scan of 100 banks for hybrid key exchange, 15 December 2026, not counted as evidence",
+     "url": "https://www.postquantumsecurity.org/trackers/bank-adoption.html"
+    }
+   ]
+  },
+  "huntington-bancshares": {
+   "checked": "2026-12-23",
+   "note": "Its chief executive told a Goldman Sachs conference on 9 December 2026 that Huntington has worked on quantum readiness for a couple of years, meets on it every week and has moved its target to be ready from 2028 to 2027, according to a third party transcript. Huntington's investor site carries an audio recording of that talk but no transcript, so the statement does not set a stage yet. We found no post-quantum work described in its 2025 annual report or 2026 proxy statement, and no such role on its careers site on 23 December 2026.",
+   "leads": [
+    {
+     "title": "Huntington at the Goldman Sachs conference, 9 December 2026, third party transcript",
+     "url": "https://stockanalysis.com/stocks/hban/transcripts/824503-goldman-sachs-2026-u-s-financial-services-conference/"
+    },
+    {
+     "title": "Goldman Sachs 2026 Financial Services Conference, Huntington investor site with audio recording",
+     "url": "https://ir.huntington.com/news-presentations/events-and-presentations/detail/20261209-goldman-sachs-2026-financial-services-conference"
+    }
+   ]
+  },
+  "keycorp": {
+   "checked": "2026-12-23",
+   "note": "Its chief executive told a Goldman Sachs conference on 8 December 2026 that an NSA announcement had changed the climate on cryptography, that KeyCorp was already on a path and will now move faster, and that other work may be put on hold, according to a third party transcript. Banking Dive reported the same talk on 11 December 2026 and described the work as quantum readiness. KeyCorp's investor site carries the slides of the talk, which do not cover the subject, and no official transcript was found. We found no post-quantum statement in its 2025 annual report, in its 2026 proxy statement or on its careers site.",
+   "leads": [
+    {
+     "title": "KeyCorp at the Goldman Sachs conference, 8 December 2026, third party transcript",
+     "url": "https://stockanalysis.com/stocks/key/transcripts/823228-goldman-sachs-2026-u-s-financial-services-conference/"
+    },
+    {
+     "title": "How JPMorgan, Wells Fargo and others prioritize cyber defenses, Banking Dive, 11 December 2026",
+     "url": "https://www.bankingdive.com/news/jpmorgan-wells-fargo-bofa-capital-one-cyber-defenses-spending-ai/877049/"
+    },
+    {
+     "title": "KeyCorp slides for the Goldman Sachs conference, 8 December 2026",
+     "url": "https://s23.q4cdn.com/646737342/files/doc_events/2026/Dec/08/Goldman-Sachs-Conference-Presentation-vF.pdf"
+    }
+   ]
+  },
+  "m-and-t-bank": {
+   "checked": "2026-12-23",
+   "note": "An M&T Bank careers listing of 11 December 2026 asks a lead encryption engineer to include post-quantum cryptography when improving its encryption and certificate services. It is a general encryption role and names no migration programme, so there is no stage. Its supplier Keyfactor says in a case study that a cryptographic inventory helps M&T plan for post-quantum cryptography, and an M&T vice president spoke on the subject in a Keyfactor webinar in March 2025. We found no statement by M&T itself that its own migration is under way.",
+   "leads": [
+    {
+     "title": "Lead Encryption Engineer, M&T Bank careers, 11 December 2026",
+     "url": "https://mtb.wd5.myworkdayjobs.com/MTB/job/Remote-USA/Lead-Encryption-Engineer_R92882"
+    },
+    {
+     "title": "M&T Bank Takes Control of its Cryptography with the Keyfactor Platform, Keyfactor case study",
+     "url": "https://www.keyfactor.com/customers/mt-bank-achieves-full-certificate-visibility-with-cloud-based-pki/"
+    },
+    {
+     "title": "Taking Your First Steps Toward the Quantum Future, Keyfactor webinar, March 2025",
+     "url": "https://www.brighttalk.com/webcast/17778/639477"
+    }
+   ]
+  },
+  "securitize": {
+   "checked": "2026-12-23",
+   "note": "On 15 December 2026 RedStone announced that it had delivered fund price data signed with ML-DSA to Ethereum's Sepolia test network in partnership with Securitize, for funds tokenized by Securitize such as BlackRock's BUIDL. RedStone built and signs the feeds, and it says that the funds and their smart contracts are unchanged. Securitize's chief executive is quoted in the release and calls post-quantum protection for fund data part of keeping tokenized assets secure. We found no statement by Securitize about changes to its own systems or keys.",
+   "leads": [
+    {
+     "title": "Securitize Tokenized Funds Get Post-Quantum NAV Feeds From RedStone",
+     "url": "https://www.redstone.finance/blog/securitize-tokenized-funds-get-post-quantum-nav-feeds-from-redstone/"
+    },
+    {
+     "title": "RedStone to Deliver Post-Quantum-Signed Data to Ethereum, Starting With Securitize Tokenized Funds",
+     "url": "https://thequantuminsider.com/2026/12/15/redstone-to-deliver-post-quantum-signed-data-to-ethereum-starting-with-securitize-tokenized-funds/"
+    }
+   ]
+  },
+  "trust-wallet": {
+   "checked": "2026-12-23",
+   "note": "Trust Wallet published a joint statement on post-quantum readiness on 14 December 2026 that names 21 other firms and networks. The group commits to assess where it depends on cryptography that is at risk and to prepare support for new signature schemes as networks become ready. The statement gives no dates and no work that is specific to Trust Wallet. We found no migration plan of its own.",
+   "leads": [
+    {
+     "title": "Joint Statement on Post-Quantum Readiness",
+     "url": "https://trustwallet.com/blog/company/joint-post-quantum-readiness-statement"
+    }
+   ]
+  },
+  "fidelity-digital-assets": {
+   "checked": "2026-12-23",
+   "note": "Fidelity Digital Assets wrote on 9 December 2026 that it has a post-quantum working group that is assessing and making plans for further changes. It says that most eligible assets in its custody have public keys shielded from the blockchain, which hides the keys but is not post-quantum signing. On 7 December it was one of nine firms in the Bitcoin Security Consortium that pledged to prepare their internal systems for new Bitcoin signatures, according to press reports of the group's post. We found no published plan with a scope or a date.",
+   "leads": [
+    {
+     "title": "Securing Digital Assets: A Look at the Industry's Response to Quantum and AI Concerns",
+     "url": "https://www.fidelitydigitalassets.com/research-and-insights/securing-digital-assets-look-industrys-response-quantum-and-ai-concerns"
+    },
+    {
+     "title": "BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures",
+     "url": "https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum"
+    },
+    {
+     "title": "Bitcoin Security Consortium post of 7 December 2026",
+     "url": "https://x.com/BTCconsortium/status/2129956288943505855"
+    }
+   ]
+  },
+  "21shares": {
+   "checked": "2026-12-23",
+   "note": "21Shares has published several explainers on quantum computing for investors, most recently on 3 and 9 December 2026. They cover the risk to Bitcoin and other networks. We found no statement about its own systems or about the custody of its funds.",
+   "leads": [
+    {
+     "title": "Can quantum computers break Bitcoin? What Anthropic's research found",
+     "url": "https://www.21shares.com/en-eu/insights/bitcoin-quantum-computing"
+    },
+    {
+     "title": "November’s sell-off, December’s quantum scare, and what it means for investors",
+     "url": "https://www.21shares.com/en-uk/insights/bitcoin-outlook-december-2026"
+    }
+   ]
+  },
+  "chaps": {
+   "checked": "2026-12-23",
+   "note": "The Bank of England, which runs CHAPS, said in its annual update of 1 December 2026 that it will engage participants further in early 2027 on changes they will need to make as it manages quantum threats to RTGS, the system that settles CHAPS payments. The update does not name post-quantum cryptography, a scope or a migration date. The CHAPS reference manual, the RTGS roadmap page and the industry forum summaries of June and October 2026 do not mention quantum computing. We found no statement on a post-quantum migration of CHAPS.",
+   "leads": [
+    {
+     "title": "RTGS and CHAPS annual update 2026",
+     "url": "https://www.bankofengland.co.uk/report/2026/annual-update-2026"
+    }
+   ]
+  },
+  "pay-uk": {
+   "checked": "2026-12-23",
+   "note": "An October 2026 report by the PQC Taskforce of the UK sector group CMORG says Pay.UK and Vocalink took part in a three month discovery exercise on hybrid post-quantum TLS for two internet-facing Bacs services, Bacstel-IP and the Payment Services Website. It found no immediate barriers in the services examined, made no changes to them and says it is not a migration plan for Bacs. Pay.UK's own documents name quantum computing as an emerging risk in the 2025 annual report and ask for a quantum-ready retail payments system in its consultation response of 8 September 2026. We found no Pay.UK statement on its own migration.",
+   "leads": [
+    {
+     "title": "Collaborative PQC Readiness Engagement",
+     "url": "https://www.cmorg.org.uk/sites/default/files/2026-10/Collaborative%20PQC%20Readiness%20Engagement%20v1.0%20-%20TLP%20CLEAR.pdf"
+    },
+    {
+     "title": "CMORG Handbook 2026",
+     "url": "https://www.cmorg.org.uk/sites/default/files/2026-11/CMORG%20Handbook%202026%20-%20Nov%202026%20-%20TLP%20Clear.pdf"
+    },
+    {
+     "title": "Pay.UK's response to RPIB consultation on the Design of the Future Retail Payments Infrastructure",
+     "url": "https://www.wearepay.uk/wp-content/uploads/2026/09/Pay.UKs-response-to-RPIB-consultation-on-the-Design-of-the-Future-Retail-Payments-Infrastructure.pdf"
+    },
+    {
+     "title": "Pay.UK Annual Report and Financial Statements 2025",
+     "url": "https://www.wearepay.uk/wp-content/uploads/2026/07/2025-Pay.UK-Annual-Report-and-Financial-Statements.pdf"
+    }
+   ]
+  },
+  "bacs": {
+   "checked": "2026-12-23",
+   "note": "Two internet-facing Bacs services, Bacstel-IP and the Payment Services Website, were the subject of a three month discovery exercise on hybrid post-quantum TLS that the PQC Taskforce of the UK sector group CMORG published in October 2026. It found no immediate barriers in the services examined. It looked at connections and not at signatures, made no changes and says it is not a migration plan for Bacs. We found no statement by Pay.UK, which runs Bacs, on a migration of the system.",
+   "leads": [
+    {
+     "title": "Collaborative PQC Readiness Engagement",
+     "url": "https://www.cmorg.org.uk/sites/default/files/2026-10/Collaborative%20PQC%20Readiness%20Engagement%20v1.0%20-%20TLP%20CLEAR.pdf"
+    },
+    {
+     "title": "CMORG Handbook 2026",
+     "url": "https://www.cmorg.org.uk/sites/default/files/2026-11/CMORG%20Handbook%202026%20-%20Nov%202026%20-%20TLP%20Clear.pdf"
+    }
+   ]
+  },
+  "riksbank": {
+   "checked": "2026-12-23",
+   "note": "On 8 December 2026 the Riksbank backed the call of the Swedish National Cyber Security Centre to speed up the move to post-quantum cryptography. Its survey of spring 2026 found too little management support at Swedish financial institutions and a risk that the work will not finish on time, and its stability report of 30 November 2026 asks them to prioritise it. This is guidance to others. We found no statement on its own systems, and the RIX participant instructions of November 2026 do not mention quantum computing.",
+   "leads": [
+    {
+     "title": "The Riksbank supports the NCSC's recommendation to accelerate the transition to post-quantum cryptography",
+     "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/notices/2026/the-riksbank-supports-the-ncscs-recommendation-to-accelerate-the-transition-to-post-quantum-cryptography/"
+    },
+    {
+     "title": "Financial Stability Report 2026:2",
+     "url": "https://www.riksbank.se/globalassets/media/rapporter/fsr/engelska/2026/261130/financial-stability-report-2026_2.pdf"
+    },
+    {
+     "title": "Financial Stability Report 2026:1",
+     "url": "https://www.riksbank.se/globalassets/media/rapporter/fsr/engelska/2026/260529/financial-stability-report-2026_1.pdf"
+    }
+   ]
+  },
+  "norges-bank": {
+   "checked": "2026-12-23",
+   "note": "Its Financial Infrastructure Report of 10 June 2026 says Norges Bank follows up post-quantum cryptography in its own systems and will do so when it supervises interbank systems and oversees the payment system. A staff blog of 18 December 2026 says the bank is also working on the move and that new systems will have to be quantum-safe, but the views there are the author's own. We found no plan, inventory, date or test for its own systems, such as its settlement system.",
+   "leads": [
+    {
+     "title": "Financial Infrastructure Report 2026",
+     "url": "https://www.norges-bank.no/en/news-events/publications/Financial-Infrastructure-Report/financial-infrastructure-2026/web-report-financial-infrastructure-2026/"
+    },
+    {
+     "title": "Kvanteteknologi, KI og kryptografi",
+     "url": "https://www.norges-bank.no/bankplassen/arkiv/2026/kvanteteknologi-ki-og-kryptografi/"
+    }
+   ]
+  },
+  "danmarks-nationalbank": {
+   "checked": "2026-12-23",
+   "note": "Its financial stability analysis of 26 May 2026 says preparations for quantum-safe cryptography in the financial sector should be strengthened and that it has started follow-up and knowledge sharing with the sector. Its oversight report of 4 May 2026 records talks with Nets, Mastercard Payment Services, Euronext Securities Copenhagen and Finance Denmark about quantum-safe encryption, and its survey of 25 November 2025 found that several key players could prepare better. This is oversight of others. We found no statement on its own systems.",
+   "leads": [
+    {
+     "title": "Globale spændinger, stigende boligpriser og cybertruslen dominerer risikobilledet",
+     "url": "https://www.nationalbanken.dk/media/ytda2stf/globale-spaendinger-stigende-boligpriser-og-cybertruslen-dominerer-risikobilledet.pdf"
+    },
+    {
+     "title": "Oversight of the financial infrastructure 2025",
+     "url": "https://www.nationalbanken.dk/media/pdchtixx/oversight-of-the-financial-infrastructure-2025.pdf"
+    },
+    {
+     "title": "Trusselsbilledet kræver vedvarende arbejde for at øge cyberrobustheden",
+     "url": "https://www.nationalbanken.dk/media/vkjhym2f/trusselsbilledet-kraever-vedvarende-arbejde-for-at-oege-cyberrobustheden.pdf"
+    }
+   ]
+  },
+  "bank-of-canada": {
+   "checked": "2026-12-23",
+   "note": "Slides shown by a speaker from the Bank of Canada at the ETSI and IQC quantum-safe conference on 17 June 2026, titled The Post Quantum Cryptography Transition at Bank of Canada, describe a phased migration that starts with governance and a cryptographic inventory. They say they are the speaker's own views and not those of the Bank. The Bank's letter of 17 December 2026 asks payment service providers to map their encryption and set priorities, and cites the Cyber Centre dates of 2031 and 2035. We found no Bank of Canada document on a migration of its own systems.",
+   "leads": [
+    {
+     "title": "Letter to industry: Preparing for threats to widely used cryptographic methods",
+     "url": "https://www.bankofcanada.ca/2026/12/letter-to-industry-preparing-for-threats-to-widely-used-cryptographic-methods/"
+    },
+    {
+     "title": "The Post Quantum Cryptography Transition at Bank of Canada",
+     "url": "https://www.etsi.org/wp-content/uploads/S25_Zheng.pdf"
+    }
+   ]
+  },
+  "bcb": {
+   "checked": "2026-12-23",
+   "note": "A coordinator in its regulation department said at an industry event on 25 March 2026 that the central bank is studying the effects on cryptography and does not yet have a full view, according to Finsiders Brasil. Its cyber security lead co-wrote a 2022 feasibility study on post-quantum signatures for Pix. Volumes I and II of its security manual for the national financial system, version 6.01 of 9 November 2026, build on RSA and do not mention post-quantum cryptography. We found no statement on a migration of its own systems.",
+   "leads": [
+    {
+     "title": "BC estuda regulação para IA e criptografia quântica",
+     "url": "https://finsidersbrasil.com.br/tecnologia-para-fintechs/bc-estuda-regulacao-para-ia-e-criptografia-quantica/"
+    },
+    {
+     "title": "Com apoio da Fenasbac, Banco Central, Brazil Quantum e Microsoft exploram o uso de criptografia pós-quântica para melhorar segurança do Sistema Pix",
+     "url": "https://news.microsoft.com/pt-br/com-apoio-da-fenasbac-banco-central-brazil-quantum-e-microsoft-exploram-o-uso-de-criptografia-pos-quantica-para-melhorar-seguranca-do-sistema-pix/"
+    },
+    {
+     "title": "Manual de Segurança do SFN, Volume I: Aspectos gerais de segurança, versão 6.01",
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.I%20-%20v6.01.pdf"
+    },
+    {
+     "title": "Manual de Segurança do SFN, Volume II: Segurança do Pix, versão 6.01",
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.II%20-%20v6.01.pdf"
+    }
+   ]
+  },
+  "pix": {
+   "checked": "2026-12-23",
+   "note": "A 2022 feasibility study by the Central Bank's cyber security lead and Brazil Quantum, with support from Microsoft, measured the post-quantum signature scheme Picnic on one computer and found that it did not yet fit the capacity and processing time that Pix needs. It was research and not a test on Pix systems. The Pix security manual, version 6.01 of 9 November 2026, signs messages with RSA and does not mention post-quantum cryptography. We found no migration plan for Pix.",
+   "leads": [
+    {
+     "title": "Com apoio da Fenasbac, Banco Central, Brazil Quantum e Microsoft exploram o uso de criptografia pós-quântica para melhorar segurança do Sistema Pix",
+     "url": "https://news.microsoft.com/pt-br/com-apoio-da-fenasbac-banco-central-brazil-quantum-e-microsoft-exploram-o-uso-de-criptografia-pos-quantica-para-melhorar-seguranca-do-sistema-pix/"
+    },
+    {
+     "title": "Análise da viabilidade de aplicação de métodos de criptografia pós-quântica aplicados ao sistema de pagamentos instantâneos brasileiro (Pix)",
+     "url": "https://cryptoid.com.br/wp-content/uploads/2022/04/criptografia-pos-quantica-pt.pdf"
+    },
+    {
+     "title": "Manual de Segurança do SFN, Volume II: Segurança do Pix, versão 6.01",
+     "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.II%20-%20v6.01.pdf"
     }
    ]
   }

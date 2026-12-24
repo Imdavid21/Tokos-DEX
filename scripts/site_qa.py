@@ -254,6 +254,9 @@ def part_ui(q, ents, by, base):
         check(len(pg.inner_text(".tip")) > 10, "a ring names itself on hover")
         pg.goto(base + "s/bank"); pg.select_option("[data-country]", "UK"); wait("location.search.includes('in=UK')")
         nuk = n(lambda e: e["sector"] == "bank" and e["country"] == "UK" and solid(e)) if pg.locator("[data-ev=own][aria-pressed=true]").count() else n(lambda e: e["sector"] == "bank" and e["country"] == "UK")
+        for _ in range(30):  # the address changes just before the list is drawn again
+            if rows() == nuk: break
+            pg.wait_for_timeout(100)
         check(rows() == nuk, "the country choice narrows banks", f"{rows()} vs {nuk}")
         pg.goto(base + "#/e/ethereum"); pg.wait_for_url("**/e/ethereum")
         check(True, "old hash links move to the path URL")

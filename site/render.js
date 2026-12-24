@@ -70,7 +70,7 @@ const rowOf = (e) => {
 };
 const statsOf = (s) => {
   const r = s ? ROWS.filter((x) => x.sector === s) : ROWS, ev = r.filter(solid);
-  return { rows: r, n: r.length, ev, at: (k) => ev.filter((x) => x.stage === k).sort(byValue), live: ev.filter((x) => x.stage >= 3).sort(byValue), none: r.length - ev.length, checked: r.filter((x) => !solid(x) && x.checked).length };
+  return { rows: r, n: r.length, ev, at: (k) => ev.filter((x) => x.stage === k).sort(byValue), live: ev.filter((x) => x.stage >= 3).sort(byValue), opt: ev.filter((x) => x.stage === 3 || x.stage === 4).sort(byValue), full: ev.filter((x) => x.stage === 5).sort(byValue), none: r.length - ev.length, checked: r.filter((x) => !solid(x) && x.checked).length };
 };
 
 /* ------------------------------------------------------------ the answer to one name, in sentences someone can quote */
@@ -79,11 +79,11 @@ const verdict = (e) => {
   const n = e.name, s = e.stage;
   if (isDefault(e)) return e.review ? `No public post-quantum plan found for ${n}.` : `No public post-quantum plan on file for ${n}.`;
   if (V.FOLLOWS[e.sector]) return s >= 3 ? `${n} lives on a chain where accounts can opt in to post-quantum keys.` : `${n} is not quantum safe yet.`;
-  if (!inst(e)) return [`${n} has no post-quantum plan yet.`, `${n} is not quantum safe yet.`, `${n} is not quantum safe yet.`, `${n} lets accounts opt in to post-quantum keys.`, `${n} uses post-quantum keys by default.`, `${n} has retired its old keys.`][s];
+  if (!inst(e)) return [`${n} has no post-quantum plan yet.`, `${n} is not quantum safe yet.`, `${n} is not quantum safe yet.`, `${n} lets accounts opt in to post-quantum keys.`, `${n} uses post-quantum keys by default.`, `${n} accepts only post-quantum signatures.`][s];
   return [`${n} has no post-quantum plan of its own yet.`, `${n} has a public post-quantum plan.`, `${n} is testing post-quantum cryptography.`, `${n} runs post-quantum cryptography in some systems.`, `${n} uses post-quantum cryptography by default in new systems.`, `${n} has retired its old algorithms.`][s];
 };
 const WHERE = {
-  chain: ["no plan of its own is public", "a plan or a draft is public", "a testnet runs or a specification is accepted", "an opt-in is live on mainnet", "it is the default for every account", "the old signatures are switched off"],
+  chain: ["no plan of its own is public", "a plan or a draft is public", "a testnet runs or a specification is accepted", "an opt-in is live on mainnet", "it is the default for every account", "only post-quantum signatures are accepted"],
   inst: ["no programme of its own is public", "a plan or a programme is public", "a pilot or a limited deployment is public", "some systems run it in production", "new systems use it by default", "the old algorithms are retired"],
 };
 const NO_FINDING = "That is a default, and not a finding that no programme exists.";
@@ -135,16 +135,16 @@ const HOME = { sector: "", ev: "own", sort: "stage", country: "", open: {} };
 const secs = (id) => `<nav class="secs" aria-label="Sectors"><a href="/"${id ? "" : ' aria-current="page"'}>Everyone</a>${V.ORDER.map((s) => `<a href="${U.sector(s)}"${s === id ? ' aria-current="page"' : ""}>${V.LABEL[s]} <small>${int(ROWS.filter((r) => r.sector === s).length)}</small></a>`).join("")}</nav>`;
 const lastMoves = (n) => (Q.changes ?? []).filter((c) => c.id && RBY.has(c.id) && ["stage", "grade", "evidence", "added"].includes(c.kind)).slice(0, n);
 const homeCopy = () => {
-  const n = ROWS.length, done = ROWS.filter((r) => r.stage === 5).length, live = ROWS.filter((r) => r.stage === 3 && V.own(r)), top = ROWS.filter((r) => r.stage > 3).length, last = (Q.changes ?? []).find((c) => c.kind === "stage" && RBY.has(c.id));
-  return `<div class="copy"><h1>${done ? `Only ${int(done)} of ${int(n)}` : `None of ${int(n)}`} banks, coins and blockchains ${done > 1 ? "have" : "has"} finished moving to <span class="nb">post-quantum</span> keys.</h1>
-<p>PQAI grades how ready each one is for quantum computers, from what it has published. ${word(live.length)} are live for some use on their own evidence. ${top ? `${word(top)} stand on the top two stages.` : "Nobody stands on the top two stages."}</p>${V.find("q")}
+  const n = ROWS.length, done = ROWS.filter((r) => r.stage === 5).length, live = ROWS.filter((r) => r.stage === 3 && V.own(r)), top = ROWS.filter((r) => r.stage > 3).sort(byValue), last = (Q.changes ?? []).find((c) => c.kind === "stage" && RBY.has(c.id));
+  return `<div class="copy"><h1>${done ? `Only ${int(done)} of ${int(n)} banks, coins and blockchains ${done > 1 ? "run" : "runs"} on <span class="nb">post-quantum</span> keys alone.` : `None of ${int(n)} banks, coins and blockchains has finished moving to <span class="nb">post-quantum</span> keys.`}</h1>
+<p>PQAI grades how ready each one is for quantum computers, from what it has published. ${word(live.length)} are live for some use on their own evidence. ${top.length ? `${some(top)} ${top.length === 1 ? "stands" : "stand"} ${top.every((r) => r.stage === 5) ? "at the top and never used another kind of key." : "on the top two stages."}` : "Nobody stands on the top two stages."}</p>${V.find("q")}
 <p class="fresh"><a href="#changes">Data of ${when(NOW)}.${last ? `<br>Latest move ${when(last.date, false)}, ${esc(last.name)}.` : ""}</a></p></div>`;
 };
 const homeQuestions = () => {
   const c = statsOf("chain"), b = statsOf("bank"), a = statsOf("asset"), f = statsOf("crypto_firm"), btc = Q.byId.get("bitcoin"), D = deadlineRows();
   return [
     btc && ["Is bitcoin quantum safe?", `No, not yet. Developers have drafted proposals and nothing is live, so it stands at stage ${btc.stage} of 5. No machine can break its keys today.`, U.entity("bitcoin")],
-    ["Which blockchains are quantum resistant?", `None in full. ${some(c.live)} let accounts opt in to post-quantum keys today.`, U.sector("chain")],
+    ["Which blockchains are quantum resistant?", `${c.full.length ? `${some(c.full)} ${c.full.length === 1 ? "signs" : "sign"} with nothing else, and all are small.` : "None in full."} ${some(c.opt)} let accounts opt in to post-quantum keys today.`, U.sector("chain")],
     ["Which banks have a post-quantum plan?", `${int(b.ev.length)} of the ${int(b.n)} we track have published one. ${some(b.at(2))} are at the pilot stage.`, U.sector("bank")],
     ["When could a quantum computer break today’s signatures?", `The model puts the chance at ${odds(2030)} by the end of 2030, ${odds(2035)} by 2035 and ${odds(2040)} by 2040.`, "#odds"],
     ["Are stablecoins safe from quantum computers?", `None is. Each takes the grade of its weakest chain, and ${a.live.length ? `${int(a.live.length)} of ${int(a.n)} live` : "none lives"} only on chains with an opt-in.`, U.sector("asset")],
@@ -176,9 +176,9 @@ const firmLead = (s, who) => {
 const SEC = {
   chain: {
     title: (s) => `Which blockchains are quantum resistant? ${int(s.n)} graded`,
-    h1: (s) => `No blockchain is fully quantum safe yet. ${word(s.live.length)} let accounts opt in.`,
-    lead: (s) => `${some(s.live)} have a post-quantum signature live on mainnet that people can choose. ${plural(s.at(2).length, "chain")} more ${s.at(2).length === 1 ? "is" : "are"} at the testnet stage and ${int(s.at(1).length)} have a plan or a draft. Nothing public was found for ${int(s.none)}.`,
-    qs: (s) => [["Which blockchains are quantum resistant?", `None in full. ${some(s.live)} let accounts opt in to post-quantum signatures on mainnet. Coins in older accounts stay exposed until their owners move them.`], ["Is Bitcoin quantum safe?", one("bitcoin"), U.entity("bitcoin")], ["Is Ethereum quantum safe?", one("ethereum"), U.entity("ethereum")], ["Is Solana quantum safe?", one("solana"), U.entity("solana")]],
+    h1: (s) => s.full.length ? `${word(s.full.length)} small ${s.full.length === 1 ? "blockchain uses" : "blockchains use"} only post-quantum keys. ${word(s.opt.length)} more let accounts opt in.` : `No blockchain is fully quantum safe yet. ${word(s.opt.length)} let accounts opt in.`,
+    lead: (s) => `${s.full.length ? `${some(s.full)} never accepted any other kind of signature. ` : ""}${some(s.opt)} have a post-quantum signature live on mainnet that people can choose. ${plural(s.at(2).length, "chain")} more ${s.at(2).length === 1 ? "is" : "are"} at the testnet stage and ${int(s.at(1).length)} have a plan or a draft. Nothing public was found for ${int(s.none)}.`,
+    qs: (s) => [["Which blockchains are quantum resistant?", `${s.full.length ? `${some(s.full)} accept no other kind of signature, and all are small.` : "None in full."} ${some(s.opt)} let accounts opt in to post-quantum signatures on mainnet. Coins in older accounts stay exposed until their owners move them.`], ["Is Bitcoin quantum safe?", one("bitcoin"), U.entity("bitcoin")], ["Is Ethereum quantum safe?", one("ethereum"), U.entity("ethereum")], ["Is Solana quantum safe?", one("solana"), U.entity("solana")]],
   },
   asset: {
     title: (s) => `Are stablecoins quantum safe? ${int(s.n)} graded`,
@@ -245,7 +245,7 @@ ${sec("questions", "Common questions", questions(S.qs(s)))}`;
 };
 
 /* ------------------------------------------------------------ one name */
-/* What this name would be graded at each stage, with its own inputs. Stages 4 and 5 stay blank: nobody has been there. */
+/* What this name would be graded at each stage, with its own inputs. Stages 4 and 5 stay blank, because the model gives no path there from here. */
 const atStage = (e, s) => {
   if (s === e.stage) return { g: e.gradeFine, l: e.qel.baseline };
   if (s > 3) return null;
@@ -262,7 +262,7 @@ const climb = (e) => {
   const step = (s) => {
     const here = peers.filter((p) => p.stage === s), v = atStage(e, s), now = s === e.stage, next = s === e.stage + 1;
     const names = here.map((p) => `<a class="nm${solid(p) ? "" : " dn"}" href="${V.href(p)}" data-id="${esc(p.id)}"${V.vt(p)}>${V.mark(p)}<span>${esc(p.name)}</span></a>`).join(" ");
-    const effect = next ? (v ? ` That would take its expected loss to ${pct(v.l)}, grade ${v.g}.` : " Nobody has reached it.") : "";
+    const effect = next ? (v ? ` That would take its expected loss to ${pct(v.l)}, grade ${v.g}.` : ROWS.some((r) => r.stage >= s && V.kindOf(r.sector) === V.kindOf(e.sector)) ? "" : " Nobody has reached it.") : "";
     return `<li class="st s${s}${now ? " now" : ""}${next ? " nx" : ""}${here.length || now || next ? "" : " none"}" style="--i:${s}"><h3 class="lab"><b>${s}</b> <span>${V.STAGE[s]}</span></h3>
 <div class="on">${now ? `<p class="me"${V.vt(x)}>${me ? V.logo(x) : '<i class="ring big" aria-hidden="true"></i>'}<strong${me ? "" : ' class="hol"'}>${who}</strong></p>` : ""}${next ? `<p class="need"><i class="ghost" aria-hidden="true"></i><span><b>Stage ${s} needs ${esc(need[s])}.</b>${effect}</span></p>` : ""}${names ? `<div class="pr">${names}</div>` : ""}</div>${v ? ` <span class="ct${now && me ? ` ${V.tone(v.g)}` : ""}">${v.g}<small>${pct(v.l)}</small></span>` : ""}</li>`;
   };
@@ -397,8 +397,8 @@ const rmbodyHTML = (tab) => {
 const readyStats = () => {
   const ch = Q.entities.filter((e) => e.sector === "chain"), n = ch.length, doc = ch.filter((e) => !isDefault(e) && e.stage >= 1), live = ch.filter((e) => !isDefault(e) && e.stage >= 3);
   const capOf = (e) => (e.market?.kind === "cap" ? e.market.value : 0), tot = sum(ch.map(capOf)), liv = sum(live.map(capOf));
-  return `<dl class="nums"><div><dt>Chains with a documented plan</dt><dd>${int(doc.length)} <small>of ${int(n)}</small></dd></div><div><dt>Chains with an opt-in live</dt><dd>${int(live.length)} <small>${esc(some(live.map((e) => RBY.get(e.id)), 9))}</small></dd></div><div><dt>Their share of chain market value</dt><dd>${pct(tot ? liv / tot : 0)} <small>${money(liv)} of ${money(tot)}</small></dd></div></dl>
-${fold("How these counts are made", "<p>A documented plan is any chain at stage 1 or later on a public document. A chain at the default does not count. An opt-in live means stage 3 or later, where people can authorize real transactions with a post-quantum signature. A testnet or a signature check inside a contract does not count. The value share adds the market value of those chains and divides it by the market value of every chain with a token. It measures what is on offer, not how much has moved.</p>")}`;
+  return `<dl class="nums"><div><dt>Chains with a documented plan</dt><dd>${int(doc.length)} <small>of ${int(n)}</small></dd></div><div><dt>Chains with <span class="nb">post-quantum</span> signing live</dt><dd>${int(live.length)} <small>${esc(some(live.map((e) => RBY.get(e.id)), 9))}</small></dd></div><div><dt>Their share of chain market value</dt><dd>${pct(tot ? liv / tot : 0)} <small>${money(liv)} of ${money(tot)}</small></dd></div></dl>
+${fold("How these counts are made", "<p>A documented plan is any chain at stage 1 or later on a public document. A chain at the default does not count. Signing live means stage 3 or later, where people can authorize real transactions with a post-quantum signature. A testnet or a signature check inside a contract does not count. The value share adds the market value of those chains and divides it by the market value of every chain with a token. It measures what is on offer, not how much has moved.</p>")}`;
 };
 const roadmapHTML = () => {
   const T = Q.tracker; if (!T) return head("Roadmap", "The roadmap is not available in this build.");
@@ -411,13 +411,13 @@ ${P?.timeline?.length ? sec("industry", "How the field got here", `<dl class="wh
 
 /* ------------------------------------------------------------ method */
 const faq = () => {
-  const s = Q.summary, n = Q.entities.length, live = statsOf("chain").live;
+  const s = Q.summary, n = Q.entities.length, { live, opt, full } = statsOf("chain");
   return [
     ["What is PQAI?", `PQAI grades quantum readiness for finance and crypto. It tracks ${int(n)} banks, payment networks, market operators, central banks, crypto firms, stablecoins, trading venues and blockchains. ${int(s.own + s.stack)} rest on public documents about themselves, ${int(s.follow)} take the grade of the chain they live on, and ${int(s.default)} are held at a marked default because nothing public was found. It is made by uddalak.xyz.`],
     ["How is a quantum readiness grade calculated?", `A grade bands quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures. The share is averaged over arrival dates from a curve fitted to the Global Risk Institute 2025 expert survey, with a median of ${A.baseline.toFixed(1)} years. Exposure stays at its starting level until a post-quantum path is live, then decays. Bands run A under 1%, B 1 to 5%, C 5 to 15%, D 15 to 35% and E 35% or more.`],
     ["What does a C grade mean?", "A C means 5 to 15% of value would still be exposed when a quantum computer can break today's signatures, averaged over the arrival dates in the model. It does not forecast a loss. Most names are C because few have a post-quantum path live. Each band splits in thirds, so C1 is the lowest loss in C and C3 the highest."],
     ["What does a default grade mean?", "Where no public document on a name's own migration was found, PQAI holds it at stage 0 and marks it default, which grades C3. A default is not a finding that no programme exists. It means nothing public was found."],
-    ["Which blockchains have a post-quantum path live today?", live.length ? `${list(live.map((r) => r.name))} let accounts opt in to post-quantum signatures on mainnet as of ${date(NOW)}. Most other chains are at stage 0 or 1, with drafts, testnets or roadmaps.` : "No chain has a post-quantum path on mainnet yet."],
+    ["Which blockchains have a post-quantum path live today?", live.length ? `${full.length ? `${list(full.map((r) => r.name))} ${full.length === 1 ? "accepts" : "accept"} only post-quantum signatures. ` : ""}${list(opt.map((r) => r.name))} let accounts opt in to them on mainnet as of ${date(NOW)}. Most other chains are at stage 0 or 1, with drafts, testnets or roadmaps.` : "No chain has a post-quantum path on mainnet yet."],
     ["Can a quantum computer break bitcoin today?", "No. The best public estimate, from Google's quantum team in March 2026, needs up to 1,200 error-corrected logical qubits, and no machine of that size has been reported. The risk is real for the coming decade, and the sound response is to migrate on a schedule."],
     ["How often is PQAI updated?", "Market values and chain data refresh from public feeds, and the grades rebuild every six hours. A stage changes only when a public document has been read and linked. The Changes page logs every move with its reason."],
     ["How do I get the data or cite it?", `Read the free JSON API under /api/v1 or connect an MCP client to /api/mcp. No key is needed. Cite the entity page with the grade, the model version and the data date, for example ${cite(Q.byId.get("ethereum") ?? Q.entities[0])}`],

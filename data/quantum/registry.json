@@ -1044,6 +1044,307 @@
     "https://iotex.io/blog/iotex-full-stack-post-quantum-inventory/",
     "https://iotex.io/blog/making-iotex-quantum-safe-layer-1-roadmap/"
    ]
+  },
+  {
+   "id": "quantum-resistant-ledger",
+   "name": "Quantum Resistant Ledger",
+   "aka": [
+    "QRL"
+   ],
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "quantum-resistant-ledger",
+   "stage": 5,
+   "status": "primary",
+   "basis": "The original QRL network has signed every transaction with XMSS, a hash-based signature standard, since its mainnet launched in June 2018. It never accepted elliptic curve signatures, so there is no older kind of key to retire. XMSS keys are stateful, which means that each one can sign only a limited number of times. QRL 2.0, a separate network with smart contracts that signs with ML-DSA-87, was close to its first release candidate on 4 December 2026 and is not live. A chain that never accepted classical signatures is stage 5.",
+   "headline": "Every transaction signed with hash-based XMSS since launch in June 2018",
+   "why": "Added to PQAI on 24 December 2026. Its transactions have used hash-based XMSS signatures since genesis, which is stage 5.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/",
+    "https://www.theqrl.org/"
+   ]
+  },
+  {
+   "id": "quantus",
+   "name": "Quantus",
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "quantus",
+   "stage": 5,
+   "status": "primary",
+   "basis": "Quantus says every transaction on its network is signed with ML-DSA-87, the largest set of the NIST lattice standard, and that connections between nodes are post-quantum too. Its mainnet started on 9 September 2026 and never accepted elliptic curve signatures. The network is young and small, and these are the project's own statements. We did not find an independent review of the live system in this check. A chain that never accepted classical signatures is stage 5.",
+   "headline": "Every transaction signed with ML-DSA-87 since mainnet started on 9 September 2026",
+   "why": "Added to PQAI on 24 December 2026. Every transaction has used ML-DSA-87 since its mainnet started in September 2026, which is stage 5.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://www.quantus.com/technology/",
+    "https://www.quantus.com/blog/weekly-update-09-16-2026/"
+   ]
+  },
+  {
+   "id": "abelian",
+   "name": "Abelian",
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "abelian",
+   "stage": 5,
+   "status": "primary",
+   "basis": "Abelian says lattice-based signatures have been a consensus rule since its mainnet started in 2022 and that they protect every transaction. The scheme is the project's own, built from published research on ring signatures and is not one of the NIST standards. The network is small. A planned upgrade called Blanc would let it change schemes. A chain that never accepted classical signatures is stage 5, whichever post-quantum scheme it uses.",
+   "headline": "Lattice-based signatures on every transaction since 2022, with a scheme of its own",
+   "why": "Added to PQAI on 24 December 2026. Its lattice-based signatures have been a consensus rule since 2022, which is stage 5.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://www.pqabelian.io/en"
+   ]
+  },
+  {
+   "id": "nervos-ckb",
+   "name": "Nervos CKB",
+   "aka": [
+    "Nervos Network"
+   ],
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "nervos-network",
+   "stage": 2,
+   "status": "primary",
+   "basis": "On Nervos CKB the rule that unlocks a coin is a script, so a new signature scheme needs no network upgrade. The CKB team began to deploy a SPHINCS+ script on mainnet in 2025, and ScaleBit audited the code. Anyone can move coins to an address that uses it, and a wallet built by the community supports it. Ordinary addresses still use elliptic curve signatures. A contract on mainnet that checks post-quantum signatures is stage 2. Support in the main wallets for ordinary accounts would move it to stage 3.",
+   "headline": "An audited SPHINCS+ script has been on mainnet since 2025, ordinary addresses still use older keys",
+   "why": "Added to PQAI on 24 December 2026. An audited SPHINCS+ script on its mainnet is stage 2.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://docs.nervos.org/docs/ckb-features/native-quantum-resistance",
+    "https://talk.nervos.org/t/quantum-purse-a-wallet-light-client-in-your-browser/8758"
+   ]
+  },
+  {
+   "id": "liquid-network",
+   "name": "Liquid Network",
+   "aka": [
+    "Liquid"
+   ],
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "stage": 2,
+   "status": "primary",
+   "basis": "Blockstream sent transactions on Liquid mainnet in March 2026 that were signed with a hash-based post-quantum scheme called SHRINCS and checked by a Simplicity contract. It works for bitcoin and for any asset issued on Liquid. Blockstream says that the code still needs a thorough audit, that the specification is not final and that no wallet supports it yet. The federation that runs the network is not covered. A contract on mainnet that checks post-quantum signatures is stage 2, and wallet support for ordinary users would move it to stage 3.",
+   "headline": "First transactions with hash-based signatures sent on mainnet in March 2026, no wallet support yet",
+   "why": "Added to PQAI on 24 December 2026. A contract that checks hash-based signatures on its mainnet is stage 2.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts/"
+   ]
+  },
+  {
+   "id": "cronos-pos",
+   "name": "Cronos POS",
+   "aka": [
+    "Crypto.org Chain"
+   ],
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "stage": 2,
+   "status": "primary",
+   "basis": "Holders passed proposal 38 on 17 December 2026, which schedules the v9 upgrade at block 33,820,000, planned for 12 January 2027. The release notes of v9 say accounts will be able to use ML-DSA-65 keys and that existing accounts are not affected. Validators keep Ed25519 keys until a later vote. The proposal itself is mainly about burning CRO. This is the Cronos POS chain, not Cronos, the EVM chain that is graded separately. An upgrade accepted by an on chain vote is stage 2, and it would move to stage 3 when v9 is live.",
+   "headline": "Upgrade with ML-DSA-65 account keys passed on 17 December 2026, due on 12 January 2027",
+   "why": "Added to PQAI on 24 December 2026. Holders passed the v9 upgrade, which brings ML-DSA-65 account keys in January 2027.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://raw.githubusercontent.com/crypto-org-chain/chain-main/v9.0.0/doc/release-notes/v9.md",
+    "https://rest.mainnet.cronos-pos.org/cosmos/gov/v1/proposals/38"
+   ]
+  },
+  {
+   "id": "celestia",
+   "name": "Celestia",
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "celestia",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Celestia Labs published its roadmap on 4 December 2026. ML-DSA-65 for user accounts is planned for late in the first quarter of 2027 and needs a governance vote before it is switched on. Version 14, planned for the third quarter of 2027, would stop new accounts with the current signatures and make it possible to freeze old ones. A recovery path for accounts that did not move is planned for the fourth quarter. A switch that lets governance halt transfers in an emergency is already in place. We found no public test network that runs it yet, so this is stage 1.",
+   "headline": "Plans ML-DSA-65 accounts for late in the first quarter of 2027, with older keys phased out after",
+   "why": "Added to PQAI on 24 December 2026. Its dated roadmap to ML-DSA-65 accounts is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/"
+   ]
+  },
+  {
+   "id": "zano",
+   "name": "Zano",
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "zano",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Zano published its roadmap on 22 December 2026. Gateway addresses, which exchanges and services use, would hold SLH-DSA keys, and the project said they would reach its test network that same week. An emergency switch that turns off elliptic curve signatures is in development, and a new privacy protocol built entirely on post-quantum cryptography is a long term goal. Ordinary private addresses are not covered by the first step. We did not confirm that the test network has the change, so this is stage 1, and a confirmed test would move it to stage 2.",
+   "headline": "Plans SLH-DSA keys for gateway addresses first, with a roadmap published on 22 December 2026",
+   "why": "Added to PQAI on 24 December 2026. Its roadmap of 22 December 2026 is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://blog.zano.org/zanos-post-quantum-roadmap/"
+   ]
+  },
+  {
+   "id": "aztec",
+   "name": "Aztec",
+   "chainId": null,
+   "sector": "chain",
+   "llama": null,
+   "gecko": "aztec",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Aztec said on 3 December 2026 that it wants the whole network to be post-quantum by the end of 2027 at the latest. On 7 December it said that an experimental post-quantum version runs on an internal test network. The part still missing is a fast way for a user's own device to make the proofs. An internal network is not a public one, so this is stage 1. A public test network would move it to stage 2.",
+   "headline": "Targets a fully post-quantum network by the end of 2027, an internal test network runs now",
+   "why": "Added to PQAI on 24 December 2026. Its target of a fully post-quantum network by the end of 2027 is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://aztec.network/blog/accelerating-post-quantum-aztec",
+    "https://aztec.network/blog/post-quantum-aztec-running-internally"
+   ]
+  },
+  {
+   "id": "citrea",
+   "name": "Citrea",
+   "chainId": 4114,
+   "sector": "chain",
+   "llama": "Citrea",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Citrea deployed a smart account on its public test network that checks ML-DSA-44 signatures, as its post of 3 April 2026 says. One check costs about 25 million gas, and Citrea is researching precompiles to bring that down. The second version of its Bitcoin bridge, announced on 9 December 2026, is still being audited and is built to adopt a post-quantum Bitcoin later. Citrea says that a fully post-quantum bridge has to wait for a change to Bitcoin itself. A working test on a public network is stage 2. No mainnet date is given.",
+   "headline": "A smart account that checks ML-DSA-44 runs on its test network, the bridge must wait for Bitcoin",
+   "why": "Citrea runs a smart account that checks ML-DSA-44 signatures on its public test network, which is stage 2.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://www.blog.citrea.xyz/post-quantum-citrea/",
+    "https://www.blog.citrea.xyz/introducing-clementine-v2-and-post-quantum-bitcoin-bridges/"
+   ]
+  },
+  {
+   "id": "rootstock",
+   "name": "Rootstock",
+   "chainId": 30,
+   "sector": "chain",
+   "llama": "Rootstock",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Rootstock's roadmap page plans protocol support for signatures with Dilithium, the basis of ML-DSA, and SPHINCS+. The steps run from a formal proposal and verification precompiles on its test network to a mainnet upgrade, then a hybrid smart account and a programme that helps existing accounts to move. The bridge that holds the bitcoin is planned around hash-based signatures in hardware security modules. The page lists years from 2026 to 2029 beside these steps. We found no public test that runs yet, so this is stage 1.",
+   "headline": "Roadmap covers new signatures for accounts and hash-based signing for the bitcoin bridge",
+   "why": "Rootstock has a public roadmap for post-quantum accounts and bridge signing, which is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://rootstock.io/post-quantum-roadmap/"
+   ]
+  },
+  {
+   "id": "metis",
+   "name": "Metis",
+   "chainId": 1088,
+   "sector": "chain",
+   "llama": "Metis",
+   "stage": 1,
+   "status": "primary",
+   "basis": "ZKM, which builds the proof system for Metis and is led by a co-founder of Metis, described the plan on 23 November 2026. A new version of the rollup has run on a development network since 11 November, with support for ML-DSA-65 in its sequencer beside the current keys. A test network that shows both paths is planned for the first quarter of 2027. The mainnet will launch on elliptic curves and move later. User accounts follow Ethereum. We could not open the announcement on the Metis site. A development network and a dated plan are stage 1.",
+   "headline": "Post-quantum proofs and sequencer keys run on a development network, tests due in early 2027",
+   "why": "Metis has a dated plan for post-quantum proofs and sequencer keys, which is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://www.zkm.io/blog/the-post-quantum-hybrid-rollup"
+   ]
+  },
+  {
+   "id": "morph",
+   "name": "Morph",
+   "chainId": null,
+   "sector": "chain",
+   "llama": "Morph",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Morph published its position on 9 December 2026 and says plainly that it is not yet a quantum-resistant chain. The order it sets is protocol admin and other critical keys first, then proof checks, then user accounts. It favours hash-based signatures of the SPHINCS+ family, plans to check hash-based proofs directly on Ethereum in the long run, and wants user accounts to follow the same standard as Ethereum. It gives no dates and no test. A plan that says what changes and in what order is stage 1.",
+   "headline": "Says it is not quantum-resistant yet and sets the order of its migration, without dates",
+   "why": "Morph published the order of its own migration on 9 December 2026, which is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://blog.morph.network/preparing-for-the-post-quantum-era-where-morph-stands-how-we-see-it-and-what-comes-next/"
+   ]
+  },
+  {
+   "id": "x-layer",
+   "name": "X Layer",
+   "chainId": null,
+   "sector": "chain",
+   "llama": "X Layer",
+   "stage": 2,
+   "status": "primary",
+   "basis": "X Layer, the network built by OKX, said on 23 December 2026 that its mainnet can check ML-DSA-65 and SLH-DSA signatures natively. Wallets and applications can build on that, and OKX shows a sample transfer on the test network. Ordinary accounts still sign with ECDSA, and we found no wallet that offers post-quantum accounts on mainnet. A check that contracts can use on mainnet is stage 2. Accounts that ordinary users can switch to would move it to stage 3.",
+   "headline": "Mainnet has checked ML-DSA-65 and SLH-DSA signatures since 23 December 2026, accounts are unchanged",
+   "why": "X Layer switched on native checks of ML-DSA-65 and SLH-DSA signatures on mainnet, which is stage 2.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://x.com/XLayerOfficial/status/2135683767448858902",
+    "https://web3.okx.com/xlayer/pqc-sign"
+   ]
+  },
+  {
+   "id": "celo",
+   "name": "Celo",
+   "chainId": 42220,
+   "sector": "chain",
+   "llama": "Celo",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Celo said on 14 December 2026 that it will be ready for quantum computers and for attacks helped by AI by the end of the first half of 2027. Its co-founders gave the details in a broadcast that we did not watch, and we found no written roadmap from the project. A developer outside the team tested an account with ML-DSA-65 on the test network and proposed a precompile, which Celo has not adopted. A public target date from the project is stage 1. A specification or test of its own would move it to stage 2.",
+   "headline": "Says it will be ready by the end of the first half of 2027, with no written roadmap yet",
+   "why": "Celo set a public target of the end of the first half of 2027, which is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://x.com/Celo/status/2132607830213714405",
+    "https://pq.ethereum.org/updates/"
+   ]
+  },
+  {
+   "id": "mantle",
+   "name": "Mantle",
+   "chainId": 5000,
+   "sector": "chain",
+   "llama": "Mantle",
+   "stage": 1,
+   "status": "secondary",
+   "basis": "Mantle published a roadmap on 3 December 2026, according to KuCoin. We could not find it on a page of Mantle's own that opens, so this rests on reports. It starts with the keys that approve contract upgrades and has four phases, which are better key management, a delay before upgrades, signers that need both kinds of signature, and post-quantum signatures alone. Mantle is said to have tested ML-DSA, SLH-DSA and FN-DSA on its Sepolia test network. User accounts would follow Ethereum. No dates are given for the phases. This is stage 1 until the original can be read.",
+   "headline": "Four phase plan for its upgrade keys reported on 3 December 2026, with no dates",
+   "why": "KuCoin reports a four phase roadmap from Mantle dated 3 December 2026, which is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://www.kucoin.com/blog/mantle-post-quantum-security-roadmap-bn254-smart-contracts",
+    "https://www.kucoin.com/news/flash/mantle-announces-post-quantum-security-roadmap-with-four-phase-multi-signature-upgrade"
+   ]
+  },
+  {
+   "id": "robinhood-chain",
+   "name": "Robinhood Chain",
+   "chainId": 4663,
+   "sector": "chain",
+   "llama": "Robinhood Chain",
+   "stage": 1,
+   "status": "inherited",
+   "basis": "Robinhood says its chain is built on Arbitrum technology, so its path is the Arbitrum roadmap. Offchain, a core developer of Arbitrum, published that roadmap on 17 December 2026. It covers Arbitrum One and other Arbitrum chains and aims to make them post-quantum in 2027. New account types would come to each chain only if those who govern it agree. We found no post-quantum statement from Robinhood about this chain. A dated plan for the stack is stage 1, taken from Arbitrum.",
+   "headline": "Built on Arbitrum, whose roadmap aims to make its chains post-quantum in 2027",
+   "why": "Robinhood Chain is built on Arbitrum, whose roadmap of 17 December 2026 covers other Arbitrum chains, which is stage 1.",
+   "checked": "2026-12-24",
+   "sources": [
+    "https://blog.arbitrum.io/post-quantum-roadmap-2027/",
+    "https://docs.robinhood.com/chain/"
+   ]
   }
  ],
  "assets": [
@@ -1558,7 +1859,18 @@
    "id": "rbc",
    "name": "Royal Bank of Canada",
    "sector": "bank",
-   "country": "Canada"
+   "country": "Canada",
+   "stage": 1,
+   "status": "primary",
+   "basis": "RBC said on 28 September 2026 that it is implementing a Quantum-Safe Security Program, designed to reach quantum-safe client services in the next several years. The bank says it includes migration to post-quantum cryptography and quantum key distribution for secure communications. The same release announces a multi-year quantum roadmap and a newly created role, Director of Quantum. It names no systems, algorithms, milestones or end date, and it describes no test or live use. A named programme for the bank's own services is stage 1. A documented test with post-quantum algorithms would move it to stage 2.",
+   "headline": "Announced a programme on 28 September 2026 that includes migration to post-quantum cryptography",
+   "why": "RBC announced a Quantum-Safe Security Program on 28 September 2026 that includes migration to post-quantum cryptography, so it moves from the default to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.rbc.com/newsroom/news/article.html?article=126155",
+    "https://www.placera.se/pressmeddelanden/rbc-advances-quantum-technologies-strategy-with-new-appointment-and-two-academic-partnerships-20260928"
+   ]
   },
   {
    "id": "td-bank",
@@ -1570,7 +1882,17 @@
    "id": "scotiabank",
    "name": "Scotiabank",
    "sector": "bank",
-   "country": "Canada"
+   "country": "Canada",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Scotiabank's careers site lists a Senior Crypto Architect, Quantum-Safety Lead, dated 23 December 2026. The listing says the role develops the architecture and patterns that move the bank to post-quantum cryptography. Its duties include finding systems and data exposed to quantum risk and setting hybrid and phased migration paths for key establishment, signatures and certificates. The listing gives no dates for the migration and describes no test or live system. A listing on the bank's own site for a post-quantum migration role is stage 1. A documented test with post-quantum algorithms would move it to stage 2.",
+   "headline": "Careers listing of December 2026 seeks a lead to move the bank to post-quantum cryptography",
+   "why": "Scotiabank's careers site lists a Quantum-Safety Lead to design the bank's move to post-quantum cryptography, so it moves from the default to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://jobs.scotiabank.com/job/Toronto-Senior-Crypto-Architect%2C-Quantum-Safety-Lead-ON/609236717/"
+   ]
   },
   {
    "id": "bmo",
@@ -1588,13 +1910,37 @@
    "id": "state-street",
    "name": "State Street",
    "sector": "bank",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "State Street's careers site lists two cryptographic platform engineer posts, dated 17 December 2026, that support what it calls its post-quantum cryptography migration and broader cryptographic agility programme. The duties cover finding where cryptography is used, checking compatibility, carrying out the migration and validating it across its infrastructure, cloud platforms and applications. The listings give no timeline and no finished work. A State Street article of November 2026 advises digital asset custodians and does not describe its own migration. It is stage 1 because its own site names the migration. A pilot or a live system that it describes would move it up.",
+   "headline": "Hiring engineers for its own post-quantum migration, in careers listings of 17 December 2026",
+   "why": "State Street's careers site names its own post-quantum migration and cryptographic agility programme, so it moves from the default stage 0 to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://statestreet.wd1.myworkdayjobs.com/Global/job/Quincy-Massachusetts/Cryptographic-Key-Management-Operations-Engineer_R-795011-1",
+    "https://statestreet.wd1.myworkdayjobs.com/Global/job/Quincy-Massachusetts/Cryptographic-Key-Management-Operations-Engineer--VP_R-795105-1",
+    "https://www.statestreet.com/au/en/insights/digital-digest-november-2026-post-quantum"
+   ]
   },
   {
    "id": "bny",
    "name": "BNY",
    "sector": "bank",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "BNY's careers site lists a cryptography engineer, posted on 21 October 2026, who will build a cryptographic asset management platform to enable its move to post-quantum cryptography. A second listing of 23 November 2026 seeks a research engineer to prototype and benchmark post-quantum cryptography for digital assets, including custody. These are hiring duties. BNY has published no plan, scope or dates that we found, and no test. Bitmine named BNY in an alliance on post-quantum Ethereum custody on 22 December 2026, and membership does not count towards the stage. It is stage 1 because BNY's own site names the migration work. A pilot that it describes would move it up.",
+   "headline": "Hiring since October 2026 for a platform that enables its move to post-quantum cryptography",
+   "why": "BNY's own careers site lists engineers for its move to post-quantum cryptography, so it moves from the default stage 0 to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/job/70855",
+    "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/job/84304",
+    "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-the-post-quantum-institutional-alliance-with-anchorage-digital-bitgo-bny-coinbase-ethereum-institutional-ethlabs-fireblocks-and-kraken-by-payward-to-secure-ethereums-future-302973278.html"
+   ]
   },
   {
    "id": "capital-one",
@@ -1771,7 +2117,21 @@
    "id": "bradesco",
    "name": "Bradesco",
    "sector": "bank",
-   "country": "Brazil"
+   "country": "Brazil",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Bradesco started preparing for post-quantum cryptography with IBM in July 2023. The IBM release quotes the bank's technology director and plans a cryptographic inventory, with Open Finance as the pilot application, then a method to prepare others. The bank's 2024 annual filing lists Quantum Safe among seven technologies it worked on, and its 2025 report names the need to migrate as a risk. Trade press reported on 7 December 2026 that a solution built with the University of São Paulo was tested on four platforms. We found no bank or university page on that test, so it does not raise the stage. An inventory programme is stage 1. An official account of the test would support stage 2.",
+   "headline": "Started a cryptographic inventory for post-quantum migration with IBM in July 2023",
+   "why": "An IBM release that quotes Bradesco's technology director documents a post-quantum inventory programme from July 2023, so it moves from the default to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://brasil.newsroom.ibm.com/2023-07-31-Bradesco-inicia-jornada-de-criptografia-pos-quantica-com-a-IBM",
+    "https://api.mziq.com/mzfilemanager/v2/d/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/87613851-b18e-4ad6-0948-dfdece916c28?origin=2",
+    "https://api.mziq.com/mzfilemanager/v2/d/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/903474f4-b49b-38c0-e9b2-823c138db5af?origin=2",
+    "https://www.mobiletime.com.br/noticias/07/12/2026/bradesco-pos-quantica/",
+    "https://itforum.com.br/bradesco-criptografia-pos-quantica-usp/"
+   ]
   },
   {
    "id": "banco-do-brasil",
@@ -1846,6 +2206,17 @@
    "country": "US",
    "aka": [
     "American Express Bank"
+   ],
+   "stage": 1,
+   "status": "primary",
+   "basis": "American Express lists a senior manager role for quantum security and cryptographic modernization on its careers site, posted on 16 December 2026. The role analyses the company's quantum-safe roadmap, turns it into migration requirements and milestones, and assesses applications for TLS 1.3, hybrid post-quantum key exchange and new certificates. A second listing of 17 December 2026 covers research to speed up its move to post-quantum cryptography. The roadmap itself is not public, and no dates, finished work or live use are given. It is stage 1 because its own site names the roadmap and the migration work. A pilot or a live system that it describes would move it up.",
+   "headline": "Careers listing of 16 December 2026 names a quantum-safe roadmap and migration work for its own systems",
+   "why": "American Express's careers site names a quantum-safe roadmap and a migration role, so it moves from the default stage 0 to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26018064",
+    "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26018180"
    ]
   },
   {
@@ -2924,7 +3295,18 @@
    "id": "nubank",
    "name": "Nubank",
    "sector": "bank",
-   "country": "Brazil"
+   "country": "Brazil",
+   "stage": 1,
+   "status": "primary",
+   "basis": "At the Nu Holdings investor day on 8 December 2026 its chief information security officer, John Walton, said the move to post-quantum cryptography started over a year ago. He said a unified and modern technology stack lets it move quickly and that the migration will not take five years. He added that the company is working with its stablecoin partners on their migration. The transcript names no systems, algorithms or end date and describes no test or live use. The company publishes it on its investor site, so it counts as the bank's own statement that migration is under way, which is stage 1. A documented test would move it to stage 2.",
+   "headline": "Security chief said on 8 December 2026 that its post-quantum migration began over a year ago",
+   "why": "Nubank's security chief said on 8 December 2026 that its post-quantum migration began over a year ago, in a transcript the company publishes.",
+   "checked": "2026-12-24",
+   "evidenceType": "statement",
+   "sources": [
+    "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/898/2026/12/Nu-Holdings-Analyst-Investor-Day-Transcript-EN.pdf",
+    "https://nu.com/en/investors/investor-day-2026/"
+   ]
   },
   {
    "id": "banorte",
@@ -4625,7 +5007,19 @@
    "id": "desjardins",
    "name": "Desjardins",
    "sector": "bank",
-   "country": "Canada"
+   "country": "Canada",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Desjardins lists three cryptography roles on its own careers site, posted on 25 and 26 November 2026, that name post-quantum cryptography. A cryptographic gap analyst works on preparations for the migration, identifies technology dependencies tied to it and helps plan correction waves. A second role helps run a new internal public key infrastructure while supporting the transition. The listings give no target date or algorithm and describe no test or live use, and we found no published Desjardins plan. Own listings for this migration work are stage 1. A documented test with post-quantum algorithms would move it to stage 2.",
+   "headline": "Hiring since November 2026 for work that prepares its migration to post-quantum cryptography",
+   "why": "Desjardins careers listings of November 2026 name preparations for its migration to post-quantum cryptography, so it moves from the default to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://desjardins.wd10.myworkdayjobs.com/Desjardins/job/Montral/Expert-Analyste--ou-experte-analyste--Gestion-des-carts--Cryptographie_R2613875-1",
+    "https://desjardins.wd10.myworkdayjobs.com/Desjardins/job/Montral/Expert-ou-experte-en-infrastructure--cls-publiques--PKI---Cryptographie_R2613878-1",
+    "https://desjardins.wd10.myworkdayjobs.com/Desjardins/job/Montral/Expert-ou-experte-en-systme-centralis-de-gestion-de-cl-KMS--Cryptographie_R2613904-1"
+   ]
   },
   {
    "id": "northern-trust",
@@ -4637,7 +5031,17 @@
    "id": "ally",
    "name": "Ally",
    "sector": "bank",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Ally says in its proxy statement of 18 March 2026 that it has started a multi-year post-quantum readiness programme aligned to NIST standards. The work covers cryptographic inventories, crypto-agile capabilities and joint work with third-party partners. Management reports to the board on progress and risks, mainly through its Technology Committee. The statement names no systems, no end date and no test, and nothing newer was found. It is stage 1 because this is a committed programme of its own. A pilot or a live deployment that Ally describes would move it up.",
+   "headline": "Multi-year post-quantum readiness programme under way, according to its March 2026 proxy statement",
+   "why": "Ally's 2026 proxy statement says a multi-year post-quantum readiness programme has started, so it moves from the default stage 0 to stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.ally.com/content/dam/pdf/investor-relations/2026-proxy.pdf"
+   ]
   },
   {
    "id": "dalian-commodity-exchange",
@@ -5546,6 +5950,222 @@
    "sources": [
     "https://www.bankid.com/en/about-us/news/safe-today-quantum-safe-tomorrow",
     "https://www.privataaffarer.se/privatekonomi/hushallsekonomi/martina-skande-vinner-arets-bankprofil/"
+   ]
+  },
+  {
+   "id": "huntington-bancshares",
+   "name": "Huntington Bancshares",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "zions-bancorporation",
+   "name": "Zions Bancorporation",
+   "sector": "bank",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Zions has a named programme for this work. Its careers site shows a listing for the manager of a Quantum Safe Cybersecurity Program, and the page's own summary says the role builds and runs the enterprise programme and owns its strategy and roadmap. The listing is undated and now closed, and the full duties are no longer shown. The quarterly report of 5 November 2026 names the move to post-quantum cryptography as a challenge that could affect results. The roadmap is not public, and no scope, dates or tests were found. It is stage 1 because its own site names the programme. A pilot that Zions describes would move it up.",
+   "headline": "Its careers site names a Quantum Safe Cybersecurity Program, as read on 23 December 2026",
+   "why": "Zions is added at stage 1 because its own careers site names a quantum-safe programme with a strategy and a roadmap.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://careers.zionsbancorp.com/jobs/manager-%E2%80%93-quantum-safe-cybersecurity-program-remote-24818",
+    "https://s203.q4cdn.com/215756951/files/content_files/ZION-2026-09-30-10-Q-FINAL-11-5-2026.pdf"
+   ]
+  },
+  {
+   "id": "regions-financial",
+   "name": "Regions Financial",
+   "sector": "bank",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Regions says that work on its move to post-quantum encryption is under way. Its chief financial officer told a Goldman Sachs conference on 9 December 2026 that the bank needs to move faster towards post-quantum encryption and replace certificates faster across its technology, and that it is actively working to do both at a faster pace. Regions publishes the transcript on its investor site. The statement gives no plan, scope, dates or finished work. It is stage 1 because the bank itself says the work is under way. A published plan would make the evidence firmer, and a pilot would move it up.",
+   "headline": "Finance chief said on 9 December 2026 that the move to post-quantum encryption is being sped up",
+   "why": "Regions is added at stage 1 because the transcript on its investor site says work on the move to post-quantum encryption is under way.",
+   "checked": "2026-12-24",
+   "evidenceType": "statement",
+   "sources": [
+    "https://s202.q4cdn.com/476346942/files/doc_events/2026/Dec/09/RF-Goldman-Transcript.pdf"
+   ]
+  },
+  {
+   "id": "keycorp",
+   "name": "KeyCorp",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "m-and-t-bank",
+   "name": "M&T Bank",
+   "sector": "bank",
+   "country": "US"
+  },
+  {
+   "id": "swissquote",
+   "name": "Swissquote",
+   "sector": "bank",
+   "country": "Switzerland",
+   "stage": 2,
+   "status": "primary",
+   "basis": "On 15 December 2026 Taurus announced live transactions made with Swissquote on the Arc mainnet, signed with SLH-DSA-SHA2-128s through its Taurus-PROTECT custody platform, and quoted Swissquote's chief operating officer. A smart account checked the signature with Arc's built-in verification before settlement, and the keys are held in hardware security modules. The release does not say that clients can use this or that Swissquote's other keys and connections have changed, and we found no page by Swissquote about the test. A limited live test documented by the partner that ran it is stage 2. Regular use for client assets would move it up.",
+   "headline": "Live SLH-DSA transactions on the Arc mainnet with custody provider Taurus, announced 15 December 2026",
+   "why": "Added after Taurus announced live post-quantum transactions made with Swissquote on the Arc mainnet on 15 December 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.taurushq.com/blog/taurus-announces-that-it-has-executed-together-with-swissquote-on-taurus-protect-digital-asset-custody-solution-the-first-ever-post-quantum-transactions/",
+    "https://www.taurushq.com/security/post-quantum-ready/"
+   ]
+  },
+  {
+   "id": "zerohash",
+   "name": "zerohash",
+   "sector": "crypto_firm",
+   "country": "US",
+   "stage": 3,
+   "status": "primary",
+   "basis": "On 22 December 2026 zerohash said that post-quantum secured connections are already live on a subset of its APIs, without naming the APIs or the key exchange in use. This covers connections and not the signatures that networks record. The same guide commits every API, FIX and SDK interface to ML-KEM-1024 key exchange and ML-DSA-87 client certificates by 31 March 2027, and from 1 October 2027 it will refuse legacy API keys and any other key exchange. Its internal approval engine is to sign with ML-DSA-87 by the same March date. Live connections on part of its own service make this stage 3, and the default for every client would move it up.",
+   "headline": "Post-quantum connections live on some APIs, with every client interface due by 31 March 2027",
+   "why": "Added after zerohash said on 22 December 2026 that post-quantum connections are live on some of its APIs and dated the rest.",
+   "checked": "2026-12-24",
+   "evidenceType": "production",
+   "sources": [
+    "https://zerohash.com/blog/zerohash-post-quantum-ai-readiness-client-partner-guidance",
+    "https://docs.zerohash.com/docs/api-mtls-integration-guide"
+   ]
+  },
+  {
+   "id": "securitize",
+   "name": "Securitize",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "tangem",
+   "name": "Tangem",
+   "sector": "crypto_firm",
+   "country": "Switzerland",
+   "stage": 2,
+   "status": "primary",
+   "basis": "On 10 December 2026 Tangem moved 1 USDC on Ethereum mainnet out of a contract that pays out only when it receives both an ECDSA signature and a leanSPHINCS post-quantum signature. The card holds the root secret, and the phone app rebuilds the post-quantum key for each signature and then erases it. Tangem calls this a demonstration and says that post-quantum signing is not yet live for users, with no release date. The scheme is one proposed by the Ethereum Foundation, and support for Bitcoin, Solana and XRP Ledger waits for those networks. A test on mainnet without a product release is stage 2, and a release to users would move it up.",
+   "headline": "Moved 1 USDC on Ethereum mainnet with ECDSA and leanSPHINCS signatures on 10 December 2026",
+   "why": "Added after Tangem reported a mainnet test on 10 December 2026 that needed both an ECDSA and a leanSPHINCS signature.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://tangem.com/en/blog/post/tangem-post-quantum/",
+    "https://tangem.com/en/blog/post/quantum-resistant-transactions/"
+   ]
+  },
+  {
+   "id": "trust-wallet",
+   "name": "Trust Wallet",
+   "sector": "crypto_firm"
+  },
+  {
+   "id": "consensys",
+   "name": "Consensys",
+   "sector": "crypto_firm",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Consensys committed on 7 December 2026 to make QBFT, the consensus protocol that its Besu client runs in enterprise networks, post-quantum ready, and is comparing schemes such as ML-DSA, SLH-DSA and leanSPHINCS. Its plan of 10 December for Lineth, its open source proving stack, moves accounts, consensus signatures and operating keys to post-quantum schemes in step with Ethereum. The move to the BLS12-381 curve that it targets for January 2027 is a stopgap and not post-quantum. The posts give no date for a post-quantum release and report no public test. Published commitments for its own software are stage 1, and a public test of post-quantum signatures in Besu or Teku would move it up.",
+   "headline": "Committed on 7 December 2026 to make the QBFT consensus in Besu post-quantum ready, with no date yet",
+   "why": "Added after Consensys published post-quantum commitments for Besu on 7 December and for Lineth on 10 December 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://consensys.com/blog/our-post-quantum-commitment-to-enterprise-besu",
+    "https://consensys.com/blog/our-pqai-commitment-for-lineth",
+    "https://consensys.com/blog/from-hypothetical-to-scheduled-why-pq-ai-has-to-come-first"
+   ]
+  },
+  {
+   "id": "bitmine",
+   "name": "Bitmine",
+   "sector": "crypto_firm",
+   "country": "US",
+   "stage": 2,
+   "status": "primary",
+   "basis": "MAVAN, the staking business of Bitmine, develops Lantern, an open source Ethereum client built for post-quantum signatures. Bitmine's site labels it version 0.1 on a test network, and notes of Ethereum's post-quantum developer calls of 24 June and 1 July 2026 record Lantern on test networks and in tests with another client. Lantern is built for a future version of Ethereum, so the live validators that stake Bitmine's ether are not covered. The industry alliance on validator readiness that Bitmine announced on 22 December 2026 does not count towards a stage. Tests with other clients are stage 2, and post-quantum keys on its live validators would move it up.",
+   "headline": "Its post-quantum Ethereum client Lantern was in tests with other clients in June and July 2026",
+   "why": "Added because its Lantern client took part in post-quantum Ethereum tests in June and July 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.bitminetech.io/lantern",
+    "https://ethereum-magicians.org/t/post-quantum-pq-interop-46-july-1-2026/28905",
+    "https://ethereum-magicians.org/t/post-quantum-pq-interop-45-june-24-2026/28854",
+    "https://www.bitminetech.io/mavan",
+    "https://www.prnewswire.com/news-releases/bitmine-immersion-technologies-bmnr-announces-the-post-quantum-institutional-alliance-with-anchorage-digital-bitgo-bny-coinbase-ethereum-institutional-ethlabs-fireblocks-and-kraken-by-payward-to-secure-ethereums-future-302973278.html"
+   ]
+  },
+  {
+   "id": "fidelity-digital-assets",
+   "name": "Fidelity Digital Assets",
+   "sector": "crypto_firm",
+   "country": "US"
+  },
+  {
+   "id": "figure",
+   "name": "Figure",
+   "sector": "crypto_firm",
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Figure published a post-quantum migration plan with Provenance Blockchain on 9 December 2026. Connections to public APIs, wallets and customer applications will move to a hybrid key exchange that combines classical cryptography with ML-KEM, with no date given. On the network, software groundwork is targeted for the first quarter of 2027, ML-DSA validator keys for the second quarter and account migration from then on. The plan calls its dates targets and not commitments, and the network upgrades need a governance vote. Nothing is reported live, so this is stage 1, and hybrid key exchange switched on for customers would move it up.",
+   "headline": "Plan of 9 December 2026 moves public APIs and customer apps to hybrid ML-KEM and Provenance to ML-DSA",
+   "why": "Added after Figure and Provenance Blockchain published a post-quantum migration plan on 9 December 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+    "https://menafn.com/1112091708/Figure-Provenance-Blockchain-Publish-Post-Quantum-Migration-Plan"
+   ]
+  },
+  {
+   "id": "21shares",
+   "name": "21Shares",
+   "sector": "crypto_firm",
+   "country": "Switzerland"
+  },
+  {
+   "id": "ambire",
+   "name": "Ambire",
+   "sector": "crypto_firm",
+   "country": "Bulgaria",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Ambire published its plan for quantum-safe accounts on 14 December 2026. Users are to replace their current key with one for a scheme such as leanSPHINCS in a single transaction and keep the same address, once Ethereum's Hegotá upgrade allows it. Its Ice hardware wallet is to ship with a post-quantum signer for Safe accounts, with a first batch expected in early 2027. The post reports nothing live and no test, and the change to ordinary accounts depends on Ethereum. A published plan that names the change and a shipping date is stage 1, and a working signer in the hands of users would move it up.",
+   "headline": "Its Ice hardware wallet is due to ship with post-quantum signing for Safe accounts in early 2027",
+   "why": "Added after Ambire published its plan for quantum-safe accounts and a post-quantum signer on 14 December 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://blog.ambire.com/quantum-safe-accounts/",
+    "https://www.ambire.com/ice"
+   ]
+  },
+  {
+   "id": "nexi",
+   "name": "Nexi",
+   "sector": "payments",
+   "country": "Italy",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Nexi took part in Project Leap phase 2 with the BIS Innovation Hub, the central banks of Italy, France and Germany, and Swift. The report of 11 December 2025 describes a trial in a test environment of T2, the payment system of the Eurosystem, in which a CRYSTALS-Dilithium signature replaced RSA on liquidity transfers. The BIS names the partner as Nexi-Colt, which provided the network connection and updated software. The test used an earlier version of Dilithium and not the ML-DSA standard, and it did not cover card processing or merchant services. It is a pilot, so stage 2. Post-quantum cryptography in production on one of its own systems would move it up.",
+   "headline": "Took part in a BIS test of post-quantum signatures on central bank transfers, published in December 2025",
+   "why": "Added Nexi, which took part in the BIS test of post-quantum signatures published on 11 December 2025.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.nexigroup.com/en/media-relations/news/2025/12/post-quantum-computing-phase2/",
+    "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems",
+    "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems.pdf",
+    "https://www.nexigroup.com/en/media-relations/news/2025/07/post-quantum-computing/"
    ]
   }
  ],

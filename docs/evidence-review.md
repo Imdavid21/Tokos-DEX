@@ -16,6 +16,9 @@ Chains
 - Stage 3 needs ordinary accounts that can opt in on mainnet. Stage 5 also covers a chain that never accepted classical signatures.
 - Code in a repository is not a test network. Test networks run by individual developers, and one-time locks sold by outside firms, do not count (Bitcoin stays at 1).
 - A specification that was voted in but revised afterwards and still marked draft stays at 1 (IoTeX).
+- A script or contract on mainnet that checks post-quantum signatures is stage 2 even when every account is a script, until the main wallets offer it (Nervos CKB, Starknet, Stellar).
+- An upgrade passed by an on chain vote counts as accepted, so it is stage 2 before it is live (Cronos POS). An internal test network is not a public one (Aztec).
+- A chain is added when it has a live mainnet, its own evidence and a token worth about $5M or more. Forum posts by an author we could not tie to the project are not its plan (SKALE).
 - Encryption between nodes does not lift a chain. Moving to a larger classical curve is not post-quantum.
 
 Institutions

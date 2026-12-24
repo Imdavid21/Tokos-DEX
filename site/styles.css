@@ -541,7 +541,7 @@ html:not(.js) .rows[hidden]{display:block}
   .st{padding-left:calc(var(--in) + 12px)}
   .on{gap:0 16px}
   .n1{font-size:30px;line-height:44px}.n2{font-size:25px;line-height:44px}.n3{font-size:20px;line-height:44px}.n4{font-size:18px;line-height:44px}.n5,.n6{font-size:17px;line-height:44px}
-  .nm{min-height:44px}
+  .nm{min-height:44px;max-width:100%}.nm>span:last-child{white-space:normal;line-height:1.08;min-width:0}
   .n4 .nm:nth-of-type(n+11),.n5 .nm:nth-of-type(n+11),.n6 .nm:nth-of-type(n+11){display:none}
   .more{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-size:17px;font-weight:500}
   .fol{padding-bottom:8px}

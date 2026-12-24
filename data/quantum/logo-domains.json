@@ -848,6 +848,74 @@
    "domain": "erste.pl",
    "icon": "www.erste.pl",
    "wikidata": "Q806653"
+  },
+  "huntington-bancshares": {
+   "domain": "huntington.com",
+   "icon": "huntington.com"
+  },
+  "zions-bancorporation": {
+   "domain": "zionsbancorporation.com",
+   "icon": "zionsbancorporation.com"
+  },
+  "regions-financial": {
+   "domain": "regions.com",
+   "icon": "regions.com"
+  },
+  "keycorp": {
+   "domain": "key.com",
+   "icon": "key.com"
+  },
+  "m-and-t-bank": {
+   "domain": "mtb.com",
+   "icon": "mtb.com"
+  },
+  "swissquote": {
+   "domain": "swissquote.com",
+   "icon": "swissquote.com"
+  },
+  "zerohash": {
+   "domain": "zerohash.com",
+   "icon": "zerohash.com"
+  },
+  "securitize": {
+   "domain": "securitize.io",
+   "icon": "securitize.io"
+  },
+  "tangem": {
+   "domain": "tangem.com",
+   "icon": "tangem.com"
+  },
+  "trust-wallet": {
+   "domain": "trustwallet.com",
+   "icon": "trustwallet.com"
+  },
+  "consensys": {
+   "domain": "consensys.com",
+   "icon": "consensys.com"
+  },
+  "bitmine": {
+   "domain": "bitminetech.io",
+   "icon": "bitminetech.io"
+  },
+  "fidelity-digital-assets": {
+   "domain": "fidelitydigitalassets.com",
+   "icon": "fidelitydigitalassets.com"
+  },
+  "figure": {
+   "domain": "figure.com",
+   "icon": "figure.com"
+  },
+  "21shares": {
+   "domain": "21shares.com",
+   "icon": "21shares.com"
+  },
+  "ambire": {
+   "domain": "ambire.com",
+   "icon": "ambire.com"
+  },
+  "nexi": {
+   "domain": "nexigroup.com",
+   "icon": "nexigroup.com"
   }
  }
 }

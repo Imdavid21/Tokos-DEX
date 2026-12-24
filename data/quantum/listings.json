@@ -213,6 +213,16 @@
   "qnb": "QNBK.QA",
   "lseg": "LSEG.L",
   "hkex": "0388.HK",
-  "nubank": "NU"
+  "nubank": "NU",
+  "huntington-bancshares": "HBAN",
+  "zions-bancorporation": "ZION",
+  "regions-financial": "RF",
+  "keycorp": "KEY",
+  "m-and-t-bank": "MTB",
+  "swissquote": "SQN.SW",
+  "securitize": "SECZ",
+  "bitmine": "BMNR",
+  "figure": "FIGR",
+  "nexi": "NEXI.MI"
  }
 }

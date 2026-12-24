@@ -25,9 +25,9 @@
   const plural = (n, one, many) => `${int(n)} ${n === 1 ? one : many ?? `${one}s`}`;
 
   /* The words of the ladder */
-  const STAGE = ["Nothing public found", "A plan is public", "Testnet or pilot", "Live for some use", "Default for everyone", "Old keys retired"];
+  const STAGE = ["Nothing public found", "A plan is public", "Testnet or pilot", "Live for some use", "Default for everyone", "No old keys accepted"];
   const NEED = {
-    chain: [null, "a draft proposal or a published plan", "a public testnet, or a specification the network has accepted", "a post-quantum signature people can opt into on mainnet", "post-quantum signatures as the default for every account", "the old signature schemes switched off"],
+    chain: [null, "a draft proposal or a published plan", "a public testnet, or a specification the network has accepted", "a post-quantum signature people can opt into on mainnet", "post-quantum signatures as the default for every account", "no other signature accepted any more"],
     inst: [null, "a published plan, roadmap or committed programme", "a pilot or a limited deployment", "post-quantum cryptography in production for some systems", "post-quantum cryptography as the default for new systems", "the old algorithms retired"],
   };
   const FOLLOWS = { asset: 1, perp_dex: 1 };
