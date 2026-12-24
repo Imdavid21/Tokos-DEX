@@ -1,6 +1,6 @@
 {
  "source": "Wikidata official website (P856), icon served by Google's favicon service",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "institutions": {
   "jpmorgan": {
    "qid": "Q192314",
@@ -4068,7 +4068,11 @@
    "domain": null
   },
   "erste-bank-polska": {
-   "qid": null
+   "qid": "Q806653",
+   "label": "Erste Bank Polska",
+   "description": "Polish Bank",
+   "website": "https://www.erste.pl/",
+   "domain": "erste.pl"
   },
   "euronext-athens": {
    "qid": "Q755341",
@@ -4086,6 +4090,16 @@
    "description": "Swiss Bank",
    "website": "https://aminagroup.com",
    "domain": "aminagroup.com"
+  },
+  "dnb-bank-asa": {
+   "qid": "Q80788",
+   "label": "DNB Bank",
+   "description": "Norwegian bank",
+   "website": "https://www.dnb.no/",
+   "domain": "dnb.no"
+  },
+  "bankid-sweden": {
+   "qid": null
   }
  }
 }

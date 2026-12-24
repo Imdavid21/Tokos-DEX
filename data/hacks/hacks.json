@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-23T22:57:47.988Z",
- "count": 1014,
+ "syncedAt": "2026-12-24T03:26:03.345Z",
+ "count": 1015,
  "incidents": [
   {
    "id": "cotrader-bancor-lm-fund-2026-12-22",
@@ -91,6 +91,25 @@
    "description": "Symbiosis experienced a security incident affecting its contracts on TON, resulting in the extraction of 124,993 USDT. The protocol activated Safe Mode and subsequently reported the full recovery of the affected funds. Swap users were unaffected, and Symbiosis committed to compensating all affected liquidity providers. Swap services resumed on other networks, while native Symbiosis routing on TON remained suspended pending remediation and a security review.",
    "source": null,
    "defillamaId": "1594",
+   "ai": null
+  },
+  {
+   "id": "reflecto-usd-rusd-2026-12-21",
+   "date": "2026-12-21",
+   "name": "Reflecto USD (RUSD)",
+   "classification": "Oracle Manipulation",
+   "technique": "Spot Price Manipulation",
+   "amountUsd": 50000,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "An attacker manipulated the price reference used by RUSD's stabilization mechanism, triggering the issuance of approximately 648,000 RUSD into a liquidity pool through the publicly accessible stabilizeOnly function of the Handler contract. The attacker withdrew a portion of the newly minted RUSD and exchanged it for BNB and USDT, draining the liquidity from RUSD trading pools. Reflecto reported that the affected liquidity was team-owned and that RUSD would not be relaunched in its current form. A non-cash compensation proposal for affected holders was announced, subject to DAO approval.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
