@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-24T06:06:58.426Z",
- "count": 1015,
+ "syncedAt": "2026-12-24T13:54:41.761Z",
+ "count": 1017,
  "incidents": [
   {
    "id": "cotrader-bancor-lm-fund-2026-12-22",
@@ -32,6 +32,25 @@
    "target": "DeFi Protocol",
    "language": "Solidity",
    "description": "The Bancor LM fund (FND), a CoTrader smart fund and not the Bancor protocol itself, calculated deposit share issuance using asset valuations obtained through ExchangePortal and 1inch's getExpectedReturn function, which relied on manipulable Uniswap V2 spot reserves. The attacker used a Morpho flash loan to artificially reduce the valuation of an asset representing 99.99% of the fund's value, then deposited 0.002 ETH to acquire a disproportionate share of the fund and withdraw approximately 80% of its assets.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "evernode-2026-12-22",
+   "date": "2026-12-22",
+   "name": "Evernode",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Key Leaked via Infrastructure",
+   "amountUsd": 48000,
+   "returnedUsd": null,
+   "chains": [
+    "Xahau"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "An attacker exploited a reported command injection vulnerability in Evernode's Sashimono host software through malicious lease requests, gaining access to private keys stored on host servers. The compromised credentials were used to withdraw EVR and XAH from approximately 2,049 accounts between December 21 and 23, 2026, and to deregister 335 hosts to collect their registration deposits. The attacker subsequently exploited Evernode's registry to trigger unauthorized payouts of approximately 2.68 million additional EVR within four hours. Evernode announced that it would shut down the current network and relaunch with a new token based on balances from before the first attack.",
    "source": null,
    "defillamaId": null,
    "ai": null
@@ -245,6 +264,25 @@
    "description": "Gate Web3 users suffered losses involving outstanding token approvals granted to a deprecated router contract. Gate reported that its wallet infrastructure, users' private keys and currently active router contracts were unaffected. The company committed to fully compensating affected users through direct token distributions to their addresses.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "glif-2026-12-19",
+   "date": "2026-12-19",
+   "name": "GLIF",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Frontend Compromise",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Filecoin"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "GLIF's website was compromised between December 19 and December 20, 2026. Malicious code targeted burner wallet credentials and redirected certain deposit and staking transactions. GLIF removed the malicious code and advised users who created, imported or used burner wallets during the affected period to replace their wallet credentials and transfer remaining assets. The protocol reported that its smart contracts were unaffected.",
+   "source": null,
+   "defillamaId": "2858",
    "ai": null
   },
   {
