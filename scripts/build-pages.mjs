@@ -234,6 +234,8 @@ const wk = (rel, obj) => write(`.well-known/${rel}`, JSON.stringify(obj, null, 2
 wk("api-catalog", { linkset: [{ anchor: `${SITE}/api/v1/`, "service-desc": [{ href: `${SITE}/api/v1/openapi.json`, type: "application/vnd.oai.openapi+json" }], "service-doc": [{ href: `${SITE}/agents`, type: "text/html" }], "describedby": [{ href: `${SITE}/llms.txt`, type: "text/plain" }] }, { anchor: `${SITE}/api/mcp`, "service-doc": [{ href: `${SITE}/agents`, type: "text/html" }], "service-desc": [{ href: `${SITE}/.well-known/mcp/server-card.json`, type: "application/json" }] }] });
 wk("mcp/server-card.json", { ...mcp.SERVER, documentationUrl: `${SITE}/agents`, remotes: [{ type: "streamable-http", url: `${SITE}/api/mcp`, supportedProtocolVersions: mcp.VERSIONS }], authentication: { required: false }, tools: mcp.TOOLS.map(({ name, title, description }) => ({ name, title, description })) });
 write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+// Public half of the key that proves this domain to the MCP Registry. To publish from a new machine, make a new key and replace this line.
+write(".well-known/mcp-registry-auth", "v=MCPv1; k=ed25519; p=clmkxk5i+wJOxoVa7JS528vizhw71jfNqKPriVks46A=\n");
 json("site.webmanifest", { name: "PQAI, quantum readiness grades", short_name: "PQAI", start_url: "/", display: "browser", background_color: "#000000", theme_color: "#000000", icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
 
 // ---- JSON API
