@@ -1107,6 +1107,16 @@
    "ticker": "NEXI.MI",
    "listedAs": "Nexi",
    "marketCapUsd": 5619548055
+  },
+  "industrial-bank-of-korea": {
+   "ticker": "024110.KS",
+   "listedAs": "Industrial Bank of Korea (IBK)",
+   "marketCapUsd": 11244238748
+  },
+  "investec": {
+   "ticker": "INVR.L",
+   "listedAs": "Investec",
+   "marketCapUsd": 7978939614
   }
  }
 }
