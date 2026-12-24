@@ -31,6 +31,7 @@ Institutions
 - A regulator's rule for the firms it supervises is not a stage for the regulator. A roadmap for its own systems is (SEBI).
 - A dated commitment by the chief executive at a general meeting, in a transcript the bank publishes, is stage 1 (Westpac). A statement of live use in a filed transcript is stage 3 even when no algorithm is named, and the text says so (Punjab National Bank).
 - A paper co-written by the bank's own staff about a test on its own network counts as a description by the bank (Santander).
+- An article signed by the bank's own staff in a trade magazine counts as the bank's description, also when we read it on a site that reprints it (Industrial Bank, Bank of Communications). A release to selected customers is a limited deployment, so stage 2 (Bank of Jiangsu). When a claim of use and later reports do not fit together, take the lower stage (China Construction Bank).
 - Moving coins to fresh addresses lowers exposure and is not a migration (Upbit, Bithumb).
 - A page we can no longer open is not evidence. Keep a review note until a lasting document is found (DBS).
 

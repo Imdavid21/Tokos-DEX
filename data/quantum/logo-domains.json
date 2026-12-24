@@ -932,6 +932,18 @@
   "investec": {
    "domain": "investec.com",
    "icon": "investec.com"
+  },
+  "bank-of-jiangsu": {
+   "domain": "jsbchina.cn",
+   "icon": "jsbchina.cn"
+  },
+  "netsunion": {
+   "domain": "nucc.com",
+   "icon": null
+  },
+  "china-citic-bank": {
+   "domain": "citicbank.com",
+   "icon": null
   }
  }
 }

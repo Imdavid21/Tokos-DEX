@@ -1805,7 +1805,17 @@
    "id": "china-construction-bank",
    "name": "China Construction Bank",
    "sector": "bank",
-   "country": "China"
+   "country": "China",
+   "stage": 2,
+   "status": "primary",
+   "basis": "CCB Fintech, the technology subsidiary of the bank, wrote on 29 August 2022 that it had applied a mix of classical and post-quantum encryption in five scenarios within the bank's business systems. It names no algorithms or systems and does not say how much traffic was covered. A press report of January 2026 still counts the bank among the first to show test results, for mobile banking and payments between banks. The two do not fit together well enough for live use, so we take the lower reading. A test described by the group itself is stage 2.",
+   "headline": "Its fintech arm wrote in 2022 that a hybrid scheme was applied in five scenarios",
+   "why": "CCB Fintech describes hybrid post-quantum encryption in five scenarios at the bank, read as stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.secrss.com/articles/46322"
+   ]
   },
   {
    "id": "agricultural-bank-of-china",
@@ -2269,11 +2279,15 @@
    "country": "US",
    "stage": 3,
    "status": "primary",
-   "basis": "Stripe says many of its internal systems already use post-quantum cryptography and expects to offer post-quantum key exchange on its dashboard and API for compatible clients by 31 December 2026.",
+   "basis": "Stripe's readiness page, updated on 15 December 2026, says that many of its internal systems already use post-quantum key exchange, such as the browsers and the network gateway of its staff. It is live on part of the traffic from customers, and all compatible clients should have it on the dashboard and the API by 31 December 2026. The rest of the internal traffic follows in 2027. Links to partners, and signatures and certificates, have a target of 2031. What is live covers connections and not signatures. A finished move to post-quantum signatures would be a further step.",
    "sources": [
-    "https://stripe.com/blog/pqc"
+    "https://stripe.com/blog/pqc",
+    "https://stripe.com/pqc"
    ],
-   "headline": "Many internal systems already use post-quantum cryptography, dashboard and API due by 31 December 2026"
+   "headline": "Post-quantum key exchange live on part of its traffic, all compatible clients due by 31 December 2026",
+   "why": "Stripe confirmed on 15 December 2026 that key exchange is live on part of its traffic, so stage 3 stands.",
+   "checked": "2026-12-24",
+   "evidenceType": "production"
   },
   {
    "id": "block",
@@ -2435,7 +2449,17 @@
    "id": "six-group",
    "name": "SIX Group",
    "sector": "market_infra",
-   "country": "Switzerland"
+   "country": "Switzerland",
+   "stage": 1,
+   "status": "primary",
+   "basis": "SIX, which runs the Swiss stock exchange and the Swiss payment system, says how it prepares in an article of 9 April 2026 written with one of its senior security officers. It is checking where cryptography is used in its interfaces, protocols and security modules, with a step by step migration as the goal. It is also getting ready to adopt the new algorithms, first next to today's. The article gives no dates and no result of a test. A published plan for its own systems is stage 1. A documented test would move it to stage 2.",
+   "headline": "Takes stock of its cryptography with a step by step migration as the goal, April 2026",
+   "why": "SIX describes an inventory and a step by step migration for its own systems, which is stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.six-group.com/en/blog/quantum-computers-post-quantum-security.html"
+   ]
   },
   {
    "id": "jpx",
@@ -3170,7 +3194,17 @@
    "id": "bank-of-communications",
    "name": "Bank of Communications",
    "sector": "bank",
-   "country": "China"
+   "country": "China",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Staff of the bank wrote on 20 March 2026 that it tests post-quantum algorithms together with China's SM4 cipher in a test environment. With NetsUnion, the clearing house for online payments, it also checked signatures with ML-DSA and key exchange with ML-KEM on reconciliation files. The article says that the bank will write a migration plan by threat level and difficulty, without dates. Its live network for quantum key distribution between data centres does not count here. A test with post-quantum algorithms that the bank describes itself is stage 2.",
+   "headline": "Tested ML-DSA and ML-KEM on reconciliation files with NetsUnion, described in March 2026",
+   "why": "Bank of Communications staff describe tests of ML-DSA and ML-KEM with NetsUnion, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.secrss.com/articles/88655"
+   ]
   },
   {
    "id": "nomura",
@@ -4462,7 +4496,17 @@
    "id": "industrial-bank",
    "name": "Industrial Bank",
    "sector": "bank",
-   "country": "China"
+   "country": "China",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Staff of the bank's own fintech research institute wrote on 8 December 2026 about two tests at a pilot branch. One protected data sent between institutions over TLS and compared classical methods with mixes that use ML-KEM and ML-DSA. The other covered signatures and digital envelopes in an office system. Key exchange with ML-KEM was about as fast as today's methods, and signing with ML-DSA was clearly slower. The bank does not say that either system stayed in use, and it names no date for a migration. A test that the bank describes itself is stage 2. Regular use would move it to stage 3.",
+   "headline": "Tested ML-KEM and ML-DSA at a pilot branch, described by its own staff in December 2026",
+   "why": "Industrial Bank staff describe their own tests of ML-KEM and ML-DSA at a pilot branch, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.secrss.com/articles/96367"
+   ]
   },
   {
    "id": "shanghai-pudong-development-bank",
@@ -6305,6 +6349,44 @@
    "name": "Investec",
    "sector": "bank",
    "country": "South Africa"
+  },
+  {
+   "id": "bank-of-jiangsu",
+   "name": "Bank of Jiangsu",
+   "sector": "bank",
+   "country": "China",
+   "stage": 2,
+   "status": "primary",
+   "basis": "The chief information officer of the bank wrote on 2 November 2026 that a new online banking platform is live for a limited group of selected customers. It sets up connections with X25519 and ML-KEM-768 together, and transactions carry two signatures, one with China's SM2 and one with ML-DSA. The work started in 2024 and covers mobile banking and online banking for companies. The article does not say how many customers use it or when everyone will. A live service for a limited group is a limited deployment, so this is stage 2. A release to all customers would move it to stage 3.",
+   "headline": "Online banking with ML-KEM and dual signatures live for a limited group of customers, November 2026",
+   "why": "Bank of Jiangsu runs post-quantum online banking for a limited group of customers, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.secrss.com/articles/95266"
+   ]
+  },
+  {
+   "id": "netsunion",
+   "name": "NetsUnion Clearing Corporation",
+   "sector": "payments",
+   "country": "China",
+   "stage": 2,
+   "status": "primary",
+   "basis": "NetsUnion clears online payments in China for services such as Alipay and WeChat Pay. Bank of Communications, its partner in the test, wrote on 20 March 2026 that the two checked a scheme with two locks on reconciliation files that are not sent in real time. It used ML-DSA for signatures and ML-KEM for key exchange next to China's own SM4 cipher, in a test environment. Payments themselves were not covered. We found no page of NetsUnion about it. A test described by the partner that ran it is stage 2.",
+   "headline": "Tested ML-DSA and ML-KEM on reconciliation files with Bank of Communications, March 2026",
+   "why": "Its partner Bank of Communications describes a joint test of ML-DSA and ML-KEM, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.secrss.com/articles/88655"
+   ]
+  },
+  {
+   "id": "china-citic-bank",
+   "name": "China CITIC Bank",
+   "sector": "bank",
+   "country": "China"
   }
  ],
  "institutionAliases": {

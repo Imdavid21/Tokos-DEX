@@ -517,47 +517,27 @@
     }
    ]
   },
-  "china-construction-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
-   "leads": [
-    {
-     "title": "The Quantum Insider on China post-quantum standards timeline",
-     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
-    }
-   ]
-  },
   "icbc": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "checked": "2026-12-24",
+   "note": "Xinhua Finance wrote on 3 November 2026 that ICBC is among the banks that have mentioned tests or research on post-quantum cryptography in reports or in public. We found no mention of it in its interim report for 2025 or its sustainability report for 2025, and no other document of the bank.",
    "leads": [
     {
-     "title": "The Quantum Insider on China post-quantum standards timeline",
-     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+     "title": "Xinhua Finance, 3 November 2026, in Chinese",
+     "url": "https://www.cnfin.com/yw-lb/detail/20261103/4490394_1.html"
     }
    ]
   },
   "bank-of-china": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
+   "checked": "2026-12-24",
+   "note": "Xinhua Finance wrote on 3 November 2026 that Bank of China is among the banks that have mentioned tests or research on post-quantum cryptography in reports or in public. We have not found the document itself.",
    "leads": [
     {
-     "title": "The Quantum Insider on China post-quantum standards timeline",
-     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
+     "title": "Xinhua Finance, 3 November 2026, in Chinese",
+     "url": "https://www.cnfin.com/yw-lb/detail/20261103/4490394_1.html"
     }
    ]
   },
   "agricultural-bank-of-china": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
-   "leads": [
-    {
-     "title": "The Quantum Insider on China post-quantum standards timeline",
-     "url": "https://thequantuminsider.com/2026/03/19/china-expects-post-quantum-cryptography-standards-within-three-years/"
-    }
-   ]
-  },
-  "bank-of-communications": {
    "checked": "2026-12-09",
    "note": "Searched on 9 December 2026. We found no public statement from this bank about post-quantum migration. Searches were in English only, and a Chinese language check of the bank's own site is still open. A Reuters report says China expects national post-quantum standards within about three years, which sets the context.",
    "leads": [
@@ -673,11 +653,6 @@
      "url": "https://qapp.tech/cases"
     }
    ]
-  },
-  "industrial-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no public statement from Industrial Bank about post-quantum migration. The search was in English only.",
-   "leads": []
   },
   "shanghai-pudong-development-bank": {
    "checked": "2026-12-09",
@@ -1560,6 +1535,20 @@
     {
      "title": "News24, 14 December 2026",
      "url": "https://www.news24.com/business/tech/encryption-threat-spooks-sa-banks-investec-cuts-deadline-to-become-quantum-proof-to-1-yr-20261214/"
+    }
+   ]
+  },
+  "china-citic-bank": {
+   "checked": "2026-12-24",
+   "note": "A press report of 14 January 2026 says that China CITIC Bank was one of three banks that showed test results of a state research project on post-quantum cryptography, for mobile banking, online banking and payments between banks. We found no document of the bank itself.",
+   "leads": [
+    {
+     "title": "The Paper, 14 January 2026, in Chinese",
+     "url": "https://m.thepaper.cn/newsDetail_forward_32377109"
+    },
+    {
+     "title": "Xinhua Finance, 3 November 2026, in Chinese",
+     "url": "https://www.cnfin.com/yw-lb/detail/20261103/4490394_1.html"
     }
    ]
   }
