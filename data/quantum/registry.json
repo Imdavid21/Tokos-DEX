@@ -2305,7 +2305,18 @@
    "id": "fiserv",
    "name": "Fiserv",
    "sector": "payments",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Fiserv said on 18 December 2026 that it is advancing quantum readiness across its banking products and its connections with clients, and that its stored data is already protected. Its cybersecurity letter of 12 December adds that Clover payment devices on current hardware can move to post-quantum cryptography through software updates, which has not happened yet. Stored data is normally protected with symmetric encryption, which quantum computers threaten far less, so we do not count it as a migration. Fiserv names no algorithm, test or date for its connections, so this is stage 1. A dated pilot, or connections live with ML-KEM, would move it up.",
+   "headline": "Says it is preparing its banking products and client connections, 18 December 2026",
+   "why": "Two statements of December 2026 describe work on its own products, which replaces our note that nothing was found.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.financialcontent.com/article/gnwcq-2026-12-18-fiserv-takes-on-quantum-cyber-threat-with-new-security-practice",
+    "https://mondovisione.com/news/fiserv-cybersecurity-in-a-changing-world-building-trust-and-resilience-20261212/"
+   ]
   },
   {
    "id": "fis",
@@ -2365,7 +2376,17 @@
    "id": "t2",
    "name": "T2 (Eurosystem)",
    "sector": "payments",
-   "country": "Euro area"
+   "country": "Euro area",
+   "stage": 2,
+   "status": "primary",
+   "basis": "T2 settles large payments in euro between banks and is run by the central banks of the euro area. In Project Leap phase 2, the central banks of Italy, France and Germany replaced the RSA signature on payment messages with a post-quantum one in an existing test environment of T2. The BIS published the results on 11 December 2025. The test used an earlier version of the Dilithium algorithm and not the final ML-DSA standard, and it did not touch live payments. We found no date for a move in production. That is a pilot, so stage 2. A published migration plan with post-quantum signatures live in T2 would move it up.",
+   "headline": "Post-quantum signatures tested in a T2 test environment, results published in December 2025",
+   "why": "The Project Leap test ran in a test environment of T2 itself, so the system now takes the same stage as the central banks that ran it.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems.pdf"
+   ]
   },
   {
    "id": "chaps",
@@ -2552,7 +2573,17 @@
    "id": "federal-reserve",
    "name": "Federal Reserve",
    "sector": "central_bank",
-   "country": "US"
+   "country": "US",
+   "stage": 1,
+   "status": "primary",
+   "basis": "The Federal Reserve told Congress in its cybersecurity report of September 2026 that in 2025 it accelerated efforts to modernize its own encryption so that it stays effective against future quantum computers. The sentence stands in the part about how the Board and the Reserve Banks protect their own systems, not in the part about the banks they supervise. The report names no system, algorithm, test or date, and it does not mention Fedwire or FedNow in this connection. That is stage 1. A pilot or a dated plan for one of its own systems would move it up.",
+   "headline": "Told Congress in September 2026 that it sped up work to protect its own encryption from quantum computers",
+   "why": "First document about the Federal Reserve's own systems, its report to Congress of September 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "statement",
+   "sources": [
+    "https://www.federalreserve.gov/publications/files/cybersecurity-report-202609.pdf"
+   ]
   },
   {
    "id": "ecb",
@@ -3747,7 +3778,18 @@
    "id": "moneygram",
    "name": "MoneyGram",
    "sector": "payments",
-   "country": "US"
+   "country": "US",
+   "stage": 2,
+   "status": "primary",
+   "basis": "MoneyGram signed one transaction on the main Stellar network with a post-quantum signature on 17 December 2026 or shortly before, through a wallet of its supplier Crossmint. Both companies announced it that day. MoneyGram's technology chief says that the work lets the company evaluate new cryptography and prepare. The wallet is a smart contract, and ordinary Stellar accounts still use classical signatures. Nothing says that customer transfers, its app or its agent network use post-quantum cryptography. A single test on a live network is a pilot, so stage 2. Regular customer payments protected this way would move it up.",
+   "headline": "Signed a first transaction on Stellar with a post-quantum signature, announced on 17 December 2026",
+   "why": "MoneyGram and its supplier Crossmint announced a first post-quantum transaction on Stellar on 17 December 2026.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.crossmint.com/announcement/post-quantum-signers-stellar-moneygram",
+    "https://corporate.moneygram.com/news-categories/news"
+   ]
   },
   {
    "id": "worldpay",
@@ -6387,6 +6429,22 @@
    "name": "China CITIC Bank",
    "sector": "bank",
    "country": "China"
+  },
+  {
+   "id": "central-bank-of-costa-rica",
+   "name": "Central Bank of Costa Rica",
+   "sector": "central_bank",
+   "country": "Costa Rica",
+   "stage": 1,
+   "status": "primary",
+   "basis": "The board of the central bank approved a project on 12 August 2026 to renew the system that issues the country's digital certificates. The minutes name quantum computers as one of the main reasons and say that the algorithms which protect those certificates have to be replaced. The certificates are used in Sinpe, the national payment system that the bank runs. The project is planned for 36 months, includes proofs of concept and visits to countries that are further along, and runs to 2029. No algorithm is named and nothing is live, so this is stage 1. A pilot with post-quantum certificates would move it up.",
+   "headline": "Board approved a project to replace certificate algorithms at risk from quantum computers, 12 August 2026",
+   "why": "New entry. The board minutes of 12 August 2026 record an approved and funded project for its own certificate system.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.bccr.fi.cr/content/dam/bccr/bccr-espanol/transparencia-institutional/transparencia-documentos-actas-junta-directiva/acta-6337-2026.pdf"
+   ]
   }
  ],
  "institutionAliases": {

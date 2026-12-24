@@ -4212,7 +4212,11 @@
    "qid": null
   },
   "industrial-bank-of-korea": {
-   "qid": null
+   "qid": "Q483855",
+   "label": "Industrial Bank of Korea",
+   "description": "company",
+   "website": "https://www.ibk.co.kr/",
+   "domain": "ibk.co.kr"
   },
   "kftc": {
    "qid": null
@@ -4244,6 +4248,13 @@
    "description": "Chinese bank",
    "website": "https://www.citicbank.com",
    "domain": "citicbank.com"
+  },
+  "central-bank-of-costa-rica": {
+   "qid": "Q4504273",
+   "label": "Central Bank of Costa Rica",
+   "description": "central bank",
+   "website": "http://www.bccr.fi.cr/",
+   "domain": "bccr.fi.cr"
   }
  }
 }

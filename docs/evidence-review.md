@@ -32,6 +32,11 @@ Institutions
 - A dated commitment by the chief executive at a general meeting, in a transcript the bank publishes, is stage 1 (Westpac). A statement of live use in a filed transcript is stage 3 even when no algorithm is named, and the text says so (Punjab National Bank).
 - A paper co-written by the bank's own staff about a test on its own network counts as a description by the bank (Santander).
 - An article signed by the bank's own staff in a trade magazine counts as the bank's description, also when we read it on a site that reprints it (Industrial Bank, Bank of Communications). A release to selected customers is a limited deployment, so stage 2 (Bank of Jiangsu). When a claim of use and later reports do not fit together, take the lower stage (China Construction Bank).
+- A central bank's sentence about its own encryption counts when it stands apart from its advice to banks (Federal Reserve). It does not lift the payment services it runs unless the document names them (Fedwire, FedNow).
+- A payment system takes the stage of a test that ran on it when its operators took part and the report describes it (T2). Its sister systems do not (T2S).
+- One post-quantum transaction on a live network through a supplier's wallet is a pilot when the institution announces it too (MoneyGram).
+- "Quantum-resistant" protection of stored data is normally symmetric encryption and not a migration, so it does not reach stage 3 (Fiserv).
+- An approved project in published board minutes is a plan (Central Bank of Costa Rica).
 - Moving coins to fresh addresses lowers exposure and is not a migration (Upbit, Bithumb).
 - A page we can no longer open is not evidence. Keep a review note until a lasting document is found (DBS).
 

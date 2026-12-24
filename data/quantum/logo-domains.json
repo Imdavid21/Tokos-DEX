@@ -944,6 +944,10 @@
   "china-citic-bank": {
    "domain": "citicbank.com",
    "icon": null
+  },
+  "central-bank-of-costa-rica": {
+   "domain": "bccr.fi.cr",
+   "icon": "www.bccr.fi.cr"
   }
  }
 }

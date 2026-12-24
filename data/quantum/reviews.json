@@ -814,11 +814,6 @@
    "note": "Searched on 9 December 2026. We found no Adyen page about post-quantum work.",
    "leads": []
   },
-  "fiserv": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Fiserv page about post-quantum work.",
-   "leads": []
-  },
   "global-payments": {
    "checked": "2026-12-09",
    "note": "Searched on 9 December 2026. We found no Global Payments page about post-quantum work.",
@@ -1551,6 +1546,373 @@
      "url": "https://www.cnfin.com/yw-lb/detail/20261103/4490394_1.html"
     }
    ]
+  },
+  "fedwire": {
+   "checked": "2026-12-24",
+   "note": "The Federal Reserve says that it is modernizing its encryption against quantum risks, but its report of September 2026 does not mention Fedwire in this connection. We found no plan or date for Fedwire itself.",
+   "leads": [
+    {
+     "title": "Cybersecurity and Financial System Resilience Report, September 2026",
+     "url": "https://www.federalreserve.gov/publications/files/cybersecurity-report-202609.pdf"
+    }
+   ]
+  },
+  "fednow": {
+   "checked": "2026-12-24",
+   "note": "The Federal Reserve says that it is modernizing its encryption against quantum risks, but its report of September 2026 does not mention FedNow in this connection. We found no plan or date for FedNow itself.",
+   "leads": [
+    {
+     "title": "Cybersecurity and Financial System Resilience Report, September 2026",
+     "url": "https://www.federalreserve.gov/publications/files/cybersecurity-report-202609.pdf"
+    }
+   ]
+  },
+  "target2-securities": {
+   "checked": "2026-12-24",
+   "note": "The Project Leap test of post-quantum signatures ran in a test environment of T2 and not of T2S. We found no post-quantum plan for T2S on the ECB site on 24 December 2026.",
+   "leads": [
+    {
+     "title": "Project Leap phase 2 report",
+     "url": "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems.pdf"
+    }
+   ]
+  },
+  "naver-pay": {
+   "checked": "2026-12-24",
+   "note": "The head of security at Naver Pay told Hankyung on 19 August 2026 that all of its data transfers use post-quantum encryption next to the existing kind. An interview in the press does not count as evidence here, and we found no page of the company itself. One would likely move it to stage 3.",
+   "leads": [
+    {
+     "title": "Hankyung interview, 19 August 2026, in Korean",
+     "url": "https://www.hankyung.com/article/202608199216i"
+    }
+   ]
+  },
+  "banco-de-espana": {
+   "checked": "2026-12-24",
+   "note": "The bank runs a programme with Banco de Portugal that helps financial firms in both countries move to post-quantum cryptography, with a public portal since 16 December 2026. That is support for others. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Joint programme of 23 October 2026, in Spanish",
+     "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-99.pdf"
+    },
+    {
+     "title": "Portal for the sector, 16 December 2026",
+     "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-119en.pdf"
+    }
+   ]
+  },
+  "banco-de-portugal": {
+   "checked": "2026-12-24",
+   "note": "The bank runs a programme with Banco de España that helps financial firms in both countries move to post-quantum cryptography, with a public portal since 16 December 2026. That is support for others. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Joint programme of 23 October 2026, in Spanish",
+     "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-99.pdf"
+    },
+    {
+     "title": "Portal for the sector, 16 December 2026",
+     "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-119en.pdf"
+    }
+   ]
+  },
+  "czech-national-bank": {
+   "checked": "2026-12-24",
+   "note": "The bank helped the national cybersecurity agency write a guide to post-quantum migration, published on 18 December 2026. It is advice for Czech organisations. We found no plan for the bank's own systems.",
+   "leads": [
+    {
+     "title": "Czech National Bank, 21 December 2026, in Czech",
+     "url": "https://www.cnb.cz/cs/cnb-news/aktuality/CNB-a-NUKIB-spolecne-podporuji-prechod-nabezpecnou-postkvantovou-kryptografii"
+    }
+   ]
+  },
+  "bank-of-finland": {
+   "checked": "2026-12-24",
+   "note": "The bank asked financial firms how ready they are for quantum computers and published the answers on 26 August 2025. That is about the firms. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Bank of Finland Bulletin, 2025",
+     "url": "https://www.bofbulletin.fi/en/2025/articles/quantum-computing-is-coming-is-the-financial-sector-ready/"
+    }
+   ]
+  },
+  "sarb": {
+   "checked": "2026-12-24",
+   "note": "The South African Reserve Bank lists quantum computing as a cyber risk in its payment system vision, updated in November 2026. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Payment system vision, 2026 update",
+     "url": "https://www.resbank.co.za/content/dam/sarb/publications/other-publications/2026/nps-vision/nps-vision-update.pdf"
+    }
+   ]
+  },
+  "dnb": {
+   "checked": "2026-12-24",
+   "note": "The Dutch central bank asks the firms it supervises to move to post-quantum encryption standards, in its strategy for 2025 to 2028. That is about others. A search of its site on 24 December 2026 found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Supervisory strategy 2025 to 2028",
+     "url": "https://www.dnb.nl/media/i4gd3pvo/supervisory-strategy-2025-2028.pdf"
+    }
+   ]
+  },
+  "oenb": {
+   "checked": "2026-12-24",
+   "note": "The Austrian central bank calls post-quantum risk a concern for supervisors today in its financial stability report of November 2026. That is about banks. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Financial Stability Report 52",
+     "url": "https://www.oenb.at/dam/jcr:f84d9858-ae2c-4cc9-9741-4849a09b9bd3/fsr-52.pdf"
+    }
+   ]
+  },
+  "bank-of-greece": {
+   "checked": "2026-12-24",
+   "note": "The bank says in its financial stability review of October 2026 that high risk uses should move to post-quantum cryptography by 2030, as the European roadmap asks. That is about the sector. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Financial Stability Review, October 2026",
+     "url": "https://www.bankofgreece.gr/Publications/FINANCIAL_STABILITY_REVIEW_OCT_2026_E%CE%9D.pdf"
+    }
+   ]
+  },
+  "national-bank-of-belgium": {
+   "checked": "2026-12-24",
+   "note": "The bank oversees Swift and Euroclear, and in 2026 it wrote that it follows how both prepare for post-quantum cryptography. That is about them. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Oversight of Swift, 2026",
+     "url": "https://www.nbb.be/doc/ts/publications/fmi-and-paymentservices/2026/fmi-2026_4_swift.pdf"
+    }
+   ]
+  },
+  "snb": {
+   "checked": "2026-12-24",
+   "note": "A search on 24 December 2026 found no statement of the Swiss National Bank about post-quantum work on its own systems. SIX runs the Swiss payment system for it and has a grade of its own.",
+   "leads": [
+    {
+     "title": "SIX on this site",
+     "url": "https://pqai.uddalak.xyz/e/six-group"
+    }
+   ]
+  },
+  "rbnz": {
+   "checked": "2026-12-24",
+   "note": "The search preview of an RNZ report of 31 January 2025 says that the bank is making a full list of its cryptography so that it can move quickly. The page did not open for us and we found no document of the bank itself, so it is not graded.",
+   "leads": [
+    {
+     "title": "RNZ, 31 January 2025",
+     "url": "https://www.rnz.co.nz/news/top/540465/how-secure-is-new-zealand-against-quantum-computing"
+    }
+   ]
+  },
+  "bank-of-latvia": {
+   "checked": "2026-12-24",
+   "note": "PostQuantum.com reported in December 2026 that the Bank of Latvia asked financial firms to start preparing for post-quantum cryptography. That is a request to others. We have not read the bank's own page, and we found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "PostQuantum.com, December 2026",
+     "url": "https://postquantum.com/quantum-policy/austria-fma-latvia-pqc-banks/"
+    }
+   ]
+  },
+  "banxico": {
+   "checked": "2026-12-24",
+   "note": "A search of the Banco de México site on 24 December 2026 found no document about post-quantum cryptography, for the bank or for the SPEI payment system it runs.",
+   "leads": []
+  },
+  "spei": {
+   "checked": "2026-12-24",
+   "note": "Banco de México runs SPEI. A search of the bank's site on 24 December 2026 found no document about post-quantum cryptography.",
+   "leads": []
+  },
+  "worldline": {
+   "checked": "2026-12-24",
+   "note": "Worldline researchers took part in the contest that chose the post-quantum standards, as the company said in 2019, and its staff spoke on the subject at an industry meeting in October 2025. That is research and advice. We found no plan, test or date for its own payment systems.",
+   "leads": [
+    {
+     "title": "Worldline, 3 June 2019",
+     "url": "https://worldline.com/en/home/pressroom/press-releases/2019/pr-2019_06_03_01.html"
+    },
+    {
+     "title": "Talk at the PCI community meeting, October 2025",
+     "url": "https://www.pcisecuritystandards.org/eucm_wednesday_track-2_01_hybrid-quantum-safe-authentication-in-digital-payments_kalpana-isil_final_approved_9-9/"
+    }
+   ]
+  },
+  "paysafe": {
+   "checked": "2026-12-24",
+   "note": "The security chief of Paysafe wrote on 21 February 2025 that companies must act now on quantum-resistant encryption. It is general advice and does not describe work on the systems of Paysafe.",
+   "leads": [
+    {
+     "title": "Paysafe, 21 February 2025",
+     "url": "https://www.paysafe.com/en/resource-center/future-proofing-business-paysafes-ciso-on-quantum-computings-role-in-financial-innovation/"
+    }
+   ]
+  },
+  "sepa-epc": {
+   "checked": "2026-12-24",
+   "note": "The European Payments Council tells payment firms to list their cryptography and to plan a move to schemes that combine classical and post-quantum algorithms, in its guidelines of June 2026. That is guidance for its members. The council does not run a payment system itself.",
+   "leads": [
+    {
+     "title": "Guidelines on cryptographic algorithms, June 2026",
+     "url": "https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2026-06/EPC342-08%20v16.0.1%20Approved%20-%20Guidelines%20on%20Cryptographic%20Algorithms%20Usage%20and%20Key%20Management.pdf"
+    }
+   ]
+  },
+  "payments-canada": {
+   "checked": "2026-12-24",
+   "note": "Payments Canada named quantum computers as a threat to public key cryptography in its cyber strategy for 2022 to 2024. It is one line in a list of risks. We found no plan or test for its own systems.",
+   "leads": [
+    {
+     "title": "Cyber resilience strategy 2022 to 2024",
+     "url": "https://www.payments.ca/sites/default/files/2022-07/paymentscanada_2022-2024cyberresiliencestrategy_en.pdf"
+    }
+   ]
+  },
+  "shopify-payments": {
+   "checked": "2026-12-24",
+   "note": "An outside scan in December 2026 saw a post-quantum key exchange on two Shopify addresses. A scan does not count as evidence here, and we found no statement of Shopify itself.",
+   "leads": [
+    {
+     "title": "API Tracker scan",
+     "url": "https://www.apitracker.io/post-quantum/shopify"
+    }
+   ]
+  },
+  "euroclear": {
+   "checked": "2026-12-24",
+   "note": "The Belgian central bank, which oversees Euroclear, lists post-quantum cryptography among the new priorities in its work on the group. A search of the Euroclear site on 24 December 2026 found no statement of Euroclear itself.",
+   "leads": [
+    {
+     "title": "National Bank of Belgium, oversight report",
+     "url": "https://www.nbb.be/doc/ts/publications/fmi-and-paymentservices/latest/fmi_securities_clearing.pdf"
+    }
+   ]
+  },
+  "google-pay-india": {
+   "checked": "2026-12-24",
+   "note": "Google has set 2029 as the target for its own move to post-quantum cryptography. The post does not name Google Pay, so it does not count for this service.",
+   "leads": [
+    {
+     "title": "Google, 2026",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/"
+    }
+   ]
+  },
+  "b3": {
+   "checked": "2026-12-24",
+   "note": "A search of the B3 site on 24 December 2026 found news about quantum computing at Brazilian banks, but no page about post-quantum work on the systems of the exchange.",
+   "leads": []
+  },
+  "the-clearing-house": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of The Clearing House on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "interac": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Interac on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "worldpay": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Worldpay on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "fis": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of FIS on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "western-union": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Western Union on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "klarna": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Klarna on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "wise": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Wise on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "revolut": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Revolut on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "unionpay": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of UnionPay on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "npci": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of NPCI on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "paytm": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Paytm on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "phonepe": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of PhonePe on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "razorpay": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Razorpay on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "eba-clearing": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of EBA Clearing on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "epi-wero": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of the company behind Wero on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "cls-group": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of CLS on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "clearstream": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Clearstream on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "asx": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of ASX on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "jpx": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of Japan Exchange Group on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "occ": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of OCC on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "nyse": {
+   "checked": "2026-12-24",
+   "note": "A search of the site of the New York Stock Exchange on 24 December 2026 found no page about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "tmx-group": {
+   "checked": "2026-12-24",
+   "note": "A search of the TMX site on 24 December 2026 found only news about other companies, and no page about post-quantum work on the systems of the exchange.",
+   "leads": []
   }
  }
 }
