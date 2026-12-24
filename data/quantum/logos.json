@@ -4218,16 +4218,32 @@
    "qid": null
   },
   "investec": {
-   "qid": null
+   "qid": "Q1671741",
+   "label": "Investec",
+   "description": "international specialist banking and asset management group",
+   "website": "https://www.investec.com",
+   "domain": "investec.com"
   },
   "bank-of-jiangsu": {
-   "qid": null
+   "qid": "Q11135108",
+   "label": "Bank of Jiangsu",
+   "description": "Chinese bank",
+   "website": "http://www.jsbchina.cn",
+   "domain": "jsbchina.cn"
   },
   "netsunion": {
-   "qid": null
+   "qid": "Q48896529",
+   "label": "NetsUnion Clearing Corporation",
+   "description": "Chinese company",
+   "website": null,
+   "domain": null
   },
   "china-citic-bank": {
-   "qid": null
+   "qid": "Q38960",
+   "label": "China CITIC Bank",
+   "description": "Chinese bank",
+   "website": "https://www.citicbank.com",
+   "domain": "citicbank.com"
   }
  }
 }

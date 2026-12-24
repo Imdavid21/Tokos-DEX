@@ -111,7 +111,7 @@
   "agricultural-bank-of-china": {
    "ticker": "601288.SS",
    "listedAs": "Agricultural Bank of China",
-   "marketCapUsd": 394646793683
+   "marketCapUsd": 395149775532
   },
   "mufg": {
    "ticker": "MUFG",
@@ -256,7 +256,7 @@
   "anz": {
    "ticker": "ANZ.AX",
    "listedAs": "ANZ Bank",
-   "marketCapUsd": 74696935532
+   "marketCapUsd": 74726151107
   },
   "nab": {
    "ticker": "NAB.AX",
@@ -391,7 +391,7 @@
   "euronext": {
    "ticker": "ENX.PA",
    "listedAs": "Euronext",
-   "marketCapUsd": 19197199604
+   "marketCapUsd": 19200104377
   },
   "jpx": {
    "ticker": "8697.T",
@@ -546,7 +546,7 @@
   "banorte": {
    "ticker": "GFNORTEO.MX",
    "listedAs": "Banorte",
-   "marketCapUsd": 28155970963
+   "marketCapUsd": 28362334742
   },
   "banco-de-chile": {
    "ticker": "BCH",
@@ -741,7 +741,7 @@
   "multi-commodity-exchange-of-india": {
    "ticker": "MCX.NS",
    "listedAs": "Multi Commodity Exchange",
-   "marketCapUsd": 10846838477
+   "marketCapUsd": 10802735201
   },
   "ping-an-bank": {
    "ticker": "000001.SZ",
@@ -986,7 +986,7 @@
   "macquarie-group": {
    "ticker": "MQG.AX",
    "listedAs": "Macquarie Group Limited",
-   "marketCapUsd": 58084733078
+   "marketCapUsd": 58107451265
   },
   "suncorp": {
    "ticker": "SUN.AX",
