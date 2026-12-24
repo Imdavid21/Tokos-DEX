@@ -486,7 +486,7 @@ html:not(.js) .rows[hidden]{display:block}
 /* ---------------------------------------------------------- medium width */
 @media (max-width:1099px){
   :root{--h1:clamp(40px,6vw,60px);--h1p:clamp(36px,5.6vw,54px);--in:calc((100vw - 2*var(--m))*.05);--m:32px}
-  .top{gap:0 20px}.nav{gap:22px}.hb kbd{display:none}
+  .top{gap:0 16px}.nav{gap:18px}.hb kbd{display:none}
   .lad{display:block}
   .copy{padding-top:12px}
   .copy>p,.copy .find,.copy .fresh{width:auto;max-width:640px}
@@ -530,7 +530,7 @@ html:not(.js) .rows[hidden]{display:block}
   :root{--m:16px;--in:11px;--h1:39px;--h1p:36px}
   body{font-size:16px}
   .top{flex-wrap:wrap;height:auto;gap:0 4px;padding-top:6px}
-  .nav{order:9;width:100%;justify-content:flex-start;gap:0 24px;flex-wrap:wrap}
+  .nav{order:9;width:100%;justify-content:space-between;gap:0 8px;font-size:clamp(14px,4vw,16px)}
   .hb span{display:none}.hb{min-width:44px;justify-content:center}
   .by{font-size:15px}
   .copy{padding-top:14px}
@@ -603,6 +603,7 @@ html:not(.js) .rows[hidden]{display:block}
   .facts tr{border-bottom:1px solid var(--hair);padding:12px 0}
   .facts th,.facts td{border:0;padding:0!important;text-align:left!important;white-space:normal!important}
   .facts td[data-h]:not(:nth-child(2))::before{content:attr(data-h) " ";color:var(--dim)}
+  .facts.dates td[data-h]:nth-child(3)::before{content:none}
   .num3 td:last-child::before,.num34 td::before{content:attr(data-h) " ";color:var(--dim)}
   .facts td a{padding:11px 0}
   .sh{width:40%}

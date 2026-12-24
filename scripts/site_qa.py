@@ -162,7 +162,7 @@ def part_crawl(q, ents, by, base):
     check(f"{len([e for e in banks if own(e)])} of {len(banks)} banks" in text_of(html), "the sector page answers with its count")
     st, html, _ = page("hacks")
     check(st == 200 and html.count('<details class="hrow"') == len(hk["incidents"]) and "defillama.com/hacks" in html, "hacks page lists every incident and credits DefiLlama")
-    for path in ("method", "roadmap", "changes", "agents", "research"):
+    for path in ("deadlines", "method", "roadmap", "changes", "agents", "research"):
         st, html, _ = page(path)
         check(st == 200 and f'<link rel="canonical" href="{base}{path}">' in html and re.search(r"<h1[ >]", html), f"{path} page is served at a clean path")
         st, md, _ = page(path + ".md")
@@ -227,7 +227,7 @@ def part_ui(q, ents, by, base):
         rows = lambda: pg.locator("#list th[scope=row]").count()
         wait = lambda f: pg.wait_for_function(f, timeout=8000)
         pg.goto(base)
-        check(pg.locator(".top nav a").count() == 4 and pg.locator(".top nav a[aria-current]").inner_text() == "Grades", "header lists four pages and marks the current one")
+        check(pg.locator(".top nav a").count() == 5 and pg.locator(".top nav a[aria-current]").inner_text() == "Grades", "header lists five pages and marks the current one")
         n = lambda f: len([e for e in ents if f(e)])
         for ev, f in (("follow", lambda e: solid(e) and not own(e)), ("default", lambda e: not solid(e)), ("all", lambda e: True), ("own", own)):
             pg.click(f"[data-ev={ev}]"); wait(f"document.querySelector('[data-ev={ev}]').getAttribute('aria-pressed') === 'true'")
@@ -305,7 +305,7 @@ def part_pages(q, ents, by, base):
         br.close()
 
 
-PATHS = ["", "e/ethereum", "e/jpmorgan", "e/ubs", "e/usdc", "s/bank", "roadmap", "changes", "method", "hacks", "agents", "research"]
+PATHS = ["", "deadlines", "e/ethereum", "e/jpmorgan", "e/ubs", "e/usdc", "s/bank", "roadmap", "changes", "method", "hacks", "agents", "research"]
 
 
 def part_fit(q, ents, by, base):
