@@ -4123,7 +4123,11 @@
    "domain": "regions.com"
   },
   "keycorp": {
-   "qid": null
+   "qid": "Q1740314",
+   "label": "KeyBank",
+   "description": "American regional bank headquartered in Cleveland, Ohio",
+   "website": "http://www.key.com/",
+   "domain": "key.com"
   },
   "m-and-t-bank": {
    "qid": "Q3272257",
@@ -4208,21 +4212,22 @@
    "qid": null
   },
   "industrial-bank-of-korea": {
-   "qid": "Q483855",
-   "label": "Industrial Bank of Korea",
-   "description": "company",
-   "website": "https://www.ibk.co.kr/",
-   "domain": "ibk.co.kr"
+   "qid": null
   },
   "kftc": {
    "qid": null
   },
   "investec": {
-   "qid": "Q1671741",
-   "label": "Investec",
-   "description": "international specialist banking and asset management group",
-   "website": "https://www.investec.com",
-   "domain": "investec.com"
+   "qid": null
+  },
+  "bank-of-jiangsu": {
+   "qid": null
+  },
+  "netsunion": {
+   "qid": null
+  },
+  "china-citic-bank": {
+   "qid": null
   }
  }
 }

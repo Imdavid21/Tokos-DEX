@@ -1117,6 +1117,16 @@
    "ticker": "INVR.L",
    "listedAs": "Investec",
    "marketCapUsd": 7978939614
+  },
+  "bank-of-jiangsu": {
+   "ticker": "600919.SS",
+   "listedAs": "Bank of Jiangsu",
+   "marketCapUsd": 36844083665
+  },
+  "china-citic-bank": {
+   "ticker": "601998.SS",
+   "listedAs": "CITIC Bank",
+   "marketCapUsd": 80097400957
   }
  }
 }
