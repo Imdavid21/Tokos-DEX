@@ -4123,7 +4123,11 @@
    "domain": "regions.com"
   },
   "keycorp": {
-   "qid": null
+   "qid": "Q1740314",
+   "label": "KeyBank",
+   "description": "American regional bank headquartered in Cleveland, Ohio",
+   "website": "http://www.key.com/",
+   "domain": "key.com"
   },
   "m-and-t-bank": {
    "qid": "Q3272257",

@@ -14,7 +14,7 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-24T13:54:41.761Z",
+ "syncedAt": "2026-12-24T21:49:32.892Z",
  "count": 1017,
  "incidents": [
   {
@@ -4818,14 +4818,14 @@
    "classification": "Bridge & Cross-Chain",
    "technique": "Spoofed Event Log",
    "amountUsd": 4500000,
-   "returnedUsd": null,
+   "returnedUsd": 3700000,
    "chains": [
     "Solana"
    ],
    "bridge": true,
    "target": "DeFi Protocol",
    "language": "Rust",
-   "description": "Between 05:07 and 06:14 UTC on 17 July 2026 an attacker submitted 1,627 forged Solana deposits (face value ~$41.7M) from single-use wallets across 18 destination chains; Risk Labs' relayer filled 581 of them, paying out roughly $4.5M of its own capital before Solana was disabled as an origin chain. No user funds were affected.",
+   "description": "Between 05:07 and 06:14 UTC on 17 July 2026 an attacker submitted 1,627 forged Solana deposits (face value ~$41.7M) from single-use wallets across 18 destination chains; Risk Labs' relayer filled 581 of them, paying out roughly $4.5M of its own capital before Solana was disabled as an origin chain. No user funds were affected. The attacker later accepted a 10% bounty and returned the remaining ~$3.7M, as Across announced on 29 July 2026.",
    "source": null,
    "defillamaId": "1207",
    "ai": null
