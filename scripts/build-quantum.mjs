@@ -123,6 +123,8 @@ for (const u of uni.chains) {
     { stage: ev.defaults.stage.value, status: "default", basis: defaultBasis(u.id), sources: [], e0Key: "e0", scale: "chain" });
   chainRows.push(r); llamaToChain.set(u.llama, r);
 }
+// DefiLlama short names that read badly on a page. The feed name stays searchable as an old name.
+for (const c of chainRows) { const n = reg.chainNames?.[c.id]; if (n && n !== c.name) { c.aka = [...(c.aka ?? []), c.name]; c.name = n; } }
 const chains = chainRows;
 const byId = new Map(chains.map((c) => [c.id, c]));
 
@@ -204,7 +206,7 @@ for (let i = assets.length - 1; i >= 0; i--) {
   const c = byId.get(a.chains[0].id);
   if (!c) continue;
   c.tvl = c.market?.kind === "tvl" ? c.market.value : null;
-  c.market = a.market; c.feed = a.feed; c.symbol = a.symbol ?? c.symbol; c.token = { id: a.id, name: a.name, symbol: a.symbol };
+  c.market = a.market; c.feed = a.feed; c.symbol = a.symbol ?? c.symbol; c.token = { id: a.id, name: a.name.replace(/[\u200b-\u200d\ufeff]/g, ""), symbol: a.symbol };
   if (!c.geckoId && a.feed?.startsWith("gecko:")) c.geckoId = a.feed.slice(6);
   aliases[a.id] = c.id;
   assets.splice(i, 1);
@@ -240,7 +242,7 @@ try { noLlamaIcon = new Set(JSON.parse(fs.readFileSync(path.join(root, "data/qua
 for (const e of [...chains, ...assets]) {
   const gid = e.geckoId ?? (e.feed?.startsWith("gecko:") ? e.feed.slice(6) : stableGecko.get(e.feed));
   e.logo = e.sector === "chain" && e.llama && !noLlamaIcon.has(e.id) ? `https://icons.llamao.fi/icons/chains/rsz_${encodeURIComponent(e.llama.toLowerCase())}.jpg`
-    : coins[gid]?.image ?? (gid && e.feed?.startsWith("stable:") ? `https://icons.llamao.fi/icons/pegged/${encodeURIComponent(gid)}.jpg` : null);
+    : coins[gid]?.image ?? (e.feed?.startsWith("stable:") ? `https://icons.llamao.fi/icons/pegged/${encodeURIComponent(String(e.id).replace(/^stable-/, ""))}` : null);
 }
 // Institutions: official website from Wikidata (scripts/sync-logos.mjs), shown as that site's icon.
 let instLogos = {};
@@ -265,7 +267,7 @@ let instValues = null;
 try { instValues = JSON.parse(fs.readFileSync(path.join(root, "data/quantum/values.json"), "utf8")); } catch { /* not synced yet */ }
 for (const e of insts) { const v = instValues?.institutions?.[e.id]; if (v?.marketCapUsd) e.market = { kind: "equity", value: v.marketCapUsd, ticker: v.ticker, asOf: instValues.asOf }; }
 const SECTORS = [
-  ["chain", "Blockchains"], ["asset", "Assets"], ["perp_dex", "Perp DEXs"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
+  ["chain", "Blockchains"], ["asset", "Stablecoins"], ["perp_dex", "Perp DEXs"], ["bank", "Banks"], ["payments", "Payments"], ["market_infra", "Market infrastructure"],
   ["central_bank", "Central banks"], ["crypto_firm", "Crypto firms"],
 ];
 const entities = [...chains, ...assets, ...perps, ...insts];

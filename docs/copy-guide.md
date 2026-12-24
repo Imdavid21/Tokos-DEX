@@ -2,7 +2,7 @@
 
 Every string on the site follows these rules. Rules marked [lint] are enforced by `scripts/copy-lint.mjs` and run in CI. The rest are for the writer and the reviewer.
 
-Reader: a DeFi native who lends or allocates onchain capital and wants to know what could break it. They read charts, know what LLTV means, and distrust marketing.
+Reader: someone at a bank, a fund, a payment firm or a crypto project who wants to know how ready a name is for quantum computers, or an assistant answering that question for them. They know their field, may not know cryptography, and distrust marketing.
 
 ## A. Voice and stance
 - A1. Write like a careful analyst talking to a peer. Calm, exact, a little dry.

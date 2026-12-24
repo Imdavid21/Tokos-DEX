@@ -1,300 +1,145 @@
-/* PQAI: quantum readiness for finance and crypto. Browser glue: live feeds, events and routing.
-   Pages are drawn by render.js, the same code the build uses to write the static HTML, so the first paint
-   matches what crawlers read. Grades come from the committed build, market values from live public feeds. */
-(() => {
-  const R = window.IR, ctx = R.ctx, state = ctx.state, live = ctx.live, PAGE = R.PAGE;
-  const view = document.getElementById("view");
-  const canon = document.querySelector('link[rel="canonical"]');
-  ctx.site = canon ? new URL(canon.href).origin : location.origin;
-  let Q = null, onLive = null, extraTimer = 0;
+/* PQAI in the browser. Every page arrives as complete HTML, and this adds to it: the theme, finding a name, the names
+   behind the rings, the list switches, chart readouts, filters, copying a citation and live figures on a page about one name.
+   The names file is fetched only when one of these needs it. */
+(function () {
+  "use strict";
+  const V = window.PQ, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], on = (t, f, o) => document.addEventListener(t, f, o);
+  const el = (t, text) => { const n = document.createElement(t); if (text != null) n.textContent = text; return n; };
 
-  // Live feeds. Market values refresh in the browser from public APIs. A failed feed keeps the last good value.
-  const status = {}, labels = { chains: "DefiLlama chains", coins: "CoinGecko markets", stable: "DefiLlama stablecoins", stableChain: "DefiLlama stablecoins by chain", cex: "DefiLlama exchanges" };
-  const getJ = async (u) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } };
-  const FEEDS = [
-    ["chains", 90e3, async () => { const m = {}; (await getJ("https://api.llama.fi/v2/chains")).forEach((c) => { m[c.name] = c.tvl; }); live.chains = m; }],
-    ["coins", 90e3, async () => {
-      const ids = [...new Set(Q.entities.map((e) => e.feed).filter((x) => x && x.startsWith("gecko:")).map((x) => x.slice(6)))], m = {};
-      for (let i = 0; i < ids.length; i += 200) (await getJ(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids.slice(i, i + 200).join(",")}&per_page=250&page=1&sparkline=false`)).forEach((r) => { m[r.id] = { marketCap: r.market_cap, price: r.current_price, change24h: r.price_change_percentage_24h }; });
-      live.coins = m;
-    }],
-    ["stable", 600e3, async () => {
-      const m = {}, f = {};
-      (await getJ("https://stablecoins.llama.fi/stablecoins?includePrices=true")).peggedAssets.forEach((a) => {
-        m[a.id] = a.circulating?.peggedUSD;
-        f[a.id] = { supply: a.circulating?.peggedUSD, prevWeek: a.circulatingPrevWeek?.peggedUSD, price: a.price };
-      });
-      live.stable = m; live.stableFull = f;
-    }],
-    ["stableChain", 600e3, async () => { const m = {}; (await getJ("https://stablecoins.llama.fi/stablecoinchains")).forEach((c) => { m[c.name] = c.totalCirculatingUSD?.peggedUSD; }); live.stableChain = m; }],
-    ["cex", 300e3, async () => {
-      const m = {};
-      (await getJ("https://api.llama.fi/cexs")).cexs.forEach((c) => { m[String(c.name).toLowerCase()] = { assets: c.cleanAssetsTvl ?? c.currentTvl, in24: c.inflows_24h, in7: c.inflows_1w, in1m: c.inflows_1m, spot: c.spotVolume }; });
-      live.cex = m;
-    }],
-  ];
-  // Per chain DEX volume and fees are large, so they load only on a chain page.
-  const chainExtra = async (e) => {
-    if (!e || e.sector !== "chain" || !e.llama) return;
-    const q = "?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true", n = encodeURIComponent(e.llama);
-    const pick = (d) => (d ? { total24h: d.total24h, change_1d: d.change_1d, change_7d: d.change_7d } : null);
-    const [dex, fees] = await Promise.all([getJ(`https://api.llama.fi/overview/dexs/${n}${q}`).catch(() => null), getJ(`https://api.llama.fi/overview/fees/${n}${q}`).catch(() => null)]);
-    (live.chainX ??= {})[e.llama] = { dex: pick(dex), fees: pick(fees) };
-    if (onLive) onLive();
-  };
-  const runFeed = async ([id, , fn]) => { try { await fn(); status[id] = { ok: true, at: Date.now() }; } catch (e) { status[id] = { ok: false, at: status[id]?.at ?? 0, err: String(e.message || e) }; } };
-  const refreshAll = async () => { await Promise.all(FEEDS.map(runFeed)); liveTick(); };
-  const ago = (t) => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? `${s}s ago` : s < 3600 ? `${Math.round(s / 60)}m ago` : `${Math.round(s / 3600)}h ago`; };
-  const liveTick = () => {
-    if (!Q) return;
-    const ok = FEEDS.filter(([id]) => status[id]?.ok), pill = document.getElementById("live");
-    const last = Math.max(0, ...ok.map(([id]) => status[id].at));
-    pill.className = "live " + (ok.length === FEEDS.length ? "on" : ok.length ? "part" : "off");
-    pill.innerHTML = `<i></i><b>${ok.length ? "Live" : "Snapshot"}</b><small>${ok.length ? ago(last) : "build data"}</small>`;
-    pill.title = FEEDS.map(([id]) => `${labels[id]}: ${status[id]?.ok ? "ok, " + ago(status[id].at) : "unavailable"}`).join("\n");
-    if (onLive) onLive();
-  };
+  /* Names, once */
+  let ROWS = null, BY = {}, asked = null;
+  const names = () => (asked ||= fetch(document.documentElement.dataset.names || "/data/names.json").then((r) => { if (!r.ok) throw new Error(`names ${r.status}`); return r.json(); }).then((j) => { ROWS = V.unpack(j.rows); BY = Object.fromEntries(ROWS.map((r) => [r.id, r])); return ROWS; }).catch((e) => { asked = null; throw e; }));
 
-  const load = async () => {
-    const r = await fetch("/data/latest/quantum.json", { cache: "no-store" });
-    if (!r.ok) throw new Error("missing");
-    Q = R.setData(await r.json());
-  };
-  // Pick up a newer build without a reload.
-  const recheck = async () => {
-    try { const r = await fetch("/data/latest/quantum.json", { cache: "no-store" }); if (!r.ok) return; const n = await r.json(); if (n.generatedAt !== Q.generatedAt) { Q = R.setData(n); route({ keepScroll: true }); liveTick(); } } catch { /* offline */ }
-  };
+  /* Theme */
+  on("click", (e) => {
+    if (!e.target.closest("[data-theme-toggle]")) return;
+    const d = document.documentElement, t = d.dataset.theme === "light" ? "dark" : "light", m = $("meta[name=theme-color]");
+    d.dataset.theme = t; if (m) m.content = t === "light" ? "#ffffff" : "#000000";
+    try { localStorage.setItem("theme", t); } catch { /* private window */ }
+  });
 
-  // Hero field: dot columns trace the arrival density f(t) the grades integrate against (lognormal, median 12.36 years, sigma 0.7257), with a slow scan across them. Decorative only. The headline word rolls in once.
-  let swarmRaf = 0, swarmBound = false;
-  const swarm = () => {
-    cancelAnimationFrame(swarmRaf);
-    const cv = document.querySelector(".hcv");
-    if (!cv) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const roll = document.querySelector(".hero h1 .roll");
-    if (roll && !roll.dataset.on && !still) {
-      roll.dataset.on = "1"; const w0 = roll.textContent;
-      roll.setAttribute("aria-label", w0);
-      roll.innerHTML = [...w0].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
-    }
-    const cx = cv.getContext("2d");
-    let w = 0, h = 0, cols = [], step = 13;
-    const mu = Math.log(12.36), sg = 0.7257, span = 42;
-    const pdf = (y) => y <= 0 ? 0 : Math.exp(-Math.pow(Math.log(y) - mu, 2) / (2 * sg * sg)) / (y * sg);
-    const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      step = w < 700 ? 11 : 13; const n = Math.ceil(w / step), peak = pdf(Math.exp(mu - sg * sg));
-      cols = Array.from({ length: n }, (_, i) => ({ x: i * step + step / 2, v: pdf(Math.max(0, ((i + 0.5) / n - 0.5) / 0.5) * span) / peak }));
-    };
-    const rgb = () => getComputedStyle(document.documentElement).getPropertyValue("--halftone").trim() || "255,255,255";
-    const frame = (ts) => {
-      if (!cv.isConnected) return;
-      const t = still ? 6 : ts / 1000, col = rgb(), rows = Math.floor(h / step), scan = ((t * 0.07) % 1.25) * w * 1.2 - w * 0.1;
-      cx.clearRect(0, 0, w, h);
-      for (const c of cols) {
-        const hi = c.v * rows * 0.86, d = Math.abs(c.x - scan), near = Math.exp(-d * d / 9000);
-        for (let r = 0; r < rows; r++) {
-          const y = h - (r + 0.5) * step, fadeTop = Math.pow(1 - r / rows, 1.6);
-          const lit = r < hi, edge = lit ? Math.max(0, 1 - (hi - r) / 3) : 0;
-          let a = lit ? 0.14 + 0.5 * (1 - r / Math.max(hi, 1)) * 0.6 + 0.4 * edge : 0.05;
-          a += near * (lit ? 0.4 : 0.14) + (lit ? 0.05 * Math.sin(t * 1.3 + c.x * 0.05 + r * 0.7) : 0);
-          a *= 0.35 + 0.65 * fadeTop;
-          cx.fillStyle = `rgba(${col},${Math.min(0.9, a)})`; cx.beginPath(); cx.arc(c.x, y, lit ? 1.5 : 1, 0, 6.2832); cx.fill();
-        }
-      }
-      if (!still && !document.hidden) swarmRaf = requestAnimationFrame(frame);
-    };
-    size();
-    if (still) { frame(0); return; }
-    swarmRaf = requestAnimationFrame(frame);
-    if (!swarmBound) {
-      swarmBound = true; let rt;
-      window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(swarm, 150); });
-      document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(swarmRaf); else swarm(); });
-    }
+  /* One line of facts about a name, on hover and on focus */
+  const tip = el("div"); tip.className = "tip"; tip.setAttribute("role", "status"); tip.hidden = true; document.body.append(tip);
+  const showTip = (r, box) => {
+    const [name, grade, text] = V.tip(r);
+    tip.replaceChildren(el("b", name), el("span", grade), el("small", text)); tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2)), y = box.top - h - 8;
+    tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y < 8 ? box.bottom + 8 : y)}px)`;
   };
+  let lit = null;
+  const light = (n) => { if (lit === n) return; lit?.classList.remove("hot"); (lit = n)?.classList.add("hot"); };
+  const drop = () => { tip.hidden = true; light(null); };
+  const crowds = {}, crowd = (s) => (crowds[s] ||= ROWS.filter((r) => r.sector === s && !V.solid(r)).sort(V.byValue));
+  /* Rings and dots carry no name of their own: a ring is known by its place in its sector's group. */
+  const nameAt = (n) => { if (!ROWS || !n) return null; if (n.dataset.id) return BY[n.dataset.id]; const g = n.closest(".rg"); return g && n !== g ? crowd(g.dataset.s)[[...g.children].indexOf(n)] : null; };
+  const spot = (t) => t.closest?.(".steps [data-id]") || (t.matches?.(".rg i") ? t : null);
+  let over = null;
+  on("pointerover", (e) => {
+    if (e.pointerType === "touch") return;
+    const n = (over = spot(e.target)); if (!n) return drop();
+    names().then(() => { if (over !== n) return; const r = nameAt(n); if (r) { light(n); showTip(r, n.getBoundingClientRect()); } }).catch(() => {});
+  });
+  on("focusin", (e) => { const n = e.target.closest?.(".steps .nm[data-id]"); if (!n) return drop(); names().then(() => { if (document.activeElement === n) showTip(BY[n.dataset.id], n.getBoundingClientRect()); }).catch(() => {}); });
+  addEventListener("scroll", drop, { passive: true });
+  on("click", (e) => { const n = spot(e.target); if (!n || n.tagName !== "I") return; names().then(() => { const r = nameAt(n); if (r) location.href = V.href(r); }).catch(() => {}); });
 
-  // Interactive quantum chart: scrub the year, pick a migration stage.
-  const qBind = () => {
-    const box = document.getElementById("qlab"); if (!box) return;
-    const setYear = (y) => {
-      y = R.qClamp(y); if (y === state.qy) return; state.qy = y;
-      const svg = box.querySelector(".qsvg"); svg.querySelector("#qcur").outerHTML = R.qCursor(); svg.setAttribute("aria-valuenow", y);
-      document.getElementById("qread").innerHTML = R.qRead();
-    };
-    // Milestone dots: hover shows the card, a click keeps it open until a click elsewhere or on the same dot.
-    const tip = () => document.getElementById("qtip");
-    let pinned = null;
-    const showTip = (mk) => {
-      const t = tip(); if (!t) return; const i = mk.dataset.i, a = mk.querySelector("circle").getBoundingClientRect(), p = t.parentElement.getBoundingClientRect();
-      t.innerHTML = R.qTip(+i); t.hidden = false; t.dataset.i = i;
-      const x = a.left + a.width / 2 - p.left, left = Math.max(8, Math.min(p.width - t.offsetWidth - 8, x - 18));
-      t.style.left = left + "px"; t.style.top = (a.bottom - p.top + 10) + "px";
-      box.querySelectorAll(".qmk").forEach((m) => m.classList.toggle("on", m === mk));
-    };
-    const hideTip = () => { const t = tip(); if (t) { t.hidden = true; t.dataset.i = ""; } pinned = null; box.querySelectorAll(".qmk.on").forEach((m) => m.classList.remove("on")); };
-    const onTip = (n) => !!(n && n.closest && (n.closest(".qmk") || n.closest("#qtip")));
-    box.addEventListener("pointerover", (ev) => { const mk = ev.target.closest(".qmk"); if (mk && ev.pointerType === "mouse" && pinned == null) showTip(mk); });
-    box.addEventListener("pointerout", (ev) => { if (pinned == null && onTip(ev.target) && !onTip(ev.relatedTarget)) hideTip(); });
-    const pin = (mk) => { if (pinned === mk.dataset.i) { hideTip(); return; } showTip(mk); pinned = mk.dataset.i; };
-    document.addEventListener("pointerdown", (ev) => { if (pinned != null && !onTip(ev.target)) hideTip(); });
-    let drag = false;
-    box.addEventListener("pointerdown", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || ev.target.closest(".qmk") || ev.target.closest("[data-qk]")) return; drag = true; if (ev.pointerType === "mouse") sv.setPointerCapture?.(ev.pointerId); const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
-    box.addEventListener("pointermove", (ev) => { const sv = ev.target.closest(".qsvg"); if (!sv || ev.target.closest(".qmk") || ev.target.closest(".qcv text") || (ev.pointerType !== "mouse" && !drag)) return; const r = sv.getBoundingClientRect(); setYear(R.qYearAt((ev.clientX - r.left) / r.width)); });
-    window.addEventListener("pointerup", () => { drag = false; });
-    box.addEventListener("keydown", (ev) => { const mk = ev.target.closest(".qmk"); if (mk && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); pin(mk); return; } if (ev.key === "Escape") { hideTip(); return; } const cv = ev.target.closest("[data-qk]"); if (cv && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); cv.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; } if (!ev.target.closest(".qsvg") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) return; ev.preventDefault(); setYear({ ArrowLeft: state.qy - 1, ArrowRight: state.qy + 1, Home: 0, End: 9999 }[ev.key]); });
-    box.addEventListener("click", (ev) => {
-      const mk = ev.target.closest(".qmk");
-      if (mk) { pin(mk); return; }
-      const k = ev.target.closest("[data-qk]");
-      if (k) { state.qk = k.dataset.qk; box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qk="${state.qk}"]`).focus({ preventScroll: true }); return; }
-      const b = ev.target.closest("[data-qs]"); if (!b) return; state.qs = +b.dataset.qs;
-      box.innerHTML = R.qlabHTML(); box.querySelector(`[data-qs="${state.qs}"]`).focus();
+  /* Find a name. The best match lights up on the ladder while you type. */
+  const point = (r) => {
+    $$(".hit").forEach((n) => n.classList.remove("hit")); if (!r) return;
+    let n = $(`.steps [data-id="${CSS.escape(r.id)}"]`);
+    if (!n && !V.solid(r)) n = $(`.rg[data-s="${r.sector}"]`)?.children[crowd(r.sector).findIndex((x) => x.id === r.id)];
+    n?.classList.add("hit");
+  };
+  const bindFind = (f) => {
+    const i = $("input", f), l = $(".res", f); let hits = [], at = 0;
+    const mark = () => { $$("[role=option]", l).forEach((o, k) => o.setAttribute("aria-selected", k === at)); if (hits.length) i.setAttribute("aria-activedescendant", `${i.id}-o${at}`); else i.removeAttribute("aria-activedescendant"); point(hits[at]); };
+    const draw = () => names().then((rows) => { hits = V.rank(rows, i.value); at = 0; const open = i.value.trim().length > 0 && f.contains(document.activeElement); l.innerHTML = open ? V.results(hits, i.id) : ""; l.hidden = !open; i.setAttribute("aria-expanded", open); mark(); }).catch(() => { l.innerHTML = '<li class="nores">The names did not load. Try again in a moment.</li>'; l.hidden = false; });
+    i.addEventListener("input", draw);
+    i.addEventListener("focus", () => { names().catch(() => {}); if (i.value) draw(); });
+    i.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!hits.length) return; e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; mark(); }
+      else if (e.key === "Escape" && i.value) { e.preventDefault(); e.stopPropagation(); i.value = ""; draw(); }
     });
+    f.addEventListener("submit", (e) => { e.preventDefault(); names().then((rows) => { const r = hits[at] || V.rank(rows, i.value)[0]; if (r) location.href = V.href(r); }).catch(() => {}); });
+    f.addEventListener("focusout", (e) => { if (!f.contains(e.relatedTarget)) { l.hidden = true; i.setAttribute("aria-expanded", false); if (ROWS) point(null); } });
+    l.addEventListener("pointerover", (e) => { const o = e.target.closest("[role=option]"); if (o) { at = $$("[role=option]", l).indexOf(o); mark(); } });
   };
+  $$("[data-search]").forEach(bindFind);
+  let dlg = null;
+  const openFind = () => {
+    const q = $("#q"), b = q?.getBoundingClientRect();
+    if (b && b.top > 0 && b.bottom < innerHeight) { q.focus(); q.select(); return; }
+    if (!dlg) { dlg = el("dialog"); dlg.className = "fd-dlg"; dlg.setAttribute("aria-label", "Find a name"); dlg.innerHTML = `${V.find("dq")}<button type="button" class="x" data-close>Close</button>`; document.body.append(dlg); bindFind($("form", dlg)); dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); }); }
+    if (!dlg.open) dlg.showModal(); $("#dq").focus();
+  };
+  on("click", (e) => { if (e.target.closest("[data-find]")) openFind(); });
+  on("keydown", (e) => { if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); openFind(); } });
 
-  // Theme and header
-  const themeBtn = document.getElementById("theme"), bar = document.getElementById("topbar");
-  themeBtn.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#000000" : "#ffffff");
-    try { localStorage.setItem("theme", next); } catch { /* storage can be unavailable */ }
+  /* The list: which names, in which order, from which country. The address keeps the choice. */
+  const box = $("#list");
+  if (box) {
+    const st = { sector: $(".lad")?.dataset.sector || "", ev: $("[data-ev][aria-pressed=true]", box)?.dataset.ev || "own", sort: "stage", country: "", open: {} }, first = st.ev, p = new URLSearchParams(location.search);
+    const draw = (focus) => names().then((rows) => { box.innerHTML = V.listHTML(rows, st); if (focus) $(focus, box)?.focus({ preventScroll: true }); }).catch(() => {});
+    const save = () => { const u = new URLSearchParams(); if (st.ev !== first) u.set("show", st.ev); if (st.sort !== "stage") u.set("by", st.sort); if (st.country) u.set("in", st.country); history.replaceState(null, "", location.pathname + (u.size ? `?${u}` : "") + location.hash); };
+    if (V.SHOW[p.get("show")]) st.ev = p.get("show"); if (["loss", "value"].includes(p.get("by"))) st.sort = p.get("by"); if (p.get("in")) st.country = p.get("in");
+    if (st.ev !== first || st.sort !== "stage" || st.country) draw();
+    box.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-ev],[data-sort],[data-open]"); if (!t) return;
+      const d = t.dataset;
+      if (d.open) { const body = t.closest("tbody"); $$("[data-x]", body).forEach((r) => r.removeAttribute("data-x")); st.open[d.open] = true; const next = t.closest("tr").previousElementSibling; t.closest("tr").remove(); $("a", next)?.focus({ preventScroll: true }); return; }
+      if (d.ev) st.ev = d.ev; else st.sort = d.sort;
+      st.open = {}; save(); draw(d.ev ? `[data-ev=${d.ev}]` : `[data-sort=${d.sort}]`);
+    });
+    box.addEventListener("change", (e) => { if (!e.target.matches("[data-country]")) return; st.country = e.target.value; st.open = {}; save(); draw("[data-country]"); });
+  }
+
+  /* Charts say the year under the pointer, and go back to what they said before. */
+  on("pointerover", (e) => { const li = e.target.closest?.(".stair li"); $$(".stair li.hot").forEach((x) => x !== li && x.classList.remove("hot")); const f = li?.closest("figure"), ro = f && $(".ro", f); $$("figure .ro").forEach((r) => { if (r !== ro && r.dataset.base != null) { r.textContent = r.dataset.base; delete r.dataset.base; } }); if (!ro) return; ro.dataset.base ??= ro.textContent; li.classList.add("hot"); ro.textContent = li.dataset.t; });
+  const X = $("#x") && JSON.parse($("#x").textContent), xb = $("[data-exposure]");
+  xb?.addEventListener("click", (e) => { const b = e.target.closest("[data-arr]"); if (!b) return; xb.innerHTML = V.exposure(X.x, X.A, b.dataset.arr); $(`[data-arr=${b.dataset.arr}]`, xb).focus({ preventScroll: true }); });
+
+  /* Copy */
+  on("click", async (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const t = $("[data-cite]", b.parentElement), was = (b.dataset.was ||= b.textContent);
+    try { await navigator.clipboard.writeText(t.textContent); b.textContent = "Copied"; } catch { getSelection().selectAllChildren(t); b.textContent = "Selected, press copy"; }
+    setTimeout(() => { b.textContent = was; }, 2200);
   });
-  const scrolled = () => bar.toggleAttribute("data-scrolled", window.scrollY > 24);
-  scrolled(); window.addEventListener("scroll", scrolled, { passive: true });
-  const $ = (id) => document.getElementById(id);
 
-  // Home and sector pages
-  const homeBind = () => {
-    qBind();
-    const set = (id, v) => { $(id).value = v; };
-    const syncControls = () => {
-      set("q", state.q); set("fgrade", state.grade); set("fev", state.evidence); set("fstage", state.stage); set("fkind", state.kind); set("fcountry", state.country); $("ro").checked = state.ratedOnly;
-      document.querySelectorAll(".cards .card").forEach((c) => c.classList.toggle("on", c.getAttribute("href") === (state.sector ? R.U.sector(state.sector) : R.U.home)));
-      document.querySelectorAll("[data-s]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === state.scn)));
+  /* Roadmap: chains or infrastructure */
+  $("#rmtabs")?.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; $$("#rmtabs [data-t]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("#rmbody .rows").forEach((x) => { x.hidden = x.dataset.tab !== b.dataset.t; }); });
+
+  /* Hacks: filter the rows that are already on the page */
+  const hl = $("#hlist");
+  if (hl) {
+    const rows = $$(".hrow", hl).map((n) => ({ n, t: n.textContent.toLowerCase(), c: n.dataset.c, y: $("time", n).dateTime.slice(0, 4), e: ` ${n.dataset.e || ""} `, ai: n.dataset.ai === "1" }));
+    const q = $("#hq"), c = $("#hclass"), y = $("#hyear"), ai = $("#hai"), out = $("#hcount"), base = out.textContent, p = new URLSearchParams(location.search); let ent = p.get("e") || "";
+    q.value = p.get("q") || p.get("chain") || "";
+    const run = () => {
+      const w = q.value.trim().toLowerCase(), any = w || c.value || y.value || ai.checked || ent; let k = 0;
+      rows.forEach((r) => { const ok = (!w || r.t.includes(w)) && (!c.value || r.c === c.value) && (!y.value || r.y === y.value) && (!ai.checked || r.ai) && (!ent || r.e.includes(` ${ent} `)); r.n.classList.toggle("off", !ok); k += ok; });
+      out.textContent = any ? `${V.plural(k, "incident")} match${k === 1 ? "es" : ""}${ent ? `, linked to ${BY[ent]?.name ?? ent}` : ""}.` : base;
     };
-    const top = () => {
-      $("tiles").innerHTML = R.tilesHTML(); $("bystage").innerHTML = R.bystageHTML(); $("top").innerHTML = R.topHTML();
+    [q, c, y, ai].forEach((n) => n.addEventListener("input", run));
+    $("#hclear").addEventListener("click", () => { q.value = c.value = y.value = ""; ai.checked = false; ent = ""; history.replaceState(null, "", location.pathname); run(); });
+    if (ent) names().then(run).catch(() => {}); if (ent || q.value) run();
+  }
+
+  /* Live figures from DefiLlama on a page about one name. The section stays hidden when nothing comes back. */
+  const lv = $("#live");
+  if (lv) {
+    const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null), chg = (a, b) => (a && b ? `${a >= b ? "up" : "down"} ${Math.abs((a / b - 1) * 100).toFixed(1)}%` : ""), k = lv.dataset.key, same = (a) => String(a ?? "").toLowerCase() === k.toLowerCase();
+    const show = (rows) => {
+      rows = rows.filter((r) => r[1]); if (!rows.length) return;
+      const h = el("h2", "Live from DefiLlama"), d = el("dl"); d.className = "live-f";
+      rows.forEach(([t, v, s]) => { const w = el("div"), dd = el("dd", v); if (s) dd.append(el("small", s)); w.append(el("dt", t), dd); d.append(w); });
+      const n = el("p", "Read by your browser when this page opened. Live figures never change a grade."); n.className = "dim after"; lv.replaceChildren(h, d, n); lv.hidden = false;
     };
-    const draw = () => {
-      const r = R.rowsPart();
-      $("rows").innerHTML = r.rows; $("more").hidden = !r.more; $("count").textContent = r.count;
-      document.querySelectorAll("#tbl th.sortable").forEach((th) => (th.dataset.k === state.sort ? th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
+    const cut = "?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true", read = {
+      chain: async () => { const n = encodeURIComponent(k), [c, d, f] = await Promise.all([get("https://api.llama.fi/v2/chains"), get(`https://api.llama.fi/overview/dexs/${n}${cut}`), get(`https://api.llama.fi/overview/fees/${n}${cut}`)]); show([["Value locked in its apps", V.usd(c?.find((x) => same(x.name))?.tvl)], ["Exchange volume, 24 hours", V.usd(d?.total24h), d?.change_7dover7d != null ? `7 days ${d.change_7dover7d >= 0 ? "up" : "down"} ${Math.abs(d.change_7dover7d).toFixed(1)}% on the 7 before` : ""], ["Fees paid, 24 hours", V.usd(f?.total24h), f?.total7d ? `${V.usd(f.total7d)} over 7 days` : ""]]); },
+      stable: async () => { const j = await get("https://stablecoins.llama.fi/stablecoins?includePrices=true"), s = j?.peggedAssets?.find((x) => String(x.id) === k || x.gecko_id === k); if (s) show([["Supply", V.usd(s.circulating?.peggedUSD), chg(s.circulating?.peggedUSD, s.circulatingPrevWeek?.peggedUSD) && `${chg(s.circulating?.peggedUSD, s.circulatingPrevWeek?.peggedUSD)} in 7 days`], ["Price", s.price ? `$${Number(s.price).toFixed(4)}` : ""], ["Chains it is issued on", s.chains?.length ? V.int(s.chains.length) : ""]]); },
+      cex: async () => { const j = await get("https://api.llama.fi/cexs"), s = (j?.cexs || []).find((x) => same(x.name)); if (s) show([["Customer assets, own token left out", V.usd(s.cleanAssetsTvl)], ["Net flow, 7 days", s.inflows_1w ? `${s.inflows_1w < 0 ? "Out " : "In "}${V.usd(Math.abs(s.inflows_1w))}` : ""], ["Spot volume, 24 hours", V.usd(s.spotVolume)]]); },
     };
-    const toSector = (s) => { state.sector = s; state.full = !!s; state.shown = PAGE; const p = s ? R.U.sector(s) : R.U.home; if (p !== location.pathname) history.replaceState(null, "", p); head(R.parse(p)); };
-    syncControls();
-    $("tbl").addEventListener("click", (ev) => { if (ev.target.closest("[data-reset]")) { $("clear").click(); return; } const tr = ev.target.closest("tr[data-href]"); if (tr && !ev.target.closest("a") && !ev.metaKey && !ev.ctrlKey) tr.querySelector("a").click(); });
-    const up = document.getElementById("totop") || Object.assign(document.createElement("button"), { id: "totop", type: "button", textContent: "Back to top", hidden: true });
-    if (!up.isConnected) { document.body.appendChild(up); up.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" })); window.addEventListener("scroll", () => { up.hidden = window.scrollY < 1400; }, { passive: true }); }
-    document.querySelectorAll("[data-scroll]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); }));
-    onLive = () => { if ($("rows")) { top(); draw(); } };
-    const bind = (id, key) => $(id).addEventListener("change", (ev) => { state[key] = ev.target.value; state.shown = PAGE; draw(); });
-    bind("fgrade", "grade"); bind("fev", "evidence"); bind("fstage", "stage"); bind("fkind", "kind"); bind("fcountry", "country");
-    $("q").addEventListener("input", (ev) => { state.q = ev.target.value; state.shown = PAGE; draw(); });
-    $("ro").addEventListener("change", (ev) => { state.ratedOnly = ev.target.checked; state.shown = PAGE; draw(); });
-    $("clear").addEventListener("click", () => { Object.assign(state, { q: "", ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "" }); toSector(""); syncControls(); draw(); });
-    $("more").addEventListener("click", () => { state.shown += PAGE; draw(); });
-    document.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => { state.scn = b.dataset.s; top(); syncControls(); draw(); }));
-    document.querySelectorAll("#tbl th.sortable").forEach((th) => th.addEventListener("click", () => { const k = th.dataset.k; state.dir = state.sort === k ? -state.dir : k === "name" || k === "grade" || k === "stageStatus" ? 1 : -1; state.sort = k; draw(); }));
-  };
-
-  // Entity pages
-  const entityBind = (id) => {
-    const e = Q.byId.get(id);
-    if (!e) return;
-    const paintLive = () => { if ($("dlive")) $("dlive").innerHTML = R.liveBox(e); };
-    clearInterval(extraTimer);
-    if (e.sector === "chain") { chainExtra(e); extraTimer = setInterval(() => chainExtra(e), 300e3); }
-    if (!e.rated) { onLive = paintLive; paintLive(); return; }
-    const paint = (k) => {
-      state.scn = k;
-      $("egauge").innerHTML = R.egaugeHTML(e, k); $("chart").innerHTML = R.entityChart(e, k); $("side").innerHTML = R.sideHTML(e);
-      wire();
-    };
-    const wire = () => document.querySelectorAll("#egauge .seg button").forEach((b) => b.addEventListener("click", () => paint(b.dataset.k)));
-    wire();
-    onLive = () => { if ($("side")) $("side").innerHTML = R.sideHTML(e); paintLive(); };
-    paintLive();
-  };
-
-  // Roadmap tabs
-  const roadmapBind = () => document.querySelectorAll("#rmtabs button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("#rmtabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    $("rmbody").innerHTML = R.rmbodyHTML(b.dataset.t);
-  }));
-
-  // Hacks: the build writes every incident into the page, so the browser only filters rows.
-  const hacksBind = () => {
-    const list = $("hlist"); if (!list) return;
-    const rows = [...list.querySelectorAll(".hrow")], p = new URLSearchParams(location.search);
-    rows.forEach((r) => { r._t = r.textContent.toLowerCase(); r._y = r.querySelector(".hdate").textContent.slice(0, 4); r._e = (r.dataset.e || "").split(" "); });
-    const q = $("hq"), c = $("hclass"), y = $("hyear"), ai = $("hai");
-    let ent = p.get("e") || "";
-    if (p.get("q") || p.get("chain")) q.value = p.get("q") || p.get("chain");
-    const apply = () => {
-      const needle = q.value.trim().toLowerCase(); let n = 0;
-      rows.forEach((r) => { const ok = (!needle || r._t.includes(needle)) && (!c.value || r.dataset.c === c.value) && (!y.value || r._y === y.value) && (!ai.checked || r.dataset.ai) && (!ent || r._e.includes(ent)); r.hidden = !ok; if (ok) n++; });
-      const who = ent && Q.byId.get(ent);
-      $("hcount").textContent = `${n} of ${rows.length} incidents shown${who ? `, involving ${who.name}` : ""}, newest first. Open a row for DefiLlama's account of what happened.`;
-    };
-    [c, y, ai].forEach((el) => el.addEventListener("change", apply));
-    q.addEventListener("input", apply);
-    $("hclear").addEventListener("click", () => { q.value = ""; c.value = ""; y.value = ""; ai.checked = false; ent = ""; history.replaceState(null, "", R.U.hacks); apply(); });
-    if (ent || q.value) { apply(); $("every").scrollIntoView(); }
-  };
-
-  // Routing: path URLs. Every path has a static page, so a reload or a crawler gets the same content.
-  const head = (rt) => {
-    const m = R.meta(rt);
-    document.title = m.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", m.description);
-    if (canon && R.exists(rt)) canon.setAttribute("href", ctx.site + R.pathOf(rt));
-  };
-  const route = (o = {}) => {
-    if (!Q) return;
-    const rt = R.parse(location.pathname);
-    const pre = view.dataset.path; delete view.dataset.path;
-    if (!R.isSpa(rt)) { if (o.first && rt.name === "hacks") hacksBind(); return; } // hacks, agents and 404 stay as served
-    document.querySelectorAll("#nav a[data-r]").forEach((n) => n.classList.toggle("on", n.dataset.r === R.navOn(rt)));
-    ctx.small = window.innerWidth < 640;
-    onLive = null; clearInterval(extraTimer);
-    R.prepare(rt);
-    view.innerHTML = R.render(rt);
-    if (rt.name === "home" || rt.name === "sector") { if (R.exists(rt)) homeBind(); }
-    else if (rt.name === "entity") entityBind(rt.id);
-    else if (rt.name === "roadmap") roadmapBind();
-    head(rt); swarm();
-    if (!o.keepScroll && !(o.first && pre === location.pathname)) window.scrollTo(0, 0);
-  };
-  document.addEventListener("click", (ev) => {
-    const a = ev.target.closest("a[href]");
-    if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || a.target || a.hasAttribute("download")) return;
-    const url = new URL(a.getAttribute("href"), location.href);
-    if (url.origin !== location.origin || url.search || !Q) return;
-    if (url.hash && url.pathname === location.pathname) return;
-    if (!R.isSpa(R.parse(url.pathname))) return;
-    ev.preventDefault();
-    const homeish = (p) => ["home", "sector"].includes(R.parse(p).name);
-    const stay = homeish(location.pathname) && homeish(url.pathname);
-    if (url.pathname !== location.pathname) history.pushState(null, "", url.pathname);
-    route({ keepScroll: stay });
-    if (stay) document.getElementById("list")?.scrollIntoView({ block: "start" });
-  });
-  window.addEventListener("popstate", () => (R.isSpa(R.parse(location.pathname)) ? route() : location.reload()));
-  // Links from the old hash routes, such as /#/e/ethereum, land on the same page at its path.
-  const fromOldHash = () => {
-    if (!location.hash.startsWith("#/")) return false;
-    const p = R.fromHash(location.hash);
-    if (!R.isSpa(R.parse(p))) { location.replace(p); return true; }
-    history.replaceState(null, "", p);
-    return false;
-  };
-  window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") && !fromOldHash()) route(); });
-  if (fromOldHash()) return;
-
-  load().then(() => { route({ first: true }); refreshAll(); FEEDS.forEach(([id, ms]) => setInterval(() => runFeed(FEEDS.find((x) => x[0] === id)).then(liveTick), ms)); setInterval(recheck, 600e3); setInterval(liveTick, 15e3); })
-    .catch(() => { if (!view.dataset.path) view.innerHTML = '<p class="empty">The grades could not be loaded. Try again shortly.</p>'; });
+    (window.requestIdleCallback || setTimeout)(() => read[lv.dataset.kind]?.());
+  }
 })();

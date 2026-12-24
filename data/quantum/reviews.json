@@ -2,27 +2,34 @@
  "note": "Evidence reviews for institutions that have no grade yet: what was searched, when, and what turned up. A review is not a grade.",
  "reviews": {
   "goldman-sachs": {
-   "checked": "2026-12-09",
-   "note": "Its 2025 annual report names quantum computing as a risk that could defeat encryption, in its risk factors. A search of goldmansachs.com found no migration programme or plan.",
+   "checked": "2026-12-23",
+   "note": "A vice president security engineer listing on the Goldman Sachs careers site asks the person to follow trends such as post-quantum cryptography in industry groups, and names no migration work. Its 2025 annual report lists quantum computing as a risk that could help defeat encryption. Its client security statement of December 2026 does not mention quantum computing, and we found no statement on a migration of its own systems.",
    "leads": [
+    {
+     "title": "Security Engineer, Vice President, Jersey City, careers listing",
+     "url": "https://higher.gs.com/roles/181940"
+    },
     {
      "title": "Goldman Sachs 2025 annual report",
      "url": "https://www.goldmansachs.com/investor-relations/financials/current/annual-reports/2025/annual-report.pdf"
+    },
+    {
+     "title": "Client Security Statement, version 13, December 2026",
+     "url": "https://www.goldmansachs.com/disclosures/client-security-statement.pdf"
     }
    ]
   },
-  "wells-fargo": {
-   "checked": "2026-12-09",
-   "note": "A search of wellsfargo.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
-  },
   "morgan-stanley": {
-   "checked": "2026-12-09",
-   "note": "Only investment research on quantum risk turned up, such as its asset management note on the stakes of cybersecurity. A search of morganstanley.com found no migration programme of its own.",
+   "checked": "2026-12-23",
+   "note": "A Morgan Stanley careers listing dated 23 November 2026 asks a lead engineer for public key infrastructure to support the evaluation, design and adoption of post-quantum capabilities and transition planning, as one duty among several. Its supplier security standards, updated on 26 September 2025, require suppliers to adopt quantum-resistant technology and list ML-DSA, SLH-DSA and ML-KEM. We found no statement on a programme, roadmap or date for the bank's own systems.",
    "leads": [
     {
-     "title": "The high stakes of cybersecurity",
-     "url": "https://www.morganstanley.com/im/en-us/institutional-investor/insights/global-equity-observer/high-stakes-of-cybersecurity.html"
+     "title": "Lead Cryptography Engineering and Development, careers listing",
+     "url": "https://ms.wd5.myworkdayjobs.com/External/job/New-York-New-York-United-States-of-America/Lead-Cryptography-Engineering-and-Development_PT-JR046701"
+    },
+    {
+     "title": "Security Standards, minimum requirements for suppliers",
+     "url": "https://www.morganstanley.com/content/dam/msdotcom/en/disclosures/morgan_stanley_Security_Standards.pdf"
     }
    ]
   },
@@ -191,24 +198,54 @@
    ]
   },
   "barclays": {
-   "checked": "2026-12-09",
-   "note": "A search of home.barclays on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
-  },
-  "lloyds": {
-   "checked": "2026-12-09",
-   "note": "Lloyds publishes explainers on quantum computing and its risk to encryption. A search of lloydsbankinggroup.com found no migration programme of its own.",
+   "checked": "2026-12-23",
+   "note": "In June 2026 Barclays advertised a six month contract role to develop a post-quantum migration strategy for its Tesco Bank business and to deliver a proof of concept. The advertisement is closed and covers that business only, so it carries no stage for the group. Since October 2026 the group's supplier standard has required hybrid ML-KEM on external connections for data that could cause harm if exposed after 2030, which is a duty on suppliers. We found no migration plan for the group.",
    "leads": [
     {
-     "title": "Lloyds: what is quantum computing",
+     "title": "PQC Cryptography Engineer",
+     "url": "https://barclays.talent-community.com/projects/pqc-cryptography-engineer/70456"
+    },
+    {
+     "title": "External Supplier Control Obligations: Information and Cyber Security, version 16.0",
+     "url": "https://home.barclays/content/dam/home-barclays/documents/who-we-are/our-suppliers/English/v16/Information%20and%20Cyber%20Security%20SCO%20v16.0%20-%20English.pdf"
+    }
+   ]
+  },
+  "lloyds": {
+   "checked": "2026-12-23",
+   "note": "FStech reported on 2 December 2026 that Lloyds is already progressing its own quantum-safe rollout, after chief executive Charlie Nunn told a London conference that banks should move ahead of the UK timeline of 2035. Search results also show a Lloyds page about a crypto modernisation programme planned for 2025, but the page returned an error when we opened it on 23 December 2026, so it is not counted. The 2025 annual report and the transcript of the half year results in 2026 do not mention post-quantum cryptography. We found no Lloyds document that we could read and that describes its own migration.",
+   "leads": [
+    {
+     "title": "Lloyds warns banks to accelerate shift to quantum-safe encryption (FStech)",
+     "url": "https://www.fstech.co.uk/fst/Lloyds_Warns_Banks_To_Accelerate_Shift_To_Quantum_Safe_Encryption.php"
+    },
+    {
+     "title": "Exploring quantum computing at Lloyds Banking Group (returned an error on 23 December 2026)",
+     "url": "https://www.lloydsbankinggroup.com/insights/exploring-quantum-computing-at-lloyds-banking-group.html"
+    },
+    {
+     "title": "Lloyds: what is quantum computing and how might it impact financial services (returned an error on 23 December 2026)",
      "url": "https://www.lloydsbankinggroup.com/insights/what-is-quantum-computing-and-how-might-it-impact-financial-services.html"
     }
    ]
   },
   "natwest": {
-   "checked": "2026-12-09",
-   "note": "A search of natwestgroup.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-23",
+   "note": "The Daily Mail reported in December 2026 that NatWest has begun the transition to post-quantum cryptography and has deployed it across parts of the bank, according to a Head Topics summary of the article. We found no NatWest document that says this on 23 December 2026. The risk factors in its 2025 annual report name quantum computing only among technologies that could change its market. A NatWest conference write-up says that decisions taken today about encryption will still matter in ten years.",
+   "leads": [
+    {
+     "title": "Banks urged to adopt post-quantum cryptography as AI threatens savings security (Head Topics summary of a Daily Mail article)",
+     "url": "https://uk.headtopics.com/news/banks-urged-to-adopt-post-quantum-cryptography-as-ai-90574475"
+    },
+    {
+     "title": "NatWest Group 2025 annual report, additional information with risk factors",
+     "url": "https://investors.natwestgroup.com/~/media/Files/R/RBS-IR-V2/annual-reports/ar-2025/additional-information-2025.pdf"
+    },
+    {
+     "title": "NatWest: cybersecurity, resilience and trust, reflections after our recent conference",
+     "url": "https://www.natwest.com/corporates/insights/technology/cybersecurity-resilience-and-trust-at-recent-natwest-conference.html"
+    }
+   ]
   },
   "paypal": {
    "checked": "2026-12-09",
@@ -231,9 +268,18 @@
    "leads": []
   },
   "nordea": {
-   "checked": "2026-12-09",
-   "note": "A search of nordea.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-23",
+   "note": "A job advertisement on Nordea's careers site for the head of its encryption governance team says the team gives cryptographic advice and solutions also in the context of upcoming quantum threats. It is undated and is not for a migration role. Nordea's 2025 annual report does not mention quantum computing. We found no Nordea statement about its own post-quantum migration on 23 December 2026.",
+   "leads": [
+    {
+     "title": "Nordea careers: Head of Encryption Governance",
+     "url": "https://careers.nordea.com/job/Gdynia-Head-of-Encryption-Governance-81-537/1390216733/"
+    },
+    {
+     "title": "Nordea: there is much to be done in cybersecurity (2023 interview with a KTH professor)",
+     "url": "https://www.nordea.com/en/news/there-is-much-to-be-done-in-cybersecurity"
+    }
+   ]
   },
   "societe-generale": {
    "checked": "2026-12-09",
@@ -258,11 +304,6 @@
   "tether": {
    "checked": "2026-12-09",
    "note": "A December 2026 search found no Tether statement on a post-quantum plan. USDT depends on the chains it is issued on, which are graded separately.",
-   "leads": []
-  },
-  "bybit": {
-   "checked": "2026-12-09",
-   "note": "A December 2026 search found only general explainers on bybit.com and no Bybit migration plan.",
    "leads": []
   },
   "hkma": {
@@ -309,23 +350,29 @@
     }
    ]
   },
-  "lido": {
-   "checked": "2026-12-09",
-   "note": "GOOSE-4, a proposal for Lido DAO goals in 2027, aims to make staking ready for the move to post-quantum signatures on the timeline Ethereum sets. It is a proposal, not an adopted programme, so it is not graded yet.",
-   "leads": [
-    {
-     "title": "GOOSE-4: Lido DAO goals for 2027",
-     "url": "https://research.lido.fi/t/goose-4-lido-dao-goals-for-2027/12236"
-    }
-   ]
-  },
   "pnc": {
-   "checked": "2026-12-09",
-   "note": "A job listing for a cryptographic engineer at PNC says the role would lead post-quantum migration planning, and a PNC technology executive has called post-quantum readiness a present day risk control. We found no PNC programme page, roadmap or date, and the listing is on a job board mirror, so it is not graded.",
+   "checked": "2026-12-23",
+   "note": "PNC's chief executive told the Goldman Sachs conference on 9 December 2026 that the bank has inventoried its encryption keys and has switched probably half of them to post-quantum cryptography, according to a third party transcript. No PNC document that says this was found, and its own event page offers a webcast recording but no transcript. Its head of technology called post-quantum readiness a present day risk control in an August 2026 Treasury release, speaking as chair of the financial sector's coordinating council. Two PNC listings for post-quantum roles, from 2025 and 2026, were seen only on a job board and are closed.",
    "leads": [
     {
-     "title": "Cryptographic engineer listing for post-quantum migration, on a job board",
-     "url": "https://builtin.com/job/security-engineer-cryptographic-engineer-post-quantum-cryptography/9622781"
+     "title": "PNC at the Goldman Sachs conference, third party transcript",
+     "url": "https://stockanalysis.com/stocks/pnc/transcripts/812489-goldman-sachs-2026-u-s-financial-services-conference/"
+    },
+    {
+     "title": "Goldman Sachs Financial Services Conference, PNC event page with the webcast",
+     "url": "https://investor.pnc.com/news-events/events-presentations/detail/20261209-goldman-sachs-financial-services-conference"
+    },
+    {
+     "title": "Big banks rush to replace encryption with no deadline set, American Banker",
+     "url": "https://www.americanbanker.com/news/big-banks-rush-to-replace-encryption-with-no-deadline-set"
+    },
+    {
+     "title": "Treasury Unveils Post-Quantum Readiness Task Force, PYMNTS",
+     "url": "https://www.pymnts.com/cybersecurity/2026/treasury-unveils-post-quantum-readiness-task-force/"
+    },
+    {
+     "title": "Post-Quantum Cryptography Security Engineer at PNC, closed listing on a job board",
+     "url": "https://builtin.com/job/cryptographic-key-management-hsm-security-engineer/6225178"
     }
    ]
   },
@@ -589,21 +636,25 @@
    "leads": []
   },
   "swedbank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Swedbank statement about post-quantum work. A third party test of its PSD2 API host found TLS 1.2, which has no post-quantum option. That test covers one endpoint and does not describe the bank's programme.",
+   "checked": "2026-12-23",
+   "note": "Open Banking Tracker tested Swedbank's open banking API host on 4 December 2026 and found no post-quantum key exchange. That is a test of one host by others and does not describe the bank's own work. We found no Swedbank statement or job advertisement about post-quantum cryptography on 23 December 2026.",
    "leads": [
     {
-     "title": "Open banking tracker: only 10 of 27 European bank APIs are ready for post-quantum encryption (third party test)",
+     "title": "Open Banking Tracker: only 10 of 27 European bank APIs are ready for post-quantum encryption (third party test)",
      "url": "https://www.openbankingtracker.com/blog/post-quantum-open-banking-apis"
     }
    ]
   },
   "danske-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Danske Bank statement about post-quantum work. Third party trackers report that its PSD2 API host accepted a hybrid post-quantum key exchange in early December 2026. That is a single endpoint observation by others, so it is a lead and not a grade.",
+   "checked": "2026-12-23",
+   "note": "In February 2022 Danske Bank hosted a test in which the Technical University of Denmark and KPMG moved data between two of its computers with quantum key distribution. That is a different technology from post-quantum cryptography and does not count toward a stage. Open Banking Tracker reported that the bank's open banking API host accepted a hybrid post-quantum key exchange on 4 December 2026, which is a test of one host by others. We found no Danske Bank statement about its own post-quantum migration on 23 December 2026.",
    "leads": [
     {
-     "title": "Open banking tracker: only 10 of 27 European bank APIs are ready for post-quantum encryption (third party test)",
+     "title": "Danske Bank helps researchers reach milestone within it-security (quantum key distribution, 2022)",
+     "url": "https://danskebank.com/news-and-insights/news-archive/news/2022/23022022"
+    },
+    {
+     "title": "Open Banking Tracker: only 10 of 27 European bank APIs are ready for post-quantum encryption (third party test)",
      "url": "https://www.openbankingtracker.com/blog/post-quantum-open-banking-apis"
     }
    ]
@@ -984,6 +1035,34 @@
     {
      "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
      "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+    }
+   ]
+  },
+  "multiversx": {
+   "checked": "2026-12-23",
+   "note": "A page on multiversx.com describes a discussion draft of 27 October 2026 that would let accounts replace their signing key and keep the address, with ML-DSA as the first candidate and three devnet steps without dates. It says specs are drafted, prototypes are running and nothing is on mainnet, and it calls itself an independent reading and not an official MultiversX publication. We did not find the draft itself, and we saw a post by Beniamin Mincu of 29 October on the same subject only in search results. We found no post-quantum signature scheme in the public node and SDK code.",
+   "leads": [
+    {
+     "title": "Making MultiversX Quantum-Proof",
+     "url": "https://multiversx.com/quantum-proof"
+    },
+    {
+     "title": "Beniamin Mincu on post-quantum accounts, news flash of 29 October 2026",
+     "url": "https://www.aicoin.com/en/news-flash/3157506"
+    }
+   ]
+  },
+  "metamask": {
+   "checked": "2026-12-23",
+   "note": "Chief executive Joseph Lubin wrote on MetaMask's site on 11 December 2026 that MetaMask will publish its own post-quantum security roadmap over the coming months, and he named four priorities that include secure migration paths for users. The wallet's security page says that MetaMask is preparing and is working with Ethereum, Solana, Monad and the other networks it supports. The post treats how a seed phrase becomes a post-quantum key as an open question, and neither page says which scheme the wallet will use or by when, so this is the promise of a plan and not yet a plan. We found no statement of a pilot or a deployment.",
+   "leads": [
+    {
+     "title": "Building a financial system for the post-quantum era",
+     "url": "https://metamask.com/news/building-a-financial-system-for-the-post-quantum-era"
+    },
+    {
+     "title": "MetaMask Security: Is MetaMask Safe to Use?",
+     "url": "https://metamask.com/security"
     }
    ]
   }

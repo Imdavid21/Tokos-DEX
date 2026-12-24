@@ -2,7 +2,7 @@
  "version": "qel-v0.4",
  "referenceDate": "2026-12-04",
  "status": "provisional",
- "note": "Chains, assets and institutions. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption. An entity with no reviewed evidence gets no grade.",
+ "note": "Chains, assets and institutions. Each parameter carries a kind: structural (follows from how the system works), measured (from dated data), proxy (measured on an analog), assumption (stated, not measured). Grades stay provisional while any parameter is a proxy or assumption. An entity with no public document takes the default stage 0, marked default. That is a rule of the model and not a finding about it.",
  "arrival": {
   "baseline": {
    "label": "Baseline, Global Risk Institute 2025 survey",

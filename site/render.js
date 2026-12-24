@@ -1,899 +1,567 @@
-/* PQAI renderer. Pure HTML builders shared by the browser (app.js) and the static page build
-   (scripts/build-pages.mjs), so a reader that runs no JavaScript, such as an AI crawler, gets the page a person sees.
-   Nothing in this file touches the DOM. */
-(function (root, make) {
-  const R = make();
-  if (typeof module === "object" && module.exports) module.exports = R;
-  else root.IR = R;
-})(typeof self !== "undefined" ? self : globalThis, function () {
-  const ctx = {
-    Q: null, H: null, small: false, site: "",
-    live: { chains: null, coins: null, stable: null },
-    state: { q: "", sector: "", full: false, ratedOnly: false, grade: "", evidence: "", stage: "", country: "", kind: "", scn: "baseline", qk: "baseline", qs: 1, qy: 2035, sort: "value", dir: -1, shown: 60 },
-  };
-  const state = ctx.state, live = ctx.live;
-  const PAGE = 60, SCN = ["early", "baseline", "late"], SECTOR = {};
-  let Q = null, REF = 2026.93;
+/* PQAI page renderer, Node only. It draws every page as complete HTML for scripts/build-pages.mjs, so a reader that runs no
+   JavaScript gets the page a person sees. It also gives lib/ and api/ the text they share: the answer to each name, its
+   citation, the common questions and the tool lists. Drawing code the browser needs as well lives in view.js. */
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const V = require("./view.js");
+const note = require("./note.js");
+const { esc, int, usd, pct, date, when, list, lower, nb, sum, plural, solid, byValue, model } = V;
 
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const pct = (n) => (n == null ? '<span class="dim">n/a</span>' : `${(n * 100).toFixed(1)}%`);
-  const KIND = { structural: "ok", measured: "ok", sourced: "ok", inherited: "ok", primary: "ok", secondary: "warn", proxy: "warn", assumption: "bad", default: "bad", unrated: "" };
-  const chip = (t, cls) => `<span class="chip ${cls ?? KIND[t] ?? ""}">${esc(t)}</span>`;
-  const gcls = (g) => (g ? "g" + g.charAt(0) : "");
-  const grade = (g) => (g ? `<span class="grade ${gcls(g)}">${esc(g)}</span>` : '<span class="grade nr">Not rated</span>');
-  const fineOf = (e, k) => ({ early: e.gradeFineEarly ?? e.gradeEarly, baseline: e.gradeFine ?? e.grade, late: e.gradeFineLate ?? e.gradeLate })[k];
-  const mono = (n) => esc(String(n ?? "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?");
-  const thumb = (e, big) => `<span class="thumb${big ? " big" : ""}" aria-hidden="true">${mono(e.name)}${e.logo ? `<img${e.logo.includes("/s2/favicons") ? ' class="fav"' : ""} src="${esc(e.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
-  const GC = { A: "var(--gA)", B: "var(--gB)", C: "var(--gC)", D: "var(--gD)", E: "var(--gE)" };
-  const money = (n) => (n == null ? "n/a" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${Math.round(n)}`);
-  const MKIND = { tvl: "TVL", cap: "Market cap", supply: "Supply", equity: "Market cap", oi: "Open interest" };
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const dateLabel = (d) => { const [y, m, dd] = String(d).slice(0, 10).split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
-  const U = { home: "/", sector: (s) => `/s/${encodeURIComponent(s)}`, entity: (id) => `/e/${encodeURIComponent(id)}`, roadmap: "/roadmap", changes: "/changes", method: "/method", hacks: "/hacks", agents: "/agents", research: "/research" };
+const ctx = { Q: null, H: null, P: null, L: null, site: "" };
+const U = { home: "/", sector: (s) => `/s/${encodeURIComponent(s)}`, entity: (id) => `/e/${encodeURIComponent(id)}`, deadlines: "/deadlines", roadmap: "/roadmap", changes: "/changes", method: "/method", hacks: "/hacks", agents: "/agents", research: "/research" };
+const SECTOR = {};
+let LOGOS = new Set();
+try { LOGOS = new Set(fs.readdirSync(path.join(__dirname, "logos")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5))); } catch { /* letters are drawn instead */ }
+let Q = null, REF = 2026.93, A = null, ROWS = [], RBY = new Map(), NOW = "";
 
-  // Market values: live feed values when the browser has them, else the build snapshot.
-  const val = (e) => {
-    const m = e.market; if (!m) return null; let v = null;
-    if (e.feed?.startsWith("gecko:")) v = live.coins?.[e.feed.slice(6)]?.marketCap;
-    else if (e.sector === "chain" && m.kind === "tvl") v = live.chains?.[e.llama];
-    else if (e.feed?.startsWith("stable:")) v = live.stable?.[e.feed.slice(7)];
-    return Number.isFinite(v) && v > 0 ? v : m.value;
-  };
-  const quote = (e) => (e.feed?.startsWith("gecko:") && live.coins?.[e.feed.slice(6)]) || { price: e.market?.price, change24h: e.market?.change24h };
+const setData = (q) => {
+  Q = ctx.Q = q;
+  Object.keys(SECTOR).forEach((k) => delete SECTOR[k]);
+  Q.sectors.forEach((s) => (SECTOR[s.id] = V.LABEL[s.id] ?? s.label));
+  const d = new Date(Q.referenceDate + "T00:00:00Z");
+  REF = d.getUTCFullYear() + (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 31557600000;
+  NOW = String(Q.generatedAt ?? Q.referenceDate).slice(0, 10);
+  const S = Q.scenarios;
+  A = { ref: REF, sigma: S.baseline.sigma, baseline: S.baseline.medianYears, early: S.early.medianYears, late: S.late.medianYears };
+  Q.byId = new Map();
+  Q.entities.forEach((e) => {
+    if (e.p) { Object.assign(e, Q.profiles[e.p]); e.breakdown = [{ label: "Migration stage", kind: e.stageStatus === "default" ? "default" : e.stageStatus === "secondary" ? "secondary" : "sourced", value: e.stage, basis: e.stageBasis, sources: e.sources }, ...e.inputs]; }
+    Q.byId.set(e.id, e);
+  });
+  // Merged duplicates: an old id still finds the entry it was folded into.
+  Object.entries(Q.aliases ?? {}).forEach(([a, id]) => { if (!Q.byId.has(a) && Q.byId.has(id)) Q.byId.set(a, Q.byId.get(id)); });
+  ROWS = Q.entities.map(rowOf); RBY = new Map(ROWS.map((r) => [r.id, r]));
+  return Q;
+};
+const setHacks = (h) => (ctx.H = h);
+const setPaper = (p) => (ctx.P = p);
+const setLog = (l) => (ctx.L = l);
 
-  const setData = (q) => {
-    Q = ctx.Q = q;
-    Object.keys(SECTOR).forEach((k) => delete SECTOR[k]);
-    Q.sectors.forEach((s) => (SECTOR[s.id] = s.label));
-    const d = new Date(Q.referenceDate + "T00:00:00Z");
-    REF = d.getUTCFullYear() + (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 31557600000;
-    const kindOf = { primary: "sourced", inherited: "sourced", secondary: "secondary" };
-    Q.byId = new Map();
-    Q.entities.forEach((e) => {
-      if (e.p) { Object.assign(e, Q.profiles[e.p]); e.breakdown = [{ label: "Migration stage", kind: kindOf[e.stageStatus] ?? "default", value: e.stage, basis: e.stageBasis, sources: e.sources }, ...e.inputs]; }
-      Q.byId.set(e.id, e);
-    });
-    // Merged duplicates: an old coin id still opens the chain it was folded into.
-    Object.entries(Q.aliases ?? {}).forEach(([a, id]) => { if (!Q.byId.has(a) && Q.byId.has(id)) Q.byId.set(a, Q.byId.get(id)); });
-    return Q;
-  };
-  const setHacks = (h) => { ctx.H = h; return h; };
+/* Small helpers */
+const yr = (t) => Math.floor(REF + t);
+const by = (y, k = "baseline") => model.cdf(y + 1 - REF, A[k], A.sigma);
+const odds = (y) => `${Math.round(by(y) * 100)}%`;
+const scaleOf = (e) => (e.stageScale === "institution" ? Q.institutionStageScale : Q.stageScale);
+const gradeOf = (q) => { for (const b of Q.gradeBands) if (b.below == null || q < b.below) return b.grade; return "E"; };
+const inst = (e) => !!V.INST[e.sector];
+const isDefault = (e) => e.stageStatus === "default";
+const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+const word = (n) => WORDS[n] ?? int(n);
+const some = (rows, n = 6) => { const a = rows.slice(0, n).map((r) => r.name); return rows.length > n ? `${a.join(", ")} and ${int(rows.length - n)} more` : list(a); };
+const link = (t, u, cls = "") => (u ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}"${/^https?:/.test(u) ? ' rel="noopener"' : ""}>${t}</a>` : t);
+const NAME = { US: "United States", UK: "United Kingdom", UAE: "United Arab Emirates" };
+const country = (c) => NAME[c] ?? c;
+const TYPE = { production: "In production", pilot: "Pilot", programme: "Programme", statement: "Statement", careers: "Job listing" };
+const money = (n) => (n == null ? "n/a" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${Math.round(n)}`);
+const dated = (t) => t.replace(/\b(20\d\d-\d\d-\d\d)\b/g, (_, d) => date(d));
 
-  const links = (ss) => (ss && ss.length ? `<span class="links">${ss.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>`).join("")}</span>` : '<span class="dim">none</span>');
-  const sectorName = (e) => SECTOR[e.sector] ?? e.sector;
-  const yr = (t) => Math.floor(REF + t);
-  const scnName = (k) => ({ early: "Early", baseline: "Baseline", late: "Late" }[k]);
-  const scaleOf = (e) => (e.stageScale === "institution" ? Q.institutionStageScale : Q.stageScale);
-
-  // Model, mirrored from packages/qel so the page can draw it. Numbers shown come from the data file.
-  const f = (t, m, s) => (t <= 0 ? 0 : Math.exp(-((Math.log(t) - Math.log(m)) ** 2) / (2 * s * s)) / (t * s * Math.sqrt(2 * Math.PI)));
-  const expo = (t, p) => (t <= p.availYears ? p.e0 : p.dormant + (p.e0 - p.dormant) * Math.pow(2, -(t - p.availYears) / p.halfLifeYears));
-
-  // Chart geometry
-  let W = 720, H = 300, AF = 12;
-  const L = 46, Rm = 14, T = 14, B = 34, SPAN = 34;
-  const X = (t) => L + (t / SPAN) * (W - L - Rm);
-  const Y = (v) => T + (1 - v) * (H - T - B);
-  const axes = (yAxis) => {
-    let s = "";
-    for (let y = Math.ceil(REF / 5) * 5; y <= REF + SPAN; y += 5) s += `<line x1="${X(y - REF)}" x2="${X(y - REF)}" y1="${T}" y2="${H - B}" stroke="var(--line)"/><text x="${X(y - REF)}" y="${H - 12}" text-anchor="middle" font-size="${AF}" fill="var(--dim)">${y}</text>`;
-    if (yAxis) [0, 0.5, 1].forEach((v) => (s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v === 0 ? "" : 'stroke-dasharray="3 4"'}/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="${AF}" fill="var(--dim)">${Math.round(v * 100)}%</text>`));
-    else s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
-    return s;
-  };
-  const pts = (fn) => { const a = []; for (let t = 0.1; t <= SPAN; t += 0.25) a.push([X(t), fn(t)]); return a; };
-  const line = (a) => a.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("");
-  const area = (a) => `${line(a)}L${a[a.length - 1][0].toFixed(1)} ${Y(0)}L${a[0][0].toFixed(1)} ${Y(0)}Z`;
-
-  // Home figure: an interactive model. Cumulative odds a capable quantum computer exists by each year, for three scenarios,
-  // against the exposed share of an entity at a chosen migration stage. Milestones link to public documents.
-  const erf = (x) => { const a = Math.abs(x), t = 1 / (1 + 0.3275911 * a), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a); return x < 0 ? -y : y; };
-  const cdf = (t, sc) => (t <= 0 ? 0 : 0.5 * (1 + erf((Math.log(t) - Math.log(sc.medianYears)) / (sc.sigma * Math.SQRT2))));
-  const QSPAN = 28, QSTAGES = [0, 1, 2, 3];
-  const QMILE = [
-    { when: "Aug 2024", at: 2024.62, h: 0.12, text: "NIST publishes the first post-quantum standards, FIPS 203, 204 and 205.", href: "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" },
-    { when: "Nov 2024", at: 2024.87, h: 0.26, text: "NIST draft IR 8547 deprecates RSA and elliptic curve signatures in 2030 and disallows them in 2035, the dashed lines above.", href: "https://csrc.nist.gov/pubs/ir/8547/ipd" },
-    { when: "May 2025", at: 2025.37, h: 0.4, text: "Gidney estimates RSA-2048 could fall to under one million noisy qubits in under a week.", href: "https://arxiv.org/abs/2505.15917" },
-  ];
-  // Plot starts today. Margins: left for the % axis, top for the policy year labels, bottom for the year axis.
-  const qdim = () => (ctx.small ? { w: 420, h: 300, l: 50, r: 84, top: 20, pb: 268, fs: 14 } : { w: 1060, h: 360, l: 44, r: 124, top: 34, pb: 330, fs: 12.5 });
-  const qBack = () => REF - 2024, qX = (t, d) => d.l + ((t + qBack()) / (QSPAN + qBack())) * (d.w - d.l - d.r), qY = (v, d) => d.top + (1 - v) * (d.pb - d.top);
-  const qYear = (y) => y + 1 - REF; // end of year y, in years from the reference date
-  const qParams = (stage) => { const P = Q.parameters; return { e0: P.e0.value, dormant: P.dormant.value, halfLifeYears: P.halfLifeYears.value, availYears: Math.max(0, 3 - stage) * P.yearsPerStage.value }; };
-  const qNotch = (q) => { const B = [0, 0.01, 0.05, 0.15, 0.35, 1]; for (let i = 0; i < 5; i++) if (q < B[i + 1] || i === 4) return gradeOf(q) + Math.min(3, 1 + Math.floor(((q - B[i]) / (B[i + 1] - B[i])) * 3)); };
-  const SC_IDS = ["early", "baseline", "late"], SC_COL = { early: "var(--loss)", baseline: "var(--arrive)", late: "var(--expo)" };
-  const qCursor = () => {
-    const d = qdim(), y = qClamp(state.qy), t = qYear(y), x = qX(t, d);
-    const k = state.qk, dots = `<circle cx="${x.toFixed(1)}" cy="${qY(cdf(t, Q.scenarios[k]), d).toFixed(1)}" r="5.5" fill="${SC_COL[k]}" stroke="var(--surface)" stroke-width="2.5"/>`;
-    const lx = Math.max(d.l + 20, Math.min(d.w - d.r - 20, x));
-    let ticks = "";
-    for (let yy = 2025; yy <= REF + QSPAN; yy += 5) { const tx = qX(yy - REF, d); if (Math.abs(tx - lx) > 42) ticks += `<text x="${tx.toFixed(1)}" y="${d.pb + d.fs + 7}" text-anchor="middle" font-size="${d.fs}" fill="var(--dim)">${yy}</text>`; }
-    return `<g id="qcur">${ticks}<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${d.top}" y2="${d.pb}" stroke="var(--text)" stroke-opacity=".5"/>${dots}<rect x="${(lx - 20).toFixed(1)}" y="${d.pb + 4}" width="40" height="${d.fs + 8}" rx="${(d.fs + 8) / 2}" fill="var(--text)"/><text x="${lx.toFixed(1)}" y="${d.pb + d.fs + 7}" text-anchor="middle" font-size="${d.fs}" font-weight="600" fill="var(--bg)">${y}</text></g>`;
-  };
-  const qRead = () => {
-    const y = qClamp(state.qy), k = state.qk, v = cdf(qYear(y), Q.scenarios[k]);
-    return `<div class="qbig"><b>${(v * 100).toFixed(0)}%</b><span>chance a capable quantum computer exists by the end of ${y}</span><small>${scnName(k)} arrival, median ${yr(Q.scenarios[k].medianYears)}</small></div>`;
-  };
-  const qlabHTML = () => {
-    const d = qdim(), st = state.qs, p = qParams(st), x1 = d.w - d.r;
-    let grid = "";
-    [0, 0.5, 1].forEach((v) => (grid += `<line x1="${d.l}" x2="${x1}" y1="${qY(v, d)}" y2="${qY(v, d)}" stroke="var(--line)"${v ? ' stroke-dasharray="2 5"' : ""}/><text x="${d.l - 8}" y="${qY(v, d) + 4}" text-anchor="end" font-size="${d.fs}" fill="var(--dim)">${v * 100}%</text>`));
-    // NIST IR 8547 policy years, the only milestones that sit in the future
-    const policy = [[2030, "Deprecated"], [2035, "Disallowed"]].map(([y, label]) => { const x = qX(y - REF, d); return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${d.top - 6}" y2="${d.pb}" stroke="var(--muted-2)" stroke-dasharray="2 4"/>${ctx.small ? "" : `<text x="${(x + 5).toFixed(1)}" y="${d.top - 10}" font-size="${d.fs - 1}" fill="var(--muted)">${label}</text>`}`; }).join("");
-    const path = (fn) => { const a = []; for (let t = 0.02; t <= QSPAN; t += 0.2) a.push(`${a.length ? "L" : "M"}${qX(t, d).toFixed(1)} ${qY(fn(t), d).toFixed(1)}`); return a.join(""); };
-    const eline = `M${qX(-qBack(), d).toFixed(1)} ${qY(p.e0, d).toFixed(1)}` + path((t) => expo(t, p)).replace(/^M/, "L");
-    const exposure = `<path d="${eline}L${qX(QSPAN, d).toFixed(1)} ${qY(0, d)}L${qX(-qBack(), d).toFixed(1)} ${qY(0, d)}Z" fill="var(--ok)" opacity=".14"/><path d="${eline}" fill="none" stroke="var(--ok)" stroke-width="2"/>`;
-    // Three lines, each labelled at its end. Tap a line or its label to read it in the big number.
-    const ends = SC_IDS.map((k) => ({ k, y: qY(cdf(QSPAN, Q.scenarios[k]), d) })).sort((a, b) => a.y - b.y);
-    for (let n = 1; n < ends.length; n++) ends[n].y = Math.max(ends[n].y, ends[n - 1].y + d.fs + 6);
-    const ly = Object.fromEntries(ends.map((e) => [e.k, e.y]));
-    const curves = SC_IDS.map((k) => { const on = k === state.qk, dd = path((t) => cdf(t, Q.scenarios[k])), m = yr(Q.scenarios[k].medianYears);
-      return `<g class="qcv" data-qk="${k}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${scnName(k)} arrival, median ${m}"><path d="${dd}" fill="none" stroke="transparent" stroke-width="16"/><path d="${dd}" fill="none" stroke="${SC_COL[k]}" stroke-width="${on ? 3 : 2}" stroke-linejoin="round"/><text x="${(d.w - d.r + 8).toFixed(1)}" y="${(ly[k] + 4).toFixed(1)}" font-size="${d.fs}" font-weight="${on ? 600 : 400}" fill="${SC_COL[k]}">${scnName(k)}${ctx.small ? "" : ` <tspan fill="var(--muted)" font-weight="400">${m}</tspan>`}</text></g>`; }).join("");
-    const lx = qX(Math.max(0.15, p.availYears), d) + 6;
-    const elabel = `<text x="${lx.toFixed(1)}" y="${qY(p.availYears > 0 ? 0.93 : 0.62, d).toFixed(1)}" font-size="${d.fs - 1}" font-weight="600" fill="var(--ok)">${p.availYears > 0 ? `Exposed until ${Math.floor(REF + p.availYears + 0.99)}` : "Exposure falling"}</text>`;
-    const x0 = qX(0, d), past = `<rect x="${d.l}" y="${d.top}" width="${(x0 - d.l).toFixed(1)}" height="${d.pb - d.top}" fill="var(--fill-2)" opacity=".6"/><line x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="${d.top}" y2="${d.pb}" stroke="var(--muted-2)"/>`;
-    // Milestones: dots in the band before today. Hover shows the card, a click keeps it open.
-    const marks = QMILE.map((m, i) => { const x = qX(m.at - REF, d), y = qY(0.78 - i * 0.26, d); return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y}" y2="${d.pb}" stroke="var(--ok)" stroke-opacity=".5" stroke-dasharray="1 3" pointer-events="none"/><g class="qmk" data-i="${i}" role="button" tabindex="0" aria-label="${esc(m.when + ": " + m.text)}"><circle cx="${x.toFixed(1)}" cy="${y}" r="6" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y}" r="14" fill="transparent"/></g>`; }).join("");
-    const svg = `<svg class="qsvg" viewBox="0 0 ${d.w} ${d.h}" tabindex="0" role="slider" aria-label="Year" aria-valuemin="${Math.ceil(REF)}" aria-valuemax="${Math.floor(REF) + QSPAN - 1}" aria-valuenow="${state.qy}">${past}${grid}${policy}${exposure}${curves}${elabel}${marks}${qCursor()}</svg>`;
-    const seg = QSTAGES.map((s) => `<button type="button" data-qs="${s}" aria-pressed="${s === st}">${s === 3 ? "3+" : s}</button>`).join("");
-    return `<div class="qtop"><div id="qread">${qRead()}</div></div>
-      <div class="qmain">${svg}<div class="qtip" id="qtip" hidden></div></div>
-      <div class="qfoot"><div class="qpick"><span class="qlbl" title="How far an entity has moved to post-quantum signatures: 0 no plan found, 1 draft proposals, 2 testnet or accepted spec, 3 opt-in on mainnet. It sets when the green exposure starts to fall.">Migration stage</span><div class="qnums" role="group" aria-label="Migration stage">${seg}</div></div></div>`;
-  };
-  const hudStats = () => ({ median: yr(Q.scenarios.baseline.medianYears), p35: Math.round(cdf(qYear(2035), Q.scenarios.baseline) * 100), early: yr(Q.scenarios.early.medianYears) });
-  const qTip = (i) => { const m = QMILE[i]; return `<b>${m.when}</b><a href="${m.href}" rel="noopener">${esc(m.text)}</a>`; };
-  const qClamp = (y) => Math.min(Math.floor(REF) + QSPAN - 1, Math.max(Math.ceil(REF), y));
-  const qYearAt = (frac) => { const d = qdim(), t = ((frac * d.w - d.l) / (d.w - d.l - d.r)) * (QSPAN + qBack()) - qBack(); return qClamp(Math.round(REF + t - 1)); };
-
-  // Entity figure: arrival shape, exposed share, and the part that becomes expected loss
-  const simP = (p, sc) => { let q = 0; for (let t = 0.0125; t < 150; t += 0.025) q += expo(t, p) * f(t, sc.medianYears, sc.sigma) * 0.025; return q; };
-  const sim = (e, sc) => simP(e.params, sc);
-  const entityChart = (e, k) => {
-    const small = ctx.small;
-    W = small ? 420 : 720; H = 300; AF = small ? 14 : 12;
-    const sc = Q.scenarios[k], p = e.params;
-    let peak = 0; for (let t = 0.1; t < SPAN; t += 0.25) peak = Math.max(peak, f(t, sc.medianYears, sc.sigma));
-    const dens = pts((t) => Y((f(t, sc.medianYears, sc.sigma) / peak) * 0.92));
-    const loss = pts((t) => Y((expo(t, p) * f(t, sc.medianYears, sc.sigma) / peak) * 0.92));
-    const ex = pts((t) => Y(expo(t, p)));
-    const xm = X(sc.medianYears), xp = X(p.availYears);
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(e.name)}: exposed share over time against the chance of quantum arrival in the ${esc(sc.label)} scenario. Expected loss ${(sim(e, sc) * 100).toFixed(1)} percent.">${axes(true)}
-      <path d="${area(dens)}" fill="var(--arrive-a)"/><path d="${line(dens)}" fill="none" stroke="var(--arrive)" stroke-width="1.6"/>
-      <path d="${area(loss)}" fill="var(--loss-a)"/>
-      <path d="${line(ex)}" fill="none" stroke="var(--expo)" stroke-width="2.6" stroke-linejoin="round"/>
-      <line x1="${xp}" x2="${xp}" y1="${T}" y2="${Y(0)}" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="${xp + 6}" y="${T + 12}" class="lbl" font-size="${small ? 14 : 12.5}" font-weight="600" fill="var(--ok)">${small ? "Path live" : "Post-quantum path live"} ${yr(p.availYears)}</text>
-      <line x1="${xm}" x2="${xm}" y1="${T + 22}" y2="${Y(0)}" stroke="var(--arrive)" stroke-dasharray="4 4"/><text x="${xm + 6}" y="${T + 34}" class="lbl" font-size="${small ? 14 : 12.5}" font-weight="600" fill="var(--arrive)">${small ? "Median" : "Median arrival"} ${yr(sc.medianYears)}</text></svg>`;
-  };
-
-  // Gauge: five equal bands from A to E, each drawn as concentric rings, with a needle at the value.
-  const barPos = (q) => { const b = [0, 0.01, 0.05, 0.15, 0.35, 0.6]; for (let i = 0; i < 5; i++) if (q <= b[i + 1]) return (i + (q - b[i]) / (b[i + 1] - b[i])) / 5; return 1; };
-  const gradeOf = (q) => { for (const b of Q.gradeBands) if (b.below == null || q < b.below) return b.grade; return "E"; };
-  const gauge = (q, small) => {
-    const cx = 160, cy = 150, r0 = 128, rings = small ? 3 : 4, gap = 0.035, pos = barPos(q), on = Math.min(4, Math.floor(pos * 5 - 1e-9));
-    const pt = (r, a) => [cx + r * Math.cos(Math.PI * (1 - a)), cy - r * Math.sin(Math.PI * (1 - a))];
-    const arc = (r, a0, a1) => { const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
-    let s = "";
-    for (let i = 0; i < 5; i++) for (let k = 0; k < rings; k++) s += `<path d="${arc(r0 - k * 8, i / 5 + gap, (i + 1) / 5 - gap)}" fill="none" stroke="${GC["ABCDE"[i]]}" stroke-width="4.5" stroke-linecap="round" opacity="${i === on ? 1 : 0.3}"/>`;
-    const [nx, ny] = pt(r0 - rings * 8 - 6, pos), [bx, by] = pt(r0 - rings * 8 + 4, pos);
-    const tick = ["A", "B", "C", "D", "E"].map((n, i) => { const [x, y] = pt(r0 + 16, (i + 0.5) / 5); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${n}</text>`; }).join("");
-    return `<svg class="gauge" viewBox="0 0 320 178" role="img" aria-label="Expected loss ${(q * 100).toFixed(1)} percent, band ${gradeOf(q)}">${s}${tick}<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--text)"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.5" fill="var(--accent)"/></svg>`;
-  };
-
-  // Aggregates over live values
-  const assets = () => Q.entities.filter((e) => e.rated && (e.market?.kind === "cap" || e.market?.kind === "supply"));
-  const weighted = (k) => {
-    let w = 0, s = 0, n = 0;
-    assets().forEach((e) => { const v = val(e); if (v > 0) { w += v; s += v * e.qel[k]; n++; } });
-    return { q: w ? s / w : 0, value: w, exposed: s, n };
-  };
-  const seg = (name, cur, attr) => `<div class="seg" role="group" aria-label="${name}">${SCN.map((k) => `<button type="button" ${attr}="${k}" aria-pressed="${k === cur}">${scnName(k)}</button>`).join("")}</div>`;
-  const donut = (parts, centre, sub) => {
-    const r = 46, C = 2 * Math.PI * r, tot = parts.reduce((a, p) => a + p.n, 0) || 1; let off = 0;
-    const segs = parts.filter((p) => p.n > 0).map((p) => { const len = (p.n / tot) * C, d = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${p.color}" stroke-width="12" stroke-dasharray="${Math.max(0, len - 2).toFixed(2)} ${(C - Math.max(0, len - 2)).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"/>`; off += len; return d; }).join("");
-    return `<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="${esc(centre)} ${esc(sub)}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--fill-2)" stroke-width="12"/>${segs}<text x="60" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="19" font-weight="500" fill="var(--text)">${esc(centre)}</text><text x="60" y="76" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(sub)}</text></svg>`;
-  };
-  const arrowBtn = (href, label, scroll) => `<a class="go" href="${href}" ${scroll ? `data-scroll="${scroll}"` : ""} aria-label="${esc(label)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`;
-  const tag = (t, cls) => `<span class="tag ${cls ?? ""}">${esc(t)}</span>`;
-
-  // Answer first: one plain paragraph a reader or a model can quote without the rest of the page.
-  const EVID = { primary: "the entity's own published documents", inherited: "its parent stack's published plan", secondary: "secondary reporting, with a primary link pending", default: "no evidence found, so stage 0 is assumed" };
-  const worstChain = (e) => (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean).sort((a, b) => b.qel.baseline - a.qel.baseline)[0];
-  const answer = (e) => {
-    if (e.stageStatus === "default" && e.stageScale === "institution") return `${e.name} is graded ${e.gradeFine ?? e.grade} by default. ${e.review ? `A review on ${dateLabel(e.review.checked)} found no public document on its own post-quantum migration` : "No public document on its post-quantum migration has been reviewed yet"}, so it takes stage 0 under the model rules. That is a default, not a finding that no programme exists.`;
-    if (!e.rated) return `${e.name} has no PQAI grade.`;
-    const sc = Q.scenarios.baseline, scale = scaleOf(e);
-    const head = e.stage >= 3 ? `${e.name} has a post-quantum path live and is graded ${e.gradeFine ?? e.grade}.` : `${e.name} is not quantum safe yet and is graded ${e.gradeFine ?? e.grade}.`;
-    const loss = `Under the baseline arrival scenario, median ${yr(sc.medianYears)}, its quantum expected loss is ${(e.qel.baseline * 100).toFixed(1)}% of value.`;
-    const w = e.sector === "asset" || e.sector === "perp_dex" ? worstChain(e) : null;
-    const stage = w ? `It takes the grade of its weakest tracked chain, ${w.name}, at stage ${w.stage} of 5.` : `Its migration stage is ${e.stage} of 5, ${String(scale[e.stage] ?? "").toLowerCase()}, based on ${EVID[e.stageStatus] ?? e.stageStatus}.`;
-    return `${head} ${loss} ${stage} Early arrival makes it ${fineOf(e, "early")} and late arrival ${fineOf(e, "late")}.`;
-  };
-  const entityUrl = (e) => `${ctx.site}${U.entity(e.id)}`;
-  const cite = (e) => `PQAI, ${e.name} quantum readiness, ${e.rated ? `${e.gradeFine ?? e.grade} at ${(e.qel.baseline * 100).toFixed(1)}% baseline expected loss` : "not rated"}, model ${Q.version}, data of ${dateLabel(Q.referenceDate)}. ${entityUrl(e)}`;
-
-  // Home
-
-  const TIPS = { "Backed by evidence": "Entities whose stage rests on a public document. The rest take the default stage 0.", "Value tracked": "Live market value of the coins and stablecoins PQAI grades, counted once each.", "Value exposed": "Value times quantum expected loss, in the selected arrival scenario." };
-  const findingText = () => { const r = Q.entities.filter((e) => e.rated), gs = [...new Set(r.map((e) => e.grade))].sort(), lo = r.filter((e) => e.grade < "C").length; return gs.length === 1 ? `Every graded entity is ${gs[0]} today.` : `Grades span ${gs.join(" to ")} today. ${lo} of ${r.length} sit below C, and most entities rest on the default stage 0 because no public plan was found.`; };
-  const tilesHTML = () => {
-    const ents = Q.entities, rated = ents.filter((e) => e.rated).length;
-        const w1 = weighted(state.scn);
-    return [
-      ["Value tracked", money(w1.value), "coins and stablecoins, live", "live", U.sector("asset")],
-      ["Value exposed", money(w1.exposed), `${scnName(state.scn).toLowerCase()} arrival, rate times value`, "", U.sector("asset")],
-    ].map(([t, n, s, cls, h]) => `<div class="tile"><div class="th"><span title="${esc(TIPS[t] ?? "")}">${t}</span>${arrowBtn(h, t)}</div><b>${n}</b><small>${s}</small>${cls ? tag(cls === "live" ? "Live" : "Mostly default", cls === "live" ? "lime" : "orange") : ""}</div>`).join("");
-  };
-  const evmixHTML = () => {
-    const base = Q.entities.filter((e) => e.sector !== "asset" && e.sector !== "perp_dex"), n = (k) => base.filter((e) => e.stageStatus === k).length;
-    const parts = [["primary", "var(--verdigris)"], ["inherited", "var(--amber)"], ["secondary", "var(--accent)"], ["default", "var(--ember)"], ["unrated", "var(--muted-2)"]].map(([k, color]) => ({ k, color, n: n(k) }));
-    const srcd = n("primary") + n("inherited");
-    return `<div class="donutbox">${donut(parts, `${Math.round((srcd / base.length) * 100)}%`, "sourced")}<ul class="leg">${parts.map((p) => `<li><i style="background:${p.color}"></i>${p.k}<b>${p.n}</b></li>`).join("")}</ul></div>`;
-  };
-  const bystageHTML = () => {
-    const byStage = {}; assets().forEach((e) => { const v = val(e); if (v > 0) byStage[e.stage] = (byStage[e.stage] || 0) + v; });
-    const tv = Object.values(byStage).reduce((a, b) => a + b, 0) || 1;
-    return Object.keys(byStage).sort().map((s) => `<div class="prow"><div><span>Stage ${s}, ${esc((Q.stageScale[s] || "").toLowerCase())}</span><b>${((byStage[s] / tv) * 100).toFixed(1)}%</b></div><div class="prog"><i style="width:${((byStage[s] / tv) * 100).toFixed(1)}%"></i></div><small>${money(byStage[s])}</small></div>`).join("");
-  };
-  const topHTML = () => {
-    const by = {};
-    Q.entities.forEach((e) => { const v = e.rated && e.qel ? val(e) : null; if (!v) return; const r = (by[e.sector] ||= { n: 0, value: 0, x: 0 }); r.n++; r.value += v; r.x += v * e.qel[state.scn]; });
-    const ranked = Q.sectors.filter((s) => by[s.id]).map((s) => ({ s, ...by[s.id] })).sort((a, b) => b.x - a.x).slice(0, 4);
-    const bare = Q.sectors.filter((s) => !by[s.id]).sort((a, b) => b.count - a.count).slice(0, 4 - ranked.length)
-      .map((s) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${s.rated} of ${s.count} graded</small></span></a>`).join("");
-    return ranked
-      .map(({ s, n, value, x }) => `<a class="lrow" href="${U.sector(s.id)}"><span class="mark">${esc(s.label.slice(0, 3))}</span><span class="lname"><b>${esc(s.label)}</b><small>${n} graded with live value, ${(x / value * 100).toFixed(1)}% loss</small></span><span class="lval"><b>${money(x)}</b></span></a>`).join("") + bare;
-  };
-  const KEYS = { name: (e) => e.name.toLowerCase(), grade: (e) => e.gradeFine ?? e.grade ?? "~", qel: (e) => e.qel?.[state.scn] ?? 9, value: (e) => val(e) ?? -1, exposed: (e) => (e.qel && val(e) ? val(e) * e.qel[state.scn] : -1), stage: (e) => e.stage ?? -1, stageStatus: (e) => e.stageStatus };
-  const filtered = () => {
-    const needle = state.q.trim().toLowerCase();
-    return Q.entities.filter((e) => (!state.sector || e.sector === state.sector) && (!state.ratedOnly || e.stageStatus !== "default")
-      && (!state.grade || (state.grade === "none" ? !e.rated : e.grade === state.grade)) && (!state.evidence || e.stageStatus === state.evidence)
-      && (state.stage === "" || String(e.stage) === state.stage) && (!state.country || e.country === state.country) && (!state.kind || e.assetKind === state.kind)
-      && (!needle || `${e.name} ${e.symbol ?? ""} ${e.country ?? ""}`.toLowerCase().includes(needle)));
-  };
-  const shownN = () => (state.full ? Infinity : state.shown);
-  const rowsPart = () => {
-    const key = KEYS[state.sort];
-    const xs = filtered().sort((a, b) => { const x = key(a), y = key(b); if (a.rated !== b.rated) return a.rated ? -1 : 1; return (x < y ? -1 : x > y ? 1 : a.name.localeCompare(b.name)) * (x === y ? 1 : state.dir); });
-    const n = shownN();
-    const rows = xs.slice(0, n).map((e) => {
-      const sub = [sectorName(e), e.assetKind, e.symbol, e.country].filter(Boolean).join(", ");
-      const q = e.qel?.[state.scn], g = e.qel ? fineOf(e, state.scn) : null, v = val(e);
-      const exp = e.qel ? `<div class="exp"><div class="bar" aria-hidden="true"><b style="width:${(barPos(q) * 100).toFixed(1)}%;background:${GC[g.charAt(0)]}"></b></div><span>${(q * 100).toFixed(1)}%</span></div>` : '<span class="dim">n/a</span>';
-      const pips = e.stage == null ? '<span class="dim">n/a</span>' : `<span class="pips" title="Stage ${e.stage} of 5">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i <= e.stage ? "f" : ""}"></i>`).join("")}</span>`;
-      const vc = v == null ? '<span class="dim">n/a</span>' : `${money(v)}<small class="kind">${MKIND[e.market.kind]}</small>`;
-      const ex = v != null && e.qel ? money(v * q) : '<span class="dim">n/a</span>';
-      if (!e.rated) return `<tr class="nr-row" data-href="${U.entity(e.id)}"><td class="l who"><div class="wh">${thumb(e)}<span class="wn"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></span></div></td><td class="l">${grade(null)}</td><td class="l dim" colspan="5">No reviewed evidence yet</td></tr>`;
-      return `<tr data-href="${U.entity(e.id)}"><td class="l who"><div class="wh">${thumb(e)}<span class="wn"><a href="${U.entity(e.id)}">${esc(e.name)}</a><small>${esc(sub)}</small></span></div></td><td class="l">${grade(g)}</td><td>${exp}</td><td>${vc}</td><td class="hide-s">${ex}</td><td class="l hide-s">${pips}</td><td class="l hide-s"><span class="ev ${KIND[e.stageStatus] ?? ""}"><i></i>${esc(e.stageStatus)}</span></td></tr>`;
-    }).join("") || '<tr><td class="l" colspan="7">No entity matches. <button type="button" class="ghost" data-reset>Reset filters</button></td></tr>';
-    return { rows, more: xs.length > n, count: `${Math.min(xs.length, n)} of ${xs.length} matching` };
-  };
-  const sortAttr = (k) => (k === state.sort ? ` aria-sort="${state.dir > 0 ? "ascending" : "descending"}"` : "");
-  const homeHTML = () => {
-    const ents = Q.entities;
-    const sectorCards = Q.sectors.map((s) => `<a class="card ${state.sector === s.id ? "on" : ""}" href="${U.sector(s.id)}">${esc(s.label)} <span>${s.count}</span></a>`).join("");
-    const countries = [...new Set(ents.map((e) => e.country).filter(Boolean))].sort();
-    const kinds = [...new Set(ents.filter((e) => e.sector === "asset").map((e) => e.assetKind))].sort();
-    const stageCount = Math.max(Q.stageScale.length, Q.institutionStageScale.length);
-    const sel = (v, cur) => (String(v) === String(cur) ? " selected" : "");
-    const r = rowsPart();
-    const th = (k, label, cls) => `<th class="${cls}"${sortAttr(k)} data-k="${k}">${label}</th>`;
-    return `<section class="hero"><canvas class="hcv" aria-hidden="true"></canvas><div class="hero-grid"><div class="hero-copy">
-        <h1>Quantum readiness for <em class="roll">finance</em> and crypto</h1>
-        <p class="lede">Grades for banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains.</p>
-      </div></div></section>
-    <div class="tiles" id="tiles">${tilesHTML()}</div>
-    <div class="duo">
-      <div class="panel"><div class="ph"><h3>Value by migration stage</h3>${arrowBtn(U.method, "How stages are scored")}</div><div id="bystage">${bystageHTML()}</div></div>
-      <div class="panel"><div class="ph"><h3>Most value exposed by sector</h3>${arrowBtn(U.home, "Browse every entity", "list")}</div><div id="top">${topHTML()}</div></div>
-    </div>
-    <h2>When quantum arrives</h2><p class="sec-sub">Grades average over a range of arrival dates. Move the year to read the odds, then pick a migration stage to see the grade it earns.</p><div class="qlab" id="qlab">${qlabHTML()}</div>
-    <h2 id="list">Browse and filter</h2>
-    <div class="cards"><a class="card ${state.sector === "" ? "on" : ""}" href="${U.home}">All <span>${ents.length}</span></a>${sectorCards}</div>
-    <div class="filters">
-      <input type="search" id="q" placeholder="Search by name, symbol or country" aria-label="Search entities" value="${esc(state.q)}">
-      <select id="fgrade" aria-label="Grade"><option value="">Any grade</option>${Q.gradeBands.map((b) => `<option value="${b.grade}"${sel(b.grade, state.grade)}>${b.grade}</option>`).join("")}</select>
-      <select id="fev" aria-label="Evidence"><option value="">Any evidence</option>${Object.keys(Q.statusKey).map((k) => `<option value="${k}"${sel(k, state.evidence)}>${k}</option>`).join("")}</select>
-      <select id="fstage" aria-label="Migration stage"><option value="">Any stage</option>${Array.from({ length: stageCount }, (_, i) => `<option value="${i}"${sel(i, state.stage)}>Stage ${i}</option>`).join("")}</select>
-      <select id="fkind" aria-label="Asset type"><option value="">Any asset type</option>${kinds.map((k) => `<option value="${esc(k)}"${sel(k, state.kind)}>${esc(k)}</option>`).join("")}</select>
-      <select id="fcountry" aria-label="Country or region"><option value="">Any country</option>${countries.map((c) => `<option value="${esc(c)}"${sel(c, state.country)}>${esc(c)}</option>`).join("")}</select>
-      <label class="check"><input type="checkbox" id="ro"${state.ratedOnly ? " checked" : ""}> Backed by evidence only</label>
-      <button type="button" class="ghost" id="clear">Clear filters</button>
-      ${seg("Scenario for the table", state.scn, "data-s")}
-    </div>
-    <div class="table-wrap"><table id="tbl"><thead><tr>${th("name", "Entity", "l sortable")}${th("grade", "Grade", "l sortable")}${th("qel", "Expected loss", "sortable")}${th("value", "Value, live", "sortable")}${th("exposed", "Value exposed", "sortable hide-s")}${th("stage", "Migration stage", "l hide-s sortable")}${th("stageStatus", "Evidence", "l hide-s sortable")}</tr></thead><tbody id="rows">${r.rows}</tbody></table></div>
-    <div class="more"><button type="button" class="pillbtn" id="more"${r.more ? "" : " hidden"}>Show more</button></div>
-    <p class="note-s" id="count" hidden>${r.count}</p>`;
-  };
-
-  // Entity
-  const egaugeHTML = (e, k) => {
-    const sc = Q.scenarios, g = fineOf(e, k), band = g.slice(0, 1), q = e.qel[k];
-    return `<div class="gh"><h2>Quantum expected loss</h2>${seg("Arrival scenario", k, "data-k")}</div>${gauge(q, false)}
-        <div class="gnum"><b>${(q * 100).toFixed(1)}%</b><span>${grade(g)}</span></div>
-        <p class="gsub">${esc(sc[k].label.split(",")[0])} arrival, median ${yr(sc[k].medianYears)}. Rated ${esc(g)}: band ${esc(band)} covers ${esc(({ "A": "under 1%", "B": "1 to 5%", "C": "5 to 15%", "D": "15 to 35%", "E": "35% or more" })[band])} expected loss, and the digit places it in the lower, middle or upper third.</p>
-        <div class="infobox"><div><small>Evidence</small><b>${esc(e.stageStatus)}</b></div><div><small>Stage</small><b>${e.stage} of 5</b></div><div><small>Path live</small><b>${yr(e.params.availYears)}</b></div></div>
-        <a class="textlink" href="${U.method}">What does this grade mean?</a>`;
-  };
-  const ring = (p) => { const r = 20, C = 2 * Math.PI * r; return `<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${r}" fill="none" stroke="var(--fill-2)" stroke-width="6"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="var(--text)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(p * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text)">${Math.round(p * 100)}%</text></svg>`; };
-  const sideHTML = (e) => {
-    const scale = scaleOf(e), sc = Q.scenarios;
-    const peers = Q.entities.filter((x) => x.sector === e.sector && x.rated), better = peers.filter((x) => x.qel.baseline > e.qel.baseline).length;
-    const yps = Q.parameters.yearsPerStage.value, nextStage = e.stage + 1;
-    const sf = Q.parameters.defaultStageFactor?.value ?? 1, hlStep = nextStage >= 4 && e.stage >= 3 ? sf : 1;
-    const nextQ = nextStage < scale.length ? simP({ ...e.params, availYears: Math.max(0, 3 - nextStage) * yps, halfLifeYears: e.params.halfLifeYears * hlStep }, sc.baseline) : null;
-    const v = val(e), q = quote(e), ex = v ? v * e.qel[state.scn] : null;
-    const mcard = e.market && v != null ? `<div class="scard"><div class="sh"><span class="mark dark"></span><div><b>${esc(MKIND[e.market.kind])}</b><small>${e.market.kind === "equity" ? `Listed as ${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}` : q.price != null ? `Price $${q.price >= 1 ? q.price.toLocaleString("en-US", { maximumFractionDigits: 2 }) : q.price.toPrecision(3)}${q.change24h != null ? `, ${q.change24h >= 0 ? "up" : "down"} ${Math.abs(q.change24h).toFixed(1)}% in 24h` : ""}` : "Live market value"}</small></div></div>
-        <div class="msum"><b>${money(ex)}</b><span>exposed</span><em>of ${money(v)}</em></div><div class="prog big"><i style="width:${Math.min(100, e.qel[state.scn] * 100).toFixed(1)}%"></i></div>
-        <p class="mini">${e.market.kind === "equity" ? `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the stock market value (${esc(e.market.ticker)}, ${dateLabel(e.market.asOf)}), a stand in for what the firm is worth. Client assets it holds are larger. It sizes the exposure and does not forecast a loss.` : `Expected loss rate of ${(e.qel[state.scn] * 100).toFixed(1)}% applied to the ${e.market.kind === "oi" ? "open interest" : "live value"}. It sizes the exposure and does not forecast a loss.`}</p></div>` : "";
-    return mcard + `<div class="scard row"><div class="ringbox">${ring(peers.length ? better / peers.length : 0)}</div><div><b>Lower expected loss than ${Math.round((peers.length ? better / peers.length : 0) * 100)}% of graded ${esc(sectorName(e).toLowerCase())}.</b><small>${peers.length} graded in this group, baseline arrival.</small></div></div>
-        <div class="scard row"><span class="mark lime">${nextStage < scale.length ? nextStage : "+"}</span><div><small>Next stage</small><b>${nextStage < scale.length ? esc(scale[nextStage]) : "Top of the scale"}</b>${nextQ != null && (nextStage <= 3 || hlStep < 1) ? `<small>Reaches baseline loss of ${(nextQ * 100).toFixed(1)}%, from ${(e.qel.baseline * 100).toFixed(1)}%.</small>` : ""}</div></div>`;
-  };
-  const hackBox = (e) => {
-    const h = Q.hacks, s = h?.byEntity?.[e.id];
-    if (!s) return "";
-    const named = s.top.filter((x) => x.usd).map((x) => `${esc(x.name)} (${money(x.usd)}, ${dateLabel(x.date)})`);
-    const largest = named.length ? ` The largest ${named.length === 1 ? "was" : "were"} ${named.length > 1 ? named.slice(0, -1).join(", ") + " and " + named[named.length - 1] : named[0]}.` : "";
-    return `<h2>Hacks database since AI</h2><p class="sub">DefiLlama records ${s.n} ${s.n === 1 ? "hack or exploit" : "hacks and exploits"} involving ${esc(e.name)} since ${dateLabel(h.since)}, with ${money(s.usd)} reported lost.${largest} These are ordinary hacks, not quantum attacks, and they never move this grade. <span class="src"><a href="${U.hacks}?e=${encodeURIComponent(e.id)}">See each incident</a></span></p>`;
-  };
-  // DefiLlama live data, read in the browser. Server pages render it empty; the browser fills it.
-  const CEXMAP = { "upbit-dunamu": "Upbit", hashkey: "HashKey Exchange", osl: "OSL Exchange" };
-  const dlPct = (v) => (Number.isFinite(v) ? ` <i class="${v >= 0 ? "up" : "dn"}">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</i>` : "");
-  const signed = (v) => `${v >= 0 ? "+" : "-"}${money(Math.abs(v))}`;
-  const liveBox = (e) => {
-    const c = [], cell = (k, v, x) => c.push(`<div><small>${k}</small><b>${v}${x ?? ""}</b></div>`);
-    if (e.sector === "chain" && e.llama) {
-      const tvl = live.chains?.[e.llama], sc = live.stableChain?.[e.llama], x = live.chainX?.[e.llama];
-      if (tvl > 0) cell("TVL", money(tvl));
-      if (sc > 0) cell("Stablecoins on chain", money(sc));
-      if (x?.dex?.total24h != null) cell("DEX volume, 24h", money(x.dex.total24h), dlPct(x.dex.change_1d));
-      if (x?.fees?.total24h != null) cell("Fees paid, 24h", money(x.fees.total24h), dlPct(x.fees.change_1d));
-    } else if (e.feed?.startsWith("stable:")) {
-      const s = live.stableFull?.[e.feed.slice(7)];
-      if (s?.supply > 0) cell("Circulating supply", money(s.supply), dlPct(s.prevWeek > 0 ? (s.supply / s.prevWeek - 1) * 100 : NaN));
-      if (s?.price > 0) cell("Price", `$${s.price.toFixed(4)}`);
-    } else if (e.sector === "crypto_firm") {
-      const x = live.cex?.[(CEXMAP[e.id] ?? e.name).toLowerCase()];
-      if (x?.assets > 0) {
-        cell("Assets held, on chain", money(x.assets));
-        if (Number.isFinite(x.in24)) cell("Net flow, 24h", signed(x.in24));
-        if (Number.isFinite(x.in7)) cell("Net flow, 7d", signed(x.in7));
-        if (x.spot > 0) cell("Spot volume, 24h", money(x.spot));
-      }
-    }
-    if (!c.length) return "";
-    return `<h2>DefiLlama, live</h2><div class="infobox wide">${c.join("")}</div><p class="sub">Read from DefiLlama in your browser and refreshed while the page is open. These figures give context and never change a grade.</p>`;
-  };
-  const liveStrip = () => {
-    const sum = (o) => Object.values(o ?? {}).reduce((a, v) => a + (Number.isFinite(v) ? v : 0), 0);
-    const tvl = sum(live.chains), st = sum(live.stable), cx = Object.values(live.cex ?? {}).reduce((a, x) => a + (x.assets > 0 ? x.assets : 0), 0);
-    const cells = [["Chain TVL", tvl], ["Stablecoins", st], ["Exchange reserves", cx]].filter(([, v]) => v > 0);
-    return cells.length ? `<span class="dls-t">DefiLlama, live</span>${cells.map(([k, v]) => `<span><small>${k}</small><b>${money(v)}</b></span>`).join("")}` : "";
-  };
-  // DefiLlama quantum readiness table, transcribed by hand. Signature facts feed the rotation factor; the status line is context.
-  const dlBox = (e) => {
-    const d = Q.defillama, r = d?.chains?.find((x) => x.entity === e.id), J = (v) => (Array.isArray(v) ? v.join(", ") : v);
-    const tok = "";
-    if (!r) return tok;
-    const bx = e.id === "bitcoin" && d.bitcoinExposed ? `<p class="sub">Bitcoin supply with a public key already on chain: ${pct(d.bitcoinExposed.share)}${d.bitcoinExposed.usd ? `, ${money(d.bitcoinExposed.usd)}` : ""}. By type: ${Object.entries(d.bitcoinExposed.byType ?? {}).map(([k, v]) => `${esc({ reused: "reused addresses", p2pk: "P2PK", taproot: "Taproot" }[k] ?? k)} ${v <= 0.001 ? "under 0.1%" : pct(v)}`).join(", ")}. This share is the exposed share used in the grade.</p>` : "";
-    const cell = (k, v) => `<div><small>${k}</small><b>${esc(v ?? "n/a")}</b></div>`;
-    return `${tok}<h2>Signature facts</h2><div class="infobox wide">${cell("Signs with", J(r.signsWith))}${cell("Key exposure", r.keyExposure)}${cell("Rotate keys in place", r.rotateInPlace)}${cell("Post-quantum status", r.status)}${cell("Native post-quantum use", r.pqUsable)}${cell("Scheme families", J(r.families))}</div>
-      <p class="sub">${esc(r.statusNote)}${r.schemes?.length ? ` Schemes in play: ${esc(J(r.schemes))}.` : ""} ${r.rotateInPlace === "Yes" ? "Keys can rotate without moving funds, so the model lets exposure fall faster once a path is live." : r.rotateInPlace === "Partly" ? "Some accounts can rotate keys without moving funds, so the model lets exposure fall a little faster once a path is live." : ""}</p>${bx}
-      ${r.plan ? `<div class="table-wrap"><table class="facts"><tbody>${[["Post-quantum plan", r.plan], ["Usable today", r.usableToday], ["Public keys exposed", r.exposedDetail], ["Transaction signatures", r.txSignatures], ["Validator signatures", r.validatorSignatures], ["Key rotation", r.rotateDetail], ["In short", r.highlight]].filter(([, v]) => v).map(([k, v]) => `<tr><th class="l" scope="row">${k}</th><td class="l wrap-cell">${esc(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-      <p class="src">Source: <a href="${esc(d.url)}" rel="noopener">DefiLlama quantum readiness</a>, as of ${dateLabel(d.asOf)}. Context and review leads. A stage set from it is marked secondary.</p>`;
-  };
-  // Alchemy post-quantum tracker panel: its stage, next milestone and target, and signature facts. Context and review leads only.
-  const alBox = (e) => {
-    const A = Q.alchemy, r = A?.chains?.find((x) => x.entity === e.id);
-    if (!r) return "";
-    const J = (v) => (Array.isArray(v) ? v.join(", ") : v);
-    const cell = (k, v) => `<div><small>${k}</small><b>${esc(v || "n/a")}</b></div>`;
-    const ours = scaleOf(e)[e.stage];
-    const gap = e.stageStatus !== "default" ? "" : ` We hold this chain at stage 0 with no document read, so this is a lead.`;
-    const rows = [["Where it stands", r.progress], ["What changed", r.changed], ["Next milestone", r.nextMilestone ? `${r.nextMilestone.name}, ${r.nextMilestone.timing}` : null], ["Migration target", r.target ? `${r.target.timing}${r.target.scope ? `, ${r.target.scope}` : ""}` : null]].filter((x) => x[1]);
-    return `<h2>Alchemy tracker</h2><div class="infobox wide">${cell("Their stage", r.stage)}${cell("Signs with today", J(r.signsWith))}${cell("Key exposure", r.keyExposure)}${cell("Rotate keys in place", r.rotation)}${cell("Post-quantum schemes", J(r.schemes?.length ? r.schemes : ["Not chosen yet"]))}${cell("Account signing", r.signing === "native" ? "Native" : r.signing === "smartAccount" ? "Smart account" : null)}</div>
-      ${rows.length ? `<div class="table-wrap"><table class="facts"><tbody>${rows.map(([k, v]) => `<tr><th class="l" scope="row">${esc(k)}</th><td class="l wrap-cell">${esc(v)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-      <p class="src">Source: <a href="${esc(A.url)}" rel="noopener">Alchemy post-quantum tracker</a>, as of ${dateLabel(A.asOf)}${r.source ? `, citing <a href="${esc(r.source.url)}" rel="noopener">${esc(r.source.title ?? "the team's post")}</a>` : ""}. Our stage is ${e.stage}, ${esc(String(ours ?? "").toLowerCase())}.${gap} Context and review leads. It never sets a grade here.</p>`;
-  };
-  const crumbFor = (e) => `<div class="crumb"><a href="${U.home}">Grades</a><i>/</i><a href="${U.sector(e.sector)}">${esc(sectorName(e))}</a><i>/</i>${esc(e.name)}</div>`;
-  const siteLink = (e) => (e.website ? `, <a class="site" href="${esc(e.website)}" rel="noopener nofollow">${esc(e.website.replace(/^https?:\/\//, ""))}</a>` : "");
-  // Unrated institutions: what was checked, what the firm is worth, what each stage would earn, and graded peers.
-  const unratedBody = (e) => {
-    const r = e.review, scale = scaleOf(e);
-    const rev = r ? `<h2>What we checked</h2><p class="sub">${esc(r.note)} Last checked ${dateLabel(r.checked)}.</p>${r.leads?.length ? `<ul class="leads">${r.leads.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>` : ""}`
-      : `<h2>What we checked</h2><p class="sub">Nobody has reviewed this entity by hand yet. A grade needs at least one public document on the entity's own migration plan, such as a programme announcement, a pilot or a production rollout.</p>`;
-    const v = e.market?.kind === "equity" ? `<div class="infobox vbox"><div><small>Market cap</small><b>${money(e.market.value)}</b></div><div><small>Listed as</small><b>${esc(e.market.ticker)}</b></div><div><small>As of</small><b>${esc(dateLabel(e.market.asOf))}</b></div></div><p class="mini">Stock market value from companiesmarketcap.com. With no grade there is no exposure figure.</p>` : "";
-    const lad = Q.institutionLadder ? `<h2>What a grade would look like</h2><p class="sub">Institutions are graded on the same model as chains, from the stage their public documents show. Under baseline arrival:</p><div class="table-wrap"><table class="facts"><thead><tr><th class="l">Stage</th><th>Expected loss</th><th class="l">Grade</th></tr></thead><tbody>${Q.institutionLadder.slice(0, 4).map((x) => `<tr><td class="l">${x.stage}, ${esc(String(scale[x.stage] ?? "").toLowerCase())}</td><td>${pct(x.qel)}</td><td class="l">${grade(x.grade)}</td></tr>`).join("")}</tbody></table></div>` : "";
-    const peers = Q.entities.filter((x) => x.sector === e.sector && x.rated).sort((a, b) => a.qel.baseline - b.qel.baseline);
-    const all = Q.entities.filter((x) => x.sector === e.sector).length;
-    const pe = peers.length ? `<h2>Graded ${esc(sectorName(e).toLowerCase())}</h2><p class="sub">${peers.length} of ${all} have a grade. Each rests on a linked public document.</p><ul class="peers">${peers.slice(0, 12).map((x) => `<li><a href="${U.entity(x.id)}">${esc(x.name)}</a> ${grade(x.gradeFine ?? x.grade)}<small>stage ${x.stage}, ${esc(x.stageStatus)}</small></li>`).join("")}</ul>` : "";
-    return v + rev + lad + pe;
-  };
-  // Institutions at the default stage: the hand review and the stock market value, shown on the graded page.
-  const instExtras = (e) => {
-    if (e.stageScale !== "institution") return "";
-    const r = e.review;
-    const rev = r ? `<h2>What we checked</h2><p class="sub">${esc(r.note)} Last checked ${dateLabel(r.checked)}.</p>${r.leads?.length ? `<ul class="leads">${r.leads.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>` : ""}` : "";
-    const v = e.market?.kind === "equity" ? `<div class="infobox vbox"><div><small>Market cap</small><b>${money(e.market.value)}</b></div><div><small>Listed as</small><b>${esc(e.market.ticker)}</b></div><div><small>As of</small><b>${esc(dateLabel(e.market.asOf))}</b></div></div><p class="mini">Stock market value from companiesmarketcap.com.</p>` : "";
-    return v + rev;
-  };
-  // Dependency map: one entity in the centre, what its grade depends on (asset) or what depends on it (chain) as branches.
-  const xKid = (c, o) => `<li class="xt-kid${o.weak ? " weak" : ""}"><a href="${U.entity(c.id)}">${thumb(c)}<span class="xk-n"><b>${esc(c.name)}</b><small>${o.line}</small></span><span class="xk-g">${o.flag ? `<i>${esc(o.flag)}</i>` : ""}${grade(c.gradeFine ?? c.grade)}</span></a></li>`;
-  const treeHTML = (e) => {
-    const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-    let rootRows = "", kids = "", lead = "", tail = "";
-    if (e.sector === "asset") {
-      const cs = (e.chains ?? []).map((c) => ({ c: Q.byId.get(c.id), share: c.share })).filter((x) => x.c);
-      if (!cs.length) return "";
-      const top = Math.max(...cs.map((x) => x.c.qel.baseline)), tied = cs.every((x) => x.c.qel.baseline >= top - 1e-9), usd = e.market?.value;
-      cs.sort((a, b) => (b.share ?? 0) - (a.share ?? 0));
-      rootRows = row("Asset class", esc(e.assetKind ?? "asset")) + row("Chains tracked", String(cs.length)) + (usd ? row("Supply", money(usd)) : "") + (e.issuer ? row("Issuer", esc(e.issuer.name)) : "");
-      kids = cs.map(({ c, share }) => xKid(c, { weak: !tied && c.qel.baseline >= top - 1e-9, flag: !tied && c.qel.baseline >= top - 1e-9 ? "Sets the grade" : "", line: `${share == null ? "" : `${Math.round(share * 100)}% of supply${usd ? `, ${money(usd * share)}` : ""}, `}stage ${c.stage}, ${(c.qel.baseline * 100).toFixed(1)}% expected loss` })).join("");
-      if (e.issuer) { const i = Q.byId.get(e.issuer.id); tail = i ? `<li class="xt-kid issuer"><a href="${U.entity(i.id)}">${thumb(i)}<span class="xk-n"><b>${esc(i.name)}</b><small>Issuer, stage ${e.issuer.stage ?? 0}, key surface shown and not scored</small></span><span class="xk-g"><i>Issuer</i>${grade(i.gradeFine ?? i.grade)}</span></a></li>` : ""; }
-      lead = `${esc(e.name)} takes the grade of its weakest tracked chain${tied ? ", and every chain below grades the same today" : ""}. The chains below are every chain that holds at least 5% of its supply.`;
-    } else if (e.sector === "perp_dex") {
-      const cs = (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean);
-      if (!cs.length) return "";
-      const top = Math.max(...cs.map((c) => c.qel.baseline)), tied = cs.every((c) => c.qel.baseline >= top - 1e-9);
-      rootRows = row("Venue type", "Perp DEX") + row("Chains tracked", String(cs.length)) + (e.market?.value ? row("Open interest", money(e.market.value)) : "");
-      kids = cs.map((c) => xKid(c, { weak: !tied && c.qel.baseline >= top - 1e-9, flag: !tied && c.qel.baseline >= top - 1e-9 ? "Sets the grade" : "", line: `stage ${c.stage}, ${(c.qel.baseline * 100).toFixed(1)}% expected loss` })).join("");
-      lead = `${esc(e.name)} takes the grade of its weakest tracked chain${tied && cs.length > 1 ? ", and every chain below grades the same today" : ""}.`;
-    } else if (e.sector === "chain") {
-      const ps = Q.entities.filter((a) => a.sector === "perp_dex" && (a.chains ?? []).some((c) => c.id === e.id)).sort((a, b) => (b.market?.value ?? 0) - (a.market?.value ?? 0));
-      const as = Q.entities.filter((a) => a.sector === "asset" && (a.chains ?? []).some((c) => c.id === e.id));
-      if (!as.length && !ps.length) return "";
-      const val = (a) => (a.market?.value ?? 0) * ((a.chains.find((c) => c.id === e.id)?.share) ?? 0);
-      as.sort((a, b) => val(b) - val(a));
-      const shown = as.slice(0, 8), sum = as.reduce((t, a) => t + val(a), 0), follow = (a) => e.qel.baseline >= Math.max(...a.chains.map((c) => Q.byId.get(c.id)?.qel.baseline ?? 0)) - 1e-9;
-      const pShown = ps.slice(0, 8), oiSum = ps.reduce((t, a) => t + (a.market?.value ?? 0), 0);
-      rootRows = (e.token ? row("Native token", esc(`${e.token.name} (${e.token.symbol})`)) : "") + row("Stage", `${e.stage} of ${Q.stageScale.length - 1}`) + (as.length ? row("Assets tracked here", String(as.length)) : "") + (sum ? row("Stablecoin supply here", money(sum)) : "") + (ps.length ? row("Perp DEXs here", String(ps.length)) : "") + (oiSum ? row("Perp open interest here", money(oiSum)) : "");
-      kids = pShown.map((a) => xKid(a, { weak: follow(a), flag: follow(a) ? "Grade follows this chain" : "", line: `perp dex${a.market?.value ? `, ${money(a.market.value)} open interest` : ""}, ${a.chains.length} ${a.chains.length === 1 ? "chain" : "chains"}` })).join("")
-        + shown.map((a) => xKid(a, { weak: follow(a), flag: follow(a) ? "Grade follows this chain" : "", line: `${esc(a.assetKind ?? "asset")}${val(a) ? `, ${money(val(a))} on this chain` : ""}, ${(a.chains.length)} ${a.chains.length === 1 ? "chain" : "chains"}` })).join("");
-      const moreA = as.length - shown.length, moreP = ps.length - pShown.length;
-      if (moreA > 0 || moreP > 0) tail = `<li class="xt-more">and ${[moreP > 0 ? `${moreP} more perp DEXs` : "", moreA > 0 ? `${moreA} more assets` : ""].filter(Boolean).join(" and ")} tracked on ${esc(e.name)}</li>`;
-      lead = `${as.length ? `Assets that hold at least 5% of their supply on ${esc(e.name)}. A stablecoin takes the grade of its weakest chain, so a weak chain holds back everything built on it.` : ""}${ps.length ? ` Perp DEXs that run on ${esc(e.name)} take its grade unless another chain they use is weaker.` : ""}`.trim();
-    } else return "";
-    return `<section class="xtree" aria-label="Dependency map"><h2>Dependency map</h2><p class="sub">${lead}</p>
-      <div class="xt"><div class="xt-root">${thumb(e, true)}<div class="xr-h"><b>${esc(e.name)}</b>${e.symbol ? `<small>${esc(e.symbol)}</small>` : ""}</div>${grade(e.gradeFine ?? e.grade)}<dl>${rootRows}</dl></div><ul class="xt-kids">${kids}${tail}</ul></div></section>`;
-  };
-
-  const entityHTML = (id) => {
-    const e = Q.byId.get(id);
-    if (!e) return `<p class="empty">No entity with that id. <a href="${U.home}">Back to the grades</a>.</p>`;
-    const scale = scaleOf(e);
-    const sub = [sectorName(e), e.assetKind, e.symbol, e.country].filter(Boolean).join(", ");
-    if (!e.rated) {
-      return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div><div class="big">${grade(null)}</div></div>
-      <p class="lede answer">${esc(answer(e))}</p>
-      <div id="dlive">${liveBox(e)}</div>${unratedBody(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}${hackBox(e)}`;
-    }
-    const sc = Q.scenarios;
-    const track = `<div class="track">${scale.map((n, i) => `<div class="${i < e.stage ? "f" : i === e.stage ? "now" : ""}"><span class="node">${i < e.stage ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i}</span>${esc(n)}</div>`).join("")}</div>`;
-    const scen = `<div class="table-wrap"><table><thead><tr><th class="l">Arrival of a capable quantum computer</th><th>Median</th><th>Expected loss</th><th class="l">Grade</th></tr></thead><tbody>
-      ${[["early", fineOf(e, "early")], ["baseline", fineOf(e, "baseline")], ["late", fineOf(e, "late")]].map(([k, g]) => `<tr><td class="l">${k === "baseline" ? "<b>" : ""}${esc(sc[k].label)}${k === "baseline" ? "</b>" : ""}</td><td>${yr(sc[k].medianYears)}</td><td>${pct(e.qel[k])}</td><td class="l">${grade(g)}</td></tr>`).join("")}</tbody></table></div>`;
-    const brk = `<div class="table-wrap"><table><thead><tr><th class="l">Input</th><th class="l">Kind</th><th>Value</th><th class="l">Basis</th><th class="l">Sources</th></tr></thead><tbody>${e.breakdown.map((b) => `<tr><td class="l">${esc(b.label)}</td><td class="l">${chip(b.kind)}</td><td>${esc(b.value)}</td><td class="l dim wrap-cell">${esc(b.basis)}</td><td class="l">${links(b.sources)}</td></tr>`).join("")}</tbody></table></div>`;
-    const s = e.sensitivity, rng = (a) => `${pct(a[0])} to ${pct(a[1])}`;
-    const sens = `<p class="sub">Baseline expected loss when one input moves to the end of its published range: years per stage ${rng(s.yearsPerStage)}, half-life ${rng(s.halfLifeYears)}, dormant floor ${rng(s.dormant)}${s.e0 ? `, exposed share ${rng(s.e0)}` : ""}.</p>`;
-    let extra = "";
-    if (e.sector === "perp_dex") {
-      const cs = e.chains.map((c) => Q.byId.get(c.id)).filter(Boolean), pf = e.perp ?? {};
-      extra = `<h2>Chains tracked</h2><p class="sub">${esc(e.note)}</p>${cs.length ? `<div class="table-wrap"><table><thead><tr><th class="l">Chain</th><th class="l">Grade</th><th>Expected loss</th><th>Stage</th><th class="l">Evidence</th></tr></thead><tbody>${cs.map((c) => `<tr><td class="l who"><a href="${U.entity(c.id)}">${esc(c.name)}</a></td><td class="l">${grade(c.gradeFine ?? c.grade)}</td><td>${pct(c.qel.baseline)}</td><td>${c.stage}</td><td class="l"><span class="ev ${KIND[c.stageStatus] ?? ""}"><i></i>${esc(c.stageStatus)}</span></td></tr>`).join("")}</tbody></table></div>` : ""}`;
-      if (pf.products?.length) extra += `<h2>Markets</h2><p class="sub">${esc(e.name)} reports ${pf.products.length === 1 ? "one product" : `${pf.products.length} products`} to DefiLlama${e.market?.asOf ? `, open interest as of ${dateLabel(e.market.asOf)}` : ""}. <a href="${esc(pf.defillama)}" rel="noopener">DefiLlama page</a>.</p><div class="table-wrap"><table><thead><tr><th class="l">Product</th><th class="l">Chains</th><th>Open interest</th></tr></thead><tbody>${pf.products.map((x) => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.chains.join(", "))}</td><td>${money(x.openInterestUsd)}</td></tr>`).join("")}</tbody></table></div>`;
-      extra += `<h2>Venue keys</h2><p class="sub">A perp venue also holds keys that sit outside its chain, such as API and session keys, withdrawal signers and bridge or custody keys. They are shown here and not scored, because no public document describing them was reviewed.</p>`;
-    }
-    if (e.sector === "asset") {
-      const cs = e.chains.map((c) => ({ ...Q.byId.get(c.id), share: c.share }));
-      extra = `<h2>Chains tracked</h2><p class="sub">${esc(e.note)}</p><div class="table-wrap"><table><thead><tr><th class="l">Chain</th><th class="l">Grade</th><th>Expected loss</th><th>Stage</th><th>Share of supply</th><th class="l">Evidence</th></tr></thead><tbody>${cs.map((c) => `<tr><td class="l who"><a href="${U.entity(c.id)}">${esc(c.name)}</a></td><td class="l">${grade(c.gradeFine ?? c.grade)}</td><td>${pct(c.qel.baseline)}</td><td>${c.stage}</td><td>${c.share == null ? '<span class="dim">n/a</span>' : pct(c.share)}</td><td class="l"><span class="ev ${KIND[c.stageStatus] ?? ""}"><i></i>${esc(c.stageStatus)}</span></td></tr>`).join("")}</tbody></table></div>`;
-      extra += e.issuer ? `<h2>Issuer</h2><p class="sub"><a href="${U.entity(e.issuer.id)}"><b>${esc(e.issuer.name)}</b></a> issues this asset. ${e.issuer.rated ? `Its own migration stage is ${e.issuer.stage} (${esc(e.issuer.stageStatus)}). The issuer's key surface is shown here and not scored.` : "Its migration plan has not been reviewed yet."}</p>` : `<h2>Issuer</h2><p class="sub">${e.assetKind === "native" ? "This asset has no issuer. Its keys sit with holders." : "No issuer is linked yet, so its key surface is not assessed."}</p>`;
-    }
-    const note = e.indicative ? `<div class="notice">${e.stageStatus === "default" ? "Default grade. No public document was found, so the model assumes stage 0. It moves up as soon as a public plan, pilot or rollout is linked." : "Indicative grade."} This institution is scored with the same arrival model as chains. The migration stage comes from public statements, and the exposed share is an assumption of 1. It says nothing about internal systems.</div>` : "";
-    return `${crumbFor(e)}<div class="ehead"><div class="etitle">${thumb(e, true)}<div><h1>${esc(e.name)}</h1><p>${esc(sub)}${siteLink(e)}</p></div></div></div>
-      <p class="lede answer">${esc(answer(e))}</p>
-      <div class="egrid"><div class="gauge-card" id="egauge">${egaugeHTML(e, state.scn)}</div><div class="side" id="side">${sideHTML(e)}</div></div>
-      <figure class="figure"><div class="legend"><span><i style="background:var(--arrive-a);border:1px solid var(--arrive)"></i>Chance of arrival in each year</span><span><i style="background:var(--expo)"></i>Share still exposed</span><span><i style="background:var(--loss-a)"></i>Expected loss</span></div><div id="chart">${entityChart(e, state.scn)}</div>
-      <figcaption>Expected loss is the red area as a share of the blue area. It grows when exposure stays high through the years a quantum computer is likely to arrive, and shrinks when a post-quantum path goes live early. Change the scenario to see how the answer moves.</figcaption></figure>
-      <p class="sub">${esc(Q.statusKey[e.stageStatus])}. Evidence share ${Math.round(e.evidenceCoverage * 100)}%. A post-quantum path is assumed live around ${yr(e.params.availYears)}.</p>${note}
-      ${treeHTML(e)}
-      <h2>Why this stage</h2>${track}<p class="sub">${esc(e.stageBasis)}</p><p class="src">${links(e.sources)}</p>
-      <div id="dlive">${liveBox(e)}</div>${instExtras(e)}${dlBox(e)}${alBox(e)}${ethBox(e)}${roadBox(e)}${pqiBox(e)}
-      <h2>Expected loss by arrival scenario</h2>${scen}
-      <h2>Breakdown and sensitivity</h2>${brk}${sens}${extra}${hackBox(e)}`;
-  };
-
-  // Roadmap: third party tracker rows (postAIstatus.com, CC BY 4.0). Context only, never moves a grade.
-  const T0 = Date.UTC(2026, 0, 1), T1 = Date.UTC(2030, 0, 1);
-  const RST = { live: ["Live", "ok"], in_progress: ["In progress", "warn"], planned: ["Planned", ""], research: ["Research", ""], no_public_plan: ["No public plan", ""], not_established: ["Unconfirmed", ""] };
-  const tpos = (ms) => Math.max(0, Math.min(100, ((ms - T0) / (T1 - T0)) * 100));
-  const rtrack = (r) => {
-    const now = tpos(new Date(Q.referenceDate + "T00:00:00Z").getTime());
-    const tgt = r.date ? tpos(new Date(r.date + "T00:00:00Z").getTime()) : null;
-    return `<div class="rtrack" aria-hidden="true">${[0, 25, 50, 75].map((x) => `<i style="left:${x}%"></i>`).join("")}<i class="now" style="left:${now}%"></i>${tgt != null && r.status !== "live" ? `<b style="left:${Math.min(now, tgt)}%;width:${Math.abs(tgt - now)}%"></b>` : ""}${tgt != null ? `<em style="left:${tgt}%"></em>` : ""}</div>`;
-  };
-  const roadRow = (r, open) => {
-    const [lab, cls] = RST[r.status] ?? [r.status, ""], e = r.entity && Q.byId.get(r.entity);
-    const detail = `<div class="rdet"><p>${esc(r.now)}</p>${r.next ? `<p><b>${r.kind === "chain" ? "Still missing." : "Next."}</b> ${esc(r.next)}</p>` : ""}${r.protects ? `<p><b>Covers.</b> ${esc(r.protects.toLowerCase())}${r.control ? `. <b>Who can stop it.</b> ${esc(r.control.toLowerCase())}` : ""}</p>` : ""}<p class="src">${links(r.links)}</p></div>`;
-    return `<details class="rrow"${open ? " open" : ""}><summary><span class="rname"><b>${e ? `<a href="${U.entity(e.id)}">${esc(r.name)}</a>` : esc(r.name)}</b><small>${esc(r.headline)}</small></span>${rtrack(r)}<span class="rdate">${esc(r.dateLabel ?? "No date")}</span>${chip(lab, cls)}</summary>${detail}</details>`;
-  };
-  const DIM = [["roadmap_governance", "Roadmap and governance"], ["protocol_research", "Protocol research"], ["account_migration", "Account migration"], ["code_velocity", "Code velocity"], ["execution_delivery", "Execution delivery"]];
-  const lk = (t, u) => (u ? `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>` : esc(t));
-  const pqiMore = (p) => {
-    const li = (a) => `<ul class="pqsrc">${a.join("")}</ul>`;
-    const d = (title, n, body) => (n ? `<details class="pqd"><summary>${title} <small>${n}</small></summary>${body}</details>` : "");
-    return `<p class="pqmeta">${[p.stance && `Stance: ${esc(p.stance.replace(/_/g, " "))}`, p.roadmapStatus && `Roadmap: ${esc(p.roadmapStatus.replace(/_/g, " "))}`, p.shorRisk && `Signature risk: ${esc(p.shorRisk)}`, p.hndlRisk && `Harvest now risk: ${esc(p.hndlRisk)}`].filter(Boolean).join(". ")}.</p>
-      ${p.exposedSupply ? `<p class="pqmeta">Exposure. ${esc(p.exposedSupply)}</p>` : ""}
-      ${d("Strengths", p.strengths.length, li(p.strengths.map((x) => `<li>${esc(x)}</li>`)))}
-      ${d("Critical gaps", p.gaps.length, li(p.gaps.map((x) => `<li>${esc(x)}</li>`)))}
-      ${d("Milestones", p.milestones.length, li(p.milestones.map((m) => `<li>${lk(m.title, m.url)}<small>${esc(m.when ?? "")}, ${esc(String(m.status ?? "").replace(/_/g, " "))}</small></li>`)))}
-      ${d("Proposals and specs", p.proposals.length, li(p.proposals.map((x) => `<li>${lk(`${x.id}: ${x.title}`, x.url)}<small>${esc(x.status ?? "")}</small></li>`)))}
-      ${d("Repositories", p.repos.length, li(p.repos.map((x) => `<li>${lk(x.name, x.url)}<small>${esc(String(x.affiliation ?? "").replace(/_/g, " "))}, ${esc(x.status ?? "")}</small></li>`)))}
-      ${d("Initiatives and teams", p.initiatives.length, li(p.initiatives.map((x) => `<li>${lk(x.name, x.url)}<small>${esc(x.org ?? "")}, ${esc(x.status ?? "")}</small></li>`)))}
-      ${d("All cited documents", p.sources.length, li(p.sources.map((x) => `<li>${lk(x.title, x.url)}<small>${esc(x.date ?? "")}</small></li>`)))}`;
-  };
-  const pqiIndustry = () => {
-    const P = Q.pqi; if (!P?.timeline?.length) return "";
-    const tl = P.timeline.map((x) => `<li><time datetime="${esc(x.date)}">${esc(x.date)}</time><span>${lk(x.title, x.url)}<small>${esc(x.impact ?? "")}</small></span></li>`).join("");
-    const tr = P.trackers.map((x) => `<li><time datetime="${esc(x.date)}">${esc(x.date)}</time><span>${lk(x.title, x.url)}<small>${esc(x.org ?? "")}. ${esc(x.findings ?? "")}</small></span></li>`).join("");
-    return `<h2>Industry timeline</h2><p class="sub">Standards, research results and announcements that shaped post-quantum plans for chains, from the Post-Quantum Index. Context only.</p><ol class="tline">${tl}</ol>
-      <h2>Reports and independent trackers</h2><ol class="tline">${tr}</ol>
-      <p class="sub">Data from <span class="src"><a href="${esc(P.url)}" rel="noopener">${esc(P.source)}</a></span>, data of ${esc(P.generatedAt)}. It never sets a grade here.</p>`;
-  };
-  const ethBox = (e) => {
-    const P = Q.ethpq;
-    if (!P || e.id !== "ethereum") return "";
-    const ms = P.milestones.map((m) => `<li class="${esc(m.state)}"><b>${esc(m.when)}</b><span>${esc(m.text)}</span>${m.state === "today" ? "<em>Today</em>" : ""}</li>`).join("");
-    const ly = P.layers.map((l) => `<tr><td class="l"><b>${esc(l.layer)}</b></td><td>${esc(l.today)}</td><td class="l">${esc(l.plan)}</td></tr>`).join("");
-    const dv = P.devnets.map((d) => `<li><b>${esc(d.name)}</b><span>${esc(d.text)}</span></li>`).join("");
-    const up = P.updates.map((u) => `<li><time datetime="${esc(u.date)}">${esc(u.date)}</time><span>${esc(u.title)}<small>${esc(u.text)}</small></span></li>`).join("");
-    const cl = P.calls.map((c) => `<li><time datetime="${esc(c.date)}">${esc(c.date)}</time><span>${esc(c.title)}<small>${esc(c.time)}</small></span></li>`).join("");
-    return `<h2>Ethereum Foundation plan</h2><p class="sub">The Foundation targets ${esc(P.target)} for a post-quantum Ethereum. This is its own plan, so it supports the stage shown above and does not raise it until a path is live on mainnet.</p>
-      <ol class="mtl">${ms}</ol>
-      <div class="table-wrap"><table class="facts lay"><thead><tr><th class="l">Layer</th><th>Today</th><th class="l">Plan</th></tr></thead><tbody>${ly}</tbody></table></div>
-      <h3>Devnets</h3><ul class="pqsrc">${dv}</ul>
-      <div class="duo"><div><h3>Latest decisions</h3><ol class="tline">${up}</ol></div><div><h3>Upcoming public calls</h3><ol class="tline">${cl}</ol></div></div>
-      <p class="sub">${esc(P.users)} Source: <span class="src"><a href="${esc(P.url)}" rel="noopener">${esc(P.source)}</a></span>, checked ${esc(P.checked)}.</p>`;
-  };
-  const pqiBox = (e) => {
-    const P = Q.pqi, p = P?.protocols.find((x) => x.entities.includes(e.id));
-    if (!p) return "";
-    const bars = DIM.map(([k, l]) => `<div class="pqrow"><span>${l}</span><div class="prog"><i style="width:${p.scores[k]}%"></i></div><b>${p.scores[k]}</b></div>`).join("");
-    const srcs = p.sources.slice(0, 6).map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><small>${esc(x.date ?? "")}</small></li>`).join("");
-    return `<h2>Post-Quantum Index view</h2><div class="pqbox"><div class="pqhead"><div><b>${p.composite}</b><span>of 100 composite</span></div><div><b>${p.stage}</b><span>of 5, ${esc(p.stageLabel)}</span></div><div><b>${p.mainnetLive ? "Yes" : "No"}</b><span>post-quantum live on mainnet</span></div></div>
-      <p>${esc(p.badge)}</p><div class="pqbars">${bars}</div><h3>Documents it cites</h3><ul class="pqsrc">${srcs}</ul>${pqiMore(p)}</div>
-      <p class="sub">From ${esc(P.source)}, data of ${esc(P.generatedAt)}, checked ${esc(P.checked)}. Its scale differs from PQAI stages. Shown for context and as review leads. It does not set this grade. <span class="src"><a href="${esc(p.url)}" rel="noopener">Full dossier</a></span></p>`;
-  };
-  const roadBox = (e) => {
-    const r = Q.tracker?.rows.find((x) => x.entity === e.id);
-    return r ? `<h2>Public roadmap</h2><div class="rbox">${roadRow(r, true)}</div><p class="sub">From ${esc(Q.tracker.source)} (${esc(Q.tracker.license)}), checked ${esc(Q.tracker.checked)}. Shown for context. It does not set this grade. <span class="src"><a href="${U.roadmap}">All roadmaps</a></span></p>` : "";
-  };
-  const rmbodyHTML = (tab) => {
-    const T = Q.tracker, rows = T.rows.filter((r) => r.kind === tab);
-    const rank = (r) => (r.status === "live" ? 0 : r.date ? 1 : 2);
-    rows.sort((a, b) => rank(a) - rank(b) || (a.date ?? "9").localeCompare(b.date ?? "9") || a.name.localeCompare(b.name));
-    const nlive = rows.filter((r) => r.status === "live").length;
-    return `<p class="sub">${rows.length} ${tab === "chain" ? "chains" : "companies and protocols"}, ${nlive} with post-quantum live in some form. The bar runs from the build date to the date each team has published. A name links to our entity page when we track it.</p>
-        <div class="rbox"><div class="rhead"><span>${tab === "chain" ? "Chain" : "Company"}</span><span class="ryears"><b>2026</b><b>2027</b><b>2028</b><b>2029</b></span><span>Date</span><span>Status</span></div>${rows.map((r) => roadRow(r)).join("")}</div>`;
-  };
-  // Roadmap summary counts, each with its definition one click away (after the Alchemy tracker).
-  const readyStats = () => {
-    const ch = Q.entities.filter((e) => e.sector === "chain"), n = ch.length;
-    const documented = ch.filter((e) => e.stageStatus !== "default" && e.stage >= 1), live = ch.filter((e) => e.stage >= 3 && e.stageStatus !== "default");
-    const capOf = (e) => (e.market?.kind === "cap" ? e.market.value : e.token && e.market?.value ? e.market.value : 0);
-    const withCap = ch.filter((e) => capOf(e) > 0), totalCap = withCap.reduce((t, e) => t + capOf(e), 0), liveCap = live.reduce((t, e) => t + capOf(e), 0);
-    const share = totalCap ? liveCap / totalCap : 0;
-    const card = (t, big, small) => `<div class="tile"><div class="th"><span>${t}</span></div><b>${big}</b><small>${small}</small></div>`;
-    return `<div class="tiles rstats">${card("Chains with a documented plan", `${Math.round(documented.length / n * 100)}%`, `${documented.length} of ${n} chains, backed by a public document`)}${card("Post-quantum path live on mainnet", `${live.length}`, esc(live.map((e) => e.name).join(", ")))}${card("Share of chain market value", `${(share * 100).toFixed(1)}%`, `${money(liveCap)} of ${money(totalCap)} across chains with a token market cap`)}</div>
-    <details class="how"><summary>How these counts are calculated</summary><p class="sub">A documented plan is any chain at stage 1 or later on a primary, secondary or inherited source. A chain held at the default stage 0 with nothing public found does not count. A path live on mainnet means stage 3 or later, where users can authorize real transactions with a post-quantum signature as an opt-in or by default. A testnet or a signature check inside a contract does not count. The market value share adds the market cap of those chains over the market cap of every chain we track with one. Every count measures availability, not the share of users or assets protected.</p></details>`;
-  };
-  const roadmapHTML = () => {
-    const T = Q.tracker;
-    if (!T) return '<p class="empty">The roadmap is not available in this build.</p>';
-    return `<h1>Roadmap</h1>
-      <p class="lede">What each chain and infrastructure provider says is live and when the rest is planned. This is a third party tracker shown for context. It never changes a grade here, which moves only on a document we have reviewed.</p>
-      ${readyStats()}
-      <div class="seg" role="group" aria-label="Roadmap group" id="rmtabs"><button type="button" data-t="chain" aria-pressed="true">Chains</button><button type="button" data-t="infra" aria-pressed="false">Infrastructure</button></div><div id="rmbody">${rmbodyHTML("chain")}</div>
-      <p class="sub">Data from <span class="src"><a href="${esc(T.url)}" rel="noopener">${esc(T.source)}</a></span> under ${esc(T.license)}.</p>${pqiIndustry()}`;
-  };
-
-  // Changes: every build compares itself with the last one
-  const chgRow = (c) => `<li><span class="k">${esc(c.kind)}</span><span>${c.id && Q.byId.get(c.id) ? `<a href="${U.entity(c.id)}">${esc(c.name)}</a>${esc(c.text.slice(c.name.length))}` : esc(c.text)}</span></li>`;
-  const changesHTML = () => {
-    const by = {}; (Q.changes ?? []).forEach((c) => (by[c.date] = by[c.date] || []).push(c));
-    return `<h1>Changes</h1>
-      <p class="lede">Every build compares itself with the last one and logs the date. Stage, evidence and grade changes and new entities appear here. Market values move all day and are not logged.</p>
-      ${Object.keys(by).sort().reverse().map((d) => `<div class="panel chgbox"><div class="ph"><h3><time datetime="${esc(d)}">${dateLabel(d)}</time></h3><span class="dim">${by[d].length} ${by[d].length === 1 ? "change" : "changes"}</span></div><ul class="chg">${by[d].map(chgRow).join("")}</ul></div>`).join("") || '<p class="empty">No changes logged yet.</p>'}`;
-  };
-
-  // Questions people and assistants ask about PQAI. One source for the Method page, its FAQPage data, llms.txt and the markdown pages.
-  const faq = () => {
-    const n = Q.entities.length, live = Q.entities.filter((e) => e.sector === "chain" && e.stage >= 3 && e.stageStatus !== "default").map((e) => e.name);
-    const joinList = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
-    return [
-      ["What is PQAI?", `PQAI grades quantum readiness for finance and crypto. It covers ${n.toLocaleString("en-US")} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains, and links every grade to the public evidence behind it. It is made by uddalak.xyz.`],
-      ["How is a quantum readiness grade calculated?", `A grade bands quantum expected loss, the share of an entity's value still exposed when a quantum computer can break its signatures. The loss is averaged over arrival dates drawn from a lognormal curve fitted to the Global Risk Institute 2025 expert survey, with a median of 12.4 years. Exposure stays at its starting level until a post-quantum path is live, then decays. Bands run A under 1%, B 1 to 5%, C 5 to 15%, D 15 to 35% and E 35% or more.`],
-      ["What does a C grade mean?", "A C means 5 to 15% of value is expected to be lost to a future quantum attack. Most graded entities are C because few have a post-quantum path live. Each band splits in thirds, so C1 has the lowest loss in C and C3 the highest."],
-      ["What does a default grade mean?", "Where no public document on an entity's post-quantum migration was found, PQAI holds it at stage 0 and marks it default, which grades C3. A default is not a finding that no programme exists. It means nothing public was found."],
-      ["Which blockchains have a post-quantum path live today?", live.length ? `${joinList(live)} offer a post-quantum path on mainnet as of ${dateLabel(Q.referenceDate)}. Most other chains are at stage 0 or 1, with drafts, testnets or roadmaps.` : "No chain has a reviewed post-quantum path on mainnet yet."],
-      ["Can a quantum computer break bitcoin today?", "No. A practical attack on bitcoin signatures needs on the order of 1,200 error-corrected logical qubits, and the largest machine reported has 96. The risk is real for the coming decade, and the sound response is to migrate on a schedule. PQAI research note 1 sets the December 2026 warnings against the public record."],
-      ["How often is PQAI updated?", "Market values and chain data refresh from public feeds, and the grades rebuild every six hours. A stage changes only when a person reviews a public document and links it. The Changes page logs every change."],
-      ["How do I get the data or cite it?", `Read the free JSON API under /api/v1 or connect an MCP client to /api/mcp. No key is needed. Cite the entity page URL with the grade, the model version and the data date, for example ${cite(Q.byId.get("ethereum") ?? Q.entities[0])}`],
-    ];
-  };
-
-  // Method
-  const methodHTML = () => {
-    const P = Q.parameters, sc = Q.scenarios;
-    const prow = Object.keys(P).map((k) => `<tr><td class="l">${esc(P[k].label)}</td><td class="l">${chip(P[k].kind)}</td><td class="num">${P[k].value}</td><td class="num">${P[k].range ? `${P[k].range[0]} to ${P[k].range[1]}` : '<span class="dim">n/a</span>'}</td><td class="l dim wrap-cell">${esc(P[k].basis)}<br><span class="dim">Limits: ${esc(P[k].limits)}</span></td><td class="l">${links(P[k].sources)}</td></tr>`).join("");
-    const ds = P.yearsPerStage.dataset.map((d) => `<tr><td class="l">${esc(d.item)}</td><td class="num">${esc(d.created)}</td><td class="num">${esc(d.activated)}</td><td class="num">${d.years.toFixed(2)}</td></tr>`).join("");
-    const bands = Q.gradeBands.map((b) => `${b.grade} ${b.below == null ? "35% or more" : "under " + b.below * 100 + "%"}`).join(", ");
-    const list = (a) => a.map((s, i) => `${i} ${esc(s.toLowerCase())}`).join(", ");
-    const n = (id) => Q.sectors.find((s) => s.id === id)?.count ?? 0;
-    return `<h1>Method and sources</h1>
-    <p class="lede">Quantum expected loss, QEL, is the share of an entity's value still exposed when a quantum computer can break its signatures. It is averaged over a published range of arrival dates.</p>
-    <h2>Model</h2>
-    <p class="sub">QEL integrates the exposed share E(t) against the arrival density f(t). Exposure stays at E0 until a post-quantum path is live, then halves every h years toward a dormant floor. Bands: ${esc(bands)}.</p>
-    <p class="sub">Arrival is lognormal. The baseline median is ${sc.baseline.medianYears.toFixed(1)} years, fitted to the Global Risk Institute 2025 expert survey. Early uses a 2030 median and late a 2042 median, both with the baseline spread.</p>
-    <p class="sub">Chain stage scale: ${list(Q.stageScale)}. Institution stage scale: ${list(Q.institutionStageScale)}. The stage sets how soon a post-quantum path is live.</p>
-    <p class="sub">Each band is split in thirds, so B1 is the lowest loss in B and C3 the highest in C. Two signature facts now move the half-life. A chain whose keys can rotate without moving funds multiplies it by the rotation factor, and a chain where post-quantum signing is the default, stage 4, multiplies it by the default stage factor, applied twice at stage 5. Where a dated measurement of the exposed share exists, as for Bitcoin from DefiLlama, it replaces the structural value of 1.</p>
-    <p class="sub">That is why Near, with ML-DSA live on mainnet and keys that rotate in place, sits in B while BNB Chain, with no post-quantum path yet, sits in C. Most chains still have no reviewed plan and stay at stage 0 in C3.</p>
-    <h2>Evidence</h2>
-    <div class="table-wrap"><table><tbody>${Object.entries(Q.statusKey).map(([k, v]) => `<tr><td class="l">${chip(k)}</td><td class="l">${esc(v)}</td></tr>`).join("")}</tbody></table></div>
-    <h2>Live feeds and coverage</h2>
-    <p class="sub">The page reads three public feeds in your browser: DefiLlama chains for TVL, CoinGecko for token market caps and DefiLlama stablecoins for supply. Chains and tokens refresh every 90 seconds and stablecoins every 10 minutes. A feed that fails keeps the last good value and the header shows Snapshot.</p>
-    <p class="sub">The grades rebuild every six hours from the same feeds. They also age with the clock, because arrival years are counted from the build date. A stage changes only when a person reviews a new public document, so feeds move values and never move a stage.</p>
-    <p class="sub">The chain list is every chain DefiLlama tracks, ${n("chain")} today. A chain with no reviewed evidence is held at stage 0. Assets are each chain's own token plus the largest USD stablecoins. A stablecoin is tracked on every chain holding 5% or more of its supply and skipped when graded chains hold under half. Tokens with no published supply per chain are not tracked yet.</p>
-    <p class="sub">Institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms, ${n("bank") + n("payments") + n("market_infra") + n("central_bank") + n("crypto_firm")} in all. A listing is not a finding. An institution with no public document on its migration plan takes the default stage 0, marked default, and moves up when a plan, pilot or rollout is linked.</p>
-    <h2>Roadmap data, hacks and the change log</h2>
-    <p class="sub">Thirty chains show signature facts from the DefiLlama quantum readiness table. Where a chain had no primary document, its DefiLlama status sets the stage with the secondary label until a primary link is found. Thumbnails come from DefiLlama and CoinGecko. A coin that lives on one chain is merged into that chain, so each appears once.</p>
-    <p class="sub">Ten major chains also show a Post-Quantum Index panel from pqi.fyi, with its scores and cited documents. It is context and a source of review leads, and it never sets a stage here. The Roadmap page and the roadmap panel on an entity page use the postAIstatus.com tracker, licensed CC BY 4.0, which we copy every six hours. Its rows give context and review leads and never set a stage or a grade here.</p>
-    <p class="sub">The <span class="src"><a href="${U.hacks}">hacks page</a></span> lists every hack and exploit DefiLlama records since the public release of ChatGPT, with each mention of AI read by hand. It gives context on how keys and code fail today and is never a grade input.</p>
-    <p class="sub">The <span class="src"><a href="${U.changes}">Changes page</a></span> logs every stage, evidence and grade change and every new entity, computed by each build against the last one.</p>
-    <h2>Parameters and sources</h2>
-    <p class="sub">Kind says how solid each input is. Structural follows from how the system works, measured comes from dated data, proxy is measured on an analog, assumption is stated and not measured.</p>
-    <div class="table-wrap"><table><thead><tr><th class="l">Input</th><th class="l">Kind</th><th>Value</th><th>Range</th><th class="l">Basis</th><th class="l">Sources</th></tr></thead><tbody>${prow}</tbody></table></div>
-    <p class="sub">Latency data behind years per stage, from each change's draft date to its mainnet fork.</p>
-    <div class="table-wrap"><table><thead><tr><th class="l">Change</th><th>Drafted</th><th>Live</th><th>Years</th></tr></thead><tbody>${ds}</tbody></table></div>
-    <h2>Limits</h2>
-    <p class="sub">Latency rests on three Ethereum upgrades and is applied to every entity as a proxy. Half-life is a Bitcoin analog. The dormant floor and the institutional exposed share are assumptions. Oracle signers, asset issuer keys and administrator keys are not scored.</p><p class="sub">A chain with no evidence found is held at stage 0. An institution with no reviewed evidence gets no grade, because silence from an institution is not a finding. Treat every grade as a provisional estimate and use the ranges.</p>
-    <h2>Machine access</h2>
-    <p class="sub">Every page here is plain HTML that reads without JavaScript. Assistants and programs can use the <span class="src"><a href="${U.agents}">API and MCP server</a></span>, which serve the same data and say how to cite it.</p>
-    <h2>Independence</h2>
-    <p class="sub">No entity pays for a grade or a change to one.</p>
-    <h2>Questions</h2>
-    ${faq().map(([q, an]) => `<h3>${esc(q)}</h3><p class="sub">${esc(an)}</p>`).join("")}`;
-  };
-
-  // Hacks database since AI (DefiLlama). Rendered by the build; the browser only filters the rows.
-  const groupBy = (xs, key) => {
-    const m = new Map();
-    for (const x of xs) { const k = key(x); const g = m.get(k) ?? { n: 0, usd: 0, top: null }; g.n++; g.usd += x.amountUsd ?? 0; if (!g.top || (x.amountUsd ?? 0) > (g.top.amountUsd ?? 0)) g.top = x; m.set(k, g); }
-    return m;
-  };
-  const hackEntities = (x) => (Q.hacks?.links?.[x.id] ?? []).map((id) => Q.byId.get(id)).filter(Boolean);
-  const hackRow = (x) => {
-    const H0 = ctx.H, ents = hackEntities(x);
-    const chains = x.chains.length ? x.chains.slice(0, 3).join(", ") + (x.chains.length > 3 ? ` and ${x.chains.length - 3} more` : "") : "Not stated";
-    const aiLine = x.ai ? `<p><b>AI.</b> ${esc(H0.aiKinds[x.ai.kind] ?? x.ai.kind)}. ${esc(x.ai.note)}</p>` : "";
-    const tracked = ents.length ? `<p><b>Tracked here.</b> ${ents.map((e) => `<a href="${U.entity(e.id)}">${esc(e.name)}</a>`).join(", ")}</p>` : "";
-    return `<details class="hrow" data-c="${esc(x.classification ?? "")}"${ents.length ? ` data-e="${esc(ents.map((e) => e.id).join(" "))}"` : ""}${x.ai ? ' data-ai="1"' : ""}><summary><span class="rname"><b>${esc(x.name)}</b><small>${esc(x.technique ?? x.classification ?? "Unclassified")}</small></span><span class="hdate">${x.date}</span><span class="hch">${esc(chains)}</span><span class="hamt">${x.amountUsd == null ? '<span class="dim">n/a</span>' : money(x.amountUsd)}</span></summary><div class="rdet">${x.description ? `<p>${esc(x.description)}</p>` : ""}<p><b>Type.</b> ${esc(x.classification ?? "Unclassified")}${x.target ? `, ${esc(x.target)}` : ""}${x.bridge ? ", bridge" : ""}${x.returnedUsd ? `. <b>Returned.</b> ${money(x.returnedUsd)}` : ""}</p>${aiLine}${tracked}</div></details>`;
-  };
-  const hacksHTML = () => {
-    const H0 = ctx.H;
-    if (!H0) return '<h1>Hacks database since AI</h1><p class="empty">The hacks database is not in this build.</p>';
-    const xs = H0.incidents, tot = xs.reduce((a, x) => a + (x.amountUsd ?? 0), 0);
-    const last = xs.reduce((a, x) => (x.date > a ? x.date : a), H0.since);
-    const years = [...groupBy(xs, (x) => x.date.slice(0, 4))].sort((a, b) => b[0].localeCompare(a[0]));
-    const classes = [...groupBy(xs, (x) => x.classification ?? "Unclassified")].sort((a, b) => b[1].usd - a[1].usd);
-    const kc = classes.find(([k]) => k === "Key Compromise")?.[1];
-    const ai = xs.filter((x) => x.ai), kinds = Object.keys(H0.aiKinds);
-    const aiCount = kinds.map((k) => [k, ai.filter((x) => x.ai.kind === k).length]).filter(([, n]) => n);
-    const aiSentence = aiCount.map(([k, n]) => `${n} ${String(H0.aiKinds[k]).toLowerCase()}`).join(", ");
-    const yearRows = years.map(([y, g]) => `<tr><td class="l">${y}</td><td>${g.n}</td><td>${money(g.usd)}</td><td class="l">${esc(g.top.name)}, ${money(g.top.amountUsd)}</td></tr>`).join("");
-    const classRows = classes.map(([k, g]) => `<tr><td class="l">${esc(k)}</td><td>${g.n}</td><td>${money(g.usd)}</td><td><div class="exp"><div class="bar" aria-hidden="true"><b style="width:${((g.usd / tot) * 100).toFixed(1)}%;background:var(--accent)"></b></div><span>${((g.usd / tot) * 100).toFixed(1)}%</span></div></td></tr>`).join("");
-    const aiRows = ai.map((x) => `<tr><td class="l">${esc(x.name)}</td><td class="l">${x.date}</td><td class="l">${chip(H0.aiKinds[x.ai.kind] ?? x.ai.kind, x.ai.kind === "unreviewed" ? "warn" : "")}</td><td>${money(x.amountUsd)}</td><td class="l dim wrap-cell">${esc(x.ai.note)}</td></tr>`).join("");
-    const opts = (vals) => vals.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
-    return `<h1>Hacks database since AI</h1>
-    <p class="lede">Every crypto hack and exploit DefiLlama has recorded since ${dateLabel(H0.since)}, the day ChatGPT was released to the public: ${xs.length} incidents and ${money(tot)} reported lost, through ${dateLabel(last)}. Shown for context. It never changes a grade.</p>
-    <h2>By year</h2>
-    <div class="table-wrap"><table><thead><tr><th class="l">Year</th><th>Incidents</th><th>Reported lost</th><th class="l">Largest</th></tr></thead><tbody>${yearRows}</tbody></table></div>
-    <p class="sub">${H0.since.slice(0, 4)} counts from ${dateLabel(H0.since)} only, and ${last.slice(0, 4)} runs to ${dateLabel(last)}.</p>
-    <h2>By type of attack</h2>
-    <div class="table-wrap"><table><thead><tr><th class="l">Type, as DefiLlama classifies it</th><th>Incidents</th><th>Reported lost</th><th>Share of losses</th></tr></thead><tbody>${classRows}</tbody></table></div>
-    ${kc ? `<h2>Key compromise and the quantum threat</h2><p class="sub">${kc.n} incidents and ${money(kc.usd)} of reported losses came from compromised keys: keys that leaked, were stolen or were taken through hacked infrastructure. A capable quantum computer would add one more way to compromise a key, by deriving it from a public key already visible onchain. That exposure is what the grades on this site measure. None of the incidents here was a quantum attack.</p>` : ""}
-    <h2>Where AI shows up</h2>
-    <p class="sub">${ai.length} incidents mention AI in DefiLlama's name, technique or description: ${esc(aiSentence)}. ${esc(H0.aiMethod)}</p>
-    ${ai.length ? `<div class="table-wrap"><table><thead><tr><th class="l">Incident</th><th class="l">Date</th><th class="l">Kind</th><th>Reported lost</th><th class="l">Note</th></tr></thead><tbody>${aiRows}</tbody></table></div>` : ""}
-    <h2 id="every">Every incident</h2>
-    <div class="filters">
-      <input type="search" id="hq" placeholder="Search by name, chain or attack" aria-label="Search hacks">
-      <select id="hclass" aria-label="Type of attack"><option value="">Any type</option>${opts(classes.map(([k]) => k).sort())}</select>
-      <select id="hyear" aria-label="Year"><option value="">Any year</option>${opts(years.map(([y]) => y))}</select>
-      <label class="check"><input type="checkbox" id="hai"> Mentions AI</label>
-      <button type="button" class="ghost" id="hclear">Clear filters</button>
-    </div>
-    <p class="note-s" id="hcount">${xs.length} of ${xs.length} incidents shown, newest first. Open a row for DefiLlama's account of what happened.</p>
-    <div class="rbox hbox" id="hlist"><div class="rhead hhead"><span>Incident</span><span>Date</span><span>Chains</span><span>Reported lost</span></div>${xs.map(hackRow).join("")}</div>
-    <p class="sub">Data from <span class="src"><a href="${esc(H0.url)}" rel="noopener">DefiLlama</a></span>, synced ${dateLabel(H0.syncedAt)}. Amounts are DefiLlama's reported losses in US dollars at the time, before any recovery. Descriptions and attack types are DefiLlama's. AI kinds were reviewed here on ${dateLabel(H0.aiReviewedAt)}.</p>`;
-  };
-
-  // API and MCP: how assistants and programs read this site
-  const MCP_TOOLS = [
-    ["search", "Find entities, pages and hacks by name. Returns ids to fetch."],
-    ["fetch", "The full text of one result, with its sources and a citation."],
-    ["get_grade", "One entity's grade, expected loss by scenario, stage, evidence and sources."],
-    ["list_entities", "Entities filtered by sector, country, grade, evidence or stage."],
-    ["compare_entities", "Two to ten entities side by side."],
-    ["get_method", "The model, its parameters with kinds and sources, and the grade bands."],
-    ["get_roadmap", "Published post-quantum roadmaps from postAIstatus.com, CC BY 4.0."],
-    ["search_hacks", "Hacks database since AI by name, chain, entity, type, date, size or AI mention."],
-    ["hack_stats", "Hack counts and losses grouped by year, month, type, technique or chain."],
-    ["recent_changes", "Stage, evidence and grade changes from recent builds."],
-  ];
-  const API_ROUTES = [
-    ["/api/v1/index.json", "What is available, the data date and how to cite it"],
-    ["/api/v1/entities.json", "Every entity with its grade, in compact form"],
-    ["/api/v1/entities/{id}.json", "One entity in full, with evidence, sources and a citation"],
-    ["/api/v1/search?q=ethereum", "Entities that match a name, symbol or country"],
-    ["/api/v1/method.json", "Scenarios, parameters, bands and stage scales"],
-    ["/api/v1/roadmap.json", "Roadmap rows with their license and credit"],
-    ["/api/v1/hacks.json", "The hacks database with its source"],
-    ["/api/v1/changes.json", "The change log"],
-    ["/api/v1/openapi.json", "An OpenAPI description of all of the above"],
-  ];
-  const agentsHTML = () => {
-    const site = ctx.site, eth = Q.byId.get("ethereum");
-    return `<h1>API and MCP</h1>
-    <p class="lede">PQAI is built to be read by people and by software. Assistants can connect over MCP and any program can read the JSON API. Both are free, need no key and serve the same data as these pages.</p>
-    <h2>Connect an assistant</h2>
-    <p class="sub">MCP server: <code>${esc(site)}/api/mcp</code></p>
-    <p class="sub">In Claude, open Settings, then Connectors, add a custom connector and paste the address. In ChatGPT, turn on developer mode and add the address as a connector. Any client that speaks MCP over streamable HTTP can use it, and the search and fetch tools follow the shape ChatGPT expects for research.</p>
-    <div class="table-wrap"><table><thead><tr><th class="l">Tool</th><th class="l">What it returns</th></tr></thead><tbody>${MCP_TOOLS.map(([t, d]) => `<tr><td class="l"><code>${t}</code></td><td class="l">${esc(d)}</td></tr>`).join("")}</tbody></table></div>
-    <h2>Read the JSON API</h2>
-    <p class="sub">Plain HTTPS with open CORS. Files rebuild with the grades every six hours.</p>
-    <div class="table-wrap"><table><thead><tr><th class="l">Path</th><th class="l">What it returns</th></tr></thead><tbody>${API_ROUTES.map(([p, d]) => `<tr><td class="l"><code>${esc(p)}</code></td><td class="l">${esc(d)}</td></tr>`).join("")}</tbody></table></div>
-    <h2>Files for crawlers and models</h2>
-    <p class="sub"><span class="src"><a href="/llms.txt">llms.txt</a></span> is a short guide to the site for language models. <span class="src"><a href="/llms-full.txt">llms-full.txt</a></span> holds every grade and its evidence as plain text. <span class="src"><a href="/sitemap.xml">sitemap.xml</a></span> lists every page, and robots.txt welcomes AI crawlers.</p>
-    <h2>Cite a grade</h2>
-    <p class="sub">Name the entity, the grade, the model version and the data date, and link the entity page. For example: ${eth ? esc(cite(eth)) : "PQAI, entity, grade, model, date, link."}</p>
-    <h2>Third party data</h2>
-    <p class="sub">Roadmap rows come from postAIstatus.com under CC BY 4.0 and carry that credit in every response. Hacks come from DefiLlama. Market values come from DefiLlama and CoinGecko. Grades rest only on documents reviewed here.</p>`;
-  };
-  // Research note: long form page drawn at build time from data/research/note-1.json. The browser leaves it as served.
-  const setPaper = (p) => { ctx.P = p; return p; };
-  const researchHTML = () => {
-    const P0 = ctx.P;
-    if (!P0) return '<h1>Research</h1><p class="empty">The research note is not in this build.</p>';
-    const num = new Map();
-    const cite = (k) => {
-      if (!P0.refs[k]) return `[${esc(k)}]`;
-      if (!num.has(k)) num.set(k, num.size + 1);
-      const n = num.get(k);
-      return `<a class="cite" href="#ref-${n}">[${n}]</a>`;
-    };
-    // Verbatim quotes get curly marks, [key] becomes a numbered reference, [text](/path) a site link.
-    const rich = (s) => esc(s).replace(/&quot;(.+?)&quot;/g, "“$1”").replace(/&#39;/g, "’").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/2\^(\d+)/g, "2<sup>$1</sup>")
-      .replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, '<a class="in" href="$2">$1</a>').replace(/\s+(?=\[[a-z0-9]+\])/g, "").replace(/\[([a-z0-9]+)\]/g, (_, k) => cite(k));
-    let tn = 0, fn = 0;
-    const table = (t) => `<figure class="ptab${t.cls ? " " + t.cls : ""}"><figcaption><b>Table ${++tn}.</b> ${rich(t.cap)}</figcaption><div class="table-wrap"><table><thead><tr>${t.head.map((h) => `<th class="l" scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => `<td class="l" data-h="${esc(t.head[i])}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></figure>`;
-    const fig = (id) => {
-      const g = P0.figures[id]; if (!g) return "";
-      const n = ++fn, cap = `<figcaption><b>Figure ${n}.</b> ${rich(g.cap)}${g.ref ? " " + rich(g.ref) : ""}</figcaption>`;
-      const wrap = (cls, body) => `<figure class="pfig ${cls}" id="fig-${n}">${body}${cap}</figure>`;
-      if (g.type === "timeline") return wrap("ptl", `<ol>${g.rows.map((r) => `<li><time>${esc(r.when)}</time><span>${rich(r.text)}${r.ref ? " " + rich(r.ref) : ""}</span></li>`).join("")}</ol>`);
-      if (g.type === "routes") return wrap("prt", `<div class="proutes">${g.cols.map((c) => `<div><b>${esc(c.title)}</b><p>${esc(c.claim)}</p><dl>${c.cells.map((x, i) => `<dt>${esc(g.head[i])}</dt><dd>${esc(x)}</dd>`).join("")}</dl></div>`).join("")}</div>`);
-      if (g.type === "waffle") return wrap("pwf", `<div class="pwaf"><div class="pwg" aria-hidden="true">${Array.from({ length: 100 }, (_, i) => `<i${i < g.filled ? ' class="on"' : ""}></i>`).join("")}</div><ul>${g.legend.map(([k, t]) => `<li><i class="${k}"></i>${esc(t)}</li>`).join("")}</ul></div>`);
-      if (g.type === "rail") return wrap("prl", `<div class="prail">${g.rows.map((r) => `<div${r.text ? "" : ' class="none"'}><b>${esc(r.when)}</b><span>${esc(r.text)}</span></div>`).join("")}</div>`);
-      if (g.type === "diverge") return wrap("pdv", `<div class="pbars">${g.rows.map((r) => `<div class="pbar ${r.value < 0 ? "neg" : "pos"}"><span class="pw">${esc(r.when)}</span><span class="pt"><i style="${r.value < 0 ? "right" : "left"}:50%;width:${((Math.abs(r.value) / g.max) * 50).toFixed(1)}%"></i></span><span class="pv">${esc(r.text)}</span></div>`).join("")}</div>`);
-      if (g.type === "curve") {
-        // Lognormal arrival curve, drawn from the frozen parameters in the note.
-        const W = 520, H = 300, L = 44, Rr = 14, T = 16, B = 34, [y0, y1] = g.years;
-        const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; };
-        const cdf = (yr, med) => { const t = yr - g.t0; return t <= 0 ? 0 : 0.5 * (1 + erf(Math.log(t / med) / (g.sigma * Math.SQRT2))); };
-        const X = (yr) => L + ((yr - y0) / (y1 - y0)) * (W - L - Rr), Y = (pr) => T + (1 - pr) * (H - T - B);
-        const line = (med) => { let d = ""; for (let yr = y0; yr <= y1 + 1e-9; yr += 0.25) d += `${d ? "L" : "M"}${X(yr).toFixed(1)} ${Y(cdf(yr, med)).toFixed(1)}`; return d; };
-        const grid = [0, 0.25, 0.5, 0.75, 1].map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join("");
-        const xs = []; for (let yr = y0; yr <= y1; yr += 3) xs.push(`<text x="${X(yr)}" y="${H - 10}" text-anchor="middle">${yr}</text>`);
-        const dl = g.deadlines.map((yr) => `<line x1="${X(yr)}" x2="${X(yr)}" y1="${T}" y2="${H - B}" class="d"/>`).join("");
-        const pts = g.points.map(([yr, t]) => `<circle cx="${X(yr).toFixed(1)}" cy="${Y(cdf(yr, g.medians.baseline)).toFixed(1)}" r="4"/><text x="${(X(yr) + 8).toFixed(1)}" y="${(Y(cdf(yr, g.medians.baseline)) + 16).toFixed(1)}" class="b">${esc(t)} by ${yr}</text>`).join("");
-        const end = (k, t) => `<text x="${W - Rr - 4}" y="${(Y(cdf(y1, g.medians[k])) - 8).toFixed(1)}" text-anchor="end">${t}</text>`;
-        return wrap("pcv", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.cap)}">${grid}${xs.join("")}${dl}<path d="${line(g.medians.early)}" class="s"/><path d="${line(g.medians.late)}" class="s"/><path d="${line(g.medians.baseline)}" class="m"/>${pts}${end("early", "Early")}${end("late", "Late")}</svg>`);
-      }
-      const w = (v) => (v <= 0 ? 0 : g.linear ? (v / g.max) * 100 : (Math.log10(v) / Math.log10(g.max)) * 100);
-      const axis = g.linear ? "" : `<div class="pbar pax" aria-hidden="true"><span class="pw"></span><span class="pt">${g.ticks.map((t) => `<em style="left:${w(t.value).toFixed(1)}%">${esc(t.text)}</em>`).join("")}</span><span class="pv"></span></div>`;
-      const groups = g.groups.map((gr) => `${g.groups.length > 1 ? `<p class="pgl">${esc(gr.label)}</p>` : ""}${gr.rows.map((r) => `<div class="pbar ${r.kind ?? gr.kind}${r.value <= 0 ? " zero" : ""}"><span class="pw">${esc(r.when)}</span><span class="pt"><i style="width:${w(r.value).toFixed(1)}%"></i></span><span class="pv">${esc(r.text)}${r.ref ? " " + rich(r.ref) : ""}</span></div>`).join("")}`).join("");
-      return wrap(`pb-${id}`, `<div class="pbars">${groups}${axis}</div>`);
-    };
-    const block = (b) => (b.t === "p" ? `<p>${rich(b.x)}</p>` : b.t === "h3" ? `<h3>${esc(b.x)}</h3>` : b.t === "list" ? `<ul>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`
-      : b.t === "olist" ? `<ol>${b.items.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : b.t === "table" ? table(b) : b.t === "fig" ? fig(b.id) : b.t === "quote" ? `<p class="pq">${esc(b.x)}</p>` : b.t === "qa" ? `<h3>${esc(b.q)}</h3><p>${rich(b.a)}</p>` : "");
-    // Hero: character art, rings of glyphs whose weight follows distance from the centre. Decorative.
-    const hero = () => {
-      const C = 60, Rw = 15, W = 720, H = 240, px = W / C, py = H / Rw, ramp = " .-=+*#%@";
-      const rows = [];
-      for (let r = 0; r < Rw; r++) {
-        const main = { x: [], t: "" }, tint = { x: [], t: "" };
-        for (let c = 0; c < C; c++) {
-          const u = ((c + 0.5) / C - 0.5) * 2 * (W / H) * 0.62, v = ((r + 0.5) / Rw - 0.5) * 2;
-          const d = Math.pow(Math.pow(Math.abs(u), 3) + Math.pow(Math.abs(v), 3), 1 / 3), n = (((c * 73856093) ^ (r * 19349663)) >>> 0) % 100 / 100;
-          const k = Math.max(0, Math.min(1, 0.5 + 0.5 * Math.cos(d * 7.2) - (d > 1.75 ? (d - 1.75) * 2 : 0) + (n - 0.5) * 0.22));
-          const ch = ramp[Math.round(k * (ramp.length - 1))]; if (ch === " ") continue;
-          const g = k < 0.62 ? tint : main; g.x.push((c * px + px / 2).toFixed(0)); g.t += ch === "." ? "·" : ch;
-        }
-        const y = (r * py + py * 0.72).toFixed(0);
-        rows.push(`${main.t ? `<text y="${y}" x="${main.x.join(" ")}">${esc(main.t)}</text>` : ""}${tint.t ? `<text y="${y}" x="${tint.x.join(" ")}" class="v">${esc(tint.t)}</text>` : ""}`);
-      }
-      return `<figure class="phero" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" text-anchor="middle">${rows.join("")}</svg></figure>`;
-    };
-    const url = (ctx.site ?? "") + U.research;
-    // Built in reading order so references number by first use.
-    const abs = P0.abstract.map((x) => `<p>${rich(x)}</p>`).join("");
-    const finds = `<section class="pfind" id="findings"><h2>Key findings</h2><ol>${P0.findings.map((x) => `<li>${rich(x)}</li>`).join("")}</ol></section>`;
-    const nums = table(P0.numbers);
-    const secs = P0.sections.map((sec, i) => `<section id="s${i + 1}"><h2>${i + 1}. ${esc(sec.title)}</h2>${sec.blocks.map(block).join("")}</section>`).join("");
-    const refs = [...num.keys()].map((k) => { const r = P0.refs[k]; let host = r.url; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch { /* keep the address */ } return `<li id="ref-${num.get(k)}">${esc(r.text)}. <a href="${esc(r.url)}" rel="noopener">${esc(host)}</a></li>`; }).join("");
-    return `<article class="paper">
-    <header class="phead"><h1>${esc(P0.title)}</h1>
-    <p class="psub">${esc(P0.subtitle)}</p>
-    <p class="pmeta"><span><time datetime="${esc(P0.published)}">${dateLabel(P0.published)}</time></span></p></header>
-    ${hero()}
-    <section class="pabs" id="abstract"><h2>Abstract</h2>${abs}</section>
-    ${finds}
-    ${nums}
-    ${secs}
-    <section id="references"><h2>References</h2><ol class="refs">${refs}</ol></section>
-    </article>`;
-  };
-  const missingHTML = () => `<h1>Page not found</h1><p class="lede">There is no page at this address. <span class="src"><a href="${U.home}">Back to the grades</a></span></p>`;
-
-  // Routes
-  const SPA = new Set(["home", "sector", "entity", "roadmap", "changes", "method"]);
-  const parse = (p) => {
-    const s = String(p || "/").replace(/[?#].*$/, "").replace(/\.html$/, "").replace(/^\/+|\/+$/g, "");
-    const [a, b, c] = s.split("/");
-    if (!a || (a === "index" && !b)) return { name: "home" };
-    if ((a === "s" || a === "e") && b && !c) return { name: a === "s" ? "sector" : "entity", id: decodeURIComponent(b) };
-    if (["roadmap", "changes", "method", "hacks", "agents", "research"].includes(a) && !b) return { name: a };
-    return { name: "missing" };
-  };
-  const pathOf = (rt) => ({ home: U.home, sector: U.sector(rt.id), entity: U.entity(rt.id), roadmap: U.roadmap, changes: U.changes, method: U.method, hacks: U.hacks, agents: U.agents, research: U.research }[rt.name] ?? "/404");
-  const fromHash = (h) => "/" + String(h).replace(/^#\/?/, "").replace(/\/+$/, "");
-  const prepare = (rt) => {
-    if (rt.name === "home") Object.assign(state, { sector: "", full: false, shown: PAGE });
-    if (rt.name === "sector") Object.assign(state, { sector: rt.id, full: true, shown: PAGE });
-  };
-  const exists = (rt) => (rt.name === "entity" ? Q.byId.has(rt.id) : rt.name === "sector" ? SECTOR[rt.id] != null : rt.name !== "missing");
-  const render = (rt) => {
-    switch (rt.name) {
-      case "home": case "sector": return SECTOR[rt.id] != null || rt.name === "home" ? homeHTML() : missingHTML();
-      case "entity": return entityHTML(rt.id);
-      case "roadmap": return roadmapHTML();
-      case "changes": return changesHTML();
-      case "method": return methodHTML();
-      case "hacks": return hacksHTML();
-      case "agents": return agentsHTML();
-      case "research": return researchHTML();
-      default: return missingHTML();
-    }
-  };
-  const navOn = (rt) => (["method", "roadmap", "research"].includes(rt.name) ? rt.name : ["home", "sector", "entity"].includes(rt.name) ? "home" : "");
-  const firstSentences = (s, n) => s.split(/(?<=\.)\s+/).slice(0, n).join(" ");
-  const meta = (rt) => {
-    const n = Q.entities.length, site = "PQAI";
-    if (rt.name === "home") return { title: "PQAI: quantum readiness for finance and crypto", description: `Quantum readiness grades for ${n} banks, payment networks, market infrastructure, central banks, crypto firms, assets and blockchains, with every grade linked to its evidence.` };
-    if (rt.name === "sector" && SECTOR[rt.id] != null) { const s = Q.sectors.find((x) => x.id === rt.id); return { title: `${s.label}: quantum readiness grades · ${site}`, description: `${s.count} ${s.label.toLowerCase()} tracked for quantum readiness and ${s.rated} graded, each with its expected loss, migration stage and evidence.` }; }
-    if (rt.name === "entity" && Q.byId.has(rt.id)) { const e = Q.byId.get(rt.id); return { title: `${e.name} quantum readiness: ${e.rated ? e.gradeFine ?? e.grade : "not rated"} · ${site}`, description: firstSentences(answer(e), 2) }; }
-    if (rt.name === "roadmap") return { title: `Post-quantum roadmaps for chains and infrastructure · ${site}`, description: "What each blockchain and infrastructure provider says is live for post-quantum security and when the rest is planned, from the postAIstatus.com tracker." };
-    if (rt.name === "changes") return { title: `Changes to quantum readiness grades · ${site}`, description: "Every stage, evidence and grade change and every new entity, logged by each build against the last one." };
-    if (rt.name === "method") return { title: `How quantum readiness is graded · ${site}`, description: "The quantum expected loss model, its arrival scenarios, parameters with kinds and sources, grade bands, limits and independence." };
-    if (rt.name === "hacks") { const H0 = ctx.H; return { title: `Crypto hacks database since AI · ${site}`, description: H0 ? `${H0.incidents.length} crypto hacks and exploits since the public release of ChatGPT on 30 November 2022, ${money(H0.incidents.reduce((a, x) => a + (x.amountUsd ?? 0), 0))} reported lost, from DefiLlama, with AI mentions reviewed by hand.` : "Crypto hacks since the public release of ChatGPT." }; }
-    if (rt.name === "agents") return { title: `API and MCP server for AI assistants · ${site}`, description: "Connect Claude, ChatGPT or any MCP client to quantum readiness grades, or read the JSON API. Free, no key, with citations." };
-    if (rt.name === "research") { const P0 = ctx.P; return { title: `${P0 ? P0.title : "Research"} · ${site}`, description: P0 ? P0.description : "Research notes on AI, quantum computers and cryptography." }; }
-    return { title: `Page not found · ${site}`, description: "There is no page at this address." };
-  };
-  const footMeta = () => `Grades are ${Q.status}. ${Q.version}, built ${Q.generatedAt.slice(0, 10)}, ${Q.entities.length} entities.`;
-
+/* A row is what a ladder or a list needs to draw one name. */
+const rowOf = (e) => {
+  const s = (e.sources ?? [])[0], follow = V.FOLLOWS[e.sector] && !isDefault(e);
+  const doc = s && !isDefault(e) && !follow ? [s.url, [TYPE[e.evidenceType], s.publisher ?? s.title, s.published ? date(s.published) : null].filter(Boolean).join(", ")] : null;
+  const aka = [...(e.aka ?? []), e.token?.name, e.token?.symbol, e.market?.ticker].filter((x) => x && x !== e.name && x !== e.symbol);
   return {
-    ctx, PAGE, U, SECTOR,
-    setData, setHacks, setPaper, parse, pathOf, fromHash, prepare, exists, render, navOn, meta, footMeta, isSpa: (rt) => SPA.has(rt.name),
-    homeHTML, qTip, hudStats, qClamp, qlabHTML, qCursor, qRead, qYearAt, liveBox, liveStrip, tilesHTML, evmixHTML, bystageHTML, topHTML, rowsPart, entityHTML, egaugeHTML, sideHTML, entityChart, rmbodyHTML,
-    answer, cite, faq, entityUrl, dateLabel, money, esc, f, gradeOf, scaleOf, worstChain, MCP_TOOLS, API_ROUTES,
+    id: e.id, name: e.name, symbol: e.symbol ?? null, sector: e.sector, country: e.country ?? null, grade: e.gradeFine ?? e.grade, loss: e.qel.baseline, stage: e.stage,
+    ev: follow ? "follow" : { primary: "own", secondary: "report", inherited: "stack" }[e.stageStatus] ?? "default",
+    value: e.market?.value ?? null, kind: e.market?.kind ?? null, live: !isDefault(e) && e.stage > 0 && e.stage < 3 ? Math.floor(e.pathLiveYear) : null,
+    logo: LOGOS.has(e.id), checked: isDefault(e) ? e.review?.checked ?? null : null, headline: follow ? null : e.headline ?? null, aka: aka.length ? [...new Set(aka)] : null, doc,
   };
-});
+};
+const statsOf = (s) => {
+  const r = s ? ROWS.filter((x) => x.sector === s) : ROWS, ev = r.filter(solid);
+  return { rows: r, n: r.length, ev, at: (k) => ev.filter((x) => x.stage === k).sort(byValue), live: ev.filter((x) => x.stage >= 3).sort(byValue), none: r.length - ev.length, checked: r.filter((x) => !solid(x) && x.checked).length };
+};
+
+/* ------------------------------------------------------------ the answer to one name, in sentences someone can quote */
+const worstChain = (e) => (e.chains ?? []).map((c) => Q.byId.get(c.id)).filter(Boolean).sort((a, b) => b.qel.baseline - a.qel.baseline)[0];
+const verdict = (e) => {
+  const n = e.name, s = e.stage;
+  if (isDefault(e)) return e.review ? `No public post-quantum plan found for ${n}.` : `No public post-quantum plan on file for ${n}.`;
+  if (V.FOLLOWS[e.sector]) return s >= 3 ? `${n} lives on a chain where accounts can opt in to post-quantum keys.` : `${n} is not quantum safe yet.`;
+  if (!inst(e)) return [`${n} has no post-quantum plan yet.`, `${n} is not quantum safe yet.`, `${n} is not quantum safe yet.`, `${n} lets accounts opt in to post-quantum keys.`, `${n} uses post-quantum keys by default.`, `${n} has retired its old keys.`][s];
+  return [`${n} has no post-quantum plan of its own yet.`, `${n} has a public post-quantum plan.`, `${n} is testing post-quantum cryptography.`, `${n} runs post-quantum cryptography in some systems.`, `${n} uses post-quantum cryptography by default in new systems.`, `${n} has retired its old algorithms.`][s];
+};
+const WHERE = {
+  chain: ["no plan of its own is public", "a plan or a draft is public", "a testnet runs or a specification is accepted", "an opt-in is live on mainnet", "it is the default for every account", "the old signatures are switched off"],
+  inst: ["no programme of its own is public", "a plan or a programme is public", "a pilot or a limited deployment is public", "some systems run it in production", "new systems use it by default", "the old algorithms are retired"],
+};
+const NO_FINDING = "That is a default, and not a finding that no programme exists.";
+const placed = (e) => {
+  const g = e.gradeFine ?? e.grade, at = `As of ${date(NOW)}`;
+  if (isDefault(e)) {
+    const w = V.FOLLOWS[e.sector] && e.chains?.length ? worstChain(e) : null;
+    const why = w ? `It takes the grade of its weakest chain, ${w.name}, where nothing public was found.` : e.sector === "perp_dex" ? "It runs on a chain or an order book that PQAI does not track." : e.review ? `Our review on ${date(e.review.checked)} found no public document on its own migration.` : "Nobody has checked it by hand yet.";
+    return `${at}, it takes grade ${g} by default, at stage 0 of 5. ${why}`;
+  }
+  if (V.FOLLOWS[e.sector]) { const w = worstChain(e); return `${at}, PQAI grades it ${g}. It takes the grade of its weakest tracked chain, ${w.name}, which stands at stage ${w.stage} of 5.`; }
+  return `${at}, PQAI grades it ${g}, at stage ${e.stage} of 5, where ${WHERE[inst(e) ? "inst" : "chain"][e.stage]}.`;
+};
+const lossLine = (e) => `Averaged over the baseline arrival dates, with a median in ${yr(A.baseline)}, ${pct(e.qel.baseline)} of ${inst(e) ? "what its keys protect" : "its value"} would still be exposed when a quantum computer can break today's signatures.`;
+const restsOn = (e) => {
+  if (isDefault(e)) return NO_FINDING;
+  if (V.FOLLOWS[e.sector]) return "";
+  const last = (e.sources ?? []).map((s) => s.published).filter(Boolean).sort().pop();
+  return `The stage rests on ${{ primary: "its own published documents", secondary: "secondary reports, with a primary link pending", inherited: "the published plan of the stack it is built on" }[e.stageStatus]}${last ? `, the latest dated ${date(last)}` : ""}.`;
+};
+const range = (e) => (isDefault(e) ? "" : `An early arrival, with a median in ${yr(A.early)}, makes it ${e.gradeFineEarly ?? e.gradeEarly}. A late one, in ${yr(A.late)}, makes it ${e.gradeFineLate ?? e.gradeLate}.`);
+const say = (e) => [verdict(e), placed(e), lossLine(e), restsOn(e), range(e)].filter(Boolean);
+const answer = (e) => say(e).join(" ");
+const entityUrl = (e) => `${ctx.site}${U.entity(e.id)}`;
+const cite = (e) => `PQAI, ${e.name} quantum readiness, ${e.gradeFine ?? e.grade}${isDefault(e) ? " by default" : ""} at ${pct(e.qel.baseline)} baseline expected loss, model ${Q.version}, data of ${date(NOW)}. ${entityUrl(e)}`;
+
+/* ------------------------------------------------------------ pieces */
+const head = (h1, lede, extra = "") => `<div class="hd"><h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}${extra}</div>`;
+const sec = (id, h2, body, cls = "") => (body ? `<section class="sec${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}><h2>${h2}</h2>${body}</section>` : "");
+const fold = (q, a, open) => `<details class="fold"${open ? " open" : ""}><summary>${q}</summary><div>${a}</div></details>`;
+const questions = (qs) => `<ul class="qs">${qs.filter(Boolean).map(([q, a, u]) => `<li><h3>${u ? `<a href="${esc(u)}">${esc(q)}</a>` : esc(q)}</h3><p>${nb(esc(a))}</p></li>`).join("")}</ul>`;
+const facts = (cols, rows, cls = "") => (rows.length ? `<div class="tx"><table class="facts${cls ? ` ${cls}` : ""}"><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-h="${cols[i]}">${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>` : "");
+const sourceList = (ss) => (ss?.length ? `<ul class="srcs">${ss.map((s) => `<li>${link(esc(s.title), s.url)}<small>${[s.publisher, s.published ? date(s.published) : null].filter(Boolean).map(esc).join(", ")}</small></li>`).join("")}</ul>` : "");
+const nameList = (rows) => list(rows.map((r) => link(esc(r.name), V.href(r))));
+const changeRow = (c, full) => {
+  const r = c.id && RBY.get(c.id);
+  return `<li>${when(c.date, false)}<div class="cb">${r ? `<a href="${V.href(r)}">${V.mark(r)}<span>${nb(esc(c.text))}</span></a>` : `<p>${nb(esc(c.text))}</p>`}${full && c.why ? `<p class="why">${nb(esc(c.why))}${c.url ? ` ${link("Read the document", c.url)}` : ""}</p>` : ""}</div>${r ? `<span class="cs">${V.mini(r.stage, solid(r))}<small>Stage ${r.stage}, ${esc(r.grade)}</small></span>` : ""}</li>`;
+};
+const deadlineRows = () => Q.deadlines?.rows ?? [];
+/* The dates under the odds chart: from the deadlines file once it holds verified rows, else the dates checked for the research note. */
+const oddsDates = () => {
+  const D = deadlineRows().filter((d) => d.short);
+  if (D.length) return D.map((d) => ({ year: +String(d.date).slice(0, 4), label: d.short })).sort((a, b) => a.year - b.year);
+  return (ctx.P?.figures?.deadlines?.rows ?? []).filter((r) => r.text).map((r) => ({ year: +r.when, label: r.text }));
+};
+
+/* ------------------------------------------------------------ home */
+const HOME = { sector: "", ev: "own", sort: "stage", country: "", open: {} };
+const secs = (id) => `<nav class="secs" aria-label="Sectors"><a href="/"${id ? "" : ' aria-current="page"'}>Everyone</a>${V.ORDER.map((s) => `<a href="${U.sector(s)}"${s === id ? ' aria-current="page"' : ""}>${V.LABEL[s]} <small>${int(ROWS.filter((r) => r.sector === s).length)}</small></a>`).join("")}</nav>`;
+const lastMoves = (n) => (Q.changes ?? []).filter((c) => c.id && RBY.has(c.id) && ["stage", "grade", "evidence", "added"].includes(c.kind)).slice(0, n);
+const homeCopy = () => {
+  const n = ROWS.length, done = ROWS.filter((r) => r.stage === 5).length, live = ROWS.filter((r) => r.stage === 3 && V.own(r)), top = ROWS.filter((r) => r.stage > 3).length, last = lastMoves(1)[0];
+  return `<div class="copy"><h1>${done ? `Only ${int(done)} of ${int(n)}` : `None of ${int(n)}`} banks, coins and blockchains ${done > 1 ? "have" : "has"} finished moving to <span class="nb">post-quantum</span> keys.</h1>
+<p>PQAI grades how ready each one is for quantum computers, from what it has published. ${word(live.length)} are live for some use on their own evidence. ${top ? `${word(top)} stand on the top two stages.` : "Nobody stands on the top two stages."}</p>${V.find("q")}
+<p class="fresh"><a href="#changes">Data of ${when(NOW)}.${last ? `<br>Latest move ${when(last.date, false)}, ${esc(last.name)}.` : ""}</a></p></div>`;
+};
+const homeQuestions = () => {
+  const c = statsOf("chain"), b = statsOf("bank"), a = statsOf("asset"), f = statsOf("crypto_firm"), btc = Q.byId.get("bitcoin"), D = deadlineRows();
+  return [
+    btc && ["Is bitcoin quantum safe?", `No, not yet. Developers have drafted proposals and nothing is live, so it stands at stage ${btc.stage} of 5. No machine can break its keys today.`, U.entity("bitcoin")],
+    ["Which blockchains are quantum resistant?", `None in full. ${some(c.live)} let accounts opt in to post-quantum keys today.`, U.sector("chain")],
+    ["Which banks have a post-quantum plan?", `${int(b.ev.length)} of the ${int(b.n)} we track have published one. ${some(b.at(2))} are at the pilot stage.`, U.sector("bank")],
+    ["When could a quantum computer break today’s signatures?", `The model puts the chance at ${odds(2030)} by the end of 2030, ${odds(2035)} by 2035 and ${odds(2040)} by 2040.`, "#odds"],
+    ["Are stablecoins safe from quantum computers?", `None is. Each takes the grade of its weakest chain, and ${a.live.length ? `${int(a.live.length)} of ${int(a.n)} live` : "none lives"} only on chains with an opt-in.`, U.sector("asset")],
+    ["Which wallets and custodians support post-quantum keys?", `${some(f.at(3))} do for some use. ${some(f.at(2))} are at the pilot stage.`, U.sector("crypto_firm")],
+    D.length ? ["When do banks have to move?", `Regulators have set ${plural(D.filter((d) => d.status === "binding").length, "binding date")} and ${plural(D.filter((d) => d.status !== "binding").length, "date")} as guidance or proposals.`, U.deadlines] : null,
+    ctx.P && ["Has AI broken any cryptography?", "No public key system at a recommended key size has been publicly broken, by AI or by a quantum computer.", U.research],
+  ];
+};
+const homeHTML = () => {
+  const P = ctx.P, H = ctx.H, moves = lastMoves(7), F = faq();
+  return `<div id="ladder">${V.ladder(ROWS, { copy: homeCopy() })}</div>
+${secs("")}
+<section class="sec" id="list">${V.listHTML(ROWS, HOME)}</section>
+${sec("changes", "What moved lately", moves.length ? `<ol class="chg">${moves.map((c) => changeRow(c)).join("")}</ol><p class="onward">${link("Every change since the first grade", U.changes)}</p>` : "")}
+${sec("odds", `The odds climb too, from ${odds(2030)} by the end of 2030 to ${odds(2040)} by 2040`, V.odds(A, { dates: oddsDates() }))}
+${sec("questions", "Common questions", questions(homeQuestions()))}
+${P ? sec("research", esc(P.title), `<div class="two"><p class="lede">${note.plain(P.abstract[1] ?? P.abstract[0])}</p><div><p>${note.plain(P.abstract[2] ?? "")}</p><p class="onward">${link("Read the research note", U.research)}</p>${H ? `<p class="dim">The hacks database holds ${int(H.incidents.length)} ordinary crypto hacks since ${when(H.since)}. ${link("See every incident", U.hacks, "ul")}.</p>` : ""}</div></div>`) : ""}
+${sec("how", "How it works", `<div class="folds">${F.filter(([q]) => !/bitcoin today|blockchains have/i.test(q)).map(([q, a], i) => fold(esc(q), `<p>${nb(linkify(a))}</p>`, i === 1)).join("")}</div>`)}`;
+};
+const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,])/g, '<a href="$1">$1</a>').replace(/(^|\s)(\/(?:api\/v1|api\/mcp))\b/g, '$1<a href="/agents">$2</a>');
+
+/* ------------------------------------------------------------ sectors: each page answers one question */
+const one = (id) => { const e = Q.byId.get(id); return e ? `${verdict(e)} ${isDefault(e) ? "" : `It stands at stage ${e.stage} of 5, where ${WHERE[inst(e) ? "inst" : "chain"][e.stage]}, and grades ${e.gradeFine}.`}`.trim() : ""; };
+const bigNone = (s, k = 5) => s.rows.filter((r) => !solid(r) && r.checked && r.value).sort(byValue).slice(0, k);
+const firmLead = (s, who) => {
+  const a = [s.at(3).length ? `${some(s.at(3))} ${s.at(3).length === 1 ? "runs" : "run"} it in production for some systems.` : "", s.at(2).length ? `${some(s.at(2))} ${s.at(2).length === 1 ? "is" : "are"} at the pilot stage.` : "", s.at(1).length ? `${some(s.at(1))} ${s.at(1).length === 1 ? "has" : "have"} published a plan.` : ""];
+  return `${a.filter(Boolean).join(" ")} Nothing public was found for the other ${int(s.none)} ${who}, ${int(s.checked)} of them checked by hand.`;
+};
+const SEC = {
+  chain: {
+    title: (s) => `Which blockchains are quantum resistant? ${int(s.n)} graded`,
+    h1: (s) => `No blockchain is fully quantum safe yet. ${word(s.live.length)} let accounts opt in.`,
+    lead: (s) => `${some(s.live)} have a post-quantum signature live on mainnet that people can choose. ${plural(s.at(2).length, "chain")} more ${s.at(2).length === 1 ? "is" : "are"} at the testnet stage and ${int(s.at(1).length)} have a plan or a draft. Nothing public was found for ${int(s.none)}.`,
+    qs: (s) => [["Which blockchains are quantum resistant?", `None in full. ${some(s.live)} let accounts opt in to post-quantum signatures on mainnet. Coins in older accounts stay exposed until their owners move them.`], ["Is Bitcoin quantum safe?", one("bitcoin"), U.entity("bitcoin")], ["Is Ethereum quantum safe?", one("ethereum"), U.entity("ethereum")], ["Is Solana quantum safe?", one("solana"), U.entity("solana")]],
+  },
+  asset: {
+    title: (s) => `Are stablecoins quantum safe? ${int(s.n)} graded`,
+    h1: () => "No stablecoin is quantum safe today.",
+    lead: (s) => `A stablecoin takes the grade of the weakest chain that holds at least 5% of its supply. ${s.live.length ? `${some(s.live)} ${s.live.length === 1 ? "lives" : "live"} only on chains where accounts can opt in to post-quantum keys.` : "None lives only on chains with an opt-in."} Issuers can freeze and reissue tokens, and the grade does not count that.`,
+    qs: () => [["Is USDT quantum safe?", one("usdt"), U.entity("usdt")], ["Is USDC quantum safe?", one("usdc"), U.entity("usdc")], ["What would make a stablecoin safe?", "Every chain that holds much of its supply has to move to post-quantum signatures, and the issuer has to move its own mint and freeze keys."], ["Does the issuer matter?", "Yes, and it is shown on each page. The issuer’s own keys are not part of the grade yet."]],
+  },
+  perp_dex: {
+    title: (s) => `Are perp DEXs quantum safe? ${int(s.n)} venues graded`,
+    h1: () => "No perp DEX is quantum safe today.",
+    lead: (s) => `A venue takes the grade of the weakest chain it runs on. ${int(s.ev.length)} of ${int(s.n)} run on a chain with a public plan. The others match orders off chain, run on a chain of their own or sit on one where nothing public was found.`,
+    qs: () => [["Is Hyperliquid quantum safe?", one("hyperliquid"), U.entity("hyperliquid")], ["What else holds keys at a venue?", "API and session keys, withdrawal signers and bridge or custody keys. They are described on each page and not scored."]],
+  },
+  bank: {
+    title: (s) => `Which banks have a post-quantum plan? ${int(s.ev.length)} of ${int(s.n)} tracked`,
+    h1: (s) => `${int(s.ev.length)} of ${int(s.n)} banks have a public post-quantum plan.`,
+    lead: (s) => firmLead(s, "banks"),
+    qs: (s) => [["Which banks have a post-quantum plan?", `${list(s.ev.slice().sort((a, b) => b.stage - a.stage || byValue(a, b)).map((r) => r.name))}.`], ["Which banks are testing it?", s.at(2).length ? `${some(s.at(2), 12)}.` : "None that we could find."], bigNone(s).length ? ["Which large banks have published nothing we could find?", `Reviews found no public plan of their own from ${list(bigNone(s).map((r) => r.name), "or")}. That is not a finding that they have none.`] : null, ["Why would a bank care?", "Payments, identity and software updates all rest on signatures a large quantum computer could forge, and data recorded today can be read later."]],
+  },
+  payments: {
+    title: (s) => `Which payment networks have a post-quantum plan? ${int(s.ev.length)} of ${int(s.n)} tracked`,
+    h1: (s) => `${int(s.ev.length)} of ${int(s.n)} payment firms have a public post-quantum plan.`,
+    lead: (s) => firmLead(s, "payment firms"),
+    qs: () => [["Is Visa ready for quantum computers?", one("visa"), U.entity("visa")], ["Is Mastercard ready for quantum computers?", one("mastercard"), U.entity("mastercard")], ["Is Swift ready for quantum computers?", one("swift"), U.entity("swift")], ["Is Stripe ready for quantum computers?", one("stripe"), U.entity("stripe")]],
+  },
+  market_infra: {
+    title: (s) => `Are stock exchanges and clearing houses quantum ready? ${int(s.n)} tracked`,
+    h1: (s) => `${int(s.ev.length)} of ${int(s.n)} market operators ${s.ev.length === 1 ? "has" : "have"} a public post-quantum plan.`,
+    lead: (s) => firmLead(s, "market operators"),
+    qs: (s) => [["Which exchanges and clearing houses have a plan?", s.ev.length ? `${some(s.ev, 12)}.` : "None that we could find."], bigNone(s).length ? ["Which large operators have published nothing we could find?", `Reviews found no public plan of their own from ${list(bigNone(s).map((r) => r.name), "or")}. That is not a finding that they have none.`] : null],
+  },
+  central_bank: {
+    title: (s) => `What central banks have done about quantum computers, ${int(s.n)} tracked`,
+    h1: (s) => `${int(s.ev.length)} of ${int(s.n)} central banks have a public post-quantum plan or test of their own.`,
+    lead: (s) => `${firmLead(s, "central banks")} Guidance to other banks is noted on each page and does not count as a plan of its own.`,
+    qs: (s) => [["Which central banks have tested post-quantum cryptography?", s.at(2).length ? `${some(s.at(2), 12)}.` : "None that we could find."], ["Does guidance to banks count?", "No. A central bank is graded on its own systems. Rules and advice for others are noted on its page."]],
+  },
+  crypto_firm: {
+    title: (s) => `Which exchanges, wallets and custodians are post-quantum ready? ${int(s.n)} tracked`,
+    h1: (s) => `${int(s.ev.length)} of ${int(s.n)} crypto firms have a public post-quantum plan.`,
+    lead: (s) => firmLead(s, "firms"),
+    qs: (s) => [["Which wallets and custodians support post-quantum keys?", s.at(3).length ? `${some(s.at(3), 12)}, each for some of its systems. Coins stay exposed until the chain itself supports post-quantum signatures.` : "None that we could find."], ["Is Coinbase ready for quantum computers?", one("coinbase"), U.entity("coinbase")], ["Is Binance ready for quantum computers?", one("binance"), U.entity("binance")]],
+  },
+};
+const byCountry = (s, id) => {
+  const m = new Map();
+  s.rows.forEach((r) => { if (!r.country) return; const g = m.get(r.country) ?? { n: 0, ev: [], ck: 0 }; g.n++; if (solid(r)) g.ev.push(r); else if (r.checked) g.ck++; m.set(r.country, g); });
+  const all = [...m].sort((a, b) => b[1].ev.length - a[1].ev.length || b[1].n - a[1].n || a[0].localeCompare(b[0])), withDoc = all.filter(([, g]) => g.ev.length), rest = all.filter(([, g]) => !g.ev.length);
+  if (all.length < 2 || !withDoc.length) return "";
+  return sec("countries", `${word(withDoc.length)} of ${int(all.length)} countries have a ${V.ONE[id]} with a public plan`,
+    `${facts(["Country", "With a public document", "Tracked", "Checked, none found"], withDoc.map(([c, g]) => [esc(country(c)), nameList(g.ev.sort((a, b) => b.stage - a.stage || byValue(a, b))), int(g.n), int(g.ck)]), "num34")}
+${rest.length ? `<p class="more-c">No public document was found in the other ${int(rest.length)}: ${esc(list(rest.map(([c, g]) => `${country(c)} (${g.n})`)))}.</p>` : ""}`);
+};
+const sectorHTML = (id) => {
+  const s = statsOf(id), S = SEC[id], st = { ...HOME, sector: id, ev: "all" };
+  const copy = `<div class="copy"><h1>${nb(esc(S.h1(s)))}</h1><p>${nb(esc(S.lead(s)))}</p>${V.find("q")}<p class="fresh"><a href="#list">Data of ${when(NOW)}.</a></p></div>`;
+  const moves = (Q.changes ?? []).filter((c) => c.id && RBY.get(c.id)?.sector === id && ["stage", "grade", "evidence"].includes(c.kind)).slice(0, 5);
+  return `<div id="ladder">${V.ladder(s.rows, { all: ROWS, sector: id, copy })}</div>
+${secs(id)}
+<section class="sec" id="list">${V.listHTML(ROWS, st)}</section>
+${V.INST[id] ? byCountry(s, id) : ""}
+${sec("changes", "What moved lately", moves.length ? `<ol class="chg">${moves.map((c) => changeRow(c)).join("")}</ol>` : "")}
+${sec("questions", "Common questions", questions(S.qs(s)))}`;
+};
+
+/* ------------------------------------------------------------ one name */
+/* What this name would be graded at each stage, with its own inputs. Stages 4 and 5 stay blank: nobody has been there. */
+const atStage = (e, s) => {
+  if (s === e.stage) return { g: e.gradeFine, l: e.qel.baseline };
+  if (s > 3) return null;
+  const q = model.loss({ ...e.params, availYears: Math.max(0, 3 - s) * Q.parameters.yearsPerStage.value }, A.baseline, A.sigma);
+  return { g: model.grade(q), l: q };
+};
+const peersOf = (e) => {
+  const all = ROWS.filter((r) => r.sector === e.sector && r.id !== e.id), out = [];
+  for (let s = 0; s <= 5; s++) { const here = all.filter((r) => r.stage === s), ev = here.filter(solid).sort(byValue); out.push(...ev.slice(0, 3)); if (s === 0 && ev.length < 2 && isDefault(e)) out.push(...here.filter((r) => !solid(r)).sort(byValue).slice(0, 2)); }
+  return out;
+};
+const climb = (e) => {
+  const x = RBY.get(e.id), me = solid(x), need = V.NEED[V.kindOf(e.sector)], who = esc(e.name), peers = peersOf(e);
+  const step = (s) => {
+    const here = peers.filter((p) => p.stage === s), v = atStage(e, s), now = s === e.stage, next = s === e.stage + 1;
+    const names = here.map((p) => `<a class="nm${solid(p) ? "" : " dn"}" href="${V.href(p)}" data-id="${esc(p.id)}"${V.vt(p)}>${V.mark(p)}<span>${esc(p.name)}</span></a>`).join(" ");
+    const effect = next ? (v ? ` That would take its expected loss to ${pct(v.l)}, grade ${v.g}.` : " Nobody has reached it.") : "";
+    return `<li class="st s${s}${now ? " now" : ""}${next ? " nx" : ""}${here.length || now || next ? "" : " none"}" style="--i:${s}"><h3 class="lab"><b>${s}</b> <span>${V.STAGE[s]}</span></h3>
+<div class="on">${now ? `<p class="me"${V.vt(x)}>${me ? V.logo(x) : '<i class="ring big" aria-hidden="true"></i>'}<strong${me ? "" : ' class="hol"'}>${who}</strong></p>` : ""}${next ? `<p class="need"><i class="ghost" aria-hidden="true"></i><span><b>Stage ${s} needs ${esc(need[s])}.</b>${effect}</span></p>` : ""}${names ? `<div class="pr">${names}</div>` : ""}</div>${v ? ` <span class="ct${now && me ? ` ${V.tone(v.g)}` : ""}">${v.g}<small>${pct(v.l)}</small></span>` : ""}</li>`;
+  };
+  return `<ol class="steps climb" reversed start="5" aria-label="Where ${who} stands">${[5, 4, 3, 2, 1, 0].map(step).join("\n")}</ol>`;
+};
+const smallLadder = (rows) => `<ol class="steps sm" reversed start="5">${[5, 4, 3, 2, 1, 0].map((s) => { const h = rows.filter((r) => r.stage === s).sort((a, b) => (b.share ?? 0) - (a.share ?? 0) || byValue(a, b)); return `<li class="st s${s}${h.length ? "" : " none"}" style="--i:${s}"><h3 class="lab"><b>${s}</b> <span>${V.STAGE[s]}</span></h3>${h.length ? `<div class="on">${h.map((r) => `<a class="nm" href="${V.href(r)}" data-id="${esc(r.id)}">${V.mark(r)}<span>${esc(r.name)}${r.share ? ` <small>${Math.round(r.share * 100)}%</small>` : ""}</span></a>`).join(" ")}</div>` : '<span class="vh">Nobody.</span>'}</li>`; }).join("")}</ol>`;
+const bigGrade = (e) => {
+  const me = !isDefault(e), m = e.market, held = m?.value && m.kind !== "equity" ? ` That is <span class="nb">${usd(m.value * e.qel.baseline)}</span> of ${/^o/.test(V.VKIND[m.kind]) ? "" : "its "}<span class="nb">${usd(m.value)}</span> ${V.VKIND[m.kind]}.` : "";
+  return `<div class="big"><p class="gg ${me ? V.tone(e.gradeFine) : "hol"}">${esc(e.gradeFine)}</p><p class="gl"><b>${pct(e.qel.baseline)}</b> ${me ? `expected loss, the share still exposed when the machine arrives.${held}` : "expected loss, the same for every name at the default."}</p></div>`;
+};
+const idLine = (e) => {
+  const m = e.market, site = e.website ? link(esc(e.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")), e.website) : "", aka = [...new Set([...(e.aka ?? []), e.token?.name, e.token?.symbol].filter((x) => x && x !== e.name && x !== e.symbol))];
+  const bits = [e.country ? esc(country(e.country)) : "", e.symbol ? esc(e.symbol) : "", aka.length ? `Also known as ${esc(list(aka.slice(0, 3)))}` : "", m?.value ? `${usd(m.value)} ${V.VKIND[m.kind]}${m.ticker ? `, listed as ${esc(m.ticker)}` : ""}` : "", site, e.changed ? `Stage last moved ${when(e.changed)}` : ""].filter(Boolean);
+  return bits.length ? `<ul class="idl">${bits.map((b) => `<li>${b}</li>`).join("")}</ul>` : "";
+};
+const timelineOf = (e) => {
+  const P0 = e.id === "ethereum" ? Q.ethpq : null, ev = e.events ?? [], key = (d) => String(d).replace(/-Q(\d)/, (_, q) => `-${String(q * 3).padStart(2, "0")}`).replace(/-H(\d)/, (_, h) => `-${String(h * 6).padStart(2, "0")}`);
+  const label = (d) => (/Q|H/.test(d) ? d.replace(/^(\d+)-(.+)$/, "$2 $1") : null);
+  const next = [...ev.filter((x) => key(x.date) > NOW).map((x) => ({ d: x.date, t: x.text, u: x.url })), ...(P0 ? P0.milestones.filter((m) => m.state === "next").map((m) => ({ l: m.when, t: m.text, u: P0.url })) : [])].slice(0, 5);
+  const past = [...ev.filter((x) => key(x.date) <= NOW), ...(P0 ? P0.updates.map((u) => ({ date: u.date, text: u.title, url: P0.url })) : []), ...(ev.length ? [] : (e.history ?? []).filter((h) => h.kind === "stage").map((h) => ({ date: h.date, text: `Moved from stage ${h.from} to stage ${h.to}. ${h.why ?? ""}`.trim(), url: h.url })))].sort((a, b) => key(b.date).localeCompare(key(a.date))).slice(0, 5);
+  const dl = (h, xs) => (xs.length ? `<h3>${h}</h3><dl class="when">${xs.map((x) => `<div><dt>${x.l ? esc(x.l) : label(x.d ?? x.date) ?? when(x.d ?? x.date)}</dt><dd>${x.u || x.url ? link(nb(esc(x.t ?? x.text)), x.u ?? x.url) : nb(esc(x.t ?? x.text))}</dd></div>`).join("")}</dl>` : "");
+  return dl("Dates it has set", next) + dl("Latest", past);
+};
+const trackerFacts = (e) => {
+  const f = Q.defillama?.chains?.find((x) => x.entity === e.id), a = Q.alchemy?.chains?.find((x) => x.entity === e.id), p = Q.pqi?.protocols.find((x) => x.entities.includes(e.id)), m = Q.tracker?.rows.find((x) => x.entity === e.id), h = Q.hacks?.byEntity?.[e.id];
+  const o = [], J = (v) => (Array.isArray(v) ? v.join(", ") : v), stop = (v) => String(v ?? "").replace(/\.$/, ""), add = (q, v, src, u) => { if (v && !/^n\/a$/i.test(v)) o.push([esc(q), nb(esc(stop(v))), link(esc(src), u)]); };
+  if (f) { const S = ["DefiLlama", Q.defillama.url]; add("Signs transactions with", f.txSignatures ?? J(f.signsWith), ...S); add("Validators sign with", f.validatorSignatures, ...S); add("Public keys exposed", f.exposedDetail ?? f.keyExposure, ...S); add("New keys without moving funds", f.rotateDetail ?? f.rotateInPlace, ...S); add("Usable today", f.usableToday ?? f.pqUsable, ...S); add("Schemes in play", J(f.schemes), ...S); }
+  if (a) { const S = ["Alchemy", Q.alchemy.url]; if (!f) { add("Signs with today", J(a.signsWith), ...S); add("Public keys exposed", a.keyExposure, ...S); add("New keys without moving funds", a.rotation, ...S); } add("Where it stands", a.progress, ...S); add("Latest change", a.changed, ...S); if (a.nextMilestone) add("Next milestone", `${a.nextMilestone.name}, ${a.nextMilestone.timing}`, ...S); if (a.target) add("Target", [a.target.timing, a.target.scope].filter(Boolean).join(", "), ...S); }
+  if (m) { add("Own statement", m.headline, "postAIstatus", "https://postaistatus.com/"); if (m.next) add("Still to come", m.next, "postAIstatus", "https://postaistatus.com/"); }
+  if (p) add("Readiness score", `${p.composite} of 100, ${lower(p.stageLabel)}`, "Post-Quantum Index", p.url ?? Q.pqi.url);
+  if (h) o.push(["Ordinary hacks", `${link(plural(h.n, "incident"), `${U.hacks}?e=${encodeURIComponent(e.id)}`)} since ${date(Q.hacks.since)}, ${money(h.usd)} reported lost. None was a quantum attack.`, link("DefiLlama hacks", Q.hacks.url ?? "https://defillama.com/hacks")]);
+  if (!o.length) return "";
+  const more = p ? fold("The Post-Quantum Index file on it", pqiMore(p)) : "";
+  return sec("trackers", "What other trackers record", `<p class="lede">Context from outside, with a source for each fact. None of it sets the grade.</p>${facts(["Fact", "What it says", "Source"], o)}${more}`);
+};
+const pqiMore = (p) => {
+  const li = (a) => `<ul>${a.join("")}</ul>`, ul = (t, xs, fn) => (xs?.length ? `<h3>${t}</h3>${li(xs.map((x) => `<li>${fn(x)}</li>`))}` : ""), us = (v) => esc(String(v ?? "").replace(/_/g, " "));
+  const bars = [["roadmap_governance", "Roadmap and governance"], ["protocol_research", "Protocol research"], ["account_migration", "Account migration"], ["code_velocity", "Code velocity"], ["execution_delivery", "Execution delivery"]];
+  return `<p>${esc(p.badge ?? "")}</p>${p.exposedSupply ? `<p>${esc(p.exposedSupply)}</p>` : ""}<p>${bars.map(([k, l]) => `${l} ${p.scores[k]}`).join(", ")}, each out of 100.</p>
+${ul("Strengths", p.strengths, (x) => esc(x))}${ul("Critical gaps", p.gaps, (x) => esc(x))}${ul("Milestones", p.milestones, (m) => `${link(esc(m.title), m.url)} <small>${esc(m.when ?? "")}, ${us(m.status)}</small>`)}${ul("Proposals", p.proposals, (x) => `${link(esc(`${x.id}, ${x.title}`), x.url)} <small>${us(x.status)}</small>`)}${ul("Repositories", p.repos, (x) => `${link(esc(x.name), x.url)} <small>${us(x.status)}</small>`)}${ul("Teams", p.initiatives, (x) => `${link(esc(x.name), x.url)} <small>${esc(x.org ?? "")}</small>`)}${ul("Documents it cites", p.sources, (x) => `${link(esc(x.title), x.url)} <small>${esc(x.date ?? "")}</small>`)}
+<p>From ${link(esc(Q.pqi.source), Q.pqi.url)}, data of ${esc(Q.pqi.generatedAt)}. Its scale differs from the stages here.</p>`;
+};
+const standsOn = (e) => {
+  const C = (e.chains ?? []).map((c) => ({ ...RBY.get(c.id), share: c.share })).filter((c) => c.id);
+  if (!C.length) return "";
+  const top = Math.max(...C.map((c) => c.loss)), tie = C.filter((c) => c.loss >= top - 1e-9), up = C.filter((c) => c.loss < top - 1e-9), i = e.issuer && RBY.get(e.issuer.id), n = esc(e.name);
+  const products = e.perp?.products?.length > 1 ? facts(["Product", "Chains", "Open interest"], e.perp.products.map((x) => [esc(x.name), esc(x.chains.join(", ")), money(x.openInterestUsd)])) : "";
+  return sec("chains", e.sector === "asset" ? `Where ${n} lives` : `What ${n} runs on`, `<div class="split"><div><p class="lede">${n} ${e.sector === "asset" ? `has at least 5% of its supply on ${C.length === 1 ? "one tracked chain" : `each of ${word(C.length).toLowerCase()} tracked chains`}` : `runs on ${C.length === 1 ? "one tracked chain" : `${word(C.length).toLowerCase()} tracked chains`}`} and takes the grade of the weakest. ${list(tie.map((c) => esc(c.name)))} ${tie.length === 1 ? "holds" : "hold"} it at stage ${tie[0].stage}.${up.length ? ` ${list(up.map((c) => esc(c.name)))} ${up.length === 1 ? "stands" : "stand"} higher.` : ""}</p>${i ? `<p>Its issuer, ${link(esc(i.name), V.href(i), "ul")}, stands at stage ${i.stage} with a ${esc(i.grade)}. Issuer keys are shown here and never scored.</p>` : ""}${e.sector === "perp_dex" ? "<p>A venue also holds keys outside its chain, such as API and session keys, withdrawal signers and bridge keys. They are not scored.</p>" : ""}</div>${smallLadder(C)}</div>${products}`);
+};
+const leaning = (e) => {
+  if (e.sector !== "chain") {
+    const is = Q.entities.filter((a) => a.issuer?.id === e.id).map((a) => RBY.get(a.id)).sort(byValue);
+    return is.length ? sec("issues", `What ${esc(e.name)} issues`, `<p class="lede">Each coin takes the grade of the weakest chain it lives on, whatever its issuer does.</p>${leanList(is.map((r) => [r, r.value]))}`) : "";
+  }
+  const on = Q.entities.filter((a) => V.FOLLOWS[a.sector] && (a.chains ?? []).some((c) => c.id === e.id)).map((a) => { const sh = a.chains.find((c) => c.id === e.id).share; return [RBY.get(a.id), (a.market?.value ?? 0) * (sh ?? 1), a]; }).sort((a, b) => b[1] - a[1]);
+  if (!on.length) return "";
+  const D = on.slice(0, 16), same = on.filter(([, , a]) => a.worstChainId === e.id || a.qel.baseline <= e.qel.baseline + 1e-9), low = D.filter(([, , a]) => a.qel.baseline > e.qel.baseline + 1e-9), as = on.filter(([r]) => r.sector === "asset"), ps = on.length - as.length, st = sum(as.map((x) => x[1]));
+  const what = list([as.length ? plural(as.length, "stablecoin") : "", ps ? plural(ps, "perp DEX", "perp DEXs") : ""].filter(Boolean));
+  return sec("stands", `What stands on ${esc(e.name)}`, `<p class="lede">${what} ${on.length === 1 ? "lives" : "live"} on it${st ? `, with <span class="nb">${usd(st)}</span> of stablecoin supply` : ""}. ${same.length === on.length ? `${on.length === 1 ? "It carries" : "All carry"} its grade, so ${on.length === 1 ? "it climbs" : "they climb"} when it climbs.` : `${int(same.length)} ${same.length === 1 ? "carries" : "carry"} its grade.${low.length ? ` ${some(low.map((x) => x[0]), 4)} ${low.length === 1 ? "is" : "are"} held lower by a weaker chain.` : ""}`}</p>${leanList(D)}${on.length > D.length ? `<p class="dim after">The ${int(D.length)} largest here are shown, of ${int(on.length)}.</p>` : ""}`);
+};
+const leanList = (xs) => `<ul class="lean">${xs.map(([r, v]) => `<li><a href="${V.href(r)}">${V.mark(r)}<span>${esc(r.name)}</span></a>${V.grade(r)}<small>${usd(v)}</small></li>`).join("")}</ul>`;
+const ethPlan = (e) => {
+  const P = Q.ethpq;
+  if (!P || e.id !== "ethereum") return "";
+  return sec("plan", `The Foundation’s plan, layer by layer`, `<p class="lede">The Ethereum Foundation targets ${esc(P.target)} for a post-quantum Ethereum. The plan supports the stage here and does not raise it until a path is live on mainnet.</p>
+${facts(["Layer", "Today", "Plan"], P.layers.map((l) => [esc(l.layer), esc(l.today), nb(esc(l.plan))]))}
+${fold("The test networks", `<ul>${P.devnets.map((d) => `<li><b>${esc(d.name)}</b> ${nb(esc(d.text))}</li>`).join("")}</ul>`)}${fold("What it means for users", `<p>${nb(esc(P.users))}</p><p>Copied by hand from ${link(esc(P.source), P.url)} on ${when(P.checked)}.</p>`)}`);
+};
+const btcExposed = (e) => {
+  const b = Q.defillama?.bitcoinExposed;
+  if (e.id !== "bitcoin" || !b) return "";
+  const T = { reused: ["Reused addresses", "The key went on chain with an earlier spend from the same address."], p2pk: ["Pay to public key", "The oldest outputs, which carry the key itself."], taproot: ["Taproot", "The output carries a key by design."], other: ["Other", "Bare multisig and similar outputs."] };
+  return sec("exposed", `${pct(b.share)} of all bitcoin already shows its public key`, `<p class="lede">Only coins whose public key is on chain can be taken by a quantum computer at leisure. That is about ${usd(b.usd)} today, and this share is the exposed share used in the grade.</p>${facts(["Where the key shows", "Why", "Share of supply"], Object.entries(b.byType).map(([k, v]) => [T[k]?.[0] ?? esc(k), T[k]?.[1] ?? "", v <= 0.001 ? "Under 0.1%" : pct(v)]), "num3")}<p class="dim after">Measured by ${link("DefiLlama", Q.defillama.url, "ul")}, ${when(b.asOf ?? "2026-12-08")}.</p>`);
+};
+const howGraded = (e) => {
+  const S = e.sensitivity ?? {}, z = { e0: "e0", e0Institution: "e0", yearsPerStage: "yearsPerStage", halfLifeYears: "halfLifeYears", dormant: "dormant" };
+  const val = (i) => (/^e0|dormant/.test(i.param) ? pct(i.value) : /Factor/.test(i.param) ? `${i.value} times` : `${i.value} years`);
+  const rows = [["early", "gradeFineEarly"], ["baseline", "gradeFine"], ["late", "gradeFineLate"]].map(([k, g]) => [`${{ early: "Early", baseline: "Baseline", late: "Late" }[k]}`, String(yr(A[k])), pct(e.qel[k]), esc(e[g])]);
+  return `<p>The loss is the exposed share, averaged over the arrival dates. Exposure stays at its starting share until a post-quantum path is live, then halves every ${e.params.halfLifeYears.toFixed(2)} years. ${link("The full method", U.method)}.</p>
+${facts(["Arrival", "Median year", "Expected loss", "Grade"], rows, "num34")}
+${facts(["Input", "Value and basis", "Loss across its range"], (e.inputs ?? []).map((i) => { const r = S[z[i.param]]; return [`${esc(i.label)}<small>${esc(i.kind)}</small>`, `<b>${val(i)}</b> ${nb(esc(i.basis))}`, r ? `${pct(r[0])} to ${pct(r[1])}` : "Not varied"]; }))}`;
+};
+const LIVE = { "upbit-dunamu": "Upbit", hashkey: "HashKey Exchange", osl: "OSL Exchange" };
+const liveSlot = (e) => {
+  const d = e.sector === "chain" && e.llama ? { kind: "chain", key: e.llama } : e.feed?.startsWith("stable:") ? { kind: "stable", key: e.feed.slice(7) } : e.sector === "crypto_firm" ? { kind: "cex", key: LIVE[e.id] ?? e.name } : null;
+  return d ? `<section class="sec" id="live" data-kind="${d.kind}" data-key="${esc(d.key)}" hidden></section>` : "";
+};
+const entityHTML = (id) => {
+  const e = Q.byId.get(id); if (!e) return missingHTML();
+  const me = !isDefault(e), n = esc(e.name), r = e.review, side = timelineOf(e), s0 = placed(e), loss = lossLine(e);
+  const crumb = `<nav class="crumb" aria-label="Breadcrumb"><a href="${U.home}">Grades</a><a href="${U.sector(e.sector)}">${esc(SECTOR[e.sector])}</a><span aria-current="page">${n}</span></nav>`;
+  const why = me ? `<p class="lede">${nb(esc(dated(e.stageBasis ?? "")))}</p>${sourceList(e.sources)}` : r ? `<p class="lede">${nb(esc(dated(r.note)))}</p><p>Checked on ${when(r.checked)}. A published plan, a pilot or a rollout would raise the stage.</p>${r.leads?.length ? `<h3>What we read</h3>${sourceList(r.leads)}` : ""}` : `<p class="lede">${nb(esc(dated(e.stageBasis ?? "")))}</p>`;
+  const needs = `<h3>What the next stage needs</h3><p>${esc(cap(V.NEED[V.kindOf(e.sector)][Math.min(5, e.stage + 1)] ?? ""))}. ${me ? "" : "A link to a document like that is enough to move it."}</p>`;
+  const X = { params: { e0: e.params.e0, availYears: e.params.availYears, halfLifeYears: e.params.halfLifeYears, dormant: e.params.dormant }, loss: e.qel, grades: { early: e.gradeFineEarly, baseline: e.gradeFine, late: e.gradeFineLate }, live: e.stage < 3 ? Math.floor(e.pathLiveYear) : null, solid: me };
+  return `<article class="ent">${crumb}<div class="hd"><h1>${nb(esc(verdict(e)))}</h1><p class="lede">${nb(esc(me ? `${s0} ${loss}` : `${s0} ${NO_FINDING}`))}</p>${idLine(e)}</div>
+<div class="lad">${bigGrade(e)}${climb(e)}</div>
+${sec("why", me ? `Why stage ${e.stage}` : r ? "What we checked" : "What is on file", `<div class="split"><div>${why}</div><div>${side || needs}</div></div>`)}
+${btcExposed(e)}${ethPlan(e)}
+${sec("exposure", "Its exposure against the odds of arrival", `<div data-exposure>${V.exposure(X, A)}</div><script type="application/json" id="x">${JSON.stringify({ x: X, A })}</script>`)}
+${standsOn(e)}${leaning(e)}${liveSlot(e)}${trackerFacts(e)}
+${sec("cite", "The grade and how to cite it", `<div class="cite"><p data-cite>${esc(cite(e))}</p><button type="button" data-copy>Copy the citation</button></div>${fold("How this grade is calculated", howGraded(e))}`)}</article>`;
+};
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ------------------------------------------------------------ changes, deadlines, roadmap */
+const changesHTML = () => {
+  const L = (ctx.L?.rows ?? Q.changes ?? []), m = new Map();
+  L.forEach((c) => { const k = c.date.slice(0, 7); m.set(k, [...(m.get(k) ?? []), c]); });
+  const ups = L.filter((c) => c.kind === "stage" && c.to > c.from).length, downs = L.filter((c) => c.kind === "stage" && c.to < c.from).length;
+  return `${head("Every move, with the document behind it", `${int(L.length)} entries since the first grades. ${int(ups)} moves up the ladder and ${int(downs)} down. Market values move all day and are not logged. ${link("Follow the feed", "/feed.xml", "ul")}.`)}
+${[...m].map(([k, xs]) => sec(`m-${k}`, date(k), `<ol class="chg full">${xs.map((c) => changeRow(c, true)).join("")}</ol>`)).join("\n")}`;
+};
+const STATUS = { binding: "Binding", guidance: "Guidance", proposal: "Proposal" };
+const deadlinesHTML = () => {
+  const D = deadlineRows(), bind = D.filter((d) => d.status === "binding"), y = (d) => String(d.date).slice(0, 4);
+  const lab = (d) => (/^\d{4}-\d\d(-\d\d)?$/.test(d) ? when(d) : esc(String(d).replace(/^(\d{4})-(.+)$/, "$2 $1")));
+  return `${head("When finance has to move to post-quantum cryptography", nb(esc(Q.deadlines.lead ?? `${plural(D.length, "date")} set by governments, regulators and industry bodies, ${bind.length} of them binding. Each one links to the document that sets it.`)))}
+${sec("dates", `The dates, from ${y(D[0])} to ${y(D[D.length - 1])}`, facts(["Date", "Who", "What has to happen", "Force"], D.map((d) => [lab(d.date), esc(d.who), `${nb(esc(d.text))} ${link("Document", d.url)}`, STATUS[d.status]]), "dates"))}
+${sec("odds", `The odds by then, from ${odds(2030)} by the end of 2030 to ${odds(2035)} by 2035`, V.odds(A, { dates: oddsDates() }))}
+${Q.deadlines.qa?.length ? sec("questions", "Common questions", questions(Q.deadlines.qa)) : ""}`;
+};
+const RST = { live: "Live", in_progress: "In progress", planned: "Planned", research: "Research", no_public_plan: "No public plan", not_established: "Unconfirmed" };
+const roadRow = (r) => {
+  const e = r.entity && RBY.get(r.entity);
+  return `<details class="rrow" data-status="${esc(r.status)}"><summary><span class="rn">${e ? V.mark(e) : '<i class="ring" aria-hidden="true"></i>'}<b>${esc(r.name)}</b></span><span class="rh">${nb(esc(r.headline))}</span><span class="rd">${esc(r.dateLabel ?? "No date")}</span><span class="rs">${RST[r.status] ?? esc(r.status)}</span></summary><div><p>${nb(esc(r.now))}</p>${r.next ? `<p><b>${r.kind === "chain" ? "Still missing" : "Next"}</b> ${nb(esc(r.next))}</p>` : ""}${r.protects ? `<p><b>Covers</b> ${esc(lower(r.protects))}${r.control ? `. <b>Who can stop it</b> ${esc(lower(r.control))}` : ""}</p>` : ""}<p class="ls">${(r.links ?? []).map((l) => link(esc(l.title), l.url)).join(" ")}${e ? ` ${link(`${esc(e.name)} on PQAI`, V.href(e))}` : ""}</p></div></details>`;
+};
+const rmbodyHTML = (tab) => {
+  const rows = Q.tracker.rows.filter((r) => r.kind === tab), rank = (r) => (r.status === "live" ? 0 : r.date ? 1 : 2);
+  rows.sort((a, b) => rank(a) - rank(b) || (a.date ?? "9").localeCompare(b.date ?? "9") || a.name.localeCompare(b.name));
+  return `<div class="rows" data-tab="${tab}"${tab === "chain" ? "" : " hidden"}>${rows.map(roadRow).join("")}</div>`;
+};
+const readyStats = () => {
+  const ch = Q.entities.filter((e) => e.sector === "chain"), n = ch.length, doc = ch.filter((e) => !isDefault(e) && e.stage >= 1), live = ch.filter((e) => !isDefault(e) && e.stage >= 3);
+  const capOf = (e) => (e.market?.kind === "cap" ? e.market.value : 0), tot = sum(ch.map(capOf)), liv = sum(live.map(capOf));
+  return `<dl class="nums"><div><dt>Chains with a documented plan</dt><dd>${int(doc.length)} <small>of ${int(n)}</small></dd></div><div><dt>Chains with an opt-in live</dt><dd>${int(live.length)} <small>${esc(some(live.map((e) => RBY.get(e.id)), 9))}</small></dd></div><div><dt>Their share of chain market value</dt><dd>${pct(tot ? liv / tot : 0)} <small>${money(liv)} of ${money(tot)}</small></dd></div></dl>
+${fold("How these counts are made", "<p>A documented plan is any chain at stage 1 or later on a public document. A chain at the default does not count. An opt-in live means stage 3 or later, where people can authorize real transactions with a post-quantum signature. A testnet or a signature check inside a contract does not count. The value share adds the market value of those chains and divides it by the market value of every chain with a token. It measures what is on offer, not how much has moved.</p>")}`;
+};
+const roadmapHTML = () => {
+  const T = Q.tracker; if (!T) return head("Roadmap", "The roadmap is not available in this build.");
+  const P = Q.pqi, nl = (k) => T.rows.filter((r) => r.kind === k).length;
+  return `${head("What the teams say is coming, and when", "The dates each chain and provider has published for itself, collected by postAIstatus.com. They give context and never change a grade here.")}
+${sec("ready", "Where the chains stand today", readyStats())}
+${sec("plans", "Their own dates", `<div class="ctl"><div class="seg" id="rmtabs" role="group" aria-label="Which roadmaps"><span>Show</span><button type="button" data-t="chain" aria-pressed="true">Chains <small>${nl("chain")}</small></button><button type="button" data-t="infra" aria-pressed="false">Wallets, custody and infrastructure <small>${nl("infra")}</small></button></div></div><div id="rmbody">${rmbodyHTML("chain")}${rmbodyHTML("infra")}</div><p class="dim after">Data from ${link(esc(T.source), T.url, "ul")} under ${esc(T.license)}, checked ${when(T.checked)}.</p>`)}
+${P?.timeline?.length ? sec("industry", "How the field got here", `<dl class="when wide">${P.timeline.map((x) => `<div><dt>${/^\d{4}/.test(x.date ?? "") ? when(x.date) : esc(x.date ?? "No date")}</dt><dd>${link(esc(x.title), x.url)}${x.impact ? `<small>${esc(x.impact)}</small>` : ""}</dd></div>`).join("")}</dl>`) + sec("reports", "Reports and other trackers", `<dl class="when wide">${P.trackers.map((x) => `<div><dt>${/^\d{4}/.test(x.date ?? "") ? when(x.date) : esc(x.date ?? "No date")}</dt><dd>${link(esc(x.title), x.url)}<small>${[x.org, x.findings].filter(Boolean).map(esc).join(". ")}</small></dd></div>`).join("")}</dl><p class="dim after">Both lists come from the ${link(esc(P.source), P.url, "ul")}, data of ${esc(P.generatedAt)}.</p>`) : ""}`;
+};
+
+/* ------------------------------------------------------------ method */
+const faq = () => {
+  const s = Q.summary, n = Q.entities.length, live = statsOf("chain").live;
+  return [
+    ["What is PQAI?", `PQAI grades quantum readiness for finance and crypto. It tracks ${int(n)} banks, payment networks, market operators, central banks, crypto firms, stablecoins, trading venues and blockchains. ${int(s.own + s.stack)} rest on public documents about themselves, ${int(s.follow)} take the grade of the chain they live on, and ${int(s.default)} are held at a marked default because nothing public was found. It is made by uddalak.xyz.`],
+    ["How is a quantum readiness grade calculated?", `A grade bands quantum expected loss, the share of value still exposed when a quantum computer can break today's signatures. The share is averaged over arrival dates from a curve fitted to the Global Risk Institute 2025 expert survey, with a median of ${A.baseline.toFixed(1)} years. Exposure stays at its starting level until a post-quantum path is live, then decays. Bands run A under 1%, B 1 to 5%, C 5 to 15%, D 15 to 35% and E 35% or more.`],
+    ["What does a C grade mean?", "A C means 5 to 15% of value would still be exposed when a quantum computer can break today's signatures, averaged over the arrival dates in the model. It does not forecast a loss. Most names are C because few have a post-quantum path live. Each band splits in thirds, so C1 is the lowest loss in C and C3 the highest."],
+    ["What does a default grade mean?", "Where no public document on a name's own migration was found, PQAI holds it at stage 0 and marks it default, which grades C3. A default is not a finding that no programme exists. It means nothing public was found."],
+    ["Which blockchains have a post-quantum path live today?", live.length ? `${list(live.map((r) => r.name))} let accounts opt in to post-quantum signatures on mainnet as of ${date(NOW)}. Most other chains are at stage 0 or 1, with drafts, testnets or roadmaps.` : "No chain has a post-quantum path on mainnet yet."],
+    ["Can a quantum computer break bitcoin today?", "No. The best public estimate, from Google's quantum team in March 2026, needs up to 1,200 error-corrected logical qubits, and no machine of that size has been reported. The risk is real for the coming decade, and the sound response is to migrate on a schedule."],
+    ["How often is PQAI updated?", "Market values and chain data refresh from public feeds, and the grades rebuild every six hours. A stage changes only when a public document has been read and linked. The Changes page logs every move with its reason."],
+    ["How do I get the data or cite it?", `Read the free JSON API under /api/v1 or connect an MCP client to /api/mcp. No key is needed. Cite the entity page with the grade, the model version and the data date, for example ${cite(Q.byId.get("ethereum") ?? Q.entities[0])}`],
+  ];
+};
+const methodHTML = () => {
+  const P = Q.parameters, sc = Q.scenarios, n = (id) => Q.sectors.find((s) => s.id === id)?.count ?? 0, firms = ["bank", "payments", "market_infra", "central_bank", "crypto_firm"].reduce((t, s) => t + n(s), 0), S = Q.summary;
+  const range = (b, i) => (i === 0 ? "Under 1%" : b.below == null ? "35% or more" : `${Q.gradeBands[i - 1].below * 100} to ${b.below * 100}%`);
+  const inBand = (g) => Q.entities.filter((e) => e.grade === g).length;
+  return `${head("How the grades work", "A grade says how much of a name’s value would still be exposed on the day a quantum computer can break today’s signatures. Two things set it: how far the name has moved, and how likely the machine is by then.")}
+${sec("stages", "Six stages, read from public documents", `<p class="lede">The stage is the one judgement in the grade. It moves only when a public document has been read and linked, and borderline cases take the lower stage.</p>${facts(["Stage", "A blockchain", "A bank or a firm"], Q.stageScale.map((t, i) => [`<b class="sn">${i}</b> ${V.STAGE[i]}`, esc(t), esc(Q.institutionStageScale[i])]), "stagetab")}`)}
+${sec("model", "From a stage to a loss", `<div class="two"><p class="lede">Exposure stays at its starting share until a post-quantum path is live, then halves every ${P.halfLifeYears.value} years. A name at stage 1 is assumed to need ${(2 * P.yearsPerStage.value).toFixed(1)} years to go live. Expected loss is the exposed share averaged over the arrival dates.</p><div><p>Arrival is a lognormal curve. The baseline median is ${sc.baseline.medianYears.toFixed(1)} years, fitted to the Global Risk Institute 2025 expert survey. Early uses a 2030 median and late a 2042 median, with the same spread.</p><p>Where keys can rotate without moving funds, exposure falls faster. Bitcoin has a measured starting share, because only coins with a public key on chain are exposed. Every other name starts at 100%.</p></div></div>
+${facts(["Grade", "Expected loss", "Names today"], Q.gradeBands.map((b, i) => [`<b class="g ${V.tone(b.grade)}">${b.grade}</b>`, range(b, i), int(inBand(b.grade))]), "num3")}<p class="dim after">Each band splits in thirds, so B1 is the lowest loss in B and C3 the highest in C.</p>`)}
+${sec("evidence", "What counts as evidence", `${facts(["Mark", "What it means", "Names"], [["Own document", "The stage rests on the name’s own or an official published document.", int(S.own - Q.entities.filter((e) => e.stageStatus === "secondary" && !V.FOLLOWS[e.sector]).length)], ["Secondary report", "The stage rests on secondary reporting, and a primary link is pending.", int(Q.entities.filter((e) => e.stageStatus === "secondary" && !V.FOLLOWS[e.sector]).length)], ["Plan of its stack", "The stage comes from the published plan of the software the chain is built on.", int(S.stack)], ["Follows its chain", "A stablecoin or a trading venue takes the grade of its weakest tracked chain.", int(S.follow)], ["Default", "Nothing public was found, so the name is held at stage 0. That is a rule of the model and not a finding about the name.", int(S.default)]], "num3")}<p class="dim after">Joint letters, alliances, risk factors in annual reports, research papers and advice to others are noted on a page and do not raise a stage. Quantum key distribution is not counted, because it does not replace signatures.</p>`)}
+${sec("inputs", "Every input, its source and its limits", `<p class="lede">Structural follows from how the system works. Measured comes from dated data. Proxy is measured on something similar. Assumption is stated and not measured.</p>
+${facts(["Input", "Value", "Basis and limits"], Object.values(P).map((p) => [`${esc(p.label)}<small>${esc(p.kind)}</small>`, `<b>${p.value}</b>${p.range ? `<small>${p.range[0]} to ${p.range[1]}</small>` : ""}`, `<p>${nb(esc(p.basis))}</p><p class="dim">${nb(esc(p.limits))}</p><p class="ls">${(p.sources ?? []).map((s) => link(esc(s.title), s.url)).join(" ")}</p>`]), "inputs")}
+${fold("The upgrades behind the years per stage", facts(["Change", "Drafted", "Live", "Years"], P.yearsPerStage.dataset.map((d) => [esc(d.item), esc(d.created), esc(d.activated), d.years.toFixed(2)]), "num34"))}`)}
+${sec("coverage", "Who is on the list, and where the numbers come from", `<div class="two"><div><p>The ${int(n("chain"))} blockchains are the ones DefiLlama tracks, with a few added by hand. The ${int(n("asset"))} stablecoins are the largest in US dollars, each tracked on every chain that holds 5% or more of its supply. The ${int(n("perp_dex"))} perp DEXs are the venues with at least $1M of open interest.</p><p>The ${int(firms)} institutions are listed by name from public registers of large banks, payment networks, exchanges, central banks and crypto firms. A listing is not a finding.</p></div><div><p>Market values come from DefiLlama, CoinGecko and companiesmarketcap.com and refresh with each build, every six hours. Entity pages also read live figures from DefiLlama in the browser. No feed ever moves a stage.</p><p>The hacks database, the roadmaps, the Alchemy and DefiLlama readiness tables and the Post-Quantum Index are shown for context. A chain with no primary document takes its DefiLlama status as a secondary stage.</p></div></div>`)}
+${sec("limits", "What the grade does not see", `<div class="two"><p class="lede">The pace per stage rests on three Ethereum upgrades and is applied to everyone. The half-life is measured on Bitcoin’s move to SegWit. The share that never moves is assumed to be zero.</p><div><p>Oracle signers, issuer keys, bridge keys and administrator keys are not scored. For institutions the starting share is an assumption, so their grades are indicative and say nothing about internal systems.</p><p>No name pays for a grade or for a change to one. Pages can be read by software through the ${link("API and MCP server", U.agents, "ul")}.</p></div></div>`)}
+${sec("questions", "Questions", `<div class="folds">${faq().map(([q, a]) => fold(esc(q), `<p>${nb(linkify(a))}</p>`)).join("")}</div>`)}`;
+};
+
+/* ------------------------------------------------------------ hacks database (DefiLlama), the browser only filters rows */
+const groupBy = (xs, key) => {
+  const m = new Map();
+  for (const x of xs) { const k = key(x), g = m.get(k) ?? { n: 0, usd: 0, top: null }; g.n++; g.usd += x.amountUsd ?? 0; if (!g.top || (x.amountUsd ?? 0) > (g.top.amountUsd ?? 0)) g.top = x; m.set(k, g); }
+  return m;
+};
+const shortDate = (iso) => date(iso).replace(/^(\d+) (\w{3})\w*/, "$1 $2");
+const hackRow = (x) => {
+  const H = ctx.H, ents = (Q.hacks?.links?.[x.id] ?? []).map((id) => Q.byId.get(id)).filter(Boolean);
+  const chains = x.chains.length ? x.chains.slice(0, 3).join(", ") + (x.chains.length > 3 ? ` and ${x.chains.length - 3} more` : "") : "Not stated";
+  return `<details class="hrow" data-c="${esc(x.classification ?? "")}"${ents.length ? ` data-e="${esc(ents.map((e) => e.id).join(" "))}"` : ""}${x.ai ? ' data-ai="1"' : ""}><summary><span class="hn"><b>${esc(x.name)}</b><small>${esc(x.technique ?? x.classification ?? "Unclassified")}</small></span><span class="hc">${esc(chains)}</span><time class="hd8" datetime="${x.date}">${shortDate(x.date)}</time><span class="ha">${x.amountUsd == null ? "Not stated" : money(x.amountUsd)}</span></summary><div>${x.description ? `<p>${esc(x.description)}</p>` : ""}<p><b>Type</b> ${esc(x.classification ?? "Unclassified")}${x.target ? `, ${esc(x.target)}` : ""}${x.bridge ? ", bridge" : ""}${x.returnedUsd ? `. <b>Returned</b> ${money(x.returnedUsd)}` : ""}</p>${x.ai ? `<p><b>AI</b> ${esc(H.aiKinds[x.ai.kind] ?? x.ai.kind)}. ${esc(x.ai.note)}</p>` : ""}${ents.length ? `<p><b>Graded here</b> ${ents.map((e) => link(esc(e.name), U.entity(e.id))).join(", ")}</p>` : ""}</div></details>`;
+};
+const hacksHTML = () => {
+  const H = ctx.H; if (!H) return head("Hacks database since AI", "The hacks database is not in this build.");
+  const xs = H.incidents, tot = sum(xs.map((x) => x.amountUsd ?? 0)), last = xs.reduce((a, x) => (x.date > a ? x.date : a), H.since);
+  const years = [...groupBy(xs, (x) => x.date.slice(0, 4))].sort((a, b) => b[0].localeCompare(a[0])), classes = [...groupBy(xs, (x) => x.classification ?? "Unclassified")].sort((a, b) => b[1].usd - a[1].usd), kc = classes.find(([k]) => k === "Key Compromise")?.[1];
+  const ai = xs.filter((x) => x.ai), kinds = Object.keys(H.aiKinds).map((k) => [k, ai.filter((x) => x.ai.kind === k).length]).filter(([, n]) => n);
+  const opts = (vals) => vals.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  const bar = (g) => `<span class="sh"><i style="width:${((g.usd / classes[0][1].usd) * 100).toFixed(1)}%"></i></span>${((g.usd / tot) * 100).toFixed(1)}%`;
+  return `${head("Hacks database since AI", `Every crypto hack and exploit DefiLlama has recorded since ${when(H.since)}, the day ChatGPT was released to the public. ${int(xs.length)} incidents and ${money(tot)} reported lost, through ${when(last)}. None was a quantum attack, and none changes a grade. <a class="ul" href="#every">Search every incident</a>.`)}
+${sec("types", `${esc(classes[0][0])} took the most, ${money(classes[0][1].usd)}`, `${facts(["Attack, as DefiLlama classifies it", "Share of losses", "Reported lost", "Incidents"], classes.map(([k, g]) => [esc(k), bar(g), money(g.usd), int(g.n)]), "num34")}${kc ? `<p class="lede">${int(kc.n)} of these came from compromised keys, ${money(kc.usd)} in all. A capable quantum computer would add one more way to take a key, by working it out from the public key on chain. That exposure is what the grades here measure.</p>` : ""}`)}
+${sec("ai", `${int(ai.length)} incidents mention AI`, `<p class="lede">${esc(cap(list(kinds.map(([k, n]) => `${n} ${String(H.aiKinds[k]).toLowerCase()}`))))}. ${esc(H.aiMethod)}</p>${facts(["Incident", "What AI had to do with it", "Reported lost", "Date"], ai.map((x) => [esc(x.name), `${esc(H.aiKinds[x.ai.kind] ?? x.ai.kind)}. ${esc(x.ai.note)}`, money(x.amountUsd), when(x.date)]), "num34")}<p class="dim after">Data from ${link("DefiLlama", H.url, "ul")}, synced ${when(H.syncedAt)}. Amounts are reported losses in US dollars at the time, before any recovery. AI kinds were reviewed here on ${when(H.aiReviewedAt)}.</p>`)}
+${sec("years", "Year by year", `${facts(["Year", "Largest", "Reported lost", "Incidents"], years.map(([y, g]) => [y, `${esc(g.top.name)}, ${money(g.top.amountUsd)}`, money(g.usd), int(g.n)]), "num34")}<p class="dim after">${H.since.slice(0, 4)} counts from ${when(H.since)} only, and ${last.slice(0, 4)} runs to ${when(last)}.</p>`)}
+${sec("every", "Every incident", `<div class="ctl hf"><label class="tf"><span class="vh">Search hacks</span><input type="search" id="hq" placeholder="Search by name, chain or attack"></label><label class="sel"><span>Attack</span><select id="hclass"><option value="">Any</option>${opts(classes.map(([k]) => k).sort())}</select></label><label class="sel"><span>Year</span><select id="hyear"><option value="">Any</option>${opts(years.map(([y]) => y))}</select></label><label class="ck"><input type="checkbox" id="hai"> Mentions AI</label><button type="button" id="hclear">Clear</button></div>
+<p class="dim" id="hcount" role="status">${int(xs.length)} incidents, newest first. Open a row for DefiLlama’s account of what happened.</p><div class="rows" id="hlist">${xs.map(hackRow).join("")}</div>`)}`;
+};
+
+/* ------------------------------------------------------------ API and MCP */
+const MCP_TOOLS = [
+  ["search", "Finds names, sector rankings, pages and hacks from a name, ticker, country or question. Returns ids to fetch."],
+  ["fetch", "The full text of one result, with its sources and a citation. A sector id gives the ranking of that sector."],
+  ["get_grade", "One name's grade, expected loss by scenario, stage, what the grade rests on, sources and a line ready to cite."],
+  ["list_entities", "Names ranked by readiness and filtered by sector, country, grade, evidence or stage."],
+  ["compare_entities", "Two to ten names side by side."],
+  ["get_method", "The model, its inputs with kinds and sources, the grade bands, and how many names have evidence."],
+  ["get_roadmap", "Published post-quantum roadmaps from postAIstatus.com, CC BY 4.0."],
+  ["search_hacks", "Crypto hacks since 30 November 2022 by name, chain, entity, type, date, size or AI mention."],
+  ["hack_stats", "Hack counts and losses grouped by year, month, type, technique, chain or target."],
+  ["recent_changes", "Stage, evidence, grade and list changes with the reason and document, by name, kind or date."],
+];
+const API_ROUTES = [
+  ["/api/v1/index.json", "What is available, the data date and how to cite it"],
+  ["/api/v1/entities.json", "Every entity with its grade, in compact form"],
+  ["/api/v1/entities/{id}.json", "One entity in full, with evidence, sources and a citation"],
+  ["/api/v1/search?q=ethereum", "Entities that match a name, symbol, country or question"],
+  ["/api/v1/method.json", "Scenarios, parameters, bands and stage scales"],
+  ["/api/v1/roadmap.json", "Roadmap rows with their license and credit"],
+  ["/api/v1/hacks.json", "The hacks database with its source"],
+  ["/api/v1/changes.json", "The change log"],
+  ["/api/v1/openapi.json", "An OpenAPI description of all of the above"],
+];
+const agentsHTML = () => {
+  const site = ctx.site, eth = Q.byId.get("ethereum"), code = (t) => `<code>${esc(t)}</code>`;
+  return `${head("Ask PQAI from your assistant or your code", "The same grades, documents and dates as these pages, for software. It is free and needs no key.")}
+${sec("mcp", "Connect an assistant", `<div class="cite"><p data-cite>${esc(site)}/api/mcp</p><button type="button" data-copy data-what="address">Copy the address</button></div><div class="two"><p class="lede">In Claude, open Settings, then Connectors, add a custom connector and paste the address. In ChatGPT, turn on developer mode and add it as a connector.</p><p>Any client that speaks MCP over streamable HTTP can use it. The search and fetch tools follow the shape ChatGPT expects for research.</p></div>${facts(["Tool", "What it returns"], MCP_TOOLS.map(([t, d]) => [code(t), esc(d)]), "two2")}`)}
+${sec("api", "Read the JSON API", `<p class="lede">Plain HTTPS with open CORS. The files rebuild with the grades every six hours.</p>${facts(["Path", "What it returns"], API_ROUTES.map(([p, d]) => [/[{]/.test(p) ? code(p) : link(code(p), p), esc(d)]), "two2")}`)}
+${sec("files", "Files for crawlers and models", facts(["File", "What it holds"], [[link("llms.txt", "/llms.txt"), "A short guide to the site for language models"], [link("llms-full.txt", "/llms-full.txt"), "Every grade and its evidence as plain text"], [link("feed.xml", "/feed.xml"), "Every move on the ladder, as a feed"], [link("sitemap.xml", "/sitemap.xml"), "Every page with the date it last changed"], ["Markdown", `Add .md to any page address, for example ${link("/e/ethereum.md", "/e/ethereum.md")}`]], "two2"))}
+${sec("cite", "How to cite a grade", `<p class="lede">Name the entity, the grade, the model version and the data date, and link the page. Say when a grade is a default, because that means nothing public was found.</p>${eth ? `<p>${esc(cite(eth))}</p>` : ""}<p class="dim after">Roadmap rows come from postAIstatus.com under CC BY 4.0. Hacks come from DefiLlama. Market values come from DefiLlama and CoinGecko.</p>`)}`;
+};
+
+const missingHTML = () => `<div class="hd miss"><h1>Nothing stands at this address.</h1><p class="lede">The page may have moved. Search for a name, or go back to ${link("all the grades", U.home, "ul")}.</p>${V.find("q")}</div>`;
+
+/* ------------------------------------------------------------ routes */
+const parse = (p) => {
+  const s = String(p || "/").replace(/[?#].*$/, "").replace(/\.html$/, "").replace(/^\/+|\/+$/g, ""), [a, b, c] = s.split("/");
+  if (!a || (a === "index" && !b)) return { name: "home" };
+  if ((a === "s" || a === "e") && b && !c) return { name: a === "s" ? "sector" : "entity", id: decodeURIComponent(b) };
+  if (["deadlines", "roadmap", "changes", "method", "hacks", "agents", "research"].includes(a) && !b) return { name: a };
+  return { name: "missing" };
+};
+const pathOf = (rt) => ({ home: U.home, sector: U.sector(rt.id), entity: U.entity(rt.id), deadlines: U.deadlines, roadmap: U.roadmap, changes: U.changes, method: U.method, hacks: U.hacks, agents: U.agents, research: U.research }[rt.name] ?? "/404");
+const exists = (rt) => (rt.name === "entity" ? Q.byId.has(rt.id) : rt.name === "sector" ? SECTOR[rt.id] != null : rt.name === "deadlines" ? deadlineRows().length > 0 : rt.name !== "missing");
+const render = (rt) => {
+  if (!exists(rt)) return missingHTML();
+  switch (rt.name) {
+    case "home": return homeHTML();
+    case "sector": return sectorHTML(rt.id);
+    case "entity": return entityHTML(rt.id);
+    case "deadlines": return deadlinesHTML();
+    case "roadmap": return roadmapHTML();
+    case "changes": return changesHTML();
+    case "method": return methodHTML();
+    case "hacks": return hacksHTML();
+    case "agents": return agentsHTML();
+    case "research": return ctx.P ? note(ctx.P, { esc, dateLabel: date }) : head("Research", "The research note is not in this build.");
+    default: return missingHTML();
+  }
+};
+const navOn = (rt) => (["deadlines", "method", "roadmap", "research"].includes(rt.name) ? rt.name : ["home", "sector", "entity"].includes(rt.name) ? "home" : "");
+const clip = (parts, n) => { let o = ""; for (const p of parts) { if (o && o.length + p.length + 1 > n) break; o += (o ? " " : "") + p; } return o; };
+const meta = (rt) => {
+  const t = (title, description) => ({ title: `${title} · PQAI`, description });
+  if (!exists(rt)) return t("Page not found", "There is no page at this address.");
+  switch (rt.name) {
+    case "home": { const s = Q.summary; return { title: "PQAI: quantum readiness grades for banks, coins and blockchains", description: `${int(s.entities)} banks, payment networks, central banks, crypto firms, stablecoins and blockchains, graded on how far each has moved to post-quantum keys. ${int(s.own + s.stack)} on public documents, the rest marked.` }; }
+    case "sector": { const s = statsOf(rt.id), S = SEC[rt.id]; return t(S.title(s), clip([S.h1(s), ...S.lead(s).split(/(?<=\.)\s+/)], 200)); }
+    case "entity": {
+      const e = Q.byId.get(rt.id), d = isDefault(e), g = e.gradeFine;
+      return t(inst(e) ? `${e.name} post-quantum readiness: ${d ? `no public plan ${e.review ? "found" : "on file"}` : `stage ${e.stage} of 5, grade ${g}`}` : `Is ${e.name} quantum safe? ${d ? `No public plan ${e.review ? "found" : "on file"}` : `Stage ${e.stage} of 5, grade ${g}`}`, clip([verdict(e), ...placed(e).split(/(?<=\.)\s+(?=[A-Z])/), restsOn(e)], 220));
+    }
+    case "deadlines": return t("Post-quantum deadlines for banks and finance", `${plural(deadlineRows().length, "date")} set by governments, regulators and industry bodies for moving to post-quantum cryptography, each with its document and whether it is binding.`);
+    case "roadmap": return t("Post-quantum roadmaps of blockchains and wallets", "What each blockchain, wallet and custodian says is live for post-quantum security and when the rest is planned.");
+    case "changes": return t("Changes to quantum readiness grades", "Every stage, evidence and grade change, with the date, the reason and the document behind it.");
+    case "method": return t("How quantum readiness is graded", "Six stages read from public documents, a loss averaged over arrival dates, and every input with its source, its range and its limits.");
+    case "hacks": { const H = ctx.H; return t("Crypto hacks database since AI", H ? `${int(H.incidents.length)} crypto hacks and exploits since the public release of ChatGPT on 30 November 2022, ${money(sum(H.incidents.map((x) => x.amountUsd ?? 0)))} reported lost, from DefiLlama, with AI mentions reviewed by hand.` : "Crypto hacks since the public release of ChatGPT."); }
+    case "agents": return t("API and MCP server for AI assistants", "Connect Claude, ChatGPT or any MCP client to quantum readiness grades, or read the JSON API. Free, no key, with citations.");
+    case "research": return t(ctx.P ? ctx.P.title : "Research", ctx.P ? ctx.P.description : "Research notes on AI, quantum computers and cryptography.");
+    default: return t("PQAI", "");
+  }
+};
+/* The questions a page answers in plain sight, for structured data and the markdown copy. */
+const qa = (rt) => (rt.name === "home" ? homeQuestions() : rt.name === "sector" ? SEC[rt.id].qs(statsOf(rt.id)) : rt.name === "method" ? faq() : rt.name === "deadlines" ? Q.deadlines?.qa ?? [] : rt.name === "research" ? (ctx.P?.sections ?? []).flatMap((x) => x.blocks).filter((b) => b.t === "qa").map((b) => [b.q, b.a]) : []).filter(Boolean);
+const leadOf = (id) => { const s = statsOf(id); return { h1: SEC[id].h1(s), lead: SEC[id].lead(s), rows: s.rows, ev: s.ev.slice().sort((a, b) => b.stage - a.stage || a.loss - b.loss || byValue(a, b)), none: s.none }; };
+/* The date a page last changed, for the sitemap and structured data. */
+const modified = (rt) => {
+  if (rt.name === "entity") { const e = Q.byId.get(rt.id); return e.updated ?? e.changed ?? Q.evidenceDate; }
+  if (rt.name === "research") return ctx.P?.updated ?? ctx.P?.published ?? NOW;
+  return NOW;
+};
+
+module.exports = {
+  ctx, U, SECTOR, V, setData, setHacks, setPaper, setLog, parse, pathOf, exists, render, navOn, meta, modified, qa, leadOf,
+  verdict, say, answer, cite, faq, entityUrl, scaleOf, gradeOf, worstChain, rows: () => ROWS, now: () => NOW,
+  dateLabel: date, money, esc, f: model.pdf, MCP_TOOLS, API_ROUTES,
+};

@@ -6,6 +6,28 @@ How an institution at the default stage gets a stage from evidence or a review n
 
 Silence is not a finding, so a default grade never says "no programme". An institution with a public document gets a stage and status primary. With none it takes the default stage 0 (status default, the rule chains follow) and a dated review note that says what was checked. The default moves up only when a document is linked. Never write a stage from general knowledge, press speculation or a competitor's page.
 
+## Rulings, so that like cases get the same stage
+
+A borderline case takes the lower stage. Lowering a stage is as useful as raising one.
+
+Chains
+- Stage 1 needs a plan of the project or its core developers that says what changes or by when. "Exploring" is not a plan, and a community proposal the project has not taken up is not its plan.
+- Stage 2 needs one of three things. A public test network runs it, the chain's own process accepted the specification, or contracts on mainnet can verify post-quantum signatures or proofs.
+- Stage 3 needs ordinary accounts that can opt in on mainnet. Stage 5 also covers a chain that never accepted classical signatures.
+- Code in a repository is not a test network. Test networks run by individual developers, and one-time locks sold by outside firms, do not count (Bitcoin stays at 1).
+- A specification that was voted in but revised afterwards and still marked draft stays at 1 (IoTeX).
+- Encryption between nodes does not lift a chain. Moving to a larger classical curve is not post-quantum.
+
+Institutions
+- Quantum key distribution and quantum random numbers are not post-quantum cryptography (JPMorgan's 2024 network, Erste Group's pilot).
+- Stage 2 needs a test with post-quantum algorithms that the institution ran or joined, described by itself or by the partner that ran it. An undated partner page is not enough (Capital One). One client on one network is a limited deployment (Taurus).
+- Stage 3 needs the institution's own statement that post-quantum cryptography is in production on some of its systems. Live key exchange counts, and the text must say that it covers connections and not signatures. A third party scan that sees X25519MLKEM768 is not evidence.
+- An executive's words count when the institution publishes the transcript or slides. A third party transcript is a lead in a review note (PNC).
+- Supplier standards, joint letters, alliances, risk factors, research and advice to others are review notes. So is a closed job advertisement for one subsidiary (Barclays).
+- Secondary reporting never raises an institution's stage.
+
+Each graded record also carries `headline` (at most 115 characters, with a date), `why` (one line for the change log), `checked` and, for institutions, `evidenceType` (production, pilot, programme, statement, careers, inherited). Dated facts go to `data/quantum/events.json`, and the title, publisher and date of every source to `data/quantum/sources.json`.
+
 ## Steps
 
 1. **Pick the batch.** `node scripts/review-queue.mjs 12` lists the next unrated institutions by market value, with any roadmap tracker lead. Add a sector as the second argument to work one sector at a time.
