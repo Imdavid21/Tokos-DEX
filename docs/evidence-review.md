@@ -28,6 +28,11 @@ Institutions
 - An executive's words count when the institution publishes the transcript or slides. A third party transcript is a lead in a review note (PNC).
 - Supplier standards, joint letters, alliances, risk factors, research and advice to others are review notes. So is a closed job advertisement for one subsidiary (Barclays).
 - Secondary reporting never raises an institution's stage.
+- A regulator's rule for the firms it supervises is not a stage for the regulator. A roadmap for its own systems is (SEBI).
+- A dated commitment by the chief executive at a general meeting, in a transcript the bank publishes, is stage 1 (Westpac). A statement of live use in a filed transcript is stage 3 even when no algorithm is named, and the text says so (Punjab National Bank).
+- A paper co-written by the bank's own staff about a test on its own network counts as a description by the bank (Santander).
+- Moving coins to fresh addresses lowers exposure and is not a migration (Upbit, Bithumb).
+- A page we can no longer open is not evidence. Keep a review note until a lasting document is found (DBS).
 
 Each graded record also carries `headline` (at most 115 characters, with a date), `why` (one line for the change log), `checked` and, for institutions, `evidenceType` (production, pilot, programme, statement, careers, inherited). Dated facts go to `data/quantum/events.json`, and the title, publisher and date of every source to `data/quantum/sources.json`.
 

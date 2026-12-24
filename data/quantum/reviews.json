@@ -59,9 +59,14 @@
    ]
   },
   "commonwealth-bank": {
-   "checked": "2026-12-09",
-   "note": "A search of commbank.com.au on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-24",
+   "note": "Its submission to the Reserve Bank of Australia of August 2026 calls quantum computing an emerging consideration for the payments industry and describes work on AES. It sets out no post-quantum plan of its own. A search of commbank.com.au found none either.",
+   "leads": [
+    {
+     "title": "Submission to the Reserve Bank of Australia, August 2026",
+     "url": "https://www.rba.gov.au/payments-and-infrastructure/regulatory-reviews/review-of-payments-system-regulation-2026/2026-06/submissions/pdf/commonwealth-bank-of-australia.pdf"
+    }
+   ]
   },
   "td-bank": {
    "checked": "2026-12-23",
@@ -86,12 +91,12 @@
    ]
   },
   "dbs": {
-   "checked": "2026-12-09",
-   "note": "Only commentary turned up, such as a DBS Tech India article on quantum computing and financial crime. A search of dbs.com found no migration programme of its own.",
+   "checked": "2026-12-24",
+   "note": "A listing on the bank's careers site of 20 November 2026 looked for a quantum cryptographic engineer in Singapore, for a team that moves critical applications to post-quantum algorithms over several years. We read it on 23 December 2026, and the page no longer opens for us. It would count as stage 1 once it can be checked again, or once the bank publishes a lasting document.",
    "leads": [
     {
-     "title": "Quantum computing and financial crime (DBS)",
-     "url": "https://www.dbs.com/dbstechindia/quantum-computing-and-financial-crime-what-banks-must-do-now.html"
+     "title": "DBS careers listing, 20 November 2026",
+     "url": "https://dbs.wd3.myworkdayjobs.com/DBS_Careers/job/Singapore---East/VP-AVP--Quantum-Cryptographic-Engineer--Information-Security-Services--Group-Technology_WD89712-1"
     }
    ]
   },
@@ -111,9 +116,14 @@
    "leads": []
   },
   "ing": {
-   "checked": "2026-12-09",
-   "note": "A search of ing.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-24",
+   "note": "The annual report for 2025 lists risks from quantum computing among its risk factors and gives no migration plan. A search of ing.com found no other document.",
+   "leads": [
+    {
+     "title": "Annual report 2025",
+     "url": "https://ing.com/binaries/content/assets/documents/annual-reports/2025-ing-groep-nv-annual-report.pdf"
+    }
+   ]
   },
   "cme-group": {
    "checked": "2026-12-09",
@@ -200,25 +210,10 @@
     }
    ]
   },
-  "westpac": {
-   "checked": "2026-12-09",
-   "note": "A search of westpac.com.au on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
-  },
   "anz": {
    "checked": "2026-12-09",
    "note": "A search of anz.com on 9 December 2026 found no document on a post-quantum migration programme.",
    "leads": []
-  },
-  "nab": {
-   "checked": "2026-12-09",
-   "note": "NAB’s 2026 client briefing on emerging cyber threats names preparing for post-quantum cryptography as a near term priority. It does not set out NAB’s own programme.",
-   "leads": [
-    {
-     "title": "NAB cyber security: emerging threat environment 2026",
-     "url": "https://www.nab.com.au/business/insights/corporate-and-institutional/cyber-security-emerging-threat-environment-2026"
-    }
-   ]
   },
   "barclays": {
    "checked": "2026-12-23",
@@ -318,9 +313,14 @@
    "leads": []
   },
   "credit-agricole": {
-   "checked": "2026-12-09",
-   "note": "A search of credit-agricole.com on 9 December 2026 found no document on a post-quantum migration programme.",
-   "leads": []
+   "checked": "2026-12-24",
+   "note": "Silicon.fr reported on 15 October 2026, from a talk by a security executive of the group, that Crédit Agricole aims to move critical assets by 2030 and the rest by 2035. It also reported a first test in insurance with CryptoNext Security. We found no document of the bank that says so, and one would be enough for a stage.",
+   "leads": [
+    {
+     "title": "Silicon.fr, 15 October 2026, in French",
+     "url": "https://www.silicon.fr/cybersecurite-1371/credit-agricole-post-quantique-229675"
+    }
+   ]
   },
   "kraken": {
    "checked": "2026-12-09",
@@ -348,12 +348,12 @@
    ]
   },
   "rbi": {
-   "checked": "2026-12-09",
-   "note": "The Reserve Bank of India set up the Q-SAFE expert committee on a quantum secure financial ecosystem in May 2026. That is a policy review, not a migration plan for the RBI’s own systems.",
+   "checked": "2026-12-24",
+   "note": "The Q-SAFE committee of the Reserve Bank of India published its report on 9 December 2026. It proposes dates for the financial sector, from an inventory by the end of 2027 to full adoption by the end of 2029 for the firms on the faster path. That is a proposal for others. We found no plan for the Reserve Bank's own systems.",
    "leads": [
     {
-     "title": "RBI press release on Q-SAFE",
-     "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62803"
+     "title": "Report of the Q-SAFE committee",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
     }
    ]
   },
@@ -419,16 +419,6 @@
     }
    ]
   },
-  "commerzbank": {
-   "checked": "2026-12-09",
-   "note": "We found no Commerzbank statement on post-quantum migration. A third party test page reports that its public API host negotiated classical key exchange on 6 December 2026. That tests one host and is not a finding about its programme.",
-   "leads": [
-    {
-     "title": "Third party TLS test of api.commerzbank.com, 6 December 2026",
-     "url": "https://apitracker.io/post-quantum/commerzbank"
-    }
-   ]
-  },
   "macquarie-group": {
    "checked": "2026-12-09",
    "note": "A Macquarie Group careers listing for a cyber platforms product owner mentions building next generation cryptography services and addressing post-quantum challenges. We could not open the page from our systems on 9 December 2026 and found no announcement or roadmap, so it is not graded. Macquarie University is a different organisation.",
@@ -488,22 +478,22 @@
    ]
   },
   "al-rajhi-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Al Rajhi Bank statement about post-quantum work. As a Saudi bank it falls under the Saudi Central Bank circular on quantum risk, which press reports describe as asking supervised firms to inventory cryptography. We have not read the circular itself, so this is a lead, not evidence of a programme.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Al Rajhi Bank about post-quantum work in our search of 9 December 2026. The Saudi Central Bank's circular of 27 August 2026 tells the firms it supervises to list their cryptographic assets by the end of 2026 and to assess their quantum risk by the end of March 2027, which is a rule and not evidence of a plan.",
    "leads": [
     {
-     "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
-     "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+     "title": "Circular 482021280, SAMA rulebook",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
     }
    ]
   },
   "saudi-national-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Saudi National Bank statement about post-quantum work. The Saudi Central Bank circular on quantum risk applies to Saudi banks, as reported by third parties, and we have not read it. SAB, a different bank, reports a post-quantum programme in its 2024 annual report, which does not carry over to SNB.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Saudi National Bank about post-quantum work in our search of 9 December 2026. The Saudi Central Bank's circular of 27 August 2026 tells the firms it supervises to list their cryptographic assets by the end of 2026 and to assess their quantum risk by the end of March 2027, which is a rule and not evidence of a plan.",
    "leads": [
     {
-     "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
-     "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+     "title": "Circular 482021280, SAMA rulebook",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
     }
    ]
   },
@@ -518,12 +508,12 @@
    ]
   },
   "nse-india": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. News reports quote the NSE chief executive on cryptographic upgrades and quantum risk, and an NSE circular shows TLS 1.3 with AES-256 for interactive messages, which is classical. We found no NSE document announcing a post-quantum plan, so it stays unrated. India's Department of Science and Technology task force report on post-quantum migration is the national context.",
+   "checked": "2026-12-24",
+   "note": "News reports quote the chief executive of NSE on quantum risk, and an NSE circular shows TLS 1.3 with AES-256 for some messages, which is classical. We found no document of NSE that announces a post-quantum plan. SEBI, the market regulator, says that it told the firms it supervises to assess post-quantum options, which is a rule for others.",
    "leads": [
     {
-     "title": "India task force report on post-quantum migration, February 2026",
-     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+     "title": "SEBI annual report 2025-26, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
     }
    ]
   },
@@ -588,32 +578,32 @@
    ]
   },
   "bajaj-finance": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Reserve Bank Innovation Hub white paper recommends that Indian banks begin a post-quantum transition, which is guidance to the sector.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Bajaj Finance about post-quantum work in our search of 9 December 2026. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
    "leads": [
     {
-     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
-     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
     }
    ]
   },
   "kotak-mahindra-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Reserve Bank Innovation Hub white paper recommends that Indian banks begin a post-quantum transition, which is guidance to the sector.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Kotak Mahindra Bank about post-quantum work in our search of 9 December 2026. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
    "leads": [
     {
-     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
-     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
     }
    ]
   },
   "axis-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no statement from this institution about post-quantum work. The Reserve Bank Innovation Hub white paper recommends that Indian banks begin a post-quantum transition, which is guidance to the sector.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Axis Bank about post-quantum work in our search of 9 December 2026. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
    "leads": [
     {
-     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
-     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
     }
    ]
   },
@@ -675,9 +665,14 @@
    "leads": []
   },
   "sberbank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Sberbank statement about post-quantum migration in English language sources. A Russian language check of its own site is still open.",
-   "leads": []
+   "checked": "2026-12-24",
+   "note": "The security firm QApp lists a consulting project for Sberbank that studied what quantum technology means for Russian financial firms. We found no pilot or migration plan of the bank, in English or in Russian.",
+   "leads": [
+    {
+     "title": "Case list of QApp, in Russian",
+     "url": "https://qapp.tech/cases"
+    }
+   ]
   },
   "industrial-bank": {
    "checked": "2026-12-09",
@@ -724,16 +719,16 @@
    ]
   },
   "kb-financial": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. Korean press reports two KB Kookmin Bank agreements in 2026: a memorandum with Aton on 4 June to verify post-quantum authentication in the KB Star Banking app, and joint research with Keypair signed 31 July. Both are research and validation, and we could not find the bank's own press release, so this stays a review note until a kbfg.com page is found.",
+   "checked": "2026-12-24",
+   "note": "The group's 2025 data book, published in August 2026, sets a task for 2027 to build the ability to respond with new security technology such as quantum security. It does not name post-quantum cryptography or a migration. Korean press reported on 9 December 2026 that KB Kookmin Bank finished a proof of concept in November for signatures, one time passwords, the secure keypad and encryption. We found no release of the bank about it, so this stays a note.",
    "leads": [
     {
-     "title": "Hankyung: KB Kookmin Bank signs agreement with Aton to verify post-quantum authentication (Korean)",
-     "url": "https://www.hankyung.com/amp/202606059296P"
+     "title": "KB Financial Group sustainability data book 2025, in Korean",
+     "url": "https://www.kbfg.com/common/jsp/fileDownUtil.jsp?filepath=/data/esg/sustainability/2025%20KB%EA%B8%88%EC%9C%B5%EA%B7%B8%EB%A3%B9%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%81.pdf"
     },
     {
-     "title": "ETNews: KB Kookmin Bank and Keypair joint research on post-quantum cryptography (Korean)",
-     "url": "https://m.etnews.com/20260803000338"
+     "title": "Segye Ilbo, 9 December 2026, in Korean",
+     "url": "https://www.segye.com/newsView/20261209501845"
     }
    ]
   },
@@ -778,19 +773,32 @@
    "leads": []
   },
   "shinhan": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. A Toshiba and KT press release from 2024 describes a hybrid quantum secure communication demonstration at Shinhan Bank that combined key distribution with post-quantum cryptography on homepage login. It is a vendor release about a demonstration, and we found no Shinhan page of its own, so this stays a note.",
+   "checked": "2026-12-24",
+   "note": "Korean press reported on 11 December 2026 that Shinhan Bank is considering an earlier start for post-quantum cryptography, with dates and scope to be set after more tests. A release of Toshiba and KT from 2024 describes a demonstration at the bank. We found no page of the bank itself.",
    "leads": [
     {
-     "title": "Toshiba and KT demonstration with Shinhan Bank",
+     "title": "Asia Today, 11 December 2026, in Korean",
+     "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261211010004783"
+    },
+    {
+     "title": "Toshiba and KT press release, 2024",
      "url": "https://asia.toshiba.com/wp-content/uploads/2024/04/English_KT-and-Shinhan-Bank-Press-Release_v.7_FINAL.pdf"
     }
    ]
   },
   "hana-financial-group": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Hana statement about post-quantum work. South Korea's science ministry has widened its post-quantum pilots to finance, which is context for the sector.",
-   "leads": []
+   "checked": "2026-12-24",
+   "note": "Korean press reported on 10 December 2026 that the Hana Pay app of Hana Card was the finance case in a government pilot, with post-quantum key exchange at login and post-quantum signatures. It ran in a development environment and not in the service that customers use. We found no statement of the group itself.",
+   "leads": [
+    {
+     "title": "Byline Network, 10 December 2026, in Korean",
+     "url": "https://byline.network/2026/12/10-764/"
+    },
+    {
+     "title": "Segye Ilbo, 9 December 2026, in Korean",
+     "url": "https://www.segye.com/newsView/20261209501845"
+    }
+   ]
   },
   "nomura": {
    "checked": "2026-12-09",
@@ -947,12 +955,12 @@
    "leads": []
   },
   "bse-india": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no BSE statement about post-quantum work. SEBI, the market regulator, has spoken about post-quantum readiness for capital markets, which is guidance to others.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of BSE about post-quantum work in our search of 9 December 2026. SEBI, the market regulator, says that it told the firms it supervises to keep an inventory of their cryptography and to assess post-quantum options. That is a rule for others.",
    "leads": [
     {
-     "title": "India Department of Science and Technology task force report on post-quantum migration",
-     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
+     "title": "SEBI annual report 2025-26, chapter 9",
+     "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
     }
    ]
   },
@@ -977,11 +985,11 @@
    ]
   },
   "raiffeisen-bank-international": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. A project page of Raiffeisenbank Czech Republic describes work on IT resilience and on the bank's preparedness for quantum threats, and links it to a group level cryptology competence centre. It is a subsidiary page with no migration steps, so Raiffeisen Bank International stays unrated.",
+   "checked": "2026-12-24",
+   "note": "A page of its Czech subsidiary Raiffeisenbank describes a project with European Union money. Its results include an analysis of what quantum readiness requires and a plan for preparedness against quantum threats. The page covers the subsidiary and gives no migration steps, so the group keeps the default.",
    "leads": [
     {
-     "title": "Raiffeisenbank Czech Republic project description",
+     "title": "Project SafebyRaiffeisen",
      "url": "https://www.rb.cz/en/about-us/safebyraiffeisen"
     }
    ]
@@ -1002,49 +1010,32 @@
    "leads": []
   },
   "woori-financial-group": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Woori statement about post-quantum work in English language sources. A Korean language check is still open.",
-   "leads": []
-  },
-  "punjab-national-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. Press reports that Punjab National Bank, with IIT Kanpur, set a hackathon theme of quantum proof systems for public facing applications in 2026. A hackathon theme is not a migration programme, and we found no bank page. India's government has directed public sector banks to study quantum resistant encryption, which is guidance to others.",
+   "checked": "2026-12-24",
+   "note": "Korean press reported on 9 December 2026 that Woori Bank is reviewing post-quantum products and plans checks and a trial in 2027. We found no statement of the group itself.",
    "leads": [
     {
-     "title": "India Department of Science and Technology task force report on post-quantum migration",
-     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
-    },
-    {
-     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
-     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+     "title": "Segye Ilbo, 9 December 2026, in Korean",
+     "url": "https://www.segye.com/newsView/20261209501845"
     }
    ]
   },
   "bank-of-baroda": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Bank of Baroda statement about post-quantum work. A vendor commented on the bank's data breach and quantum safe encryption, which is not the bank's plan.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Bank of Baroda about post-quantum work in our search of 9 December 2026. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
    "leads": [
     {
-     "title": "India Department of Science and Technology task force report on post-quantum migration",
-     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
-    },
-    {
-     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
-     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
     }
    ]
   },
   "union-bank-of-india": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Union Bank of India statement about post-quantum work. India's government has directed public sector banks to study quantum resistant encryption, which is guidance to others.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Union Bank of India about post-quantum work in our search of 9 December 2026. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
    "leads": [
     {
-     "title": "India Department of Science and Technology task force report on post-quantum migration",
-     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf"
-    },
-    {
-     "title": "RBI Innovation Hub white paper on securing Indian banks against quantum computing",
-     "url": "https://rbihub.in/wp-content/uploads/2024/12/RBIH-Whitepaper-Securing-Indian-Banks-in-the-Age-of-Quantum-Computing.pdf"
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
     }
    ]
   },
@@ -1069,12 +1060,12 @@
    "leads": []
   },
   "riyad-bank": {
-   "checked": "2026-12-09",
-   "note": "Searched on 9 December 2026. We found no Riyad Bank statement about post-quantum work. The Saudi Central Bank circular on quantum risk applies to Saudi banks as reported by third parties, and we have not read it.",
+   "checked": "2026-12-24",
+   "note": "We found no statement of Riyad Bank about post-quantum work in our search of 9 December 2026. The Saudi Central Bank's circular of 27 August 2026 tells the firms it supervises to list their cryptographic assets by the end of 2026 and to assess their quantum risk by the end of March 2027, which is a rule and not evidence of a plan.",
    "leads": [
     {
-     "title": "Saudi Central Bank circular on quantum risk, reported by PostQuantum.com",
-     "url": "https://postquantum.com/security-pqc/sama-quantum-circular-inventory/"
+     "title": "Circular 482021280, SAMA rulebook",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
     }
    ]
   },
@@ -1377,6 +1368,198 @@
     {
      "title": "Manual de Segurança do SFN, Volume II: Segurança do Pix, versão 6.01",
      "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.II%20-%20v6.01.pdf"
+    }
+   ]
+  },
+  "upbit-dunamu": {
+   "checked": "2026-12-24",
+   "note": "Korean press reported on 11 December 2026 that Upbit moved the bitcoin in its own cold wallets to new addresses, as a precaution against quantum attacks on public keys. That lowers exposure and is not a move to post-quantum signatures. Two days earlier Dunamu told Byline Network that it follows the technology and reviews options. We found no migration plan.",
+   "leads": [
+    {
+     "title": "Herald Business, 11 December 2026, in Korean",
+     "url": "https://biz.heraldcorp.com/article/10967218"
+    },
+    {
+     "title": "Byline Network, 9 December 2026, in Korean",
+     "url": "https://byline.network/2026/12/1209-5/"
+    }
+   ]
+  },
+  "coinone": {
+   "checked": "2026-12-24",
+   "note": "Korean press reported on 9 December 2026 that Coinone is reviewing post-quantum products, runs an internal review for a pilot, and looks at ways to limit the exposure of public keys. We found no statement of the company itself.",
+   "leads": [
+    {
+     "title": "Byline Network, 9 December 2026, in Korean",
+     "url": "https://byline.network/2026/12/1209-5/"
+    }
+   ]
+  },
+  "bank-of-korea": {
+   "checked": "2026-12-24",
+   "note": "The Financial Stability Report of December 2026 asks the financial sector for a plan to move to post-quantum cryptography, with shared certificates, market infrastructure and common suppliers first. That is advice to the sector. We found no plan for the central bank's own systems.",
+   "leads": [
+    {
+     "title": "Financial Stability Report, December 2026, in Korean",
+     "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?nttId=11068125&menuNo=200690"
+    }
+   ]
+  },
+  "bank-of-japan": {
+   "checked": "2026-12-24",
+   "note": "The research institute of the Bank of Japan published a paper in April 2026 about moving finance to quantum-resistant systems. It says that it holds the views of its author and not those of the Bank. We found no plan for the Bank's own systems.",
+   "leads": [
+    {
+     "title": "IMES paper, April 2026, in Japanese",
+     "url": "https://www.imes.boj.or.jp/research/papers/japanese/kk45-2.pdf"
+    }
+   ]
+  },
+  "rabobank": {
+   "checked": "2026-12-24",
+   "note": "The annual report for 2025 names quantum computing as a risk to today's encryption and gives no migration plan.",
+   "leads": [
+    {
+     "title": "Annual report 2025",
+     "url": "https://a.storyblok.com/f/329380/x/61fa862992/rabobank-annual-report-2025.pdf"
+    }
+   ]
+  },
+  "ecb": {
+   "checked": "2026-12-24",
+   "note": "The supervisory arm of the ECB said on 9 December 2026 that banks should already be writing roadmaps for post-quantum cryptography, and its priorities of 19 November say that it will check how prepared they are. Both are about the banks it supervises. We found no plan for the ECB's own systems.",
+   "leads": [
+    {
+     "title": "Speech of 9 December 2026",
+     "url": "https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html"
+    },
+    {
+     "title": "Supervisory priorities, 19 November 2026",
+     "url": "https://www.bankingsupervision.europa.eu/press/pr/date/2026/html/ssm.pr261119~4cb883c88e.en.html"
+    }
+   ]
+  },
+  "rba": {
+   "checked": "2026-12-24",
+   "note": "On 9 December 2026 the Reserve Bank of Australia urged the payments industry to put post-quantum upgrades first, and said that it will not consult on rules for now. That is advice to others. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Cryptography in the payments system",
+     "url": "https://www.rba.gov.au/payments-and-infrastructure/regulatory-reviews/review-of-payments-system-regulation-2026/issues-prioritisation/cryptography-in-the-payments-system.html"
+    }
+   ]
+  },
+  "uob": {
+   "checked": "2026-12-24",
+   "note": "United Overseas Bank took part in a trial of quantum key distribution with the Monetary Authority of Singapore, reported on 29 September 2025. Quantum key distribution is not post-quantum cryptography, and the release does not credit the bank with a post-quantum test, so this is a note.",
+   "leads": [
+    {
+     "title": "MAS media release, 29 September 2025",
+     "url": "https://www.mas.gov.sg/news/media-releases/2025/mas-and-industry-partners-publish-technical-report-on-proof-of-concept-sandbox"
+    }
+   ]
+  },
+  "bank-of-india": {
+   "checked": "2026-12-24",
+   "note": "Bank of India signed an agreement on 22 October 2026 with C-DAC, a government research centre, to explore quantum-safe technology and run proofs of concept in a sandbox. An agreement to explore is not a migration plan, and no test has been reported yet.",
+   "leads": [
+    {
+     "title": "Press Information Bureau, 22 October 2026",
+     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2327274&reg=3&lang=1"
+    }
+   ]
+  },
+  "saudi-central-bank": {
+   "checked": "2026-12-24",
+   "note": "A circular of 27 August 2026 tells the firms it supervises to identify and classify their cryptographic assets by the end of 2026 and to assess their quantum risk by the end of March 2027. That is a rule for others. We found no plan for the central bank's own systems.",
+   "leads": [
+    {
+     "title": "Circular 482021280, SAMA rulebook",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
+    }
+   ]
+  },
+  "cbuae": {
+   "checked": "2026-12-24",
+   "note": "On 11 December 2026 the Central Bank of the UAE and the UAE Cyber Security Council started a post-quantum initiative for the financial institutions it regulates. The first phase is an inventory and a risk assessment, with no end date. That covers others, and we found no plan for the central bank's own systems.",
+   "leads": [
+    {
+     "title": "Announcement of 11 December 2026",
+     "url": "https://centralbank.ae/media/n1ccennm/cbuae-and-uae-csc-strengthen-financial-sector-readiness-for-post-quantum-cryptography-en.pdf"
+    }
+   ]
+  },
+  "bank-of-russia": {
+   "checked": "2026-12-24",
+   "note": "Its fintech strategy for 2025 to 2027 calls quantum and post-quantum encryption a promising direction and says that it will keep studying them. It sets no migration plan.",
+   "leads": [
+    {
+     "title": "Fintech strategy for 2025 to 2027, in Russian",
+     "url": "https://www.cbr.ru/Content/Document/File/166399/onfintech_2025-27.pdf"
+    }
+   ]
+  },
+  "central-bank-of-jordan": {
+   "checked": "2026-12-24",
+   "note": "The state news agency Petra reported on 4 January 2026 that the Central Bank of Jordan issued a roadmap for banks and other financial institutions to move to quantum-resistant encryption. That is a rule for others. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Petra, 4 January 2026, in Arabic",
+     "url": "https://www.petra.gov.jo/Include/InnerPage.jsp?ID=336347&lang=ar&name=news"
+    }
+   ]
+  },
+  "abu-dhabi-global-market": {
+   "checked": "2026-12-24",
+   "note": "Abu Dhabi Global Market hosts a test network for quantum key distribution, announced in August 2025. In August 2026 it was named as an observer of a pilot of wallets with ML-DSA-65 run by others. Neither is a plan for its own systems.",
+   "leads": [
+    {
+     "title": "Announcement of 25 August 2025",
+     "url": "https://www.adgm.com/media/announcements/adgm-and-adgm-academy-team-up-with-tii-hub71-and-aspire-to-launch-uaes-first-quantum-secure-communications-testbed"
+    },
+    {
+     "title": "Release of 24 August 2026",
+     "url": "https://www.aap.com.au/aapreleases/cision20260823ae31125/"
+    }
+   ]
+  },
+  "nh-nonghyup-bank": {
+   "checked": "2026-12-24",
+   "note": "The security firm Finger said on 21 December 2026 that it will test post-quantum security with the bank for its online channels. We found no statement of the bank itself.",
+   "leads": [
+    {
+     "title": "ETNews, 21 December 2026, in Korean",
+     "url": "https://m.etnews.com/20261221000220"
+    }
+   ]
+  },
+  "industrial-bank-of-korea": {
+   "checked": "2026-12-24",
+   "note": "Korean press reported in December 2025 that the bank finished a proof of concept with Korea Quantum Computing, as a check before use in real systems. The source is an announcement of the vendor, and we found no statement of the bank itself.",
+   "leads": [
+    {
+     "title": "Byline Network, 9 December 2025, in Korean",
+     "url": "https://byline.network/2025/12/9-358/"
+    }
+   ]
+  },
+  "kftc": {
+   "checked": "2026-12-24",
+   "note": "Korean press reported on 10 December 2026 that the test certificate system of KFTC, the clearing house for Korean payments, issued certificates for a government pilot of post-quantum signatures. We found no statement of KFTC itself.",
+   "leads": [
+    {
+     "title": "Byline Network, 10 December 2026, in Korean",
+     "url": "https://byline.network/2026/12/10-764/"
+    }
+   ]
+  },
+  "investec": {
+   "checked": "2026-12-24",
+   "note": "News24 reported on 14 December 2026 that Investec now plans to move to post-quantum cryptography in six to 12 months, instead of three to five years. Only the start of the article is public, and we found no document of the bank that says so. One would be enough for a stage.",
+   "leads": [
+    {
+     "title": "News24, 14 December 2026",
+     "url": "https://www.news24.com/business/tech/encryption-threat-spooks-sa-banks-investec-cuts-deadline-to-become-quantum-proof-to-1-yr-20261214/"
     }
    ]
   }

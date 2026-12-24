@@ -1474,14 +1474,17 @@
    "name": "Banco Santander",
    "sector": "bank",
    "country": "Spain",
-   "stage": 1,
+   "stage": 2,
    "status": "primary",
-   "basis": "Santander says its Quantum Threat Group defined the Santander Quantum Threat Program in 2022, a long term roadmap to move to quantum safe cryptography, and that it built Cryptobom Forge to inventory vulnerable cryptography. It founded and chairs the Quantum Safe Financial Forum. No deployment is disclosed.",
+   "basis": "Staff of Santander Digital Services co-wrote a paper of 14 April 2026 on a test over a real network of the bank. Five nodes set up keys with ML-KEM-1024, and two of them, in the bank's private cloud in Spain and Mexico, used post-quantum links alone. The other three also used quantum key distribution, which does not count here. Santander's own site says that it set up its Quantum Threat Program in 2022 as a long term roadmap. No date is given for wider use, and signatures were not part of the test. A documented test with post-quantum algorithms is stage 2.",
    "sources": [
-    "https://www.santander.com/en/stories/the-future-for-customer-data-security-post-quantum-cryptography",
-    "https://www.santander.com/en/press-room/press-releases/2025/02/santander-commitment-to-cybersecurity-in-a-post-quantum-cryptography-world"
+    "https://arxiv.org/pdf/2604.12985",
+    "https://www.santander.com/en/stories/the-future-for-customer-data-security-post-quantum-cryptography"
    ],
-   "headline": "Quantum Threat Program defined in 2022, with its own tool to inventory vulnerable cryptography"
+   "headline": "Tested ML-KEM links between its data centres in Spain and Mexico, paper of April 2026",
+   "why": "A paper co-written by Santander staff documents a test of ML-KEM links on its own network, which lifts it from stage 1 to 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot"
   },
   {
    "id": "mastercard",
@@ -1994,19 +1997,33 @@
    "name": "Intesa Sanpaolo",
    "sector": "bank",
    "country": "Italy",
-   "stage": 1,
+   "stage": 2,
    "status": "primary",
-   "basis": "Agreed in February 2023 to protect its data with the quantum safe cryptography of IBM z16 mainframes as a foundation to start future proofing its systems, applications and data. Wider migration status is not disclosed.",
+   "basis": "IBM wrote on 13 August 2024 that Intesa Sanpaolo ran experiments with two post-quantum algorithms in a test environment, with an IBM toolset, to work out what wider use would need. In February 2023 the bank agreed to protect its data with the quantum-safe cryptography of IBM z16 mainframes. We found no plan with dates and no statement of live use from the bank itself. A test described by the partner that ran it with the bank is stage 2. A statement of use in production would move it to stage 3.",
    "sources": [
+    "https://research.ibm.com/blog/nist-pqc-standards",
     "https://group.intesasanpaolo.com/en/newsroom/press-releases/2023/02/intesa-sanpaolo--agreement-with-ibm-for-an-innovative-technology"
    ],
-   "headline": "Agreed in 2023 to protect its data with quantum-safe cryptography on IBM z16 mainframes"
+   "headline": "Ran experiments with two post-quantum algorithms in a test environment, IBM wrote in August 2024",
+   "why": "IBM documents that Intesa Sanpaolo tested two post-quantum algorithms, which lifts it from stage 1 to 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot"
   },
   {
    "id": "commerzbank",
    "name": "Commerzbank",
    "sector": "bank",
-   "country": "Germany"
+   "country": "Germany",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Commerzbank advertises on its own careers site for a senior specialist in Prague who will be the central contact for risks from quantum computing and for the move to post-quantum cryptography, including readiness to migrate. The role covers assessments of cryptographic assets and of suppliers, and sits in the group function that oversees technology risk. The advertisement gives no plan, dates or systems, and we found no other statement of the bank. A post-quantum migration role on the bank's own careers site is stage 1. A documented test would move it to stage 2.",
+   "headline": "Hiring a central contact for the move to post-quantum cryptography, October 2026",
+   "why": "Commerzbank is hiring a specialist to be the contact for its post-quantum move, which is stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "careers",
+   "sources": [
+    "https://jobs.commerzbank.com/index.php?ac=jobad&id=62748"
+   ]
   },
   {
    "id": "lloyds",
@@ -2068,7 +2085,17 @@
    "id": "westpac",
    "name": "Westpac",
    "sector": "bank",
-   "country": "Australia"
+   "country": "Australia",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Westpac's chief executive told shareholders on 16 December 2026 that the bank will be ready with post-quantum encryption for all of its external facing systems by the end of March 2027. Internal systems would follow in the next six to 12 months. The chief executive called that about three years earlier than many expected. The bank published the transcript itself. It names no algorithms and does not say what is live today. A dated commitment is stage 1. A statement that the first systems are live would move it to stage 3.",
+   "headline": "Aims to have post-quantum encryption on external systems by the end of March 2027",
+   "why": "Westpac committed at its annual meeting to post-quantum encryption on external systems by March 2027, which is stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "statement",
+   "sources": [
+    "https://www.westpac.com.au/content/dam/public/wbc/documents/pdf/aw/ic/wbc_AGM_161226_transcript.pdf"
+   ]
   },
   {
    "id": "anz",
@@ -2080,7 +2107,17 @@
    "id": "nab",
    "name": "National Australia Bank",
    "sector": "bank",
-   "country": "Australia"
+   "country": "Australia",
+   "stage": 1,
+   "status": "primary",
+   "basis": "National Australia Bank told the Reserve Bank of Australia in August 2026 that it has an active focus on being ready for post-quantum cryptography. Its internal standards already recognise ML-KEM, ML-DSA and SLH-DSA. It lists the work as finding where vulnerable algorithms are used, putting data with a long life and critical payment services first, and working with suppliers on their plans. It gives no dates and describes no test or live use. Standards and named work for its own systems are stage 1. A documented test would move it to stage 2.",
+   "headline": "Its internal standards already recognise ML-KEM, ML-DSA and SLH-DSA, August 2026",
+   "why": "NAB told the Reserve Bank of Australia what its own post-quantum work covers, which is stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "statement",
+   "sources": [
+    "https://www.rba.gov.au/payments-and-infrastructure/regulatory-reviews/review-of-payments-system-regulation-2026/2026-06/submissions/pdf/national-australia-bank.pdf"
+   ]
   },
   {
    "id": "dbs",
@@ -2660,7 +2697,18 @@
    "id": "bank-of-thailand",
    "name": "Bank of Thailand",
    "sector": "central_bank",
-   "country": "Thailand"
+   "country": "Thailand",
+   "stage": 2,
+   "status": "primary",
+   "basis": "The Bank of Thailand says it is making an inventory of its cryptography, building a central service that lets algorithms be changed in one place, and running an experiment that replaces the algorithms of its bond market system. Its consultation of 20 July 2026 on the new BAHTNET, the country's high value payment system, says that post-quantum cryptography will be built in from day one, with a published roadmap that targets 2030. A report on the trial is marked as coming soon. A test on one of its own systems is stage 2. Live use would move it to stage 3.",
+   "headline": "Tests new algorithms on its bond market system and plans them in the new BAHTNET from day one",
+   "why": "The Bank of Thailand describes an experiment on its bond market system and a 2030 target, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.bot.or.th/en/financial-innovation/digital-finance/central-bank-digital-currency-tokenization-emerging-payment-technologies/emerging-payment-technologies.html",
+    "https://www.bot.or.th/content/dam/bot/documents/th/our-roles/payment-systems/regulations-announcements/bahtnet-modernization-consultation-paper/Response%20Form%20to%20the%20Consultation%20Paper_072026.pdf"
+   ]
   },
   {
    "id": "banco-de-portugal",
@@ -2929,11 +2977,14 @@
    "country": "South Korea",
    "stage": 1,
    "status": "secondary",
-   "basis": "Reported to have signed an agreement with the security firm Aton in February 2026 to apply a post-quantum security system, based on NIST selected algorithms, across its platform, including wallet management and user authentication. Bithumb’s own announcement is still to be located.",
+   "basis": "Korean press reports that Bithumb signed an agreement with the security firm Aton in February 2026 and plans to bring in post-quantum protection step by step, across input, login, transfer and storage. In a notice of 11 December 2026 it said that it is moving the bitcoin in its cold wallets to new addresses by the end of January 2027, as a precaution against quantum attacks. That lowers exposure and is not a migration. We have not read a page of Bithumb itself, so the status is secondary.",
    "sources": [
-    "https://www.digitaltoday.co.kr/en/view/4171/bithumb-to-introduce-post-quantum-cryptography-security-system-with-aton"
+    "https://www.digitaltoday.co.kr/en/view/4171/bithumb-to-introduce-post-quantum-cryptography-security-system-with-aton",
+    "https://byline.network/2026/12/1209-5/",
+    "https://biz.heraldcorp.com/article/10967218"
    ],
-   "headline": "Reported to have signed with Aton in February 2026 for a platform-wide post-quantum system"
+   "headline": "Reported to plan post-quantum protection in steps with Aton, no date given",
+   "checked": "2026-12-24"
   },
   {
    "id": "bitfinex",
@@ -3179,7 +3230,17 @@
    "id": "siam-commercial-bank",
    "name": "Siam Commercial Bank",
    "sector": "bank",
-   "country": "Thailand"
+   "country": "Thailand",
+   "stage": 1,
+   "status": "primary",
+   "basis": "SCBX, the parent of Siam Commercial Bank, said on 12 November 2026 that the group has begun to move the systems that protect customer data and payments to quantum-safe security. The statement came with its second report on quantum technology. It does not name the bank, the systems, the algorithms or a date, and it describes no test. A group statement that the move has begun is stage 1. Details of a test or of live use would move it up.",
+   "headline": "Its parent SCBX says the move to quantum-safe systems for data and payments has begun",
+   "why": "SCBX said that its group has begun to move data and payment systems to quantum-safe security, which is stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "statement",
+   "sources": [
+    "https://www.scbx.com/en/news/unveils-quantum-outlook-2026/"
+   ]
   },
   {
    "id": "vietcombank",
@@ -3504,7 +3565,17 @@
    "id": "moscow-exchange",
    "name": "Moscow Exchange",
    "sector": "market_infra",
-   "country": "Russia"
+   "country": "Russia",
+   "stage": 2,
+   "status": "primary",
+   "basis": "A named innovation manager of Moscow Exchange says in a report by Association FinTech of September 2025 that the exchange's innovation lab ran a pilot with the firm QApp. The report describes a tunnel with quantum-resistant encryption between two sites of the exchange that carried backup copies of its data. We could not open the exchange's own site to look for a release. Trading, clearing and signatures are not covered. A pilot described by the exchange's own staff is stage 2.",
+   "headline": "Piloted a quantum-resistant tunnel for backups between two of its sites, reported in September 2025",
+   "why": "Moscow Exchange staff describe a pilot of a quantum-resistant tunnel between two sites, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.fintechru.org/~Xr4BN"
+   ]
   },
   {
    "id": "taiwan-stock-exchange",
@@ -3785,7 +3856,17 @@
    "id": "punjab-national-bank",
    "name": "Punjab National Bank",
    "sector": "bank",
-   "country": "India"
+   "country": "India",
+   "stage": 3,
+   "status": "primary",
+   "basis": "Punjab National Bank told analysts on 16 October 2026 that it has deployed quantum-safe encryption in 246 of its customer facing applications, based on a framework from NIST. The transcript was filed with the stock exchanges on 23 October. The bank names no algorithm and gives no detail about where the encryption sits. Later in the same meeting it called the work certified by NIST, which we could not confirm. This covers encryption of connections or data as far as we can tell, and not signatures. The bank's own statement of live use makes this stage 3. A technical description would make the record firmer.",
+   "headline": "Says quantum-safe encryption runs in 246 customer facing applications, October 2026",
+   "why": "Punjab National Bank told analysts that quantum-safe encryption is deployed in 246 customer facing applications.",
+   "checked": "2026-12-24",
+   "evidenceType": "production",
+   "sources": [
+    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ac32cf6e-c473-4125-a339-e18fab5ee8be.pdf"
+   ]
   },
   {
    "id": "bank-of-baroda",
@@ -4022,7 +4103,17 @@
    "id": "sebi",
    "name": "SEBI",
    "sector": "market_infra",
-   "country": "India"
+   "country": "India",
+   "stage": 1,
+   "status": "primary",
+   "basis": "SEBI, India's market regulator, says in its annual report for 2025-26 that it has built quantum readiness into the roadmap for its own technology, in three phases that run from discovery to observation to transformation. It gives no dates, systems or algorithms. The same chapter says that it told the firms it supervises to keep an inventory and to assess post-quantum cryptography, which is a rule for others and does not count here. A published roadmap for its own systems is stage 1.",
+   "headline": "Has quantum readiness in the roadmap for its own technology, in three phases without dates",
+   "why": "SEBI put quantum readiness into the roadmap for its own technology, which is stage 1.",
+   "checked": "2026-12-24",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2009.pdf"
+   ]
   },
   {
    "id": "npci-international",
@@ -4434,13 +4525,15 @@
    "country": "Japan",
    "stage": 2,
    "status": "primary",
-   "basis": "Daiwa Institute of Research, the research arm of Daiwa Securities Group, published a July 2026 report that the group ran a post-quantum cryptography proof of concept in the development environment of its online services and measured client and server overhead. A test that the group ran and describes itself makes this stage 2. The page gives no migration date, and production use would move it up.",
+   "basis": "Daiwa Institute of Research, the research arm of Daiwa Securities Group, reported in March and July 2026 that the group ran a post-quantum proof of concept in the development environment of its online services and measured the extra load on clients and servers. The March report says that its timelines are for reference and are not an official plan or deadline of the group. A test that the group ran and describes itself makes this stage 2. Use in production would move it up.",
    "sources": [
+    "https://www.dir.co.jp/report/technology/security/20260331_025651.pdf",
     "https://www.dir.co.jp/english/research/report/others/20260724_025909.html"
    ],
-   "headline": "Proof of concept in the development environment of its online services, reported in July 2026",
-   "why": "Daiwa's own proof of concept counts as a pilot under the rule applied to every firm, so it moves from stage 1 to 2.",
-   "evidenceType": "pilot"
+   "headline": "Proof of concept in the development environment of its online services, reported in 2026",
+   "why": "Daiwa's own proof of concept counts as a pilot under the rule applied to every firm, so it stands at stage 2.",
+   "evidenceType": "pilot",
+   "checked": "2026-12-24"
   },
   {
    "id": "kfw",
@@ -4512,7 +4605,17 @@
    "id": "gazprombank",
    "name": "Gazprombank",
    "sector": "bank",
-   "country": "Russia"
+   "country": "Russia",
+   "stage": 2,
+   "status": "primary",
+   "basis": "Gazprombank's press release of 14 February 2022 describes a pilot with the Russian firm QApp that put post-quantum protection on the direct connections between the bank and its corporate clients. The head of QApp called it the first test of its kind by a financial company in Russia. The release names no algorithm and does not say that the protection went into regular use. A pilot described by the bank itself is stage 2. A statement of live use would move it to stage 3.",
+   "headline": "Ran a pilot of post-quantum protection for its corporate client connections, February 2022",
+   "why": "Gazprombank describes its own pilot of post-quantum protection for client connections, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://www.gazprombank.ru/press/6718669/"
+   ]
   },
   {
    "id": "tinkoff-t-bank",
@@ -5603,7 +5706,18 @@
    "id": "mir",
    "name": "Mir",
    "sector": "payments",
-   "country": "Russia"
+   "country": "Russia",
+   "stage": 2,
+   "status": "primary",
+   "basis": "NSPK, the company that runs Mir, piloted post-quantum encryption for the exchange of documents with banks. QApp, the partner that ran the project, says that clearing data, transaction reports and dispute files were protected during the pilot, and dates its presentation to a forum in 2023. The pilot is marked as finished. It did not cover card payments themselves, and we read no page of NSPK about it. A pilot described by the partner that ran it is stage 2.",
+   "headline": "Its operator piloted post-quantum encryption for clearing files with banks in 2023",
+   "why": "The partner that ran it describes a pilot of post-quantum encryption at the operator of Mir, which is stage 2.",
+   "checked": "2026-12-24",
+   "evidenceType": "pilot",
+   "sources": [
+    "https://qapp.tech/cases/nspk",
+    "https://www.fintechru.org/~Xr4BN"
+   ]
   },
   {
    "id": "sbp",
@@ -6167,6 +6281,30 @@
     "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems.pdf",
     "https://www.nexigroup.com/en/media-relations/news/2025/07/post-quantum-computing/"
    ]
+  },
+  {
+   "id": "nh-nonghyup-bank",
+   "name": "NH NongHyup Bank",
+   "sector": "bank",
+   "country": "South Korea"
+  },
+  {
+   "id": "industrial-bank-of-korea",
+   "name": "Industrial Bank of Korea",
+   "sector": "bank",
+   "country": "South Korea"
+  },
+  {
+   "id": "kftc",
+   "name": "Korea Financial Telecommunications and Clearings Institute",
+   "sector": "payments",
+   "country": "South Korea"
+  },
+  {
+   "id": "investec",
+   "name": "Investec",
+   "sector": "bank",
+   "country": "South Africa"
   }
  ],
  "institutionAliases": {

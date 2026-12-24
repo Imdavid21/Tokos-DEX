@@ -916,6 +916,22 @@
   "nexi": {
    "domain": "nexigroup.com",
    "icon": "nexigroup.com"
+  },
+  "nh-nonghyup-bank": {
+   "domain": "nhbank.com",
+   "icon": "nhbank.com"
+  },
+  "industrial-bank-of-korea": {
+   "domain": "ibk.co.kr",
+   "icon": "ibk.co.kr"
+  },
+  "kftc": {
+   "domain": "kftc.or.kr",
+   "icon": "kftc.or.kr"
+  },
+  "investec": {
+   "domain": "investec.com",
+   "icon": "investec.com"
   }
  }
 }
