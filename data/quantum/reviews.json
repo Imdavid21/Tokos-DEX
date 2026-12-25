@@ -2881,6 +2881,718 @@
    "checked": "2026-12-24",
    "note": "Searched on 24 December 2026. We found no statement of Plin about post-quantum work.",
    "leads": []
+  },
+  "digital-x": {
+   "checked": "2026-12-25",
+   "note": "Several Korean outlets reported in December 2026 that Digital X, formerly Korbit, uses post-quantum encryption between customers and the exchange, and plans to extend it to its internal servers in 2027. We found no notice of the company itself, and press reports alone do not set a grade here. Its own page would raise it.",
+   "leads": [
+    {
+     "title": "ETNews, 7 December 2026, in Korean",
+     "url": "https://www.etnews.com/20261207000277"
+    },
+    {
+     "title": "ZDNet Korea, 8 December 2026, in Korean",
+     "url": "https://zdnet.co.kr/view/?no=20261208104521"
+    }
+   ]
+  },
+  "coindcx": {
+   "checked": "2026-12-25",
+   "note": "CoinDCX published a post on post-quantum security and customer funds on 4 December 2026. We saw it only in a search preview because the page did not open for us, so it is not graded. The post needs to be read by a person.",
+   "leads": [
+    {
+     "title": "CoinDCX post, 4 December 2026",
+     "url": "https://coindcx.com/blog/coindcx-news/coindcx-on-post-quantum-security-and-your-funds"
+    }
+   ]
+  },
+  "sygnum": {
+   "checked": "2026-12-25",
+   "note": "Sygnum writes that its cold storage product Cryo is designed to adapt to post-quantum requirements. We saw this only in a search preview because its site did not open for us. A design meant to adapt is not a plan or a test. The page needs to be read by a person.",
+   "leads": [
+    {
+     "title": "Sygnum Cryo",
+     "url": "https://www.sygnum.com/digital-asset-banking/cold-storage-sygnum-cryo/"
+    },
+    {
+     "title": "Sygnum on quantum computing and crypto",
+     "url": "https://www.sygnum.com/research/digital-nuggets/digital-nugget-is-quantum-computing-a-real-threat-to-crypto/"
+    }
+   ]
+  },
+  "gate": {
+   "checked": "2026-12-25",
+   "note": "Its chief executive said on 7 December 2026 that Gate will spread the bitcoin in its cold wallets over new addresses, so that fewer public keys are exposed. That lowers the risk but is not a move to post-quantum cryptography. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "The Cryptonomist, 7 December 2026",
+     "url": "https://en.cryptonomist.ch/2026/12/07/bitcoin-quantum-security-3/"
+    }
+   ]
+  },
+  "uniswap-labs": {
+   "checked": "2026-12-25",
+   "note": "Uniswap said in December 2026 that it will support post-quantum accounts on Base from the first day. The accounts are the work of Base. It signed the letter of 9 December 2026 in which crypto firms commit to publish post-quantum roadmaps. A joint letter is a promise and not a plan. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Uniswap on X",
+     "url": "https://x.com/Uniswap/status/2133658827799048518"
+    },
+    {
+     "title": "Blockchain Association letter, 9 December 2026",
+     "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+    }
+   ]
+  },
+  "aave-labs": {
+   "checked": "2026-12-25",
+   "note": "It signed the letter of 9 December 2026 in which crypto firms commit to publish post-quantum roadmaps. A joint letter is a promise and not a plan. An outside researcher asked on the Aave forum on 22 December 2026 about its position and wrote that none is published. We found no answer from Aave Labs.",
+   "leads": [
+    {
+     "title": "Aave forum, 22 December 2026",
+     "url": "https://governance.aave.com/t/quantum-readiness-of-aave-5-questions-from-an-independent-researcher/26827"
+    },
+    {
+     "title": "Blockchain Association letter, 9 December 2026",
+     "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+    }
+   ]
+  },
+  "galaxy-digital": {
+   "checked": "2026-12-25",
+   "note": "It signed the letter of 9 December 2026 in which crypto firms commit to publish post-quantum roadmaps. A joint letter is a promise and not a plan. Its research arm writes about how Bitcoin could move to new signatures. We found no plan for the custody and trading systems of Galaxy itself.",
+   "leads": [
+    {
+     "title": "Blockchain Association letter, 9 December 2026",
+     "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+    }
+   ]
+  },
+  "grayscale": {
+   "checked": "2026-12-25",
+   "note": "It signed the letter of 9 December 2026 in which crypto firms commit to publish post-quantum roadmaps. A joint letter is a promise and not a plan. Its research team published questions and answers on quantum risk to blockchains on 9 December 2026. That is research for investors. We found no plan for its own systems.",
+   "leads": [
+    {
+     "title": "Blockchain Association letter, 9 December 2026",
+     "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+    },
+    {
+     "title": "Grayscale Research, 9 December 2026",
+     "url": "https://www.grayscale.com/the-stack/digital-security-and-blockchains-a-q-and-a-with-grayscale-research"
+    }
+   ]
+  },
+  "crypto-com": {
+   "checked": "2026-12-25",
+   "note": "It signed the letter of 9 December 2026 in which crypto firms commit to publish post-quantum roadmaps. A joint letter is a promise and not a plan. It also has an explainer on post-quantum cryptography for readers. We found no plan for the exchange itself.",
+   "leads": [
+    {
+     "title": "Blockchain Association letter, 9 December 2026",
+     "url": "https://theblockchainassociation.org/api/media/file/Post-Quantum-Joint-Industry-Letter"
+    },
+    {
+     "title": "Crypto.com explainer",
+     "url": "https://crypto.com/en/crypto/learn/what-is-post-quantum-cryptography"
+    }
+   ]
+  },
+  "bitfinex": {
+   "checked": "2026-12-25",
+   "note": "Its blog explained in October 2025 how digital assets can defend against quantum computers. That is general advice. We found no plan, test or date for the exchange itself.",
+   "leads": [
+    {
+     "title": "Bitfinex blog, 31 October 2025",
+     "url": "https://blog.bitfinex.com/education/how-can-digital-assets-defend-against-quantum-computing/"
+    }
+   ]
+  },
+  "btcturk": {
+   "checked": "2026-12-25",
+   "note": "BtcTurk published an explainer on Bitcoin and quantum computers on 4 December 2026. It is written for readers and names no work on the exchange itself.",
+   "leads": [
+    {
+     "title": "BtcTurk, 4 December 2026, in Turkish",
+     "url": "https://bilgiplatformu.btcturk.com/genel/kuantum-korkusu-ve-gercekler-bitcoin-icin-tehlike-var-mi/"
+    }
+   ]
+  },
+  "bitcoin-suisse": {
+   "checked": "2026-12-25",
+   "note": "A member of its staff wrote for finews about Bitcoin and quantum computers. That is an opinion piece. We found no statement about post-quantum work on the custody of Bitcoin Suisse.",
+   "leads": [
+    {
+     "title": "finews",
+     "url": "https://www.finews.com/news/english-news/71995-quant-computing-bitcoin-s-quantum-problem-wolfgang-amadeus-vitale-bitcoin-suisse"
+    }
+   ]
+  },
+  "bitpanda": {
+   "checked": "2026-12-25",
+   "note": "Its blog has an article on whether quantum computers will destroy blockchains. That is an explainer. We found no plan for the systems of Bitpanda.",
+   "leads": [
+    {
+     "title": "Bitpanda blog",
+     "url": "https://blog.bitpanda.com/en/bitpanda-mythbusters-will-quantum-computing-destroy-blockchain"
+    }
+   ]
+  },
+  "bitbank": {
+   "checked": "2026-12-25",
+   "note": "Its magazine explained on 13 August 2026 how Bitcoin can prepare for quantum computers. That is written for readers. We found no plan for the exchange itself.",
+   "leads": [
+    {
+     "title": "bitbank plus, 13 August 2026, in Japanese",
+     "url": "https://bitbank.cc/knowledge/column/article/bitcoin-quantum-computing-measures"
+    }
+   ]
+  },
+  "sbi-vc-trade": {
+   "checked": "2026-12-25",
+   "note": "One of its market reports covers quantum computers and Bitcoin. That is market comment. We found no plan for the exchange itself.",
+   "leads": [
+    {
+     "title": "SBI VC Trade market report, in Japanese",
+     "url": "https://www.sbivc.co.jp/market-report/o_h9jnxn4qeq"
+    }
+   ]
+  },
+  "binance-japan": {
+   "checked": "2026-12-25",
+   "note": "Binance published a post-quantum roadmap on 17 December 2026. The reports about it do not name the Japanese company, and we found no statement of Binance Japan itself.",
+   "leads": [
+    {
+     "title": "JinaCoin on the Binance roadmap, in Japanese",
+     "url": "https://jinacoin.ne.jp/binance-post-quantum-20261218/"
+    }
+   ]
+  },
+  "bitstamp": {
+   "checked": "2026-12-25",
+   "note": "Bitstamp belongs to Robinhood, which has a plan for the coins that it holds. The reports about that plan do not name Bitstamp, and we found no statement of Bitstamp itself.",
+   "leads": [
+    {
+     "title": "Coin Turk on the Robinhood plan",
+     "url": "https://en.coin-turk.com/robinhood-to-upgrade-bitcoin-and-ethereum-security-sets-march-2027-deadline/"
+    }
+   ]
+  },
+  "bitoasis": {
+   "checked": "2026-12-25",
+   "note": "BitOasis belongs to CoinDCX, which published a post on the subject on 4 December 2026. We found no statement of BitOasis itself.",
+   "leads": []
+  },
+  "coinhako": {
+   "checked": "2026-12-25",
+   "note": "SBI Holdings bought a majority of Coinhako in July 2026. A search of the Coinhako site on 25 December 2026 found pages on cold storage and none on post-quantum work.",
+   "leads": [
+    {
+     "title": "Coinhako notice",
+     "url": "https://blog.coinhako.com/notice-regarding-the-acquisition-of-coinhako-a-leading-singapore-crypto-asset-platform-as-a-consolidated-subsidiary/"
+    }
+   ]
+  },
+  "central-bank-of-egypt": {
+   "checked": "2026-12-25",
+   "note": "The bank launched the second edition of its cybersecurity framework on 6 December 2026. It asks the firms that the bank supervises to list their cryptography, assess their exposure to quantum computers and plan a change. We read reports about it and not the text. It is a rule for others, and we found no plan for the systems of the bank.",
+   "leads": [
+    {
+     "title": "CEA Digital Law on the framework",
+     "url": "https://ceadigilaw.org/en/blog/egypt-central-bank-grades-supervision-cyber-risk/"
+    },
+    {
+     "title": "TechBuild.Africa, 24 December 2026",
+     "url": "https://techbuild.africa/egypt-quantum-safe-encryptionrules-banks-nigeria/"
+    }
+   ]
+  },
+  "bank-of-ghana": {
+   "checked": "2026-12-25",
+   "note": "Its cyber security directive of 2026 tells the firms it supervises to follow advances in breaking codes, quantum ones included, and to update their algorithms. That is a rule for others. We found no plan for the systems of the bank itself.",
+   "leads": [
+    {
+     "title": "Cyber and Information Security Directive 2026",
+     "url": "https://www.bog.gov.gh/wp-content/uploads/2020/06/Cyber-Information-Security-Directive-2026.pdf"
+    }
+   ]
+  },
+  "pboc": {
+   "checked": "2026-12-25",
+   "note": "A deputy governor wrote in December 2025 that the systems of the digital yuan must keep up with post-quantum cryptography. That names a trend to follow and no work or date. The research institute of the bank led the drafting of a guide for commercial banks, published on 17 April 2026. That is guidance for others.",
+   "leads": [
+    {
+     "title": "Sina Finance, 29 December 2025, in Chinese",
+     "url": "https://finance.sina.com.cn/jjxw/2025-12-29/doc-inhemiuy5060256.shtml"
+    },
+    {
+     "title": "Xinhua Daily, 17 April 2026, in Chinese",
+     "url": "https://www.xhby.net/content/s69e20453e4b0bea6a5ad2ce2.html"
+    }
+   ]
+  },
+  "bank-negara-malaysia": {
+   "checked": "2026-12-25",
+   "note": "Its technology risk policy tells the firms it supervises to watch developments such as quantum computing and to set a roadmap for system migration. We read a summary because the document did not open for us. It is a rule for others, and we found no plan for the systems of the bank itself.",
+   "leads": [
+    {
+     "title": "PQC Security on Malaysia",
+     "url": "https://pqc-security.org/countries/malaysia"
+    }
+   ]
+  },
+  "central-bank-of-kuwait": {
+   "checked": "2026-12-25",
+   "note": "A security vendor writes that the framework of the bank, in force since 3 December 2025, tells the firms it supervises to write a quantum readiness strategy. We did not find the text of the framework. It is a rule for others, and we found no plan for the systems of the bank itself.",
+   "leads": [
+    {
+     "title": "O3 Security on Kuwait",
+     "url": "https://o3.security/compliance/kuwait-cbk-corf-post-quantum-cryptography"
+    }
+   ]
+  },
+  "central-bank-of-iceland": {
+   "checked": "2026-12-25",
+   "note": "The bank sent a letter to the firms it supervises in December 2026 about risks to encryption, and asked them to start or step up preparation for stronger methods. They must answer a list of questions by 22 January 2027. That is guidance for others. The notice does not describe work on the payment systems of the bank itself.",
+   "leads": [
+    {
+     "title": "Central Bank of Iceland, 15 December 2026, in Icelandic",
+     "url": "https://sedlabanki.is/frettir-og-utgefid-efni/grein/ahaetta-vegna-dulritunar-og-verndar-gagna"
+    }
+   ]
+  },
+  "bank-of-slovenia": {
+   "checked": "2026-12-25",
+   "note": "The bank told Lider.si in December 2026 that Slovenian banks have no special plan for the move to post-quantum encryption, and that it checks how they respond to new risks. The answers cover the banks it supervises. They do not describe work on the systems of the central bank itself.",
+   "leads": [
+    {
+     "title": "Lider.si, 8 December 2026, in Slovenian",
+     "url": "https://lider.si/banka-slovenije-pravi-da-banke-nimajo-posebnega-nacrta-prehoda-na-kvantno-odporno-sifriranje/"
+    }
+   ]
+  },
+  "central-bank-of-ireland": {
+   "checked": "2026-12-25",
+   "note": "Its innovation report for 2024 names quantum computing as a threat to cryptography. That is a general remark about the financial sector. We found no plan for the systems of the bank itself.",
+   "leads": [
+    {
+     "title": "Innovation Hub 2024 update",
+     "url": "https://www.centralbank.ie/docs/default-source/regulation/innovation-hub/innovation-hub-2024-update.pdf"
+    }
+   ]
+  },
+  "central-bank-of-turkey": {
+   "checked": "2026-12-25",
+   "note": "An article on the blog of the bank says that research on the digital lira should go on after launch, so that it can adapt to quantum computing. It names no work or date. The progress report on the second phase of the project does not mention quantum computers.",
+   "leads": [
+    {
+     "title": "Blog of the central bank, in Turkish",
+     "url": "https://tcmbblog.org/wps/wcm/connect/blog/tr/main+menu/analizler/dijital+turk+lirasi+fayda+ve+firsatlar"
+    }
+   ]
+  },
+  "bank-indonesia": {
+   "checked": "2026-12-25",
+   "note": "The national cyber agency has published a guide to post-quantum migration, and a national roadmap is in draft. We found no statement of Bank Indonesia about its own systems. Its paper on the digital rupiah did not open for us.",
+   "leads": [
+    {
+     "title": "PQC Security on Indonesia",
+     "url": "https://pqc-security.org/articles/indonesia-task-force-no-roadmap-yet"
+    }
+   ]
+  },
+  "central-bank-of-kenya": {
+   "checked": "2026-12-25",
+   "note": "A search preview shows the bank naming quantum computers as a risk to encryption in its supervision report for 2020, but the report no longer opens. A Kenyan news site cites a post-quantum strategy of the bank dated 20 March 2026. We did not find that document on the bank's own site, so it does not count here.",
+   "leads": [
+    {
+     "title": "Streamline Feed on Kenya",
+     "url": "https://streamlinefeed.co.ke/news/quantum-computing-algorithms-post-quantum-cryptography-kenya-2026"
+    }
+   ]
+  },
+  "bank-of-morocco": {
+   "checked": "2026-12-25",
+   "note": "We read its report of October 2026 on a central bank digital currency. It does not mention quantum computers. We found no other statement of the bank about post-quantum work.",
+   "leads": [
+    {
+     "title": "Report on a digital currency, October 2026, in French",
+     "url": "https://www.bkam.ma/fr/content/download/852055/9193624/file/MDBC_VF_Oct2026.pdf"
+    }
+   ]
+  },
+  "state-bank-of-vietnam": {
+   "checked": "2026-12-25",
+   "note": "The newspaper of the bank reported in July 2026 on a workshop about post-quantum standards for the banking sector. That is advice for banks. We found no plan for the systems of the central bank itself.",
+   "leads": [
+    {
+     "title": "Banking Times, 21 July 2026, in Vietnamese",
+     "url": "https://thoibaonganhang.vn/chuyen-doi-tieu-chuan-mat-ma-bao-ve-ha-tang-so-nganh-ngan-hang-truoc-ky-nguyen-hau-luong-tu-185202.html"
+    }
+   ]
+  },
+  "bangko-sentral-ng-pilipinas": {
+   "checked": "2026-12-25",
+   "note": "A columnist of The Manila Times wrote on 20 December 2026 that the bank had not yet published guidance on the move to post-quantum cryptography. Our own search did not find any either.",
+   "leads": [
+    {
+     "title": "The Manila Times, 20 December 2026",
+     "url": "https://www.manilatimes.net/2026/12/20/business/sunday-business-it/how-my-2026-ai-forecast-held-up/2494741"
+    }
+   ]
+  },
+  "central-bank-of-the-republic-of-china-taiwan": {
+   "checked": "2026-12-25",
+   "note": "The timetable for banks in Taiwan comes from another authority, the Financial Supervisory Commission, in a guide of June 2026. We found no plan for the systems of the central bank itself.",
+   "leads": [
+    {
+     "title": "MarkReadFintech, 5 December 2026, in Chinese",
+     "url": "https://www.markreadfintech.com/p/post-quantum-cryptography-migration-banks-taiwan"
+    }
+   ]
+  },
+  "bank-of-jamaica": {
+   "checked": "2026-12-25",
+   "note": "eCurrency, the supplier of the digital currency JAM-DEX, says that its design protects against attacks by quantum computers. That is a claim of the supplier. We found no statement of the bank itself.",
+   "leads": [
+    {
+     "title": "eCurrency, 19 May 2025",
+     "url": "https://www.ecurrency.net/post/quantum-resistant-technology-for-cbdc-infrastructure"
+    }
+   ]
+  },
+  "royal-monetary-authority-of-bhutan": {
+   "checked": "2026-12-25",
+   "note": "DK Bank of Bhutan takes part in a post-quantum pilot for digital assets that started in August 2026, and an office of the Gelephu special region observes it. The report does not name the central bank, and we found no statement of its own.",
+   "leads": [
+    {
+     "title": "crypto.news on the pilot",
+     "url": "https://crypto.news/banks-and-regulators-launch-quantum-safe-crypto-pilot/"
+    }
+   ]
+  },
+  "central-bank-of-malta": {
+   "checked": "2026-12-25",
+   "note": "The financial regulator of Malta, which is a separate body, observes a post-quantum pilot for digital assets that started in August 2026. The report does not name the central bank, and we found no statement of its own.",
+   "leads": [
+    {
+     "title": "crypto.news on the pilot",
+     "url": "https://crypto.news/banks-and-regulators-launch-quantum-safe-crypto-pilot/"
+    }
+   ]
+  },
+  "central-bank-of-qatar": {
+   "checked": "2026-12-25",
+   "note": "A security vendor that tracks the region found no post-quantum rule for banks in Qatar as of December 2026. Our own search on 25 December 2026 found no statement of the central bank about its own systems.",
+   "leads": [
+    {
+     "title": "O3 Security on the Middle East",
+     "url": "https://o3.security/quantum-exposure-index/middle-east"
+    }
+   ]
+  },
+  "central-bank-of-bahrain": {
+   "checked": "2026-12-25",
+   "note": "A security vendor that tracks the region found no post-quantum rule for banks in Bahrain as of December 2026. Our own search on 25 December 2026 found no statement of the central bank about its own systems.",
+   "leads": [
+    {
+     "title": "O3 Security on the Middle East",
+     "url": "https://o3.security/quantum-exposure-index/middle-east"
+    }
+   ]
+  },
+  "central-bank-of-oman": {
+   "checked": "2026-12-25",
+   "note": "A security vendor that tracks the region found no post-quantum rule for banks in Oman as of December 2026. Our own search on 25 December 2026 found no statement of the central bank about its own systems.",
+   "leads": [
+    {
+     "title": "O3 Security on the Middle East",
+     "url": "https://o3.security/quantum-exposure-index/middle-east"
+    }
+   ]
+  },
+  "first-digital": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of First Digital about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-nigeria": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Nigeria about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-poland": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Poland about post-quantum work.",
+   "leads": []
+  },
+  "magyar-nemzeti-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Magyar Nemzeti Bank about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-chile": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Chile about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-the-republic-colombia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco de la República, Colombia's central bank, about post-quantum work.",
+   "leads": []
+  },
+  "central-reserve-bank-of-peru": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Reserve Bank of Peru about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-argentina": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Argentina about post-quantum work.",
+   "leads": []
+  },
+  "state-bank-of-pakistan": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the State Bank of Pakistan about post-quantum work.",
+   "leads": []
+  },
+  "bangladesh-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bangladesh Bank about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-uganda": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Bank of Uganda about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-tanzania": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Bank of Tanzania about post-quantum work.",
+   "leads": []
+  },
+  "htx": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of HTX about post-quantum work.",
+   "leads": []
+  },
+  "bitflyer": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of bitFlyer about post-quantum work.",
+   "leads": []
+  },
+  "coincheck": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Coincheck about post-quantum work.",
+   "leads": []
+  },
+  "wazirx": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of WazirX about post-quantum work.",
+   "leads": []
+  },
+  "mercado-bitcoin": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Mercado Bitcoin about post-quantum work.",
+   "leads": []
+  },
+  "bitso": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Bitso about post-quantum work.",
+   "leads": []
+  },
+  "luno": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Luno about post-quantum work.",
+   "leads": []
+  },
+  "mudrex": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Mudrex about post-quantum work.",
+   "leads": []
+  },
+  "zebpay": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of ZebPay about post-quantum work.",
+   "leads": []
+  },
+  "giottus": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Giottus about post-quantum work.",
+   "leads": []
+  },
+  "bitbns": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bitbns about post-quantum work.",
+   "leads": []
+  },
+  "coinswitch": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of CoinSwitch about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-kazakhstan": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Kazakhstan about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-ukraine": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Ukraine about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-romania": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Romania about post-quantum work.",
+   "leads": []
+  },
+  "banque-centrale-du-luxembourg": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Banque centrale du Luxembourg about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-ethiopia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Ethiopia about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-sri-lanka": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Sri Lanka about post-quantum work.",
+   "leads": []
+  },
+  "nepal-rastra-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Nepal Rastra Bank about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-uruguay": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Uruguay about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-the-bahamas": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of The Bahamas about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-rwanda": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Rwanda about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-zambia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Bank of Zambia about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-mauritius": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Bank of Mauritius about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-tunisia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Tunisia about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-algeria": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Bank of Algeria about post-quantum work.",
+   "leads": []
+  },
+  "croatian-national-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Croatian National Bank about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-slovakia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Slovakia about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-lithuania": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Bank of Lithuania about post-quantum work.",
+   "leads": []
+  },
+  "eesti-pank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Eesti Pank about post-quantum work.",
+   "leads": []
+  },
+  "central-bank-of-cyprus": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Central Bank of Cyprus about post-quantum work.",
+   "leads": []
+  },
+  "independent-reserve": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Independent Reserve about post-quantum work.",
+   "leads": []
+  },
+  "swyftx": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Swyftx about post-quantum work.",
+   "leads": []
+  },
+  "coinspot": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of CoinSpot about post-quantum work.",
+   "leads": []
+  },
+  "copper": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Copper about post-quantum work.",
+   "leads": []
+  },
+  "zodia-custody": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Zodia Custody about post-quantum work.",
+   "leads": []
+  },
+  "boerse-stuttgart-digital": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Boerse Stuttgart Digital about post-quantum work.",
+   "leads": []
+  },
+  "amina-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of AMINA Bank about post-quantum work.",
+   "leads": []
+  },
+  "quidax": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Quidax about post-quantum work.",
+   "leads": []
+  },
+  "busha": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Busha about post-quantum work.",
+   "leads": []
+  },
+  "lemon-cash": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Lemon Cash about post-quantum work.",
+   "leads": []
+  },
+  "ripio": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Ripio about post-quantum work.",
+   "leads": []
+  },
+  "foxbit": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Foxbit about post-quantum work.",
+   "leads": []
+  },
+  "transfero": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Transfero about post-quantum work.",
+   "leads": []
+  },
+  "rain": {
+   "checked": "2026-12-25",
+   "note": "Searched on 24 December 2026. We found no statement of Rain about post-quantum work.",
+   "leads": []
   }
  }
 }

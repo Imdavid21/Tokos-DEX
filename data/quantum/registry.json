@@ -6010,7 +6010,17 @@
    "id": "paribu",
    "name": "Paribu",
    "sector": "crypto_firm",
-   "country": "Turkey"
+   "country": "Turkey",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Paribu Custody, the custody arm of the Turkish exchange, wrote on 7 April 2026 that it is turning its research into a post-quantum roadmap with four parts: blockchains, signing, its internal cryptography and daily key hygiene. It says that it is reviewing its certificates, encrypted data, logins, TLS connections and links to outside suppliers for post-quantum readiness. The article gives no dates and reports no test. It covers the custody arm and does not speak for the exchange itself.",
+   "headline": "Its custody arm works on a post-quantum roadmap for its own systems, April 2026",
+   "why": "First document about its own systems, an article by its custody arm of 7 April 2026.",
+   "checked": "2026-12-25",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.paribu.com/blog/en/news/preparing-for-the-post-quantum-era-paribu-custodys-approach/"
+   ]
   },
   {
    "id": "quidax",
@@ -6080,7 +6090,17 @@
    "id": "osl",
    "name": "OSL",
    "sector": "crypto_firm",
-   "country": "Hong Kong"
+   "country": "Hong Kong",
+   "stage": 1,
+   "status": "primary",
+   "basis": "The chief executive of OSL wrote on 8 December 2026 that the company is speeding up its own post-quantum work across custody, wallets and key management. A dedicated group for wallet security has named owners. OSL plans an inventory of all its cryptography, wants to use mixed classical and post-quantum schemes first in network communications and internal certificates, and makes post-quantum readiness a condition when it picks new cryptographic products. The post gives no dates and reports no finished test, so this is a plan.",
+   "headline": "Published its own post-quantum plan for custody, wallets and keys, December 2026",
+   "why": "First document about its own systems, a post by its chief executive of 8 December 2026.",
+   "checked": "2026-12-25",
+   "evidenceType": "programme",
+   "sources": [
+    "https://www.osl.com/en/blog/osl-accelerates-post-quantum-hardening-to-safeguard-the-digital-asset-industry"
+   ]
   },
   {
    "id": "uniswap-labs",

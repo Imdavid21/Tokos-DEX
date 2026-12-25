@@ -40,7 +40,10 @@ Institutions
 - A finished inventory of its own systems, told by the institution itself, is stage 1 also when the next steps have no dates (Taiwan Depository and Clearing). Seminars for its members are guidance (Taiwan Stock Exchange).
 - A tender, a case study or a page that we saw only in a search preview is a lead in a review note until someone opens it (PayNet for DuitNow, Pay.UK for Faster Payments).
 - A parent's grade does not pass down to a subsidiary or a service that its document does not name (FICC and NSCC under DTCC, the Spanish exchange under SIX, Paystack under Stripe).
-- Moving coins to fresh addresses lowers exposure and is not a migration (Upbit, Bithumb).
+- An article by a firm's custody arm about its own systems is stage 1 for the firm, and the text names the arm (Paribu).
+- A firm's explainer for customers, a joint letter that promises a roadmap and support for the accounts of another network are review notes (Crypto.com, Galaxy Digital, Uniswap Labs).
+- A central bank that says its digital currency must keep up with post-quantum cryptography names a trend and not a plan (People's Bank of China, Central Bank of Turkey).
+- Moving coins to fresh addresses lowers exposure and is not a migration (Upbit, Bithumb, Gate).
 - A page we can no longer open is not evidence. Keep a review note until a lasting document is found (DBS).
 
 Each graded record also carries `headline` (at most 115 characters, with a date), `why` (one line for the change log), `checked` and, for institutions, `evidenceType` (production, pilot, programme, statement, careers, inherited). Dated facts go to `data/quantum/events.json`, and the title, publisher and date of every source to `data/quantum/sources.json`.
