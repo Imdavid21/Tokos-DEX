@@ -39,6 +39,9 @@ Institutions
 - An approved project in published board minutes is a plan (Central Bank of Costa Rica).
 - A finished inventory of its own systems, told by the institution itself, is stage 1 also when the next steps have no dates (Taiwan Depository and Clearing). Seminars for its members are guidance (Taiwan Stock Exchange).
 - A tender, a case study or a page that we saw only in a search preview is a lead in a review note until someone opens it (PayNet for DuitNow, Pay.UK for Faster Payments).
+- A bank's own tender for a tool that lists the cryptography in its own applications is stage 1 once we have read the tender (Indian Bank). A clause that asks a supplier for post-quantum support is a review note (South Indian Bank).
+- Work of the central IT provider that a banking group owns and runs on counts for the group (Finanz Informatik for the Sparkassen). It does not count for a bank that the document does not name (DZ Bank, Landesbank Baden-Württemberg).
+- A press interview with an executive is a review note, also when the newspaper prints the answers in full (ING, Itaú, Naver Pay).
 - A parent's grade does not pass down to a subsidiary or a service that its document does not name (FICC and NSCC under DTCC, the Spanish exchange under SIX, Paystack under Stripe).
 - An article by a firm's custody arm about its own systems is stage 1 for the firm, and the text names the arm (Paribu).
 - A firm's explainer for customers, a joint letter that promises a roadmap and support for the accounts of another network are review notes (Crypto.com, Galaxy Digital, Uniswap Labs).

@@ -116,9 +116,13 @@
    "leads": []
   },
   "ing": {
-   "checked": "2026-12-24",
-   "note": "The annual report for 2025 lists risks from quantum computing among its risk factors and gives no migration plan. A search of ing.com found no other document.",
+   "checked": "2026-12-25",
+   "note": "Pinar Abay, a member of the management board, told Rzeczpospolita on 21 December 2026 that ING has a plan for its own code, which Abay described as mostly cryptography, and a plan to prepare it for the quantum era. An interview in the press does not count as evidence here. The annual report for 2025 lists quantum computing as a risk and gives no migration plan. A page of ING that says the same would support stage 1.",
    "leads": [
+    {
+     "title": "Rzeczpospolita, 21 December 2026, in Polish",
+     "url": "https://www.rp.pl/banki/art45666691-nie-czekamy-az-cos-sie-wydarzy-ing-w-erze-ai-i-komputerow-kwantowych"
+    },
     {
      "title": "Annual report 2025",
      "url": "https://ing.com/binaries/content/assets/documents/annual-reports/2025-ing-groep-nv-annual-report.pdf"
@@ -3592,6 +3596,930 @@
   "rain": {
    "checked": "2026-12-25",
    "note": "Searched on 24 December 2026. We found no statement of Rain about post-quantum work.",
+   "leads": []
+  },
+  "banco-inter": {
+   "checked": "2026-12-25",
+   "note": "Its research hub, Inter Science, studies post-quantum cryptography. Its blog says the work compares algorithms and how they could be used on blockchains, to prepare financial infrastructure. An executive of the bank told Exame that banks need to start planning a migration. That is research and advice. We found no plan, test or date for the bank's own systems.",
+   "leads": [
+    {
+     "title": "Inter blog on Inter Science, in Portuguese",
+     "url": "https://blog.inter.co/inter-science-como-o-inter-transforma-pesquisa-aplicada-em-inovacao-para-milhoes-de-clientes/"
+    },
+    {
+     "title": "Exame interview, in Portuguese",
+     "url": "https://exame.com/future-of-money/blockchain-por-bancos-e-um-caminho-sem-volta-vai-revolucionar-mercado-diz-inter/"
+    }
+   ]
+  },
+  "bangkok-bank": {
+   "checked": "2026-12-25",
+   "note": "A search preview of its annual report for 2025 says the bank has studied the risk that data is recorded now and decrypted later, and has looked at the use of post-quantum cryptography. The report did not open for us, so this does not count yet. It would support a grade once someone reads it.",
+   "leads": [
+    {
+     "title": "Form 56-1 One Report 2025",
+     "url": "https://www.bangkokbank.com/content/dam/bangkokbank/business-units/investor-relations/56-1onereport/2025/56-1-onereport2025-en.pdf"
+    }
+   ]
+  },
+  "bank-of-maharashtra": {
+   "checked": "2026-12-25",
+   "note": "A search preview shows a tender of the bank that asks suppliers for a list of the cryptography in their products and for a post-quantum roadmap. The documents did not open for us, so they do not count yet.",
+   "leads": [
+    {
+     "title": "Tender document",
+     "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/851a7290-957e-4584-8db1-7495b44aaccf.pdf"
+    }
+   ]
+  },
+  "south-indian-bank": {
+   "checked": "2026-12-25",
+   "note": "A search preview shows a tender of 2026 for network protection that asks for systems whose algorithms can be swapped later for post-quantum ones. That is a demand on a supplier, and the document did not open for us. We found no plan for the bank's own systems.",
+   "leads": [
+    {
+     "title": "Tender document, 2026",
+     "url": "https://www.southindianbank.bank.in/userfiles/upload/rfp-ddos_waf_anti-bot_api-security_dns-management_cdn_project_2026.pdf"
+    }
+   ]
+  },
+  "au-small-finance-bank": {
+   "checked": "2026-12-25",
+   "note": "We read its annual report for the year to March 2026. It does not mention quantum computers or post-quantum cryptography. We found no other statement of the bank.",
+   "leads": [
+    {
+     "title": "Annual report 2025 to 2026",
+     "url": "https://www.au.bank.in/hi/pdf/annual-report-fy26.pdf"
+    }
+   ]
+  },
+  "commercial-bank-of-ceylon": {
+   "checked": "2026-12-25",
+   "note": "Its annual report names quantum computing in a list of technology trends. That is a general remark. We found no statement about post-quantum work on its own systems.",
+   "leads": []
+  },
+  "ing-bank-slaski": {
+   "checked": "2026-12-25",
+   "note": "A board member of its parent ING told Rzeczpospolita on 21 December 2026 that ING has a plan to prepare its own code for the quantum era. The interview does not name the Polish bank, and we found no statement of its own.",
+   "leads": [
+    {
+     "title": "Rzeczpospolita, 21 December 2026, in Polish",
+     "url": "https://www.rp.pl/banki/art45666691-nie-czekamy-az-cos-sie-wydarzy-ing-w-erze-ai-i-komputerow-kwantowych"
+    }
+   ]
+  },
+  "dz-bank": {
+   "checked": "2026-12-25",
+   "note": "Atruvia, the IT provider of the cooperative banks in Germany, is a partner in the research project QuantumLeap and wants to write a migration plan there. The project page does not name DZ Bank. We found no statement of the bank about its own systems.",
+   "leads": [
+    {
+     "title": "QuantumLeap project partners, in German",
+     "url": "https://projekt-quantumleap.de/partners"
+    }
+   ]
+  },
+  "landesbank-baden-wuerttemberg": {
+   "checked": "2026-12-25",
+   "note": "Finanz Informatik, which serves the savings banks and state banks in Germany, is hiring for work on a post-quantum strategy. Its page does not name this bank. We found no statement of the bank about its own systems.",
+   "leads": [
+    {
+     "title": "Finanz Informatik job page, in German",
+     "url": "https://www.f-i.de/de/karriere/offene-stellen/hannover/anwendungsentwickler-it-security-kryptographie-m-w-d"
+    }
+   ]
+  },
+  "groupe-bpce": {
+   "checked": "2026-12-25",
+   "note": "Its IT company advertises for a team leader on certificates and cryptography who should follow new topics such as quantum cryptography. That names a topic to follow and no migration. We found no plan for the systems of the group.",
+   "leads": [
+    {
+     "title": "BPCE Infogérance & Technologies job page, in French",
+     "url": "https://www.welcometothejungle.com/fr/companies/bpce-infogerance-technologies/jobs/team-leader-certificats-pki-et-cryptographie-f-h_lyon"
+    }
+   ]
+  },
+  "natixis": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Natixis about post-quantum work. Its parent, Groupe BPCE, has not published a plan either.",
+   "leads": []
+  },
+  "credit-mutuel": {
+   "checked": "2026-12-25",
+   "note": "Its work with IBM is about using quantum computers for fraud, risk and customer service. That is a different subject from protecting its systems against them. We found no statement about post-quantum cryptography.",
+   "leads": [
+    {
+     "title": "Crédit Mutuel Alliance Fédérale, in French",
+     "url": "https://www.creditmutuel.fr/fr/alliancefederale/presse/communiques-de-presse/technologie-quantique.html"
+    }
+   ]
+  },
+  "la-banque-postale": {
+   "checked": "2026-12-25",
+   "note": "Docaposte, a sister company in the La Poste group, announced post-quantum protection for its archive service Arkhineo in February 2023. The article does not describe work at the bank, and we found no statement of the bank itself.",
+   "leads": [
+    {
+     "title": "INCYBER, 14 February 2023, in French",
+     "url": "https://incyber.org/article/docaposte-donne-a-arkhineo-des-defenses-post-quantiques/"
+    }
+   ]
+  },
+  "seb": {
+   "checked": "2026-12-25",
+   "note": "SEB was among 85 banks that answered a survey of the European Banking Authority on the move to post-quantum cryptography. The article that says so adds that the answers of single banks are not public. We found no statement of the bank about its own work.",
+   "leads": [
+    {
+     "title": "Techtidningen, in Swedish",
+     "url": "https://techtidningen.se/ibms-teknikchef-om-kvanthotet-ser-paralleller-till-millennieskiftet/"
+    }
+   ]
+  },
+  "handelsbanken": {
+   "checked": "2026-12-25",
+   "note": "Handelsbanken was among 85 banks that answered a survey of the European Banking Authority on the move to post-quantum cryptography. The article that says so adds that the answers of single banks are not public. We found no statement of the bank about its own work.",
+   "leads": [
+    {
+     "title": "Techtidningen, in Swedish",
+     "url": "https://techtidningen.se/ibms-teknikchef-om-kvanthotet-ser-paralleller-till-millennieskiftet/"
+    }
+   ]
+  },
+  "e-sun-bank": {
+   "checked": "2026-12-25",
+   "note": "The chief technology officer of its parent, E.SUN Financial, said at a forum in December 2026 that the group follows the work of NIST on post-quantum standards closely. That is tracking and names no work on its own systems. The regulator in Taiwan published a migration guide for the sector in June 2026.",
+   "leads": [
+    {
+     "title": "Commercial Times, 8 December 2026, in Chinese",
+     "url": "https://www.ctee.com.tw/news/20261208700078-430301"
+    }
+   ]
+  },
+  "vtb-bank": {
+   "checked": "2026-12-25",
+   "note": "VTB finished a test in May 2026 of a link between data centres that is protected by quantum key distribution. That is a different technology from post-quantum cryptography and does not count for a grade. We found no statement about new algorithms on its own systems.",
+   "leads": [
+    {
+     "title": "CNews, 28 May 2026, in Russian",
+     "url": "https://banks.cnews.ru/news/line/2026-05-28_vtb_protestiroval_kvantovye"
+    }
+   ]
+  },
+  "alfa-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Alfa-Bank about post-quantum work on its own systems. An article on its page at SecurityLab explains the subject for readers and does not describe the bank.",
+   "leads": []
+  },
+  "china-merchants-bank": {
+   "checked": "2026-12-25",
+   "note": "A post on Eastmoney says the bank ran a tender in 2025 for a trial of quantum key distribution. The writer is not the bank, and that technology is different from post-quantum cryptography. We found no statement about new algorithms on its own systems.",
+   "leads": [
+    {
+     "title": "Eastmoney post, 28 February 2026, in Chinese",
+     "url": "https://caifuhao.eastmoney.com/news/20260228145254463522970"
+    }
+   ]
+  },
+  "privatbank": {
+   "checked": "2026-12-25",
+   "note": "A news site wrote in 2026 that PrivatBank and other banks in Ukraine had started to update their protocols. The page is gone, and we found no statement of the bank itself, so this does not count for a grade.",
+   "leads": []
+  },
+  "bbva-mexico": {
+   "checked": "2026-12-25",
+   "note": "Its site has an article for private banking clients that explains post-quantum cryptography. It describes no work at the bank. The parent BBVA has a grade of its own, and the documents behind it do not name the Mexican bank.",
+   "leads": [
+    {
+     "title": "BBVA Mexico article, 2026, in Spanish",
+     "url": "https://www.bbva.mx/personas/noticias-inversiones/2026/los-nuevos-candados-del-patrimonio--de-la-caja-fuerte-a-la-era-c.html"
+    }
+   ]
+  },
+  "ziraat-bankasi": {
+   "checked": "2026-12-25",
+   "note": "The bank signed a protocol with the research council TÜBİTAK on 8 January 2026. It covers custody of crypto assets and joint work on several technologies, quantum computing among them. The report does not mention post-quantum cryptography, and we found no plan for the bank's own systems.",
+   "leads": [
+    {
+     "title": "Bloomberg HT, 8 January 2026, in Turkish",
+     "url": "https://www.bloomberght.com/ziraat-bankasi-ve-tubitaktan-kripto-varlik-saklama-icin-is-birligi-3765660"
+    }
+   ]
+  },
+  "garanti-bbva": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Garanti BBVA about post-quantum work. Its parent BBVA has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "banco-santander-chile": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco Santander Chile about post-quantum work. Its parent Santander has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "santander-mexico": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Santander Mexico about post-quantum work. Its parent Santander has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "ceska-sporitelna": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Česká spořitelna about post-quantum work. Its parent Erste Group has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "bcr": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of BCR about post-quantum work. Its parent Erste Group has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "erste-bank-polska": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Erste Bank Polska about post-quantum work. Its parent Erste Group has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "hang-seng-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Hang Seng Bank about post-quantum work. Its parent HSBC has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "standard-chartered-india": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Standard Chartered in India about post-quantum work. Its parent Standard Chartered has a grade of its own, which does not pass to a company that the documents do not name.",
+   "leads": []
+  },
+  "julius-baer": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Julius Baer about post-quantum work.",
+   "leads": []
+  },
+  "public-bank-berhad": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Public Bank Berhad about post-quantum work.",
+   "leads": []
+  },
+  "vietcombank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Vietcombank about post-quantum work. The newspaper of the central bank reported in July 2026 on a workshop about post-quantum standards for the sector. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "Banking Times, 21 July 2026, in Vietnamese",
+     "url": "https://thoibaonganhang.vn/chuyen-doi-tieu-chuan-mat-ma-bao-ve-ha-tang-so-nganh-ngan-hang-truoc-ky-nguyen-hau-luong-tu-185202.html"
+    }
+   ]
+  },
+  "bdo-unibank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of BDO Unibank about post-quantum work.",
+   "leads": []
+  },
+  "asb-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of ASB Bank about post-quantum work.",
+   "leads": []
+  },
+  "bancolombia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bancolombia about post-quantum work.",
+   "leads": []
+  },
+  "banco-de-chile": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco de Chile about post-quantum work.",
+   "leads": []
+  },
+  "banco-galicia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco Galicia about post-quantum work.",
+   "leads": []
+  },
+  "mercado-pago": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Mercado Pago about post-quantum work.",
+   "leads": []
+  },
+  "is-bankasi": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Is Bankasi about post-quantum work.",
+   "leads": []
+  },
+  "absa": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Absa about post-quantum work.",
+   "leads": []
+  },
+  "nedbank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Nedbank about post-quantum work.",
+   "leads": []
+  },
+  "access-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Access Bank about post-quantum work.",
+   "leads": []
+  },
+  "zenith-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Zenith Bank about post-quantum work.",
+   "leads": []
+  },
+  "equity-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Equity Bank about post-quantum work.",
+   "leads": []
+  },
+  "commercial-international-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Commercial International Bank about post-quantum work. The central bank launched a cybersecurity framework on 6 December 2026 that covers post-quantum cryptography. It is a rule for banks and not evidence of a plan at this one.",
+   "leads": [
+    {
+     "title": "CEA Digital Law on the framework",
+     "url": "https://ceadigilaw.org/en/blog/egypt-central-bank-grades-supervision-cyber-risk/"
+    }
+   ]
+  },
+  "attijariwafa-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Attijariwafa Bank about post-quantum work.",
+   "leads": []
+  },
+  "habib-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Habib Bank about post-quantum work.",
+   "leads": []
+  },
+  "brac-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of BRAC Bank about post-quantum work.",
+   "leads": []
+  },
+  "canara-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Canara Bank about post-quantum work. A press article lists it among banks whose public site accepted a post-quantum key exchange in an outside test. The bank has not described that itself, so it does not count for a grade.",
+   "leads": [
+    {
+     "title": "VARINDIA on the outside test",
+     "url": "https://www.varindia.com/news/quantum-threat-patchy-shield-inside-india-s-bank-readiness"
+    },
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "indian-overseas-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Indian Overseas Bank about post-quantum work. A press article lists it among banks whose public site accepted a post-quantum key exchange in an outside test. The bank has not described that itself, so it does not count for a grade.",
+   "leads": [
+    {
+     "title": "VARINDIA on the outside test",
+     "url": "https://www.varindia.com/news/quantum-threat-patchy-shield-inside-india-s-bank-readiness"
+    },
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "central-bank-of-india": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Central Bank of India about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "uco-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of UCO Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "idbi-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of IDBI Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "indusind-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of IndusInd Bank about post-quantum work. A press article lists it among banks whose public site accepted a post-quantum key exchange in an outside test. The bank has not described that itself, so it does not count for a grade.",
+   "leads": [
+    {
+     "title": "VARINDIA on the outside test",
+     "url": "https://www.varindia.com/news/quantum-threat-patchy-shield-inside-india-s-bank-readiness"
+    },
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "yes-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Yes Bank about post-quantum work. A press article lists it among banks whose public site accepted a post-quantum key exchange in an outside test. The bank has not described that itself, so it does not count for a grade.",
+   "leads": [
+    {
+     "title": "VARINDIA on the outside test",
+     "url": "https://www.varindia.com/news/quantum-threat-patchy-shield-inside-india-s-bank-readiness"
+    },
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "federal-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Federal Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "idfc-first-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of IDFC First Bank about post-quantum work. A press article lists it among banks whose public site accepted a post-quantum key exchange in an outside test. The bank has not described that itself, so it does not count for a grade.",
+   "leads": [
+    {
+     "title": "VARINDIA on the outside test",
+     "url": "https://www.varindia.com/news/quantum-threat-patchy-shield-inside-india-s-bank-readiness"
+    },
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "bandhan-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bandhan Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "rbl-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of RBL Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "karur-vysya-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Karur Vysya Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "city-union-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of City Union Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "jammu-and-kashmir-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Jammu and Kashmir Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "ujjivan-small-finance-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Ujjivan Small Finance Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "equitas-small-finance-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Equitas Small Finance Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "paytm-payments-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Paytm Payments Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "india-post-payments-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of India Post Payments Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "airtel-payments-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Airtel Payments Bank about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "nabard": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of NABARD about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "sidbi": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of SIDBI about post-quantum work. The Q-SAFE committee of the Reserve Bank of India proposed on 9 December 2026 that financial firms finish an inventory by the end of 2027, which is a proposal and not evidence of a plan.",
+   "leads": [
+    {
+     "title": "Report of the Q-SAFE committee, December 2026",
+     "url": "https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=1330"
+    }
+   ]
+  },
+  "china-minsheng-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of China Minsheng Bank about post-quantum work.",
+   "leads": []
+  },
+  "webank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of WeBank about post-quantum work.",
+   "leads": []
+  },
+  "mybank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of MYbank about post-quantum work.",
+   "leads": []
+  },
+  "sbi-shinsei-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of SBI Shinsei Bank about post-quantum work.",
+   "leads": []
+  },
+  "rakuten-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Rakuten Bank about post-quantum work.",
+   "leads": []
+  },
+  "kfw": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of KfW about post-quantum work.",
+   "leads": []
+  },
+  "n26": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of N26 about post-quantum work.",
+   "leads": []
+  },
+  "banco-bpm": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco BPM about post-quantum work.",
+   "leads": []
+  },
+  "mediobanca": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Mediobanca about post-quantum work.",
+   "leads": []
+  },
+  "tinkoff-t-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Tinkoff T-Bank about post-quantum work.",
+   "leads": []
+  },
+  "taishin-financial": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Taishin Financial about post-quantum work. The regulator published a migration guide for the sector in June 2026. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "MarkReadFintech, 5 December 2026, in Chinese",
+     "url": "https://www.markreadfintech.com/p/post-quantum-cryptography-migration-banks-taiwan"
+    }
+   ]
+  },
+  "bank-of-east-asia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bank of East Asia about post-quantum work.",
+   "leads": []
+  },
+  "za-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of ZA Bank about post-quantum work.",
+   "leads": []
+  },
+  "bidv": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of BIDV about post-quantum work. The newspaper of the central bank reported in July 2026 on a workshop about post-quantum standards for the sector. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "Banking Times, 21 July 2026, in Vietnamese",
+     "url": "https://thoibaonganhang.vn/chuyen-doi-tieu-chuan-mat-ma-bao-ve-ha-tang-so-nganh-ngan-hang-truoc-ky-nguyen-hau-luong-tu-185202.html"
+    }
+   ]
+  },
+  "vietinbank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of VietinBank about post-quantum work. The newspaper of the central bank reported in July 2026 on a workshop about post-quantum standards for the sector. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "Banking Times, 21 July 2026, in Vietnamese",
+     "url": "https://thoibaonganhang.vn/chuyen-doi-tieu-chuan-mat-ma-bao-ve-ha-tang-so-nganh-ngan-hang-truoc-ky-nguyen-hau-luong-tu-185202.html"
+    }
+   ]
+  },
+  "techcombank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Techcombank about post-quantum work. The newspaper of the central bank reported in July 2026 on a workshop about post-quantum standards for the sector. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "Banking Times, 21 July 2026, in Vietnamese",
+     "url": "https://thoibaonganhang.vn/chuyen-doi-tieu-chuan-mat-ma-bao-ve-ha-tang-so-nganh-ngan-hang-truoc-ky-nguyen-hau-luong-tu-185202.html"
+    }
+   ]
+  },
+  "mb-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of MB Bank about post-quantum work. The newspaper of the central bank reported in July 2026 on a workshop about post-quantum standards for the sector. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "Banking Times, 21 July 2026, in Vietnamese",
+     "url": "https://thoibaonganhang.vn/chuyen-doi-tieu-chuan-mat-ma-bao-ve-ha-tang-so-nganh-ngan-hang-truoc-ky-nguyen-hau-luong-tu-185202.html"
+    }
+   ]
+  },
+  "bpi": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of BPI about post-quantum work.",
+   "leads": []
+  },
+  "metrobank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Metrobank about post-quantum work.",
+   "leads": []
+  },
+  "landbank-of-the-philippines": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Landbank of the Philippines about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-pakistan": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Pakistan about post-quantum work.",
+   "leads": []
+  },
+  "united-bank-limited": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of United Bank Limited about post-quantum work.",
+   "leads": []
+  },
+  "mcb-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of MCB Bank about post-quantum work.",
+   "leads": []
+  },
+  "islami-bank-bangladesh": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Islami Bank Bangladesh about post-quantum work.",
+   "leads": []
+  },
+  "sonali-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Sonali Bank about post-quantum work.",
+   "leads": []
+  },
+  "bank-of-ceylon": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bank of Ceylon about post-quantum work.",
+   "leads": []
+  },
+  "banque-saudi-fransi": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banque Saudi Fransi about post-quantum work. The Saudi Central Bank issued a circular on quantum computing risks on 27 August 2026. It is a rule for banks and not evidence of a plan at this one.",
+   "leads": [
+    {
+     "title": "Saudi Central Bank rulebook",
+     "url": "https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"
+    }
+   ]
+  },
+  "mashreq": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Mashreq about post-quantum work. The central bank and the national cyber council announced work on post-quantum readiness for the sector in December 2026. That is not evidence of a plan at this bank.",
+   "leads": [
+    {
+     "title": "Security MEA, 11 December 2026",
+     "url": "https://securitymea.com/2026/12/11/cbuae-uae-csc-boost-post-quantum-readiness-for-financial-sector/"
+    }
+   ]
+  },
+  "commercial-bank-of-qatar": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Commercial Bank of Qatar about post-quantum work.",
+   "leads": []
+  },
+  "doha-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Doha Bank about post-quantum work.",
+   "leads": []
+  },
+  "national-bank-of-egypt": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the National Bank of Egypt about post-quantum work. The central bank launched a cybersecurity framework on 6 December 2026 that covers post-quantum cryptography. It is a rule for banks and not evidence of a plan at this one.",
+   "leads": [
+    {
+     "title": "CEA Digital Law on the framework",
+     "url": "https://ceadigilaw.org/en/blog/egypt-central-bank-grades-supervision-cyber-risk/"
+    }
+   ]
+  },
+  "banque-misr": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banque Misr about post-quantum work. The central bank launched a cybersecurity framework on 6 December 2026 that covers post-quantum cryptography. It is a rule for banks and not evidence of a plan at this one.",
+   "leads": [
+    {
+     "title": "CEA Digital Law on the framework",
+     "url": "https://ceadigilaw.org/en/blog/egypt-central-bank-grades-supervision-cyber-risk/"
+    }
+   ]
+  },
+  "first-bank-of-nigeria": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of First Bank of Nigeria about post-quantum work.",
+   "leads": []
+  },
+  "united-bank-for-africa": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of United Bank for Africa about post-quantum work.",
+   "leads": []
+  },
+  "gtbank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of GTBank about post-quantum work.",
+   "leads": []
+  },
+  "gcb-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of GCB Bank about post-quantum work.",
+   "leads": []
+  },
+  "kcb-group": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of KCB Group about post-quantum work.",
+   "leads": []
+  },
+  "co-operative-bank-of-kenya": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Co-operative Bank of Kenya about post-quantum work.",
+   "leads": []
+  },
+  "commercial-bank-of-ethiopia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of the Commercial Bank of Ethiopia about post-quantum work.",
+   "leads": []
+  },
+  "banco-de-credito-del-peru": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco de Credito del Peru about post-quantum work.",
+   "leads": []
+  },
+  "interbank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Interbank about post-quantum work.",
+   "leads": []
+  },
+  "banco-estado": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco Estado about post-quantum work.",
+   "leads": []
+  },
+  "davivienda": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Davivienda about post-quantum work.",
+   "leads": []
+  },
+  "banco-de-bogota": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco de Bogota about post-quantum work.",
+   "leads": []
+  },
+  "banco-nacion": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco Nacion about post-quantum work.",
+   "leads": []
+  },
+  "banco-macro": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco Macro about post-quantum work.",
+   "leads": []
+  },
+  "banamex": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banamex about post-quantum work.",
+   "leads": []
+  },
+  "banco-azteca": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banco Azteca about post-quantum work.",
+   "leads": []
+  },
+  "caixa-economica-federal": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Caixa Economica Federal about post-quantum work.",
+   "leads": []
+  },
+  "akbank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Akbank about post-quantum work.",
+   "leads": []
+  },
+  "yapi-kredi": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Yapi Kredi about post-quantum work.",
+   "leads": []
+  },
+  "halkbank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Halkbank about post-quantum work.",
+   "leads": []
+  },
+  "piraeus-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Piraeus Bank about post-quantum work.",
+   "leads": []
+  },
+  "alpha-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Alpha Bank about post-quantum work.",
+   "leads": []
+  },
+  "csob": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of CSOB about post-quantum work.",
+   "leads": []
+  },
+  "banca-transilvania": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Banca Transilvania about post-quantum work.",
+   "leads": []
+  },
+  "halyk-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Halyk Bank about post-quantum work.",
+   "leads": []
+  },
+  "kaspi-kz": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Kaspi.kz about post-quantum work.",
+   "leads": []
+  },
+  "bank-negara-indonesia": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Bank Negara Indonesia about post-quantum work.",
+   "leads": []
+  },
+  "krungthai-bank": {
+   "checked": "2026-12-25",
+   "note": "Searched on 25 December 2026. We found no statement of Krungthai Bank about post-quantum work.",
    "leads": []
   }
  }

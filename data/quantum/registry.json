@@ -3972,7 +3972,18 @@
    "id": "indian-bank",
    "name": "Indian Bank",
    "sector": "bank",
-   "country": "India"
+   "country": "India",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Indian Bank asked for bids on 16 October 2026 for a tool that lists the cryptography in its own software. It must cover 425 applications for three years. The tool has to find data that could be recorded now and decrypted later, rank the risks and give advice for a phased move to post-quantum cryptography. The bank's answers of 10 November say that the tender does not include the migration itself. A second tender, dated 10 December, puts quantum readiness in the scope of its yearly system audit. Both are the bank's own documents. No contract, date or test is public, so this is stage 1. A finished inventory with a dated plan, or a test, would support a higher stage.",
+   "headline": "Buying a tool to list the cryptography in 425 of its own applications, October 2026",
+   "why": "First documents about its own systems, two tenders of October and December 2026.",
+   "checked": "2026-12-25",
+   "evidenceType": "programme",
+   "sources": [
+    "https://indianbank.bank.in/documents/20117/518589/Corrg_III_a3e07817-c85f-402a-80341794305216355_ib_7916382026_11_10_10_20_52.pdf/b2f5c350-7f2e-61cd-b3c3-210417ca8dc1",
+    "https://indianbank.bank.in/documents/20117/518589/BIDDING%20DOCUMENT_IS%20Audit_GEM%202026%20B%208378217_10.12.20262026_12_10_12_31_31.pdf/051a7c4a-93be-922c-0ca4-a08a2190527c"
+   ]
   },
   {
    "id": "indian-overseas-bank",
@@ -4643,7 +4654,18 @@
    "id": "sparkassen",
    "name": "Sparkassen",
    "sector": "bank",
-   "country": "Germany"
+   "country": "Germany",
+   "stage": 1,
+   "status": "primary",
+   "basis": "Finanz Informatik, the central IT provider of the German savings banks, lists an open job on its own site for a developer in the team that runs its cryptography. The developer will help to write a strategy for the move to post-quantum cryptography, with a focus on systems whose algorithms can be swapped and on hardware security modules. The job page carries no date, and we read it on 25 December 2026. It names no systems, target year or test. The savings banks run on this provider, so its own work counts for the group. A strategy that is still being written is stage 1. A published plan with a test would support stage 2.",
+   "headline": "Its central IT provider is hiring to help write a post-quantum migration strategy, December 2026",
+   "why": "First document about its own systems, a job page of its IT provider Finanz Informatik.",
+   "checked": "2026-12-25",
+   "evidenceType": "careers",
+   "sources": [
+    "https://www.f-i.de/de/karriere/offene-stellen/hannover/anwendungsentwickler-it-security-kryptographie-m-w-d",
+    "https://www.f-i.de/unternehmen"
+   ]
   },
   {
    "id": "credit-mutuel",
