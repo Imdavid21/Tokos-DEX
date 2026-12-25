@@ -14,9 +14,129 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-25T13:48:37.661Z",
- "count": 1017,
+ "syncedAt": "2026-12-25T22:56:44.047Z",
+ "count": 1024,
  "incidents": [
+  {
+   "id": "coinbase-2026-12-25",
+   "date": "2026-12-25",
+   "name": "Coinbase",
+   "classification": "Protocol Logic",
+   "technique": "Deposit Logic Flaw",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [],
+   "bridge": false,
+   "target": "CEX",
+   "language": null,
+   "description": "An attacker exploited a deposit processing bug in Coinbase's platform to take an undisclosed amount of corporate funds. On-chain analysts estimated related withdrawals at $80-86 million, which Coinbase has not confirmed. Coinbase reported that its systems and accounts were not breached and that customer funds and business operations were unaffected. The company patched the vulnerability and initiated efforts to recover the stolen funds.",
+   "source": null,
+   "defillamaId": "9291",
+   "ai": null
+  },
+  {
+   "id": "hypezion-finance-2026-12-25",
+   "date": "2026-12-25",
+   "name": "HypeZion Finance",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 37900,
+   "returnedUsd": null,
+   "chains": [
+    "Hyperliquid L1"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "HypeZion Finance suffered a series of flash loan attacks that depleted the protocol's available liquidity. The team reported bearing approximately 99.8503% of the total losses, as it provided most of the liquidity during the protocol's public beta. The incident rendered withdrawals and redemptions unavailable. HypeZion Finance announced its permanent shutdown and stated that it was unable to compensate affected users. The underlying vulnerability has not been disclosed.",
+   "source": null,
+   "defillamaId": "7790",
+   "ai": null
+  },
+  {
+   "id": "sifi-2026-12-25",
+   "date": "2026-12-25",
+   "name": "Sifi",
+   "classification": "Input Validation",
+   "technique": "Missing Input Validation",
+   "amountUsd": 234000,
+   "returnedUsd": null,
+   "chains": [
+    "Polygon",
+    "Ethereum",
+    "Optimism"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "A vulnerability in Sifi's WarpLink contract allowed attackers to overwrite internal memory through an insufficiently validated caller-supplied amountOffset parameter. According to SlowMist, the attackers manipulated the payer and amount values stored in TransientState, enabling unauthorized ERC-20 transfers from wallets with existing token approvals. The exploit affected multiple networks.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "butter-network-2026-12-24",
+   "date": "2026-12-24",
+   "name": "Butter Network",
+   "classification": "Input Validation",
+   "technique": "Missing Input Validation",
+   "amountUsd": 3300000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "BSC",
+    "Arbitrum",
+    "Base",
+    "Polygon",
+    "Optimism",
+    "Tron"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "Butter Network's legacy Router V3 contract was exploited across multiple networks, allowing unauthorized transfers from wallets with existing token approvals. According to Defimon's technical analysis, insufficient bounds validation of a caller-controlled memory offset in the swapAndCall function allowed manipulation of call data after security checks had been performed, bypassing restrictions on token transfers. Multiple addresses subsequently exploited the vulnerable contract. Butter Network advised users to revoke outstanding approvals across all affected networks.",
+   "source": null,
+   "defillamaId": "2364",
+   "ai": null
+  },
+  {
+   "id": "gno-land-wugnot-2026-12-24",
+   "date": "2026-12-24",
+   "name": "Gno.land (wugnot)",
+   "classification": "Access Control",
+   "technique": "Caller Impersonation",
+   "amountUsd": 28800,
+   "returnedUsd": null,
+   "chains": [
+    "Gno.land"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": "Gno",
+   "description": "An attacker exploited a software vulnerability affecting Gno.land's wrapped GNOT (wugnot) contract, impersonating a GnoSwap pool address to obtain an unbacked wugnot balance. The attacker redeemed the balance for 1,000,000 GNOT from the contract's reserve and transferred the assets to MEXC. Gno.land temporarily disabled GNOT transfers and new package approvals (GPAS) while developing a fix, and froze an address used in the attack. MEXC restricted the associated user account, and the Gno.land team committed to restoring the affected reserve. GnoSwap's own contracts were not exploited.",
+   "source": null,
+   "defillamaId": "chain#gnoland",
+   "ai": null
+  },
+  {
+   "id": "onyx-2026-12-24",
+   "date": "2026-12-24",
+   "name": "Onyx",
+   "classification": "Protocol Logic",
+   "technique": "Unknown",
+   "amountUsd": 29200,
+   "returnedUsd": null,
+   "chains": [
+    "Onyx"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": null,
+   "description": "An attacker exploited a vulnerability in Onyx's validator software, enabling unauthorized transfers from 11 smart contracts, including its staking and wXCN contracts. Preliminary findings identified the NFT royalty fee mechanism inherited from Hedera Token Service as the source of the vulnerability. Bridge safeguards contained approximately 99.85% of the affected XCN, while a portion of the assets reached Ethereum. Onyx suspended public transaction processing, bridge payouts and staking withdrawals, and committed to reimbursing confirmed losses.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
   {
    "id": "cotrader-bancor-lm-fund-2026-12-22",
    "date": "2026-12-22",
@@ -91,6 +211,25 @@
    "description": "Turkish cryptocurrency exchange Paribu suffered a hot wallet security breach resulting in approximately $13.6 million in unauthorized withdrawals across 39 transactions within a 12-minute period. Paribu Custody's security policy engine blocked subsequent unauthorized transfer requests, preventing further losses. Approximately $9.9 million of the stolen assets was subsequently identified across 17 wallets on Ethereum. Paribu committed to covering the entire loss and began gradually restoring withdrawal services. The underlying attack mechanism remains undisclosed.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "saturn-swap-2026-12-22",
+   "date": "2026-12-22",
+   "name": "Saturn Swap",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Key Leaked via Infrastructure",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Cardano"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "Saturn Swap suspended operations following a breach of its server provider that exposed secondary keys associated with liquidity contracts. On December 24, the protocol introduced a self-service withdrawal interface allowing users to withdraw outstanding orders and liquidity using their own wallets. Users with liquidity contracts were advised to withdraw their assets immediately. No unauthorized asset transfers or financial losses have been publicly confirmed.",
+   "source": null,
+   "defillamaId": "4946",
    "ai": null
   },
   {
