@@ -424,7 +424,7 @@ const periodOf = (d) => {
   const [a, b] = span(d), y = b.slice(0, 4), ny = +NOW.slice(0, 4), far = (+y - ny) * 12 + +b.slice(5, 7) - +NOW.slice(5, 7);
   if (+y > ny + 1) return `${ny + 2} and later`;
   if (/^\d{4}$/.test(d)) return `During ${y}, no month given`;
-  if (/Q/.test(d) && far <= 3) return `By the end of ${date(b.slice(0, 7))}, no month given`;
+  if (/Q|H/.test(d) && far <= 3) return `By the end of ${date(b.slice(0, 7))}, no month given`;
   if (a.slice(0, 7) === b.slice(0, 7) && far <= 3) return date(b.slice(0, 7));
   return `By the end of ${+b.slice(5, 7) <= 6 ? "June" : "December"} ${y}`;
 };
@@ -441,7 +441,7 @@ const roadmapHTML = () => {
   const lim = new Date(Date.UTC(+NOW.slice(0, 4), +NOW.slice(5, 7) + 3, 0)).toISOString().slice(0, 10), near = D.filter((x) => span(x.date)[1] <= lim).length;
   return `${head("What the teams say is coming, and when", `${int(D.length)} dates that ${int(who)} chains, firms and banks have set for themselves, each read on the page it links to. A date is a promise, so it never changes a grade.`)}
 ${D.length ? sec("next", near > 1 ? `${word(near)} dates fall before the end of ${date(lim.slice(0, 7))}` : "The dates ahead, nearest first", `<div class="ctl"><div class="seg" id="dtabs" role="group" aria-label="Whose dates"><span>Show</span><button type="button" data-k="" aria-pressed="true">Everyone <small>${D.length}</small></button><button type="button" data-k="chain" aria-pressed="false">Chains <small>${nk("chain")}</small></button><button type="button" data-k="firm" aria-pressed="false">Firms and banks <small>${nk("firm")}</small></button></div></div><div id="dbody">${aheadHTML(D)}</div>`) : ""}
-${M.length ? sec("passed", "These dates have passed, and we found no result yet", dateList(M)) : ""}
+${M.length ? sec("passed", "These dates have passed, and the result is not on file yet", dateList(M)) : ""}
 ${L.length ? sec("live", fresh > 1 ? `What has gone live, ${int(fresh)} entries from the last 30 days` : "What has gone live, latest first", `${dateList(L.slice(0, Math.max(10, Math.min(fresh, 20))))}${L.length > Math.max(10, Math.min(fresh, 20)) ? `<details class="fold"><summary>Earlier launches</summary>${dateList(L.slice(Math.max(10, Math.min(fresh, 20))))}</details>` : ""}`) : ""}
 ${sec("ready", "Where the chains stand today", readyStats())}
 ${T ? sec("plans", "What postAIstatus.com records", `<p class="lede">A second view, collected by another tracker. It also covers browsers, clouds and wallets that we do not grade.</p><div class="ctl"><div class="seg" id="rmtabs" role="group" aria-label="Which roadmaps"><span>Show</span><button type="button" data-t="chain" aria-pressed="true">Chains <small>${nl("chain")}</small></button><button type="button" data-t="infra" aria-pressed="false">Wallets, custody and infrastructure <small>${nl("infra")}</small></button></div></div><div id="rmbody">${rmbodyHTML("chain")}${rmbodyHTML("infra")}</div><p class="dim after">Data from ${link(esc(T.source), T.url, "ul")} under ${esc(T.license)}, checked ${when(T.checked)}.</p>`) : ""}
