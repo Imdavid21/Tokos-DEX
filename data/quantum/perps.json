@@ -8,7 +8,7 @@
    "id": "perp-hyperliquid",
    "name": "Hyperliquid",
    "openInterestUsd": 5295967077,
-   "change7dPct": 10,
+   "change7dPct": 5.7,
    "chains": [
     "Hyperliquid L1"
    ],
@@ -30,7 +30,7 @@
    "id": "perp-aster",
    "name": "Aster",
    "openInterestUsd": 818728899,
-   "change7dPct": 6.5,
+   "change7dPct": 4.1,
    "chains": [
     "Off Chain"
    ],
@@ -52,7 +52,7 @@
    "id": "perp-variational",
    "name": "Variational",
    "openInterestUsd": 584236594,
-   "change7dPct": 6.4,
+   "change7dPct": 3.6,
    "chains": [
     "Arbitrum"
    ],
@@ -74,7 +74,7 @@
    "id": "perp-lighter",
    "name": "Lighter",
    "openInterestUsd": 496241492,
-   "change7dPct": 11.9,
+   "change7dPct": 8.5,
    "chains": [
     "zkLighter",
     "Robinhood Chain"
@@ -105,7 +105,7 @@
    "id": "perp-grvt",
    "name": "Grvt",
    "openInterestUsd": 270194247,
-   "change7dPct": 11.1,
+   "change7dPct": 5.7,
    "chains": [
     "GRVT"
    ],
@@ -127,7 +127,7 @@
    "id": "perp-antarctic",
    "name": "Antarctic",
    "openInterestUsd": 248420664,
-   "change7dPct": 10.7,
+   "change7dPct": 5.9,
    "chains": [
     "Off Chain"
    ],
@@ -149,7 +149,7 @@
    "id": "perp-edgex-v2",
    "name": "edgeX V2",
    "openInterestUsd": 167409426,
-   "change7dPct": 50,
+   "change7dPct": 26.7,
    "chains": [
     "edgeX L1"
    ],
@@ -171,7 +171,7 @@
    "id": "perp-phoenix",
    "name": "Phoenix",
    "openInterestUsd": 162146275,
-   "change7dPct": 77.7,
+   "change7dPct": 24.7,
    "chains": [
     "Solana"
    ],
@@ -193,7 +193,7 @@
    "id": "perp-qfex",
    "name": "QFEX",
    "openInterestUsd": 158826696,
-   "change7dPct": -8.9,
+   "change7dPct": -11.4,
    "chains": [
     "Off Chain"
    ],
@@ -215,7 +215,7 @@
    "id": "perp-popdex",
    "name": "PopDEX",
    "openInterestUsd": 131259947,
-   "change7dPct": 7.8,
+   "change7dPct": 4.8,
    "chains": [
     "Morph Tachyon"
    ],
@@ -237,7 +237,7 @@
    "id": "perp-ondo",
    "name": "Ondo",
    "openInterestUsd": 127235320,
-   "change7dPct": 19.6,
+   "change7dPct": 15,
    "chains": [
     "Off Chain"
    ],
@@ -259,7 +259,7 @@
    "id": "perp-gmx",
    "name": "GMX",
    "openInterestUsd": 116821137,
-   "change7dPct": -1.2,
+   "change7dPct": 1.2,
    "chains": [
     "Solana",
     "Arbitrum",
@@ -293,7 +293,7 @@
    "id": "perp-derive-v3",
    "name": "Derive V3",
    "openInterestUsd": 84500387,
-   "change7dPct": 22.1,
+   "change7dPct": 20.9,
    "chains": [
     "Derive V3"
    ],
@@ -315,7 +315,7 @@
    "id": "perp-veranta",
    "name": "Veranta",
    "openInterestUsd": 65623505,
-   "change7dPct": 44.4,
+   "change7dPct": 43.9,
    "chains": [
     "Base"
    ],
@@ -337,7 +337,7 @@
    "id": "perp-contango-v2",
    "name": "Contango V2",
    "openInterestUsd": 55760397,
-   "change7dPct": 8.4,
+   "change7dPct": 3.8,
    "chains": [
     "Arbitrum",
     "Ethereum",
@@ -377,7 +377,7 @@
    "id": "perp-azverse",
    "name": "AZverse",
    "openInterestUsd": 55445059,
-   "change7dPct": 5.6,
+   "change7dPct": 4.1,
    "chains": [
     "Off Chain"
    ],
@@ -399,7 +399,7 @@
    "id": "perp-arcus",
    "name": "Arcus",
    "openInterestUsd": 51281448,
-   "change7dPct": -3.4,
+   "change7dPct": -0.2,
    "chains": [
     "Robinhood Chain"
    ],
@@ -421,7 +421,7 @@
    "id": "perp-sodex",
    "name": "SoDEX",
    "openInterestUsd": 46971297,
-   "change7dPct": -1.4,
+   "change7dPct": -2.6,
    "chains": [
     "ValueChain"
    ],
@@ -443,7 +443,7 @@
    "id": "perp-jupiter",
    "name": "Jupiter",
    "openInterestUsd": 46363179,
-   "change7dPct": 22.2,
+   "change7dPct": 21.2,
    "chains": [
     "Solana"
    ],
@@ -465,7 +465,7 @@
    "id": "perp-dydx-v4",
    "name": "dYdX V4",
    "openInterestUsd": 44441541,
-   "change7dPct": 100.5,
+   "change7dPct": 26.9,
    "chains": [
     "dYdX"
    ],
@@ -487,7 +487,7 @@
    "id": "perp-apex-omni",
    "name": "Apex Omni",
    "openInterestUsd": 42097084,
-   "change7dPct": 8.1,
+   "change7dPct": 8,
    "chains": [
     "Ethereum"
    ],
@@ -509,7 +509,7 @@
    "id": "perp-polymarket",
    "name": "Polymarket",
    "openInterestUsd": 36844470,
-   "change7dPct": 19.7,
+   "change7dPct": 17.1,
    "chains": [
     "Off Chain"
    ],
@@ -531,7 +531,7 @@
    "id": "perp-pacifica",
    "name": "Pacifica",
    "openInterestUsd": 33527640,
-   "change7dPct": 10.1,
+   "change7dPct": 7.2,
    "chains": [
     "Off Chain"
    ],
@@ -553,7 +553,7 @@
    "id": "perp-extended",
    "name": "Extended",
    "openInterestUsd": 29491414,
-   "change7dPct": 11.5,
+   "change7dPct": 7.5,
    "chains": [
     "Ethereum",
     "Starknet",
@@ -579,7 +579,7 @@
    "id": "perp-risex",
    "name": "RISEx",
    "openInterestUsd": 28828595,
-   "change7dPct": 14.8,
+   "change7dPct": 17.7,
    "chains": [
     "RISE"
    ],
@@ -601,7 +601,7 @@
    "id": "perp-nado",
    "name": "Nado",
    "openInterestUsd": 22225399,
-   "change7dPct": -1.6,
+   "change7dPct": -2.9,
    "chains": [
     "Ink"
    ],
@@ -623,7 +623,7 @@
    "id": "perp-bullbit-perp-dex",
    "name": "Bullbit PERP DEX",
    "openInterestUsd": 21377544,
-   "change7dPct": 35.4,
+   "change7dPct": 37.1,
    "chains": [
     "Off Chain"
    ],
@@ -645,7 +645,7 @@
    "id": "perp-txflow",
    "name": "TxFlow",
    "openInterestUsd": 20127876,
-   "change7dPct": 13.3,
+   "change7dPct": 16.9,
    "chains": [
     "TxFlow"
    ],
@@ -667,7 +667,7 @@
    "id": "perp-orderly",
    "name": "Orderly",
    "openInterestUsd": 18325663,
-   "change7dPct": 8,
+   "change7dPct": 3.1,
    "chains": [
     "Orderly Network"
    ],
@@ -689,7 +689,7 @@
    "id": "perp-bulk",
    "name": "BULK",
    "openInterestUsd": 12406847,
-   "change7dPct": 17,
+   "change7dPct": 13.5,
    "chains": [
     "BULK"
    ],
@@ -711,7 +711,7 @@
    "id": "perp-paradex",
    "name": "Paradex",
    "openInterestUsd": 11796063,
-   "change7dPct": 28,
+   "change7dPct": 20.2,
    "chains": [
     "Paradex"
    ],
@@ -733,7 +733,7 @@
    "id": "perp-aevo",
    "name": "Aevo",
    "openInterestUsd": 7927020,
-   "change7dPct": 11.2,
+   "change7dPct": 6.3,
    "chains": [
     "Ethereum"
    ],
@@ -755,7 +755,7 @@
    "id": "perp-ostium",
    "name": "Ostium",
    "openInterestUsd": 6240791,
-   "change7dPct": -7.3,
+   "change7dPct": -6.8,
    "chains": [
     "Arbitrum"
    ],
@@ -777,7 +777,7 @@
    "id": "perp-sunx",
    "name": "SunX",
    "openInterestUsd": 5831089,
-   "change7dPct": -7.1,
+   "change7dPct": 8.2,
    "chains": [
     "Off Chain"
    ],
@@ -799,7 +799,7 @@
    "id": "perp-layerzero-atlas",
    "name": "LayerZero ATLAS",
    "openInterestUsd": 4880754,
-   "change7dPct": 24.5,
+   "change7dPct": 12.4,
    "chains": [
     "Zero"
    ],
@@ -821,7 +821,7 @@
    "id": "perp-reya",
    "name": "Reya",
    "openInterestUsd": 3217611,
-   "change7dPct": -5.6,
+   "change7dPct": -5.2,
    "chains": [
     "ReyaChain"
    ],
@@ -843,7 +843,7 @@
    "id": "perp-gains-network",
    "name": "Gains Network",
    "openInterestUsd": 2707721,
-   "change7dPct": -4.9,
+   "change7dPct": 12.3,
    "chains": [
     "MegaETH",
     "Base",
@@ -873,7 +873,7 @@
    "id": "perp-decibel",
    "name": "Decibel",
    "openInterestUsd": 2351214,
-   "change7dPct": 24.6,
+   "change7dPct": 22,
    "chains": [
     "Aptos"
    ],
@@ -895,7 +895,7 @@
    "id": "perp-gum",
    "name": "GUM",
    "openInterestUsd": 2155586,
-   "change7dPct": 14.1,
+   "change7dPct": 17.6,
    "chains": [
     "Jupnet"
    ],
@@ -917,7 +917,7 @@
    "id": "perp-uxuy-wallet-perps-v2",
    "name": "UXUY Wallet Perps V2",
    "openInterestUsd": 1930159,
-   "change7dPct": 36.3,
+   "change7dPct": -2,
    "chains": [
     "Off Chain"
    ],
@@ -939,7 +939,7 @@
    "id": "perp-bullet",
    "name": "Bullet",
    "openInterestUsd": 1928143,
-   "change7dPct": 2.8,
+   "change7dPct": -1.2,
    "chains": [
     "Solana",
     "Bullet"
@@ -963,7 +963,7 @@
    "id": "perp-injective",
    "name": "Injective",
    "openInterestUsd": 1311719,
-   "change7dPct": 13.5,
+   "change7dPct": 2.3,
    "chains": [
     "Injective"
    ],
@@ -985,7 +985,7 @@
    "id": "perp-meridian",
    "name": "Meridian",
    "openInterestUsd": 1188863,
-   "change7dPct": 0.7,
+   "change7dPct": 27.9,
    "chains": [
     "Robinhood Chain"
    ],
