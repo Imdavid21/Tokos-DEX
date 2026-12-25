@@ -56,6 +56,22 @@ const TYPE = { production: "In production", pilot: "Pilot", programme: "Programm
 const money = (n) => (n == null ? "n/a" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)}T` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(0)}K` : `$${Math.round(n)}`);
 const dated = (t) => t.replace(/\b(20\d\d-\d\d-\d\d)\b/g, (_, d) => date(d));
 
+/* A date in the data is a day, a month, a quarter, a half or a year. span() gives its first and last day, so a target for 2027 is ahead until the year is over. */
+const span = (d) => {
+  const s = String(d), y = s.slice(0, 4), m = s.match(/^\d{4}-(Q|H)?(\d\d?)$/);
+  if (/^\d{4}-\d\d-\d\d$/.test(s)) return [s, s];
+  const n = !m ? 12 : m[1] === "Q" ? 3 : m[1] === "H" ? 6 : 1, last = m ? m[2] * n : 12, p = (x) => String(x).padStart(2, "0");
+  return [`${y}-${p(last - n + 1)}-01`, `${y}-${p(last)}-${new Date(Date.UTC(+y, last, 0)).getUTCDate()}`];
+};
+const spanLabel = (d) => (/Q|H/.test(d) ? String(d).replace(/^(\d+)-(.+)$/, "$2 $1") : when(d));
+const isAhead = (x) => (x.kind === "target" ? span(x.date)[1] >= NOW : span(x.date)[0] > NOW);
+const isMissed = (x) => x.kind === "target" && !isAhead(x);
+const eventsAll = () => Q.entities.flatMap((e) => (e.events ?? []).map((x) => ({ ...x, e })));
+/* Dates that names have set for themselves: the nearest first, an exact day before a loose period. */
+const aheadRows = () => eventsAll().filter(isAhead).sort((a, b) => span(a.date)[1].localeCompare(span(b.date)[1]) || span(b.date)[0].localeCompare(span(a.date)[0]) || a.e.name.localeCompare(b.e.name));
+const missedRows = () => eventsAll().filter(isMissed).sort((a, b) => span(b.date)[1].localeCompare(span(a.date)[1]) || a.e.name.localeCompare(b.e.name));
+const liveRows = () => eventsAll().filter((x) => x.kind === "live" && !isAhead(x)).sort((a, b) => span(b.date)[0].localeCompare(span(a.date)[0]) || a.e.name.localeCompare(b.e.name));
+
 /* A row is what a ladder or a list needs to draw one name. */
 const rowOf = (e) => {
   const s = (e.sources ?? [])[0], follow = V.FOLLOWS[e.sector] && !isDefault(e);
@@ -279,12 +295,11 @@ const idLine = (e) => {
   return bits.length ? `<ul class="idl">${bits.map((b) => `<li>${b}</li>`).join("")}</ul>` : "";
 };
 const timelineOf = (e) => {
-  const P0 = e.id === "ethereum" ? Q.ethpq : null, ev = e.events ?? [], key = (d) => String(d).replace(/-Q(\d)/, (_, q) => `-${String(q * 3).padStart(2, "0")}`).replace(/-H(\d)/, (_, h) => `-${String(h * 6).padStart(2, "0")}`);
-  const label = (d) => (/Q|H/.test(d) ? d.replace(/^(\d+)-(.+)$/, "$2 $1") : null);
-  const next = [...ev.filter((x) => key(x.date) > NOW).map((x) => ({ d: x.date, t: x.text, u: x.url })), ...(P0 ? P0.milestones.filter((m) => m.state === "next").map((m) => ({ l: m.when, t: m.text, u: P0.url })) : [])].slice(0, 5);
-  const past = [...ev.filter((x) => key(x.date) <= NOW), ...(P0 ? P0.updates.map((u) => ({ date: u.date, text: u.title, url: P0.url })) : []), ...(ev.length ? [] : (e.history ?? []).filter((h) => h.kind === "stage").map((h) => ({ date: h.date, text: `Moved from stage ${h.from} to stage ${h.to}. ${h.why ?? ""}`.trim(), url: h.url })))].sort((a, b) => key(b.date).localeCompare(key(a.date))).slice(0, 5);
-  const dl = (h, xs) => (xs.length ? `<h3>${h}</h3><dl class="when">${xs.map((x) => `<div><dt>${x.l ? esc(x.l) : label(x.d ?? x.date) ?? when(x.d ?? x.date)}</dt><dd>${x.u || x.url ? link(nb(esc(x.t ?? x.text)), x.u ?? x.url) : nb(esc(x.t ?? x.text))}</dd></div>`).join("")}</dl>` : "");
-  return dl("Dates it has set", next) + dl("Latest", past);
+  const P0 = e.id === "ethereum" ? Q.ethpq : null, ev = e.events ?? [], at = (d) => span(d)[0];
+  const next = [...ev.filter(isAhead).sort((a, b) => span(a.date)[1].localeCompare(span(b.date)[1])).map((x) => ({ d: x.date, t: x.text, u: x.url })), ...(P0 ? P0.milestones.filter((m) => m.state === "next" && !ev.some((x) => spanLabel(x.date) === m.when)).map((m) => ({ l: m.when, t: m.text, u: P0.url })) : [])].slice(0, 5);
+  const past = [...ev.filter((x) => !isAhead(x) && !isMissed(x)), ...(P0 ? P0.updates.filter((u) => !ev.some((x) => x.date === u.date)).map((u) => ({ date: u.date, text: u.title, url: P0.url })) : []), ...(ev.length ? [] : (e.history ?? []).filter((h) => h.kind === "stage").map((h) => ({ date: h.date, text: `Moved from stage ${h.from} to stage ${h.to}. ${h.why ?? ""}`.trim(), url: h.url })))].sort((a, b) => at(b.date).localeCompare(at(a.date))).slice(0, 5);
+  const dl = (h, xs) => (xs.length ? `<h3>${h}</h3><dl class="when">${xs.map((x) => `<div><dt>${x.l ? esc(x.l) : spanLabel(x.d ?? x.date)}</dt><dd>${x.u || x.url ? link(nb(esc(x.t ?? x.text)), x.u ?? x.url) : nb(esc(x.t ?? x.text))}</dd></div>`).join("")}</dl>` : "");
+  return dl("Dates it has set", next) + dl("Dates that have passed", ev.filter(isMissed)) + dl("Latest", past);
 };
 const trackerFacts = (e) => {
   const f = Q.defillama?.chains?.find((x) => x.entity === e.id), a = Q.alchemy?.chains?.find((x) => x.entity === e.id), p = Q.pqi?.protocols.find((x) => x.entities.includes(e.id)), m = Q.tracker?.rows.find((x) => x.entity === e.id), h = Q.hacks?.byEntity?.[e.id];
@@ -400,12 +415,36 @@ const readyStats = () => {
   return `<dl class="nums"><div><dt>Chains with a documented plan</dt><dd>${int(doc.length)} <small>of ${int(n)}</small></dd></div><div><dt>Chains with <span class="nb">post-quantum</span> signing live</dt><dd>${int(live.length)} <small>${esc(some(live.map((e) => RBY.get(e.id)), 9))}</small></dd></div><div><dt>Their share of chain market value</dt><dd>${pct(tot ? liv / tot : 0)} <small>${money(liv)} of ${money(tot)}</small></dd></div></dl>
 ${fold("How these counts are made", "<p>A documented plan is any chain at stage 1 or later on a public document. A chain at the default does not count. Signing live means stage 3 or later, where people can authorize real transactions with a post-quantum signature. A testnet or a signature check inside a contract does not count. The value share adds the market value of those chains and divides it by the market value of every chain with a token. It measures what is on offer, not how much has moved.</p>")}`;
 };
+/* Our own dated events, each read on the page it links to. */
+const dateKind = (e) => (e.sector === "chain" ? "chain" : "firm");
+const dateRow = (x) => `<li data-k="${dateKind(x.e)}"><a class="rn" href="${V.href(RBY.get(x.e.id))}">${V.mark(RBY.get(x.e.id))}<b>${esc(x.e.name)}</b></a><span class="rh">${link(nb(esc(x.text.replace(/\.$/, ""))), x.url)}</span><span class="rd">${spanLabel(x.date)}</span></li>`;
+const dateList = (xs) => `<ol class="dates">${xs.map(dateRow).join("")}</ol>`;
+/* Near months stand alone. Later dates and loose ones share the half year or year they fall in. */
+const periodOf = (d) => {
+  const [a, b] = span(d), y = b.slice(0, 4), ny = +NOW.slice(0, 4), far = (+y - ny) * 12 + +b.slice(5, 7) - +NOW.slice(5, 7);
+  if (+y > ny + 1) return `${ny + 2} and later`;
+  if (/^\d{4}$/.test(d)) return `During ${y}, no month given`;
+  if (/Q/.test(d) && far <= 3) return `By the end of ${date(b.slice(0, 7))}, no month given`;
+  if (a.slice(0, 7) === b.slice(0, 7) && far <= 3) return date(b.slice(0, 7));
+  return `By the end of ${+b.slice(5, 7) <= 6 ? "June" : "December"} ${y}`;
+};
+const aheadHTML = (rows) => {
+  const m = new Map(); rows.forEach((x) => { const k = periodOf(x.date); m.set(k, [...(m.get(k) ?? []), x]); });
+  // The whole year without a month reads after the last dated half, and far years come last.
+  const order = [...m].sort((a, b) => (/^\d{4} and/.test(a[0]) - /^\d{4} and/.test(b[0])) || Math.max(...a[1].map((x) => +span(x.date)[1].replace(/-/g, ""))) - Math.max(...b[1].map((x) => +span(x.date)[1].replace(/-/g, ""))) || a[0].startsWith("During") - b[0].startsWith("During"));
+  return order.map(([k, xs], n) => `<details class="fold per"${n < 3 ? " open" : ""}><summary><span>${k} <small>${xs.length}</small></span></summary>${dateList(xs)}</details>`).join("");
+};
 const roadmapHTML = () => {
-  const T = Q.tracker; if (!T) return head("Roadmap", "The roadmap is not available in this build.");
-  const P = Q.pqi, nl = (k) => T.rows.filter((r) => r.kind === k).length;
-  return `${head("What the teams say is coming, and when", "The dates each chain and provider has published for itself, collected by postAIstatus.com. They give context and never change a grade here.")}
+  const T = Q.tracker, P = Q.pqi, nl = (k) => T.rows.filter((r) => r.kind === k).length;
+  const D = aheadRows(), L = liveRows(), M = missedRows(), nk = (k) => D.filter((x) => dateKind(x.e) === k).length, who = new Set(D.map((x) => x.e.id)).size;
+  const back = new Date(Date.parse(`${NOW}T00:00:00Z`) - 30 * 864e5).toISOString().slice(0, 10), fresh = L.filter((x) => span(x.date)[0] >= back).length;
+  const lim = new Date(Date.UTC(+NOW.slice(0, 4), +NOW.slice(5, 7) + 3, 0)).toISOString().slice(0, 10), near = D.filter((x) => span(x.date)[1] <= lim).length;
+  return `${head("What the teams say is coming, and when", `${int(D.length)} dates that ${int(who)} chains, firms and banks have set for themselves, each read on the page it links to. A date is a promise, so it never changes a grade.`)}
+${D.length ? sec("next", near > 1 ? `${word(near)} dates fall before the end of ${date(lim.slice(0, 7))}` : "The dates ahead, nearest first", `<div class="ctl"><div class="seg" id="dtabs" role="group" aria-label="Whose dates"><span>Show</span><button type="button" data-k="" aria-pressed="true">Everyone <small>${D.length}</small></button><button type="button" data-k="chain" aria-pressed="false">Chains <small>${nk("chain")}</small></button><button type="button" data-k="firm" aria-pressed="false">Firms and banks <small>${nk("firm")}</small></button></div></div><div id="dbody">${aheadHTML(D)}</div>`) : ""}
+${M.length ? sec("passed", "These dates have passed, and we found no result yet", dateList(M)) : ""}
+${L.length ? sec("live", fresh > 1 ? `What has gone live, ${int(fresh)} entries from the last 30 days` : "What has gone live, latest first", `${dateList(L.slice(0, Math.max(10, Math.min(fresh, 20))))}${L.length > Math.max(10, Math.min(fresh, 20)) ? `<details class="fold"><summary>Earlier launches</summary>${dateList(L.slice(Math.max(10, Math.min(fresh, 20))))}</details>` : ""}`) : ""}
 ${sec("ready", "Where the chains stand today", readyStats())}
-${sec("plans", "Their own dates", `<div class="ctl"><div class="seg" id="rmtabs" role="group" aria-label="Which roadmaps"><span>Show</span><button type="button" data-t="chain" aria-pressed="true">Chains <small>${nl("chain")}</small></button><button type="button" data-t="infra" aria-pressed="false">Wallets, custody and infrastructure <small>${nl("infra")}</small></button></div></div><div id="rmbody">${rmbodyHTML("chain")}${rmbodyHTML("infra")}</div><p class="dim after">Data from ${link(esc(T.source), T.url, "ul")} under ${esc(T.license)}, checked ${when(T.checked)}.</p>`)}
+${T ? sec("plans", "What postAIstatus.com records", `<p class="lede">A second view, collected by another tracker. It also covers browsers, clouds and wallets that we do not grade.</p><div class="ctl"><div class="seg" id="rmtabs" role="group" aria-label="Which roadmaps"><span>Show</span><button type="button" data-t="chain" aria-pressed="true">Chains <small>${nl("chain")}</small></button><button type="button" data-t="infra" aria-pressed="false">Wallets, custody and infrastructure <small>${nl("infra")}</small></button></div></div><div id="rmbody">${rmbodyHTML("chain")}${rmbodyHTML("infra")}</div><p class="dim after">Data from ${link(esc(T.source), T.url, "ul")} under ${esc(T.license)}, checked ${when(T.checked)}.</p>`) : ""}
 ${P?.timeline?.length ? sec("industry", "How the field got here", `<dl class="when wide">${P.timeline.map((x) => `<div><dt>${/^\d{4}/.test(x.date ?? "") ? when(x.date) : esc(x.date ?? "No date")}</dt><dd>${link(esc(x.title), x.url)}${x.impact ? `<small>${esc(x.impact)}</small>` : ""}</dd></div>`).join("")}</dl>`) + sec("reports", "Reports and other trackers", `<dl class="when wide">${P.trackers.map((x) => `<div><dt>${/^\d{4}/.test(x.date ?? "") ? when(x.date) : esc(x.date ?? "No date")}</dt><dd>${link(esc(x.title), x.url)}<small>${[x.org, x.findings].filter(Boolean).map(esc).join(". ")}</small></dd></div>`).join("")}</dl><p class="dim after">Both lists come from the ${link(esc(P.source), P.url, "ul")}, data of ${esc(P.generatedAt)}.</p>`) : ""}`;
 };
 
@@ -475,7 +514,7 @@ const MCP_TOOLS = [
   ["list_entities", "Names ranked by readiness and filtered by sector, country, grade, evidence or stage."],
   ["compare_entities", "Two to ten names side by side."],
   ["get_method", "The model, its inputs with kinds and sources, the grade bands, and how many names have evidence."],
-  ["get_roadmap", "Published post-quantum roadmaps from postAIstatus.com, CC BY 4.0."],
+  ["get_roadmap", "Dates that chains, firms and banks have set for post-quantum steps, what has gone live, and roadmap rows from postAIstatus.com, CC BY 4.0."],
   ["search_hacks", "Crypto hacks since 30 November 2022 by name, chain, entity, type, date, size or AI mention."],
   ["hack_stats", "Hack counts and losses grouped by year, month, type, technique, chain or target."],
   ["recent_changes", "Stage, evidence, grade and list changes with the reason and document, by name, kind or date."],
@@ -486,7 +525,7 @@ const API_ROUTES = [
   ["/api/v1/entities/{id}.json", "One entity in full, with evidence, sources and a citation"],
   ["/api/v1/search?q=ethereum", "Entities that match a name, symbol, country or question"],
   ["/api/v1/method.json", "Scenarios, parameters, bands and stage scales"],
-  ["/api/v1/roadmap.json", "Roadmap rows with their license and credit"],
+  ["/api/v1/roadmap.json", "Dates ahead and launches with their sources, and postAIstatus.com rows with their license and credit"],
   ["/api/v1/hacks.json", "The hacks database with its source"],
   ["/api/v1/changes.json", "The change log"],
   ["/api/v1/openapi.json", "An OpenAPI description of all of the above"],
@@ -541,7 +580,7 @@ const meta = (rt) => {
       return t(inst(e) ? `${e.name} post-quantum readiness: ${d ? `no public plan ${e.review ? "found" : "on file"}` : `stage ${e.stage} of 5, grade ${g}`}` : `Is ${e.name} quantum safe? ${d ? `No public plan ${e.review ? "found" : "on file"}` : `Stage ${e.stage} of 5, grade ${g}`}`, clip([verdict(e), ...placed(e).split(/(?<=\.)\s+(?=[A-Z])/), restsOn(e)], 220));
     }
     case "deadlines": return t("Post-quantum deadlines for banks and finance", `${plural(deadlineRows().length, "date")} set by governments, regulators and industry bodies for moving to post-quantum cryptography, each with its document and whether it is binding.`);
-    case "roadmap": return t("Post-quantum roadmaps of blockchains and wallets", "What each blockchain, wallet and custodian says is live for post-quantum security and when the rest is planned.");
+    case "roadmap": return t("Post-quantum roadmaps and dates in crypto and finance", `${int(aheadRows().length)} dates that blockchains, custodians, exchanges and banks have set for post-quantum security, nearest first, each with its source, and what has already gone live.`);
     case "changes": return t("Changes to quantum readiness grades", "Every stage, evidence and grade change, with the date, the reason and the document behind it.");
     case "method": return t("How quantum readiness is graded", "Six stages read from public documents, a loss averaged over arrival dates, and every input with its source, its range and its limits.");
     case "hacks": { const H = ctx.H; return t("Crypto hacks database since AI", H ? `${int(H.incidents.length)} crypto hacks and exploits since the public release of ChatGPT on 30 November 2022, ${money(sum(H.incidents.map((x) => x.amountUsd ?? 0)))} reported lost, from DefiLlama, with AI mentions reviewed by hand.` : "Crypto hacks since the public release of ChatGPT."); }
@@ -562,6 +601,6 @@ const modified = (rt) => {
 
 module.exports = {
   ctx, U, SECTOR, V, setData, setHacks, setPaper, setLog, parse, pathOf, exists, render, navOn, meta, modified, qa, leadOf,
-  verdict, say, answer, cite, faq, entityUrl, scaleOf, gradeOf, worstChain, rows: () => ROWS, now: () => NOW,
+  aheadRows, liveRows, missedRows, dateKind, periodEnd: (d) => span(d)[1], verdict, say, answer, cite, faq, entityUrl, scaleOf, gradeOf, worstChain, rows: () => ROWS, now: () => NOW,
   dateLabel: date, money, esc, f: model.pdf, MCP_TOOLS, API_ROUTES,
 };

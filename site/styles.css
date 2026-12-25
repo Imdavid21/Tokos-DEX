@@ -386,6 +386,20 @@ html:not(.js) .rows[hidden]{display:block}
 .rrow>div{padding-left:43px}
 .rrow .rd,.rrow .rs{color:var(--dim)}
 .rrow[data-status=live] .rs{color:var(--fg);font-weight:600}
+.dates li{display:grid;grid-template-columns:23% 1fr 11em;align-items:center;gap:4px 24px;min-height:56px;padding:9px 0;border-top:1px solid var(--hair);line-height:1.35}
+.dates+.fold{border-top:1px solid var(--hair)}
+.dates li[hidden],.per[hidden]{display:none}
+.dates .rn{display:flex;align-items:center;gap:13px;min-width:0}
+.dates .rn b{font-weight:600}
+.dates .rn:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.dates .lg{width:30px;height:30px;font-size:15px}
+.dates .ring{width:22px;height:22px;border-width:2px;margin:0 4px}
+.dates .rd{color:var(--dim)}
+.fold .dates a{text-decoration:none}
+.dates .rh a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fold .dates{padding-bottom:20px}
+.fold .dates li{max-width:none;padding:9px 0}
+.per summary small{color:var(--dim);font-weight:400;font-size:.75em;margin-left:6px}
 .hrow{content-visibility:auto;contain-intrinsic-size:auto 61px}
 .hrow summary{grid-template-columns:1fr 24% 7em 7em}
 .hrow small{display:block;font-size:15px;color:var(--dim)}
@@ -519,6 +533,7 @@ html:not(.js) .rows[hidden]{display:block}
   .lean{grid-template-columns:1fr 1fr}
   .odds .stair{margin-top:0}
   .tb .c-l{display:none}.tw[data-by=loss] .c-l{display:table-cell}.tw[data-by=loss] .c-v{display:none}
+  .dates li{grid-template-columns:28% 1fr 8em}
   .rrow summary{grid-template-columns:30% 1fr 8em}.rrow .rd{display:none}
 }
 /* The sector names live under the rings on a wide screen. Below that they become one row of links above the list. */
@@ -610,6 +625,7 @@ html:not(.js) .rows[hidden]{display:block}
   .lean{grid-template-columns:1fr}
   .tbl{overflow-x:auto}
   .nums{grid-template-columns:1fr;gap:18px}.nums dd{font-size:36px}
+  .dates li{grid-template-columns:1fr auto;gap:2px 12px}.dates .rh{grid-column:1/-1;grid-row:2;padding-left:43px}
   .rrow summary{grid-template-columns:1fr auto;gap:2px 12px}.rrow .rh{grid-column:1/-1;grid-row:2;color:var(--dim);padding-left:43px}
   .hrow summary{grid-template-columns:1fr auto;gap:0 12px}.hrow .hc{display:none}.hrow .hd8{grid-column:1;grid-row:2;font-size:15px}.hrow .ha{grid-row:1}
   .hf{gap:6px 0}.tf,.ck{flex:1 0 100%}

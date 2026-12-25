@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 
 const require = createRequire(import.meta.url);
-const mcp = require("../api/mcp.js"), search = require("../api/v1/search.js"), lib = require("../lib/indenture.js"), words = require("../lib/names.js");
+const mcp = require("../api/mcp.js"), search = require("../api/v1/search.js"), lib = require("../lib/indenture.js"), words = require("../lib/names.js"), R = require("../site/render.js");
 const { Q, H } = lib.data();
 let fails = 0, passes = 0;
 const check = (ok, name, detail = "") => { if (ok) { passes++; console.log(`ok   ${name}`); } else { fails++; console.log(`FAIL ${name} ${detail}`); } };
@@ -216,6 +216,11 @@ check(m.gradeBands.length === 5 && m.coverage.atDefault === low && m.coverage.en
 const rm = await data("get_roadmap", { kind: "chain" });
 check(rm.license === "CC BY 4.0" && rm.credit.includes("postAIstatus") && rm.rows.length > 0 && rm.rows.length <= 20 && rm.total >= rm.rows.length, "get_roadmap carries its license and credit, 20 rows at a time");
 check(lib.roadmapJSON().rows.length === Q.tracker.rows.length, "the page build still gets every roadmap row");
+check(rm.dates.ahead.length > 0 && rm.dates.ahead.every((x) => x.kind === "chain" && x.url.startsWith("https://")) && rm.dates.aheadTotal >= rm.dates.ahead.length, "get_roadmap gives dated targets with their sources");
+const rmBank = await data("get_roadmap", { entity: "Westpac" });
+check(rmBank.dates.ahead.length > 0 && rmBank.dates.ahead.every((x) => x.id === "westpac"), "get_roadmap finds the dates of a bank the outside tracker does not cover");
+// A target stays ahead until its whole period is over.
+check(["2027-12-31", "2027-03-31", "2027-06-30", "2028-02-29", "2027-04-01"].every((d, i) => R.periodEnd(["2027", "2027-Q1", "2027-H1", "2028-02", "2027-04-01"][i]) === d), "a loose date ends on the last day of its period");
 const page2 = await data("get_roadmap", { limit: 5, offset: 5 });
 check(page2.rows[0].name === Q.tracker.rows[5].name && page2.nextOffset === 10, "get_roadmap pages");
 const hk = await data("search_hacks", { entity: "ethereum", sort: "amount", limit: 5 });

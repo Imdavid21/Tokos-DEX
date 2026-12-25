@@ -109,6 +109,13 @@
   /* Roadmap: chains or infrastructure */
   $("#rmtabs")?.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; $$("#rmtabs [data-t]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("#rmbody .rows").forEach((x) => { x.hidden = x.dataset.tab !== b.dataset.t; }); });
 
+  /* Roadmap: whose dates */
+  $("#dtabs")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    $$("#dtabs [data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    $$("#dbody .per").forEach((p) => { let n = 0; $$("li", p).forEach((l) => { l.hidden = !!b.dataset.k && l.dataset.k !== b.dataset.k; if (!l.hidden) n++; }); p.hidden = !n; $("small", p).textContent = n; });
+  });
+
   /* Hacks: filter the rows that are already on the page */
   const hl = $("#hlist");
   if (hl) {

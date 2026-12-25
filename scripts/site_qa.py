@@ -292,6 +292,11 @@ def part_pages(q, ents, by, base):
         check("Nothing stands at this address" in main(), "unknown id shows a message"); errs.clear()  # the 404 itself is expected
         pg.goto(base + "roadmap")
         check(pg.locator(".top nav a[aria-current]").inner_text() == "Roadmap" and "CC BY 4.0" in pg.inner_text("body"), "roadmap is marked in the header and credits its source")
+        n_all = pg.locator("#dbody li:not([hidden])").count(); ahead = [x for e in ents for x in e.get("events") or [] if x["kind"] == "target" and x["date"][:10] > q["generatedAt"][:10]]
+        check(n_all >= len(ahead) > 20 and str(n_all) in pg.inner_text(".hd"), "the roadmap lists every dated target ahead and counts them", f"{n_all} vs {len(ahead)}")
+        check(pg.locator("#dbody li .rh a[href^=https]").count() == n_all and pg.locator("#live .dates li").count() >= 20, "every date links its source and launches are listed")
+        pg.click("#dtabs [data-k=firm]"); n_firm = pg.locator("#dbody li:not([hidden])").count()
+        check(0 < n_firm < n_all and str(n_firm) in pg.inner_text("#dtabs [data-k=firm]") and pg.locator("#dbody li[data-k=chain]:not([hidden])").count() == 0, "the roadmap filter shows firms only", str(n_firm))
         pg.click("#rmtabs [data-t=infra]")
         check(pg.locator("#rmbody .rows[data-tab=infra]").is_visible() and not pg.locator("#rmbody .rows[data-tab=chain]").is_visible(), "the roadmap switch shows infrastructure")
         pg.goto(base + "changes"); check(pg.locator(".chg li").count() >= 20, "changes page lists entries")

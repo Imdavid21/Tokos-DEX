@@ -67,6 +67,9 @@ for (const [id, xs] of Object.entries(events)) {
     if (!x.text || x.text.length > 220 || dash.test(x.text)) err(`events ${id}: text is missing, too long or contains a dash: ${x.text}`);
   }
 }
+// A target whose whole period is over needs its result: rewrite it as what happened, or leave it to stand under dates that have passed.
+const today = new Date().toISOString().slice(0, 10), endOf = (d) => { const m = d.match(/^\d{4}-(Q|H)?(\d\d?)$/), mo = !m ? 12 : m[2] * (m[1] === "Q" ? 3 : m[1] === "H" ? 6 : 1); return d.length === 10 ? d : `${d.slice(0, 4)}-${String(mo).padStart(2, "0")}-31`; };
+for (const [id, xs] of Object.entries(events)) for (const x of xs) if (x.kind === "target" && endOf(x.date) < today) warns.push(`events ${id}: the target of ${x.date} has passed, look for its result: ${x.text}`);
 for (const d of deadlines) {
   if (!DAY.test(d.date ?? "")) err(`deadline ${d.who}: ${d.date} is not a date`);
   if (!["binding", "guidance", "proposal"].includes(d.status)) err(`deadline ${d.who}: unknown status ${d.status}`);

@@ -45,6 +45,7 @@ const ROW = obj({
   valueUsd: num("Market value in USD"), valueKind: str("What the value measures"), updated: str("When the evidence shown last changed"), url: str("Entity page"), cite: CITE,
 }, ["id", "name", "sector", "grade", "evidence", "evidenceMeaning", "url", "cite"]);
 const SOURCE = obj({ title: str("Title"), publisher: str("Publisher"), published: str("Date published"), url: str("Link") });
+const DATE_ROW = obj({ date: str("A day, month, quarter, half or year"), name: str("Who"), id: str("Entity id"), kind: str("chain or firm"), text: str("What is planned or went live"), url: str("Document"), entityUrl: str("Page") }, ["date", "name", "text", "url"]);
 const EVENT = obj({ date: str("Date"), kind: str("Kind"), text: str("What happened"), url: str("Document") });
 const CHANGE = obj({ date: str("Date"), kind: str("Kind of change"), id: str("Entity id"), name: str("Entity name"), text: str("The change in words"), from: int("Stage before"), to: int("Stage after"), gradeFrom: str("Grade before"), gradeTo: str("Grade after"), why: str("Reason"), url: str("The document behind the change, or the entity page when the log holds none"), entityUrl: str("Entity page") }, ["date", "kind", "text"]);
 const GROUPS = ["year", "month", "classification", "technique", "chain", "target"];
@@ -85,9 +86,9 @@ const TOOLS = [
     inputSchema: input({}),
     outputSchema: obj({ name: str("Name of the model"), version: str("Model version"), status: str("Model status"), referenceDate: str("Date of the data"), url: str("Method page"), summary: str("The model in words"), formula: str("The formula"), gradeBands: list({ type: "object" }), scenarios: list({ type: "object" }), stageScale: obj({}), evidence: obj({}), coverage: obj({}), parameters: obj({}), rules: list({ type: "string" }) }, ["name", "version", "summary", "formula", "gradeBands", "scenarios", "parameters"]) },
   { name: "get_roadmap", title: "Post-quantum roadmaps",
-    description: "Public post-quantum roadmaps of blockchains and infrastructure, with status, dates and links. The data comes from postAIstatus.com under CC BY 4.0, which asks for credit. It is context, and a roadmap never sets a grade.",
-    inputSchema: input({ entity: str("Name, ticker or id of one blockchain or project"), kind: str("Blockchains or infrastructure", { enum: ["chain", "infra"] }), status: str("Roadmap status", { enum: ["live", "in_progress", "planned", "research", "no_public_plan", "not_established"] }), limit: int("Rows to return, at most 100", 1, 100, 20), offset: int("Rows to skip", 0, null, 0) }),
-    outputSchema: obj({ source: str("Source"), url: str("Source link"), license: str("License"), credit: str("Credit line"), checked: str("When the source was last checked"), note: str("What the rows are"), count: int("Rows in this reply"), total: int("Matches"), offset: int("Rows skipped"), nextOffset: int("Offset of the next page"), rows: list(obj({ name: str("Name"), kind: str("chain or infra"), status: str("Status"), headline: str("Headline") }, ["name", "kind", "status"])) }, ["license", "credit", "count", "total", "rows"]) },
+    description: "What is coming and when: dates that blockchains, exchanges, custodians, payment firms and banks have set for post-quantum steps, nearest first, and what has gone live, each read by PQAI on the linked page. Also roadmap rows from postAIstatus.com under CC BY 4.0, which asks for credit. A date or a roadmap never sets a grade.",
+    inputSchema: input({ entity: str("Name, ticker or id of one blockchain, firm, bank or project"), kind: str("Blockchains or infrastructure", { enum: ["chain", "infra"] }), status: str("Roadmap status", { enum: ["live", "in_progress", "planned", "research", "no_public_plan", "not_established"] }), limit: int("Rows to return, at most 100", 1, 100, 20), offset: int("Rows to skip", 0, null, 0) }),
+    outputSchema: obj({ source: str("Source"), url: str("Source link"), license: str("License"), credit: str("Credit line"), checked: str("When the source was last checked"), note: str("What the rows are"), count: int("Rows in this reply"), total: int("Matches"), offset: int("Rows skipped"), nextOffset: int("Offset of the next page"), rows: list(obj({ name: str("Name"), kind: str("chain or infra"), status: str("Status"), headline: str("Headline") }, ["name", "kind", "status"])), dates: obj({ ahead: list(DATE_ROW, "Dates still ahead, nearest first"), aheadTotal: int("Dates ahead that match"), passed: list(DATE_ROW, "Dates that passed with no result on file"), launches: list(DATE_ROW, "What has gone live, latest first"), launchesTotal: int("Launches that match") }, ["ahead", "launches"], "Dates read by PQAI on the linked pages") }, ["license", "credit", "count", "total", "rows"]) },
   { name: "search_hacks", title: "Search crypto hacks",
     description: "Ordinary crypto hacks and exploits since 30 November 2022, from DefiLlama. They are not quantum attacks and never set a grade. Filter by text, chain, entity, attack type, date, size or AI mention.",
     inputSchema: input({ query: str("Text in the name, technique, type or description"), chain: str("Blockchain, such as Ethereum or BSC"), entity: str("Entity id, name or ticker, such as ethereum or Bybit"), classification: str("Attack type or technique, such as Key Compromise"), since: day("Earliest date"), until: day("Latest date"),
@@ -175,7 +176,9 @@ const RUN = {
   get_roadmap: (a) => {
     const r = lib.roadmapJSON(a);
     if (!r) throw new Ask("This build holds no roadmap data.");
-    return a.entity && !r.total ? { ...r, note: `The roadmap data has no row for "${a.entity.slice(0, 80)}" with these filters. ${r.note}` } : r;
+    const d = lib.datesJSON(a), n = Math.min(a.limit, 25), dates = a.status || a.offset ? null : { ahead: d.ahead.slice(0, n), aheadTotal: d.ahead.length, passed: d.passed.slice(0, n), launches: d.launches.slice(0, Math.min(n, 10)), launchesTotal: d.launches.length };
+    const out = { ...r, ...(dates ? { dates } : {}) };
+    return a.entity && !r.total ? { ...out, note: `The postAIstatus.com data has no row for "${a.entity.slice(0, 80)}" with these filters. ${r.note}` } : out;
   },
   search_hacks: (a) => {
     const xs = lib.hacksFilter(a), rows = (a.sort === "amount" ? [...xs].sort((x, y) => (y.amountUsd ?? 0) - (x.amountUsd ?? 0)) : xs).slice(a.offset, a.offset + a.limit);

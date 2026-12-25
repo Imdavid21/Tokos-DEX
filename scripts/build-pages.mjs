@@ -177,7 +177,7 @@ const LLMS = ["# PQAI", "", intro, "", ...facts.map((f) => `- ${f}`), "",
   ...(has("deadlines") ? [`- [Deadlines](${full(R.U.deadlines)}): dates set by governments and regulators for post-quantum migration, each with its document and force`] : []),
   ...(P ? [`- [Research note ${P.number}](${full(R.U.research)}): ${P.title}`] : []),
   `- [Changes](${full(R.U.changes)}): every stage, evidence and grade change with its reason`,
-  `- [Roadmap](${full(R.U.roadmap)}): published post-quantum roadmaps of chains and infrastructure, from postAIstatus.com under CC BY 4.0`,
+  `- [Roadmap](${full(R.U.roadmap)}): dates that chains, firms and banks have set for post-quantum steps and what has gone live, each with its source, plus roadmap rows from postAIstatus.com under CC BY 4.0`,
   `- [Hacks database](${full(R.U.hacks)}): ${H ? `${n0(H.count)} ordinary crypto hacks since ${H.since}, from DefiLlama` : "ordinary crypto hacks"}. They never set a grade`, "",
   "## Blockchains with evidence, largest first", "", ...lead("chain", 14), "",
   "## Banks, payment networks and central banks with evidence, largest first", "", ...lead("bank", 12), ...lead("payments", 5), ...lead("central_bank", 4), "",
@@ -250,7 +250,7 @@ json("api/v1/entities.json", { referenceDate: Q.referenceDate, version: Q.versio
 for (const e of Q.entities) json(`api/v1/entities/${e.id}.json`, lib.entityJSON(e));
 for (const [old, id] of olds) json(`api/v1/entities/${old}.json`, { ...lib.entityJSON(Q.byId.get(id)), mergedFrom: old });
 json("api/v1/method.json", lib.methodJSON());
-json("api/v1/roadmap.json", lib.roadmapJSON() ?? {});
+json("api/v1/roadmap.json", { ...(lib.roadmapJSON() ?? {}), dates: lib.datesJSON() });
 json("api/v1/changes.json", { referenceDate: Q.referenceDate, changes: lib.changesJSON({ limit: 1000 }).changes });
 if (has("deadlines")) json("api/v1/deadlines.json", { referenceDate: Q.referenceDate, ...Q.deadlines });
 if (H) json("api/v1/hacks.json", { source: H.source, url: H.url, credit: lib.CREDITS.hacks, since: H.since, sinceLabel: H.sinceLabel, note: H.note, syncedAt: H.syncedAt, aiMethod: H.aiMethod, aiKinds: H.aiKinds, count: H.count, incidents: H.incidents.map(lib.hackJSON) });
@@ -270,7 +270,7 @@ json("api/v1/openapi.json", {
       { name: "sector", in: "query", schema: { type: "string", enum: Q.sectors.map((s) => s.id) } },
       { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 50, default: 10 } }]),
     "/api/v1/method.json": get("getMethod", "Scenarios, parameters with kinds and sources, bands and stage scales", "Any"),
-    "/api/v1/roadmap.json": get("getRoadmap", "Post-quantum roadmap rows from postAIstatus.com, CC BY 4.0", "Any"),
+    "/api/v1/roadmap.json": get("getRoadmap", "Dates ahead, dates that passed and launches, each with its source, plus roadmap rows from postAIstatus.com, CC BY 4.0", "Any"),
     ...(has("deadlines") ? { "/api/v1/deadlines.json": get("getDeadlines", "Dates set by governments and regulators for post-quantum migration", "Any") } : {}),
     "/api/v1/hacks.json": get("getHacks", "Crypto hacks since 30 November 2022, from DefiLlama", "Any"),
     "/api/v1/changes.json": get("getChanges", "Stage, evidence, grade and list changes with their reasons", "Any"),
