@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-25T22:56:44.047Z",
- "count": 1024,
+ "syncedAt": "2026-12-26T05:54:54.524Z",
+ "count": 1025,
  "incidents": [
   {
    "id": "coinbase-2026-12-25",
@@ -72,6 +72,25 @@
    "description": "A vulnerability in Sifi's WarpLink contract allowed attackers to overwrite internal memory through an insufficiently validated caller-supplied amountOffset parameter. According to SlowMist, the attackers manipulated the payer and amount values stored in TransientState, enabling unauthorized ERC-20 transfers from wallets with existing token approvals. The exploit affected multiple networks.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "umbra-privacy-v1-2026-12-25",
+   "date": "2026-12-25",
+   "name": "Umbra Privacy V1",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 82450,
+   "returnedUsd": null,
+   "chains": [
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "Umbra Privacy's V1 shielded pools on Solana were drained through the program's regular withdrawal function. On-chain records show the main wallet depositing negligible amounts and then withdrawing nearly all of the pools' USDC, USDT, SOL and CASH. Before each large withdrawal, it deployed a temporary program and registered it with Arcium, the confidential computing network Umbra relies on. A second wallet later withdrew most of the remaining balances, although a link between the two wallets has not been established. The V1 program was upgraded approximately eight hours after the drain. The root cause has not been confirmed.",
+   "source": null,
+   "defillamaId": "8544",
    "ai": null
   },
   {
