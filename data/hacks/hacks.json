@@ -14,7 +14,7 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-26T13:05:32.358Z",
+ "syncedAt": "2026-12-26T21:50:59.975Z",
  "count": 1025,
  "incidents": [
   {
@@ -15926,9 +15926,9 @@
    "ai": null
   },
   {
-   "id": "stargate-finance-2023-12-04",
+   "id": "stargate-dao-2023-12-04",
    "date": "2023-12-04",
-   "name": "Stargate Finance",
+   "name": "Stargate DAO",
    "classification": "Social Engineering",
    "technique": "Phishing",
    "amountUsd": 43000,
@@ -15941,7 +15941,7 @@
    "language": null,
    "description": "An attacker acquired 50,000 STG tokens to create a malicious voting proposal on Stargate Snapshot, posing as a gSTG token launch. The phishing link in the proposal directed over 1,000 users to a fake eligibility-check website, stealing credentials and private keys. PeckShieldAlert confirmed $43K in losses tracked to the attacker's wallet.",
    "source": null,
-   "defillamaId": null,
+   "defillamaId": "9755",
    "ai": null
   },
   {
