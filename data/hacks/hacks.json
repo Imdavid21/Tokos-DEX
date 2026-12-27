@@ -14,22 +14,65 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-26T21:50:59.975Z",
- "count": 1025,
+ "syncedAt": "2026-12-27T05:47:26.348Z",
+ "count": 1028,
  "incidents": [
+  {
+   "id": "boss-token-2026-12-26",
+   "date": "2026-12-26",
+   "name": "BOSS Token",
+   "classification": "Reentrancy",
+   "technique": "Reentrancy",
+   "amountUsd": 36523.36,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "An attacker exploited a reentrancy vulnerability in the PaymentHub v12 contract, manipulating the ZCHF balance changes used to validate payments for BOSS tokens. According to SlowMist, nested calls made through a malicious ERC-20 token allowed the attacker to acquire 11,125 BOSS while paying substantially less than their quoted purchase value. The attacker subsequently pledged the acquired BOSS as collateral to mint ZCHF and exchanged the proceeds for 23.41 ETH.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "curve-dex-2026-12-26",
+   "date": "2026-12-26",
+   "name": "Curve DEX",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 55000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Vyper",
+   "description": "A vulnerability affecting legacy Curve Finance cryptopools using pre-2023 code allowed an attacker to drain approximately $55,000 from the FPI/FRAX pool before protective measures were deployed. On-chain records show the attacker making 51 swaps against the pool in a single transaction. Curve implemented protections involving pool interactions to prevent further exploitation. The protocol reported that the remaining pools were protected and subsequent attack attempts had been unsuccessful. The underlying vulnerability has not been disclosed.",
+   "source": null,
+   "defillamaId": "3",
+   "ai": null
+  },
   {
    "id": "coinbase-2026-12-25",
    "date": "2026-12-25",
    "name": "Coinbase",
    "classification": "Protocol Logic",
    "technique": "Deposit Logic Flaw",
-   "amountUsd": null,
+   "amountUsd": 86000000,
    "returnedUsd": null,
-   "chains": [],
+   "chains": [
+    "Ethereum",
+    "Base",
+    "Arbitrum",
+    "Optimism"
+   ],
    "bridge": false,
    "target": "CEX",
    "language": null,
-   "description": "An attacker exploited a deposit processing bug in Coinbase's platform to take an undisclosed amount of corporate funds. On-chain analysts estimated related withdrawals at $80-86 million, which Coinbase has not confirmed. Coinbase reported that its systems and accounts were not breached and that customer funds and business operations were unaffected. The company patched the vulnerability and initiated efforts to recover the stolen funds.",
+   "description": "An attacker exploited a deposit processing bug in Coinbase's platform to take an undisclosed amount of corporate funds. On-chain analyses estimated related withdrawals at approximately $86 million, which Coinbase has not confirmed. Most of the funds were swapped for ETH and DAI. Coinbase reported that its systems and accounts were not breached and that customer funds and business operations were unaffected. The company patched the vulnerability and initiated efforts to recover the stolen funds. Security firm Salus reported that Bybit froze approximately 604,095 USDC linked to the attacker, which Bybit has not publicly confirmed.",
    "source": null,
    "defillamaId": "9291",
    "ai": null
@@ -51,6 +94,25 @@
    "description": "HypeZion Finance suffered a series of flash loan attacks that depleted the protocol's available liquidity. The team reported bearing approximately 99.8503% of the total losses, as it provided most of the liquidity during the protocol's public beta. The incident rendered withdrawals and redemptions unavailable. HypeZion Finance announced its permanent shutdown and stated that it was unable to compensate affected users. The underlying vulnerability has not been disclosed.",
    "source": null,
    "defillamaId": "7790",
+   "ai": null
+  },
+  {
+   "id": "launchnodes-lido-2026-12-25",
+   "date": "2026-12-25",
+   "name": "Launchnodes (Lido)",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Unknown",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "Other",
+   "language": null,
+   "description": "Launchnodes, an Ethereum node operator participating in Lido's Curated Module, experienced an infrastructure breach, disclosed by Lido on December 25, 2026. As a precaution, Launchnodes and members of Lido's Curated Module Committee initiated an orderly exit of all Launchnodes validators in the Lido protocol, with most of the associated ETH scheduled for migration to other node operators. Lido reported no indication that validator keys were accessed or that slashing risk was elevated, and advised stETH holders that no action was required. The nature and extent of the breach have not been disclosed.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
