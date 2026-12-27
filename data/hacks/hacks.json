@@ -14,9 +14,26 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-27T13:19:24.305Z",
- "count": 1028,
+ "syncedAt": "2026-12-27T22:17:08.200Z",
+ "count": 1029,
  "incidents": [
+  {
+   "id": "mooar-2026-12-27",
+   "date": "2026-12-27",
+   "name": "MOOAR",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Unknown",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [],
+   "bridge": false,
+   "target": "NFT Marketplace",
+   "language": null,
+   "description": "A cyberattack targeting MOOAR's infrastructure resulted in user losses. FSL reported no evidence of compromised user private keys or wallets and confirmed that STEPN and STEPN GO were unaffected. Marathon and FSL Box services were temporarily suspended, and FSL committed to fully compensating verified user losses beginning January 4, 2027.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
   {
    "id": "boss-token-2026-12-26",
    "date": "2026-12-26",
