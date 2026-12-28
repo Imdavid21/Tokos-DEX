@@ -14,9 +14,87 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-28T06:37:05.907Z",
- "count": 1029,
+ "syncedAt": "2026-12-28T22:29:17.908Z",
+ "count": 1044,
  "incidents": [
+  {
+   "id": "swerve-2026-12-28",
+   "date": "2026-12-28",
+   "name": "Swerve",
+   "classification": "Token & Share Accounting",
+   "technique": "Incorrect Share Accounting",
+   "amountUsd": 112837,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Vyper",
+   "description": "On December 28, 2026, two addresses drained Swerve Finance's Curve-derived stablecoin pool on Ethereum in separate transactions about four minutes apart. Each used flash loans to push the pool's USDC reserves to almost zero, which distorted its invariant calculation and allowed LP tokens to be minted at a mispriced rate. The freshly minted tokens made up about 94% of LP supply in the first transaction and 99.5% in the second, and were burned in the same transaction to withdraw the DAI, USDC, USDT and TUSD, leaving under $6 in the pool.",
+   "source": null,
+   "defillamaId": "142",
+   "ai": null
+  },
+  {
+   "id": "ultron-bridge-2026-12-28",
+   "date": "2026-12-28",
+   "name": "Ultron (Bridge)",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 333392,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "BSC",
+    "Base",
+    "Avalanche",
+    "Polygon"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 28, 2026, the Ultron bridge vault was drained on Ethereum, BSC, Base, Avalanche and Polygon in about 33 minutes, with all funds sent to a single address. The withdrawals went through the bridge's normal execution process and were submitted by two accounts the bridge accepted as relayers. Whether the relayer keys were compromised or the relayers processed forged deposits has not been established.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "cashtab-2026-12-27",
+   "date": "2026-12-27",
+   "name": "Cashtab",
+   "classification": "Frontend & Infrastructure",
+   "technique": "Frontend Compromise",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "eCash"
+   ],
+   "bridge": false,
+   "target": "Wallet",
+   "language": null,
+   "description": "An attacker compromised Cashtab's deployment infrastructure and published a malicious version of its web wallet on December 27, 2026. eCash advised users who accessed the web wallet during the affected period to treat their seed phrases as compromised and migrate remaining assets to new wallets. The website was taken offline and XECX redemptions were temporarily suspended to prevent redemption of stolen tokens. The mobile app and browser extension were reportedly unaffected.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "debank-debank-hi-2026-12-27",
+   "date": "2026-12-27",
+   "name": "DeBank (DeBank Hi)",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 21128,
+   "returnedUsd": 21128,
+   "chains": [],
+   "bridge": false,
+   "target": "Other",
+   "language": null,
+   "description": "A vulnerability affecting DeBank's messaging service, DeBank Hi, impacted 1,511 addresses and approximately $21,128 in user funds. DeBank reported that all affected users had been fully reimbursed, L2 account balances remained unaffected, and withdrawal services had resumed normal operations.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
   {
    "id": "mooar-2026-12-27",
    "date": "2026-12-27",
@@ -32,6 +110,25 @@
    "description": "A cyberattack targeting MOOAR's infrastructure resulted in user losses. FSL reported no evidence of compromised user private keys or wallets and confirmed that STEPN and STEPN GO were unaffected. Marathon and FSL Box services were temporarily suspended, and FSL committed to fully compensating verified user losses beginning January 4, 2027.",
    "source": null,
    "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "palm-economy-2026-12-27",
+   "date": "2026-12-27",
+   "name": "Palm Economy",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 8376,
+   "returnedUsd": null,
+   "chains": [
+    "Cardano"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "On December 27, 2026, an attacker withdrew 2.547B PALM, nearly the entire balance, from Palm Economy's staking contract on Cardano in a single transaction. The withdrawal request listed the attacker's own wallet as owed the full amount, and the contract accepted it, following three small test withdrawals from the same address. The team suspended staking the next day. The underlying flaw has not been disclosed.",
+   "source": null,
+   "defillamaId": "6160",
    "ai": null
   },
   {
@@ -70,6 +167,25 @@
    "description": "A vulnerability affecting legacy Curve Finance cryptopools using pre-2023 code allowed an attacker to drain approximately $55,000 from the FPI/FRAX pool before protective measures were deployed. On-chain records show the attacker making 51 swaps against the pool in a single transaction. Curve implemented protections involving pool interactions to prevent further exploitation. The protocol reported that the remaining pools were protected and subsequent attack attempts had been unsuccessful. The underlying vulnerability has not been disclosed.",
    "source": null,
    "defillamaId": "3",
+   "ai": null
+  },
+  {
+   "id": "velo-finance-2026-12-26",
+   "date": "2026-12-26",
+   "name": "Velo Finance",
+   "classification": "Key Compromise",
+   "technique": "Private Key Compromised",
+   "amountUsd": 425451,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "On December 26, 2026, an attacker used Velo Finance's proxy admin key on BSC to repeatedly swap the farm contract's code for their own and restore the original within the same transaction. They first emptied the farm of about 149.8M VELO and its LP tokens, then about 14 hours later used approvals users had previously granted to Velo's contracts to pull another 220M VELO from 730 wallets. How the key was obtained has not been established.",
+   "source": null,
+   "defillamaId": "4989",
    "ai": null
   },
   {
@@ -167,9 +283,28 @@
    "bridge": false,
    "target": "DeFi Protocol",
    "language": "Rust",
-   "description": "Umbra Privacy's V1 shielded pools on Solana were drained through the program's regular withdrawal function. On-chain records show the main wallet depositing negligible amounts and then withdrawing nearly all of the pools' USDC, USDT, SOL and CASH. Before each large withdrawal, it deployed a temporary program and registered it with Arcium, the confidential computing network Umbra relies on. A second wallet later withdrew most of the remaining balances, although a link between the two wallets has not been established. The V1 program was upgraded approximately eight hours after the drain. The root cause has not been confirmed.",
+   "description": "Umbra Privacy's V1 shielded pools on Solana were drained through the program's regular withdrawal function. On-chain records show the main wallet depositing negligible amounts and then withdrawing nearly all of the pools' USDC, USDT, SOL and CASH. Before each large withdrawal, it deployed a temporary program and registered it with Arcium, the confidential computing network Umbra relies on. A second wallet later withdrew most of the remaining balances, although a link between the two wallets has not been established. The V1 program was upgraded approximately eight hours after the drain. V1 had been retired in October 2026 but still held funds, and the team shut it down after the incident. According to the team, V2 and V3 were unaffected. The root cause has not been confirmed.",
    "source": null,
    "defillamaId": "8544",
+   "ai": null
+  },
+  {
+   "id": "vesta-finance-2026-12-25",
+   "date": "2026-12-25",
+   "name": "Vesta Finance",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 92355,
+   "returnedUsd": null,
+   "chains": [
+    "Arbitrum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "Two wallets drained Vesta Finance on Arbitrum within five minutes of each other on December 25, 2026. The first used a 90,000 USDC flash loan to mint VST and emptied the reserve that exchanges VST for USDC. The second used a flash loan to mint VST through the same contracts and sold it for USDC. The first wallet had also exploited a Wombat pool on BSC the day before. A link between the two wallets has not been established, and the root cause has not been confirmed.",
+   "source": null,
+   "defillamaId": "1444",
    "ai": null
   },
   {
@@ -217,6 +352,45 @@
    "ai": null
   },
   {
+   "id": "magic-eden-2026-12-24",
+   "date": "2026-12-24",
+   "name": "Magic Eden",
+   "classification": "Access Control",
+   "technique": "Token Approval Abuse",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "Base"
+   ],
+   "bridge": false,
+   "target": "NFT Marketplace",
+   "language": "Solidity",
+   "description": "An attacker used old approvals to take NFTs from former Magic Eden users on Ethereum and Base. The transfers went through Payment Processor V2, a Limit Break contract that Magic Eden's marketplace used until October 2024 and that had already been exploited in September 2026. Cancelling a listing did not remove the approval, so users who never revoked it remained exposed. The thefts ran from 20:06 to 20:39 UTC on December 24, 2026.",
+   "source": null,
+   "defillamaId": "6029",
+   "ai": null
+  },
+  {
+   "id": "o2-exchange-2026-12-24",
+   "date": "2026-12-24",
+   "name": "O2 Exchange",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 497000,
+   "returnedUsd": null,
+   "chains": [
+    "Fuel"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "A vulnerability in O2 Exchange's spot orderbook contracts allowed an attacker to drain assets from 14 of its 17 markets. According to the team, circuit breakers limited the financial impact, losses were confined to protocol-owned liquidity and user funds were unaffected. The stolen assets were bridged to Ethereum, where the receiving wallet also received the proceeds of the Onyx exploit later the same day. The team deployed fixes and began progressively restoring services, while keeping bridging and spot trading suspended pending additional security reviews. The root cause has not been disclosed.",
+   "source": null,
+   "defillamaId": "7083",
+   "ai": null
+  },
+  {
    "id": "onyx-2026-12-24",
    "date": "2026-12-24",
    "name": "Onyx",
@@ -231,6 +405,106 @@
    "target": "Chain",
    "language": null,
    "description": "An attacker exploited a vulnerability in Onyx's validator software, enabling unauthorized transfers from 11 smart contracts, including its staking and wXCN contracts. Preliminary findings identified the NFT royalty fee mechanism inherited from Hedera Token Service as the source of the vulnerability. Bridge safeguards contained approximately 99.85% of the affected XCN, while a portion of the assets reached Ethereum. Onyx suspended public transaction processing, bridge payouts and staking withdrawals, and committed to reimbursing confirmed losses.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "pala-nft-marketplace-2026-12-24",
+   "date": "2026-12-24",
+   "name": "Pala NFT Marketplace",
+   "classification": "Input Validation",
+   "technique": "Missing Input Validation",
+   "amountUsd": 751,
+   "returnedUsd": null,
+   "chains": [
+    "Klaytn",
+    "Polygon",
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "NFT Marketplace",
+   "language": "Solidity",
+   "description": "The contracts of Pala, an NFT marketplace that closed in April 2024, were exploited on Kaia, Polygon and Ethereum to take NFTs and tokens from former users who had never revoked their approvals. The exchange contract executed trades without checking that the owner of the assets had agreed to them. The attacker acted as both buyer and seller and named the victims' wallets as the source of the transfers. The thefts began on Ethereum at 20:41 UTC on December 24, 2026, and ended on Kaia at 01:18 UTC on December 25. Later that day, 9,883 of the NFTs taken on Kaia were moved out of the attacker's wallet through the same contracts, and it is not known whether this was a rescue. The Kaia network itself was not compromised.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "wombat-exchange-2026-12-24",
+   "date": "2026-12-24",
+   "name": "Wombat Exchange",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 8600,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "Liquidity Pool",
+   "language": "Solidity",
+   "description": "An attacker used a flash loan to drain BNBx from a Wombat Exchange pool on BSC in a single transaction. They made a large WBNB deposit, swapped 2.90 BNBx for 26.76 BNBx, withdrew the deposit and sold the BNBx for BNB. The same wallet exploited Vesta Finance on Arbitrum the next day. The root cause has not been confirmed.",
+   "source": null,
+   "defillamaId": "1700",
+   "ai": null
+  },
+  {
+   "id": "ximflow-xmf-2026-12-24",
+   "date": "2026-12-24",
+   "name": "XimFlow (XMF)",
+   "classification": "Protocol Logic",
+   "technique": "Withdrawal Logic Flaw",
+   "amountUsd": 20310.69,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "XimFlow's legacy liquidity contract let liquidity positions be opened and withdrawn within the same transaction, with no minimum holding period. An attacker used flash loans to distort the XMF/USDT pool's reserve ratio and withdraw more USDT than they had put in. The team stopped using the contract, said it had refunded the users who took part in LP minting, and announced a replacement with a 24-hour lock.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "bitmart-2026-12-23",
+   "date": "2026-12-23",
+   "name": "BitMart",
+   "classification": null,
+   "technique": null,
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "BSC",
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "CEX",
+   "language": null,
+   "description": "On December 23, 2026, BitMart wallets on Ethereum, BSC and Solana were swept while the exchange's parent company was in court-ordered provisional liquidation. BitMart's founder reported the incident as a theft, while the liquidators, who had not been given the wallet keys, said the transfers were made without their authorization. The Ethereum and BSC tokens went to a single address that swapped or moved them on. Who made the transfers and how they gained access have not been established.",
+   "source": null,
+   "defillamaId": "3577",
+   "ai": null
+  },
+  {
+   "id": "cointool-multisender-2026-12-22",
+   "date": "2026-12-22",
+   "name": "CoinTool (MultiSender)",
+   "classification": "Access Control",
+   "technique": "Proxy Upgrade Hijack",
+   "amountUsd": 353000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "Other",
+   "language": "Solidity",
+   "description": "CoinTool's MultiSender contracts on Ethereum and BSC were taken over through transactions signed by the wallet that controlled them, which installed malicious code and handed ownership to the attacker. The attacker then used existing token approvals to take funds from users and emptied the contracts' own balances. The first wave took place on December 22, 2026, and a second followed on December 27. How the attacker gained the controlling wallet's signature has not been established.",
    "source": null,
    "defillamaId": null,
    "ai": null
@@ -729,6 +1003,25 @@
    "description": "A missing validation check in Flex's exit router allowed an MEV bot to bypass the curator vault's liquidity buffer and trigger collateral redemptions in the ysyBOLD/USDC lending market. The redeemed collateral was sold above its capped oracle valuation, resulting in losses across 13 borrowing positions. Lenders were unaffected.",
    "source": null,
    "defillamaId": "7889",
+   "ai": null
+  },
+  {
+   "id": "platon-2026-12-17",
+   "date": "2026-12-17",
+   "name": "PlatON",
+   "classification": "Token & Share Accounting",
+   "technique": "Unbacked Mint",
+   "amountUsd": null,
+   "returnedUsd": null,
+   "chains": [
+    "PlatON"
+   ],
+   "bridge": false,
+   "target": "Chain",
+   "language": null,
+   "description": "A balance accounting flaw in PlatON's WASM contract migration mechanism credited contracts with more LAT than had actually been transferred to them. An attacker used it to mint approximately 9.008 billion LAT, then moved a large part to exchanges and sold some on-chain. PlatON fixed the flaw in a mainnet upgrade that also burned the balances of five attacker addresses, without rolling back the network.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {

@@ -1,4 +1,5 @@
 {"note":"Every logged change to a stage, its evidence, a grade or the list of entities, newest first.","rows":[
+{"date":"2026-12-28","kind":"added","id":"anychain","name":"AnyChain","text":"AnyChain added to blockchains.","why":null,"url":null},
 {"date":"2026-12-27","kind":"grade","id":"stable-dola","name":"Dola","gradeFrom":"C2","gradeTo":"C2","why":null,"url":null,"text":"Dola now follows Arbitrum, the weakest chain it is tracked on."},
 {"date":"2026-12-25","kind":"added","id":"stable-vesta-stable","name":"Vesta Stable","text":"Vesta Stable added to stablecoins.","why":null,"url":"https://blog.arbitrum.io/post-quantum-roadmap-2027/"},
 {"date":"2026-12-25","kind":"added","id":"stable-meme-dollar","name":"Meme Dollar","text":"Meme Dollar added to stablecoins.","why":null,"url":"https://pq.ethereum.org/plan/"},
