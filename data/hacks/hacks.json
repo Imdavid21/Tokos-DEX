@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-28T22:29:17.908Z",
- "count": 1044,
+ "syncedAt": "2026-12-29T07:09:29.780Z",
+ "count": 1045,
  "incidents": [
   {
    "id": "swerve-2026-12-28",
@@ -3928,7 +3928,7 @@
    "amountUsd": 320000000,
    "returnedUsd": null,
    "chains": [
-    "Liquid"
+    "Liquid Network"
    ],
    "bridge": true,
    "target": "Chain",
@@ -8586,6 +8586,30 @@
    "description": "On January 31, 2026, Step Finance suffered a $40 million operational loss when attackers compromised executive team devices, gaining unauthorized access to treasury and fee wallet signing keys/credentials. The protocol had no smart contract vulnerabilities.",
    "source": null,
    "defillamaId": "4837",
+   "ai": null
+  },
+  {
+   "id": "gyroscope-protocol-2026-01-30",
+   "date": "2026-01-30",
+   "name": "Gyroscope Protocol",
+   "classification": "Access Control",
+   "technique": "Arbitrary External Call",
+   "amountUsd": 815000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Base",
+    "Polygon",
+    "Avalanche",
+    "Gnosis"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "Gyroscope's GYD stablecoin was exploited through its cross-chain bridge, whose Ethereum escrow contract let users attach a contract call to a transfer and ran it as the escrow itself. The attacker used this to make the escrow approve them as a spender of its GYD, then took approximately 6.1 million GYD, most of which had never been issued against backing. They redeemed and swapped part of it for the assets backing GYD and for liquidity on several chains. Nearly all of GYD's backing was lost, and the token and its affected pools were paused.",
+   "source": null,
+   "defillamaId": "2397",
    "ai": null
   },
   {
