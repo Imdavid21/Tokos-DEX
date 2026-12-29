@@ -14,9 +14,54 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-29T07:09:29.780Z",
- "count": 1045,
+ "syncedAt": "2026-12-29T19:58:41.176Z",
+ "count": 1049,
  "incidents": [
+  {
+   "id": "brasil-bitcoin-2026-12-29",
+   "date": "2026-12-29",
+   "name": "Brasil Bitcoin",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 6700000,
+   "returnedUsd": null,
+   "chains": [
+    "Tron",
+    "Bitcoin",
+    "Ethereum",
+    "XRPL",
+    "Solana",
+    "Base",
+    "Polygon",
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "CEX",
+   "language": null,
+   "description": "Brazilian cryptocurrency exchange Brasil Bitcoin suffered unauthorized withdrawals from its hot wallets across multiple blockchains, starting around 08:15 UTC on December 29, 2026. The attacker kept draining new deposits as they arrived, and most of the stolen USDT reached the exchange's Tron hot wallet after the attack had begun. Most of the stolen assets were then consolidated into ETH and BTC. The exchange confirmed a security incident and temporarily suspended platform access. How the attacker gained access to the hot wallets has not been established.",
+   "source": null,
+   "defillamaId": "9675",
+   "ai": null
+  },
+  {
+   "id": "save-2026-12-28",
+   "date": "2026-12-28",
+   "name": "Save",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 10000,
+   "returnedUsd": null,
+   "chains": [
+    "Solana"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "Save, formerly Solend, was exploited on Solana on December 28, 2026, across its Main, Turbo SOL and JLP/SOL/USDC lending pools. In three transactions between 07:10 and 15:08 UTC, one wallet took flash loans, deposited collateral, borrowed against it and posted a price update within the same transaction, keeping the borrowed funds. Save upgraded its lending program at 17:43 UTC and paused deposits and new borrowing, while withdrawals and repayments stayed open. The underlying vulnerability has not been disclosed.",
+   "source": null,
+   "defillamaId": "458",
+   "ai": null
+  },
   {
    "id": "swerve-2026-12-28",
    "date": "2026-12-28",
@@ -487,6 +532,46 @@
    "description": "On December 23, 2026, BitMart wallets on Ethereum, BSC and Solana were swept while the exchange's parent company was in court-ordered provisional liquidation. BitMart's founder reported the incident as a theft, while the liquidators, who had not been given the wallet keys, said the transfers were made without their authorization. The Ethereum and BSC tokens went to a single address that swapped or moved them on. Who made the transfers and how they gained access have not been established.",
    "source": null,
    "defillamaId": "3577",
+   "ai": null
+  },
+  {
+   "id": "opus-2026-12-23",
+   "date": "2026-12-23",
+   "name": "Opus",
+   "classification": "Protocol Logic",
+   "technique": "Reward Logic Flaw",
+   "amountUsd": 19,
+   "returnedUsd": null,
+   "chains": [
+    "Starknet"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Cairo",
+   "description": "One address captured most of the yield meant for CASH/USDC liquidity providers staking with Opus on Starknet, in five transactions between December 23 and December 29, 2026. Each transaction used flash loans to open a large liquidity position, staked it, triggered a yield distribution, then claimed and unstaked before repaying. The staking contract had no minimum staking period, so liquidity present for a single transaction earned the same share as long-term liquidity. Opus paused the boosted yield and announced a new staking contract with a 24-hour timelock. Staked positions, accrued yield and withdrawals were not affected.",
+   "source": null,
+   "defillamaId": "4987",
+   "ai": null
+  },
+  {
+   "id": "terra-classic-hyperlane-warp-routes-2026-12-23",
+   "date": "2026-12-23",
+   "name": "Terra Classic Hyperlane Warp Routes",
+   "classification": "Bridge & Cross-Chain",
+   "technique": "Unknown",
+   "amountUsd": 10250,
+   "returnedUsd": null,
+   "chains": [
+    "Terra Classic",
+    "Ethereum",
+    "Solana"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Rust",
+   "description": "Between December 23 and 24, 2026, unauthorized withdrawals affected Hyperlane warp routes connected to Terra Classic, with WBTC, PAXG, WETH, wSPYx, LUNC and 3.92B JURIS released or minted to the attacker. Juris Protocol took its Hyperlane validators offline, said pool liquidity of its own was affected and said its lending, staking and governance contracts were not exploited. A root cause has not been published.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
