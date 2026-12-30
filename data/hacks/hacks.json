@@ -14,8 +14,8 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-29T19:58:41.176Z",
- "count": 1049,
+ "syncedAt": "2026-12-30T06:30:41.278Z",
+ "count": 1050,
  "incidents": [
   {
    "id": "brasil-bitcoin-2026-12-29",
@@ -41,6 +41,25 @@
    "description": "Brazilian cryptocurrency exchange Brasil Bitcoin suffered unauthorized withdrawals from its hot wallets across multiple blockchains, starting around 08:15 UTC on December 29, 2026. The attacker kept draining new deposits as they arrived, and most of the stolen USDT reached the exchange's Tron hot wallet after the attack had begun. Most of the stolen assets were then consolidated into ETH and BTC. The exchange confirmed a security incident and temporarily suspended platform access. How the attacker gained access to the hot wallets has not been established.",
    "source": null,
    "defillamaId": "9675",
+   "ai": null
+  },
+  {
+   "id": "ebisus-bay-2026-12-28",
+   "date": "2026-12-28",
+   "name": "Ebisus Bay",
+   "classification": "Access Control",
+   "technique": "Caller Impersonation",
+   "amountUsd": 3925,
+   "returnedUsd": null,
+   "chains": [
+    "Cronos"
+   ],
+   "bridge": false,
+   "target": "NFT Marketplace",
+   "language": null,
+   "description": "Ebisu's Bay's TradeShip contract validated server-signed trade authorizations without verifying that the transaction sender matched the designated buyer. An attacker exploited this omission to execute 46 unauthorized purchases and 11 direct trades using existing marketplace approvals, taking tokens and 191 NFTs from 41 wallets. The team suspended affected contract permissions, upgraded TradeShip to enforce caller verification and recovered 154 NFTs from the attacker's wallet.",
+   "source": null,
+   "defillamaId": "4496",
    "ai": null
   },
   {
