@@ -1,4 +1,5 @@
 {"note":"Every logged change to a stage, its evidence, a grade or the list of entities, newest first.","rows":[
+{"date":"2026-12-31","kind":"grade","id":"stable-electronic-usd","name":"Electronic USD","gradeFrom":"C2","gradeTo":"C2","why":null,"url":null,"text":"Electronic USD now follows Ethereum, the weakest chain it is tracked on."},
 {"date":"2026-12-30","kind":"added","id":"perp-gate","name":"Gate","text":"Gate added to perp dexs.","why":null,"url":null},
 {"date":"2026-12-30","kind":"added","id":"perp-strike-finance","name":"Strike Finance","text":"Strike Finance added to perp dexs.","why":null,"url":null},
 {"date":"2026-12-28","kind":"added","id":"anychain","name":"AnyChain","text":"AnyChain added to blockchains.","why":null,"url":null},
