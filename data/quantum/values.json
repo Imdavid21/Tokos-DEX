@@ -11,7 +11,7 @@
   "hsbc": {
    "ticker": "HSBC",
    "listedAs": "HSBC",
-   "marketCapUsd": 262489276416
+   "marketCapUsd": 262479462400
   },
   "citi": {
    "ticker": "C",
@@ -71,7 +71,7 @@
   "bnp-paribas": {
    "ticker": "BNP.PA",
    "listedAs": "BNP Paribas",
-   "marketCapUsd": 112242292361
+   "marketCapUsd": 111762622514
   },
   "ubs": {
    "ticker": "UBS",
@@ -111,7 +111,7 @@
   "agricultural-bank-of-china": {
    "ticker": "601288.SS",
    "listedAs": "Agricultural Bank of China",
-   "marketCapUsd": 406033517951
+   "marketCapUsd": 429323926085
   },
   "mufg": {
    "ticker": "MUFG",
@@ -131,12 +131,12 @@
   "credit-agricole": {
    "ticker": "ACA.PA",
    "listedAs": "Crédit Agricole",
-   "marketCapUsd": 50958614926
+   "marketCapUsd": 50740842190
   },
   "societe-generale": {
    "ticker": "GLE.PA",
    "listedAs": "Société Générale",
-   "marketCapUsd": 53557861457
+   "marketCapUsd": 53328980786
   },
   "ing": {
    "ticker": "ING",
@@ -201,77 +201,77 @@
   "unicredit": {
    "ticker": "UCG.MI",
    "listedAs": "UniCredit",
-   "marketCapUsd": 132418094811
+   "marketCapUsd": 131852203239
   },
   "intesa-sanpaolo": {
    "ticker": "ISP.MI",
    "listedAs": "Intesa Sanpaolo",
-   "marketCapUsd": 107420701613
+   "marketCapUsd": 106961636938
   },
   "commerzbank": {
    "ticker": "CBK.F",
    "listedAs": "Commerzbank",
-   "marketCapUsd": 39435770298
+   "marketCapUsd": 39267240687
   },
   "lloyds": {
    "ticker": "LYG",
    "listedAs": "Lloyds Banking Group",
-   "marketCapUsd": 66688012288
+   "marketCapUsd": 66750980096
   },
   "natwest": {
    "ticker": "NWG",
    "listedAs": "NatWest Group",
-   "marketCapUsd": 59537027072
+   "marketCapUsd": 59662856192
   },
   "nordea": {
    "ticker": "NDA-FI.HE",
    "listedAs": "Nordea Bank",
-   "marketCapUsd": 58351776588
+   "marketCapUsd": 58102409017
   },
   "danske-bank": {
    "ticker": "DANS.VI",
    "listedAs": "Danske Bank",
-   "marketCapUsd": 42173985234
+   "marketCapUsd": 41993753803
   },
   "abn-amro": {
    "ticker": "ABN.AS",
    "listedAs": "ABN AMRO",
-   "marketCapUsd": 33594025323
+   "marketCapUsd": 33450460535
   },
   "caixabank": {
    "ticker": "CABK.MC",
    "listedAs": "CaixaBank",
-   "marketCapUsd": 79602826233
+   "marketCapUsd": 79262641846
   },
   "commonwealth-bank": {
    "ticker": "CBA.AX",
    "listedAs": "Commonwealth Bank",
-   "marketCapUsd": 173919341009
+   "marketCapUsd": 173908073475
   },
   "westpac": {
    "ticker": "WBC.AX",
    "listedAs": "Westpac Banking",
-   "marketCapUsd": 74382665792
+   "marketCapUsd": 74377846839
   },
   "anz": {
    "ticker": "ANZ.AX",
    "listedAs": "ANZ Bank",
-   "marketCapUsd": 73632437360
+   "marketCapUsd": 73627667011
   },
   "nab": {
    "ticker": "NAB.AX",
    "listedAs": "National Australia Bank",
-   "marketCapUsd": 71769939410
+   "marketCapUsd": 71765289724
   },
   "dbs": {
    "ticker": "D05.SI",
    "listedAs": "DBS Group",
-   "marketCapUsd": 134445887671
+   "marketCapUsd": 134403610574
   },
   "ocbc": {
    "ticker": "O39.SI",
    "listedAs": "OCBC Bank",
-   "marketCapUsd": 85764717591
+   "marketCapUsd": 85737805037
   },
   "itau-unibanco": {
    "ticker": "ITUB",
@@ -286,12 +286,12 @@
   "banco-do-brasil": {
    "ticker": "BBAS3.SA",
    "listedAs": "Banco do Brasil",
-   "marketCapUsd": 14800097889
+   "marketCapUsd": 14829151132
   },
   "sbi": {
    "ticker": "SBIN.NS",
    "listedAs": "State Bank of India",
-   "marketCapUsd": 105429375714
+   "marketCapUsd": 105571702832
   },
   "hdfc-bank": {
    "ticker": "HDB",
@@ -346,7 +346,7 @@
   "adyen": {
    "ticker": "ADYEN.AS",
    "listedAs": "Adyen",
-   "marketCapUsd": 28387091979
+   "marketCapUsd": 28265779132
   },
   "fiserv": {
    "ticker": "FISV",
@@ -371,7 +371,7 @@
   "worldline": {
    "ticker": "WLN.PA",
    "listedAs": "Worldline",
-   "marketCapUsd": 738520590
+   "marketCapUsd": 735364506
   },
   "ice": {
    "ticker": "ICE",
@@ -386,27 +386,27 @@
   "deutsche-boerse": {
    "ticker": "DB1.DE",
    "listedAs": "Deutsche Börse",
-   "marketCapUsd": 61614617218
+   "marketCapUsd": 61351305828
   },
   "euronext": {
    "ticker": "ENX.PA",
    "listedAs": "Euronext",
-   "marketCapUsd": 19152130172
+   "marketCapUsd": 19070283133
   },
   "jpx": {
    "ticker": "8697.T",
    "listedAs": "Japan Exchange Group",
-   "marketCapUsd": 14110466672
+   "marketCapUsd": 14099789324
   },
   "sgx": {
    "ticker": "S68.SI",
    "listedAs": "Singapore Exchange",
-   "marketCapUsd": 16949957931
+   "marketCapUsd": 16944627942
   },
   "asx": {
    "ticker": "ASX.AX",
    "listedAs": "ASX",
-   "marketCapUsd": 9451355615
+   "marketCapUsd": 9450743300
   },
   "broadridge": {
    "ticker": "BR",
@@ -416,22 +416,22 @@
   "tmx-group": {
    "ticker": "X.TO",
    "listedAs": "TMX Group",
-   "marketCapUsd": 12318061051
+   "marketCapUsd": 12320019428
   },
   "bse-india": {
    "ticker": "BSE.NS",
    "listedAs": "BSE",
-   "marketCapUsd": 18121222583
+   "marketCapUsd": 18102273933
   },
   "nse-india": {
    "ticker": "NSE.BO",
    "listedAs": "National Stock Exchange of India",
-   "marketCapUsd": 67794726773
+   "marketCapUsd": 68108465882
   },
   "b3": {
    "ticker": "B3SA3.SA",
    "listedAs": "B3",
-   "marketCapUsd": 13442412089
+   "marketCapUsd": 13468800136
   },
   "gemini": {
    "ticker": "GEMI",
@@ -456,12 +456,12 @@
   "axis-bank": {
    "ticker": "AXISBANK.BO",
    "listedAs": "Axis Bank",
-   "marketCapUsd": 47254310670
+   "marketCapUsd": 47374737499
   },
   "kotak-mahindra-bank": {
    "ticker": "KOTAKBANK.NS",
    "listedAs": "Kotak Mahindra Bank",
-   "marketCapUsd": 55496397891
+   "marketCapUsd": 55209703398
   },
   "bank-of-communications": {
    "ticker": "601328.SS",
@@ -476,7 +476,7 @@
   "hana-financial-group": {
    "ticker": "086790.KS",
    "listedAs": "Hana Financial Group",
-   "marketCapUsd": 22792874299
+   "marketCapUsd": 22909861050
   },
   "woori-financial-group": {
    "ticker": "WF",
@@ -491,17 +491,17 @@
   "cimb": {
    "ticker": "1023.KL",
    "listedAs": "CIMB Group",
-   "marketCapUsd": 20116854092
+   "marketCapUsd": 20079288012
   },
   "bank-central-asia": {
    "ticker": "BBCA.JK",
    "listedAs": "Bank Central Asia",
-   "marketCapUsd": 40220403619
+   "marketCapUsd": 40351428932
   },
   "bank-mandiri": {
    "ticker": "BMRI.JK",
    "listedAs": "Bank Mandiri",
-   "marketCapUsd": 20406248216
+   "marketCapUsd": 20472725298
   },
   "bangkok-bank": {
    "ticker": "BBL.BK",
@@ -516,7 +516,7 @@
   "banco-sabadell": {
    "ticker": "SAB.MC",
    "listedAs": "Banco Sabadell",
-   "marketCapUsd": 17051310605
+   "marketCapUsd": 16978441463
   },
   "swedbank": {
    "ticker": "SWED-A.ST",
@@ -526,12 +526,12 @@
   "erste-group": {
    "ticker": "EBO.F",
    "listedAs": "Erste Group Bank",
-   "marketCapUsd": 43870896407
+   "marketCapUsd": 43683413189
   },
   "raiffeisen-bank-international": {
    "ticker": "RAW.F",
    "listedAs": "Raiffeisen Bank International",
-   "marketCapUsd": 21647330535
+   "marketCapUsd": 21554820203
   },
   "kbc": {
    "ticker": "KBCSF",
@@ -581,12 +581,12 @@
   "bank-leumi": {
    "ticker": "LUMI.TA",
    "listedAs": "Bank Leumi",
-   "marketCapUsd": 33180306092
+   "marketCapUsd": 33955181544
   },
   "bank-hapoalim": {
    "ticker": "POLI.TA",
    "listedAs": "Bank Hapoalim",
-   "marketCapUsd": 29519381908
+   "marketCapUsd": 30538622956
   },
   "firstrand": {
    "ticker": "FSR.JO",
@@ -601,12 +601,12 @@
   "commercial-international-bank": {
    "ticker": "CIN.F",
    "listedAs": "Commercial International Bank",
-   "marketCapUsd": 7209657152
+   "marketCapUsd": 7178846528
   },
   "habib-bank": {
    "ticker": "HBL.PK",
    "listedAs": "Habib Bank",
-   "marketCapUsd": 1581029444
+   "marketCapUsd": 1523117398
   },
   "dubai-financial-market": {
    "ticker": "DFM.AE",
@@ -616,12 +616,12 @@
   "bursa-malaysia": {
    "ticker": "1818.KL",
    "listedAs": "Bursa Malaysia",
-   "marketCapUsd": 1591732889
+   "marketCapUsd": 1588760498
   },
   "paytm": {
    "ticker": "PAYTM.NS",
    "listedAs": "Paytm",
-   "marketCapUsd": 11729050830
+   "marketCapUsd": 11731147809
   },
   "western-union": {
    "ticker": "WU",
@@ -636,117 +636,117 @@
   "punjab-national-bank": {
    "ticker": "PNB.NS",
    "listedAs": "Punjab National Bank",
-   "marketCapUsd": 17277206425
+   "marketCapUsd": 17345983382
   },
   "bank-of-baroda": {
    "ticker": "BANKBARODA.NS",
    "listedAs": "Bank of Baroda",
-   "marketCapUsd": 15889796058
+   "marketCapUsd": 15853205633
   },
   "canara-bank": {
    "ticker": "CANBK.NS",
    "listedAs": "Canara Bank",
-   "marketCapUsd": 11622821439
+   "marketCapUsd": 11686019701
   },
   "union-bank-of-india": {
    "ticker": "UNIONBANK.NS",
    "listedAs": "Union Bank of India",
-   "marketCapUsd": 15843097408
+   "marketCapUsd": 15927313745
   },
   "bank-of-india": {
    "ticker": "BANKINDIA.NS",
    "listedAs": "Bank of India",
-   "marketCapUsd": 7671585633
+   "marketCapUsd": 7812845967
   },
   "indian-bank": {
    "ticker": "INDIANB.NS",
    "listedAs": "Indian Bank",
-   "marketCapUsd": 12023011537
+   "marketCapUsd": 12014766573
   },
   "indian-overseas-bank": {
    "ticker": "IOB.NS",
    "listedAs": "Indian Overseas Bank",
-   "marketCapUsd": 5593131571
+   "marketCapUsd": 5608915582
   },
   "central-bank-of-india": {
    "ticker": "CENTRALBK.NS",
    "listedAs": "Central Bank of India",
-   "marketCapUsd": 3048332156
+   "marketCapUsd": 3055349885
   },
   "bank-of-maharashtra": {
    "ticker": "MAHABANK.NS",
    "listedAs": "Bank of Maharashtra",
-   "marketCapUsd": 7034620632
+   "marketCapUsd": 7021097816
   },
   "idbi-bank": {
    "ticker": "IDBI.NS",
    "listedAs": "IDBI Bank",
-   "marketCapUsd": 8176671055
+   "marketCapUsd": 8226786486
   },
   "indusind-bank": {
    "ticker": "INDUSINDBK.NS",
    "listedAs": "IndusInd Bank",
-   "marketCapUsd": 8364378586
+   "marketCapUsd": 8365676152
   },
   "yes-bank": {
    "ticker": "YESBANK.NS",
    "listedAs": "Yes Bank",
-   "marketCapUsd": 7047137219
+   "marketCapUsd": 7080138708
   },
   "federal-bank": {
    "ticker": "FEDERALBNK.NS",
    "listedAs": "Federal Bank",
-   "marketCapUsd": 9002640578
+   "marketCapUsd": 9012153011
   },
   "idfc-first-bank": {
    "ticker": "IDFCFIRSTB.NS",
    "listedAs": "IDFC FIRST Bank",
-   "marketCapUsd": 7477929015
+   "marketCapUsd": 7581197870
   },
   "bandhan-bank": {
    "ticker": "BANDHANBNK.NS",
    "listedAs": "Bandhan Bank",
-   "marketCapUsd": 2535205079
+   "marketCapUsd": 2549649333
   },
   "rbl-bank": {
    "ticker": "RBLBANK.NS",
    "listedAs": "RBL Bank",
-   "marketCapUsd": 6712048484
+   "marketCapUsd": 6814930688
   },
   "au-small-finance-bank": {
    "ticker": "AUBANK.NS",
    "listedAs": "AU Small Finance Bank",
-   "marketCapUsd": 8360849289
+   "marketCapUsd": 8407717823
   },
   "south-indian-bank": {
    "ticker": "SOUTHBANK.NS",
    "listedAs": "South Indian Bank",
-   "marketCapUsd": 1289245455
+   "marketCapUsd": 1292667474
   },
   "karur-vysya-bank": {
    "ticker": "KARURVYSYA.NS",
    "listedAs": "Karur Vysya Bank",
-   "marketCapUsd": 3150808739
+   "marketCapUsd": 3155578880
   },
   "city-union-bank": {
    "ticker": "CUB.NS",
    "listedAs": "City Union Bank",
-   "marketCapUsd": 2030408927
+   "marketCapUsd": 2041834124
   },
   "bajaj-finance": {
    "ticker": "BAJFINANCE.NS",
    "listedAs": "Bajaj Finance",
-   "marketCapUsd": 74231554452
+   "marketCapUsd": 74656952154
   },
   "cdsl": {
    "ticker": "CDSL.NS",
    "listedAs": "CDSL",
-   "marketCapUsd": 2995967392
+   "marketCapUsd": 2996437536
   },
   "multi-commodity-exchange-of-india": {
    "ticker": "MCX.NS",
    "listedAs": "Multi Commodity Exchange",
-   "marketCapUsd": 11024534595
+   "marketCapUsd": 10944473436
   },
   "ping-an-bank": {
    "ticker": "000001.SZ",
@@ -776,47 +776,47 @@
   "resona-holdings": {
    "ticker": "8308.T",
    "listedAs": "Resona Holdings",
-   "marketCapUsd": 27028050417
+   "marketCapUsd": 27007598372
   },
   "sumitomo-mitsui-trust": {
    "ticker": "8309.T",
    "listedAs": "Sumitomo Mitsui Trust Holdings",
-   "marketCapUsd": 27862469056
+   "marketCapUsd": 27841385610
   },
   "sbi-shinsei-bank": {
    "ticker": "8303.T",
    "listedAs": "SBI Shinsei Bank",
-   "marketCapUsd": 8434382672
+   "marketCapUsd": 8428000400
   },
   "rakuten-bank": {
    "ticker": "5838.T",
    "listedAs": "Rakuten Bank",
-   "marketCapUsd": 10063749146
+   "marketCapUsd": 10056133937
   },
   "japan-post-bank": {
    "ticker": "7182.T",
    "listedAs": "Japan Post Bank",
-   "marketCapUsd": 62684130366
+   "marketCapUsd": 62636697473
   },
   "daiwa-securities": {
    "ticker": "8601.T",
    "listedAs": "Daiwa Securities Group",
-   "marketCapUsd": 14567289630
+   "marketCapUsd": 14556266606
   },
   "banco-bpm": {
    "ticker": "BAMI.MI",
    "listedAs": "Banco BPM",
-   "marketCapUsd": 23291366781
+   "marketCapUsd": 23191830625
   },
   "mediobanca": {
    "ticker": "MB.MI",
    "listedAs": "Mediobanca",
-   "marketCapUsd": 22984065865
+   "marketCapUsd": 22885842966
   },
   "poste-italiane": {
    "ticker": "PST.MI",
    "listedAs": "Poste Italiane",
-   "marketCapUsd": 41973840521
+   "marketCapUsd": 41794464412
   },
   "ctbc-bank": {
    "ticker": "2891.TW",
@@ -856,12 +856,12 @@
   "national-bank-of-pakistan": {
    "ticker": "NBP.PK",
    "listedAs": "National Bank of Pakistan",
-   "marketCapUsd": 1385194077
+   "marketCapUsd": 1346798320
   },
   "united-bank-limited": {
    "ticker": "UBL.PK",
    "listedAs": "United Bank (Pakistan)",
-   "marketCapUsd": 2838963862
+   "marketCapUsd": 2731716473
   },
   "riyad-bank": {
    "ticker": "1010.SR",
@@ -911,7 +911,7 @@
   "btg-pactual": {
    "ticker": "BPAC3.SA",
    "listedAs": "BTG Pactual",
-   "marketCapUsd": 39725029826
+   "marketCapUsd": 39803011807
   },
   "banco-inter": {
    "ticker": "INTR",
@@ -946,22 +946,22 @@
   "national-bank-of-greece": {
    "ticker": "ETE.AT",
    "listedAs": "National Bank of Greece",
-   "marketCapUsd": 14730636780
+   "marketCapUsd": 14667685087
   },
   "piraeus-bank": {
    "ticker": "TPEIR.AT",
    "listedAs": "Piraeus Financial Holdings",
-   "marketCapUsd": 11789893061
+   "marketCapUsd": 11739508699
   },
   "alpha-bank": {
    "ticker": "ALPHA.AT",
    "listedAs": "Alpha Services and Holdings",
-   "marketCapUsd": 10032490308
+   "marketCapUsd": 9989616245
   },
   "eurobank": {
    "ticker": "EUROB.AT",
    "listedAs": "Eurobank Ergasias Services and Holdings",
-   "marketCapUsd": 17817434921
+   "marketCapUsd": 17741291730
   },
   "banca-transilvania": {
    "ticker": "TLV.RO",
@@ -971,17 +971,17 @@
   "kaspi-kz": {
    "ticker": "KKS.F",
    "listedAs": "Kaspi.kz Joint Stock Company",
-   "marketCapUsd": 17057564313
+   "marketCapUsd": 16984668446
   },
   "bank-rakyat-indonesia": {
    "ticker": "BBRI.JK",
    "listedAs": "Bank Rakyat Indonesia",
-   "marketCapUsd": 24951987586
+   "marketCapUsd": 25033273245
   },
   "bank-negara-indonesia": {
    "ticker": "BBNI.JK",
    "listedAs": "Bank Negara Indonesia",
-   "marketCapUsd": 6658418785
+   "marketCapUsd": 6680109801
   },
   "kasikornbank": {
    "ticker": "KBANK.BK",
@@ -991,17 +991,17 @@
   "macquarie-group": {
    "ticker": "MQG.AX",
    "listedAs": "Macquarie Group Limited",
-   "marketCapUsd": 57947259278
+   "marketCapUsd": 57943505108
   },
   "suncorp": {
    "ticker": "SUN.AX",
    "listedAs": "Suncorp",
-   "marketCapUsd": 14839484218
+   "marketCapUsd": 14838522828
   },
   "national-bank-of-canada": {
    "ticker": "NA.TO",
    "listedAs": "National Bank of Canada",
-   "marketCapUsd": 53959294995
+   "marketCapUsd": 53967873669
   },
   "northern-trust": {
    "ticker": "NTRS",
@@ -1016,7 +1016,7 @@
   "tel-aviv-stock-exchange": {
    "ticker": "TASE.TA",
    "listedAs": "The Tel-Aviv Stock Exchange",
-   "marketCapUsd": 3604553776
+   "marketCapUsd": 3546814776
   },
   "boursa-kuwait": {
    "ticker": "BOURSA.KW",
@@ -1031,7 +1031,7 @@
   "kakao-pay": {
    "ticker": "377300.KS",
    "listedAs": "Kakao Pay",
-   "marketCapUsd": 3409042005
+   "marketCapUsd": 3426539261
   },
   "paypay": {
    "ticker": "PAYP",
@@ -1041,7 +1041,7 @@
   "icbc": {
    "ticker": "1398.HK",
    "listedAs": "ICBC",
-   "marketCapUsd": 371261256990
+   "marketCapUsd": 382249439225
   },
   "qnb": {
    "ticker": "QNBK.QA",
@@ -1091,7 +1091,7 @@
   "swissquote": {
    "ticker": "SQN.SW",
    "listedAs": "Swissquote",
-   "marketCapUsd": 5678619158
+   "marketCapUsd": 5643287742
   },
   "securitize": {
    "ticker": "SECZ",
@@ -1111,12 +1111,12 @@
   "nexi": {
    "ticker": "NEXI.MI",
    "listedAs": "Nexi",
-   "marketCapUsd": 5637540723
+   "marketCapUsd": 5613448572
   },
   "industrial-bank-of-korea": {
    "ticker": "024110.KS",
    "listedAs": "Industrial Bank of Korea (IBK)",
-   "marketCapUsd": 11109824066
+   "marketCapUsd": 11166846371
   },
   "investec": {
    "ticker": "INVR.L",
