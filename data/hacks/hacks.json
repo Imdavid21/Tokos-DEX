@@ -14,9 +14,28 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2026-12-31T19:51:45.131Z",
- "count": 1055,
+ "syncedAt": "2027-01-01T06:56:46.005Z",
+ "count": 1059,
  "incidents": [
+  {
+   "id": "liberty-swap-2026-12-31",
+   "date": "2026-12-31",
+   "name": "Liberty Swap",
+   "classification": "Protocol Logic",
+   "technique": "Missing Slippage Check",
+   "amountUsd": 15579,
+   "returnedUsd": null,
+   "chains": [
+    "PulseChain"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "Two wallets used flash loans to force 566 unfinished Liberty Launch bonding curves to graduate early. They set up each token's trading pool in advance and bought out the rest of its curve, so that graduation spent the curve's reserves buying the token from their own liquidity at a rigged price. Graduated tokens and user wallets were not affected. Liberty Swap paused bonding and new deposits, and said it fully refunded holders across 603 affected wallets.",
+   "source": null,
+   "defillamaId": "8492",
+   "ai": null
+  },
   {
    "id": "bittensor-2026-12-30",
    "date": "2026-12-30",
@@ -37,6 +56,44 @@
    "ai": null
   },
   {
+   "id": "flashmall-2026-12-30",
+   "date": "2026-12-30",
+   "name": "FlashMall",
+   "classification": "Input Validation",
+   "technique": "Missing Input Validation",
+   "amountUsd": 143700,
+   "returnedUsd": null,
+   "chains": [
+    "BSC"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "FlashMall's MUSD/MAI trading contract accepted the zero address as an order recipient despite using it to identify empty order queue entries. This caused order processing to terminate prematurely while the contract credited the full order amount, leaving pending orders eligible for additional refunds. The attacker repeatedly exploited the discrepancy to inflate internal balances, drain the trading vault and convert the proceeds into USDT.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
+   "id": "minswap-farming-wallet-2026-12-30",
+   "date": "2026-12-30",
+   "name": "Minswap (Farming Wallet)",
+   "classification": null,
+   "technique": null,
+   "amountUsd": 132377,
+   "returnedUsd": null,
+   "chains": [
+    "Cardano"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": null,
+   "description": "An attacker drained wallets holding Minswap's yield farming and MIN staking rewards through ordinary transfers signed with the wallets' own keys. No smart contract was exploited, and liquidity pools and user deposits were unaffected. Minswap paused trading for about 11 hours to limit further token sales, then restored farming and staking withdrawals and took a snapshot of outstanding rewards ahead of a resolution plan. How the attacker gained signing access has not been established.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
+  {
    "id": "pumper-launchpad-2026-12-30",
    "date": "2026-12-30",
    "name": "Pumper Launchpad",
@@ -51,6 +108,25 @@
    "description": "An attacker compromised Pumper's server and gained access to platform-generated wallets, resulting in the theft of user funds. The team advised users to treat all platform-generated wallets, Telegram bot wallets and imported private keys as compromised. Pumper permanently disabled email and social authentication and announced plans to reimburse affected users in full.",
    "source": null,
    "defillamaId": "9108",
+   "ai": null
+  },
+  {
+   "id": "whalebit-ces-2026-12-30",
+   "date": "2026-12-30",
+   "name": "WhaleBit CES",
+   "classification": "Oracle Manipulation",
+   "technique": "Spot Price Manipulation",
+   "amountUsd": 133511,
+   "returnedUsd": null,
+   "chains": [
+    "Polygon"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "WhaleBit's staking contracts recorded deposits at their dollar value and paid redemptions in CES at the live spot price of a CES/USDT pool. Attackers used flash loans to pump CES, minted ERC-1155 staking positions while it was expensive, then redeemed them for the same dollar value once the price had dropped, receiving several times more CES than their deposits had added. Nine addresses drained the vault across 13 transactions in 43 minutes. WhaleBit lost funds to the same type of spot price manipulation in March 2026.",
+   "source": null,
+   "defillamaId": null,
    "ai": null
   },
   {
