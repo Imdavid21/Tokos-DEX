@@ -14,9 +14,57 @@
   "branded": "AI branded project",
   "unreviewed": "Mentions AI, not reviewed yet"
  },
- "syncedAt": "2027-01-01T19:53:04.908Z",
- "count": 1059,
+ "syncedAt": "2027-01-02T06:19:21.321Z",
+ "count": 1061,
  "incidents": [
+  {
+   "id": "relay-2027-01-01",
+   "date": "2027-01-01",
+   "name": "Relay",
+   "classification": "Bridge & Cross-Chain",
+   "technique": "Bridge Logic Flaw",
+   "amountUsd": 10900000,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum",
+    "Base",
+    "Polygon",
+    "Arbitrum",
+    "Optimism",
+    "Unichain",
+    "BSC",
+    "Robinhood Chain",
+    "Ink",
+    "Avalanche",
+    "Monad"
+   ],
+   "bridge": true,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "The attacker held withdrawal orders that Relay's deposit contracts accepted as validly signed, and used them to empty those contracts on several chains. They then made the Ethereum deposit contract send its own ETH back to itself 208 times, which it recorded as about 6,200 ETH of new deposits. Relay's solver wallet paid out real funds on other chains against those fake deposits. Relay paused all supported chains and restored service in stages. It has not said how the attacker obtained the signed orders.",
+   "source": null,
+   "defillamaId": "8916",
+   "ai": null
+  },
+  {
+   "id": "aresshield-2026-12-31",
+   "date": "2026-12-31",
+   "name": "ARESSHIELD",
+   "classification": "Access Control",
+   "technique": "Delegatecall Hijack",
+   "amountUsd": 7447,
+   "returnedUsd": null,
+   "chains": [
+    "Ethereum"
+   ],
+   "bridge": false,
+   "target": "DeFi Protocol",
+   "language": "Solidity",
+   "description": "ARESSHIELD's fallback passed any call rejected by its main delegate contract to a second one, which let anyone change the address it delegated to. The attacker pointed it at a malicious contract that ran with ARESSHIELD's permissions, then used existing token approvals to pull funds from 20 addresses in a single transaction. Wallets that still have approvals to ARESSHIELD remain at risk until they revoke them.",
+   "source": null,
+   "defillamaId": null,
+   "ai": null
+  },
   {
    "id": "liberty-swap-2026-12-31",
    "date": "2026-12-31",

@@ -1,7 +1,7 @@
 {
  "source": "companiesmarketcap.com",
  "url": "https://companiesmarketcap.com/",
- "asOf": "2027-01-01",
+ "asOf": "2027-01-02",
  "institutions": {
   "jpmorgan": {
    "ticker": "JPM",
