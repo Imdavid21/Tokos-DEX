@@ -342,7 +342,7 @@ const leanList = (xs) => `<ul class="lean">${xs.map(([r, v]) => `<li><a href="${
 const ethPlan = (e) => {
   const P = Q.ethpq;
   if (!P || e.id !== "ethereum") return "";
-  return sec("plan", `The Foundation’s plan, layer by layer`, `<p class="lede">The Ethereum Foundation targets ${esc(P.target)} for a post-quantum Ethereum. The plan supports the stage here and does not raise it until a path is live on mainnet.</p>
+  return sec("plan", `The Foundation’s plan, layer by layer`, `<p class="lede">The Foundation’s plan page shows ${esc(P.target)} as the target for a post-quantum Ethereum, a date given by Ethlabs. The upgrades themselves have no confirmed mainnet date. The plan supports the stage here and does not raise it until a path is live on mainnet.</p>
 ${facts(["Layer", "Today", "Plan"], P.layers.map((l) => [esc(l.layer), esc(l.today), nb(esc(l.plan))]))}
 ${fold("The test networks", `<ul>${P.devnets.map((d) => `<li><b>${esc(d.name)}</b> ${nb(esc(d.text))}</li>`).join("")}</ul>`)}${fold("What it means for users", `<p>${nb(esc(P.users))}</p><p>Copied by hand from ${link(esc(P.source), P.url)} on ${when(P.checked)}.</p>`)}`);
 };

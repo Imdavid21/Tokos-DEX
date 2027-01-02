@@ -107,18 +107,19 @@
    "chainId": 1,
    "stage": 2,
    "status": "primary",
-   "basis": "On 27 August 2026 core developers scheduled frame transactions (EIP-8141) for the Hegotá upgrade, and the current draft lets accounts sign with the hash-based leanSPHINCS scheme. The public developer devnet hegota-devnet-0 has run them since 14 December 2026, with account migration and post-quantum validator key registration. The Ethereum Foundation favors Hegotá on mainnet in the first quarter of 2027, but no date is set, the specification is not frozen and leanSPHINCS is under audit. On mainnet, ordinary accounts still sign with ECDSA and validators with BLS, and the validator change waits for the later Izar upgrade. A scheduled specification and a running devnet make this stage 2, and opt-in accounts on mainnet would make it stage 3.",
+   "basis": "On 27 August 2026 core developers scheduled frame transactions (EIP-8141) for the Hegotá upgrade, and the current draft lets accounts sign with the hash-based leanSPHINCS scheme. Public developer devnets have run them since 14 December 2026, with post-quantum validator key registration. On 29 December the developers split Hegotá. Key registration comes first in a fork next to Heze, validators change their signatures in Izar, and frame transactions follow in Bogotá. None of these has a confirmed mainnet date, and the Bogotá specification is not frozen. On mainnet, ordinary accounts still sign with ECDSA and validators with BLS. A scheduled specification and a running devnet make this stage 2, and opt-in accounts on mainnet would make it stage 3.",
    "sector": "chain",
    "llama": "Ethereum",
-   "headline": "Opt-in post-quantum accounts scheduled for the Hegotá upgrade, running on a public devnet since 14 December 2026",
-   "why": "Core developers scheduled frame transactions (EIP-8141), which allow post-quantum accounts, for the Hegotá upgrade, and a public devnet has run them since 14 December 2026.",
-   "checked": "2026-12-23",
+   "headline": "Opt-in post-quantum accounts scheduled for the Bogotá upgrade, running on public devnets since December 2026",
+   "why": "Core developers scheduled frame transactions (EIP-8141), which allow post-quantum accounts, for the upgrade now called Bogotá, and public devnets have run them since 14 December 2026.",
+   "checked": "2027-01-02",
    "sources": [
     "https://pq.ethereum.org/plan/",
     "https://eips.ethereum.org/EIPS/eip-8081",
     "https://forkcast.org/eips/8141/",
     "https://blog.ethereum.org/2026/12/08/pqai-2",
-    "https://pq.ethereum.org/faq/"
+    "https://pq.ethereum.org/faq/",
+    "https://pq.ethereum.org/updates/"
    ]
   },
   {
@@ -900,15 +901,16 @@
    "llama": "Tezos",
    "stage": 2,
    "status": "primary",
-   "basis": "Tezos runs accounts with ML-DSA-44 keys on Quantumnet, an experimental public testnet announced on 24 September 2026 that also tests hash-based signatures for consensus. The same accounts reached the mainnet code with the Ushuaia upgrade on 30 June 2026 but are still switched off there. On 18 December 2026 the core teams submitted the Vienna proposals, which add accounts with ML-DSA-44 and SLH-DSA-SHA2-128s keys and leave consensus for a later upgrade. If bakers adopt one, it would activate around 25 February 2027, and the teams say it may need a patch first. A running testnet makes this stage 2, and Vienna on mainnet would make it stage 3.",
+   "basis": "Tezos runs accounts with ML-DSA-44 keys on Quantumnet, an experimental public testnet announced on 24 September 2026 that also tests hash-based signatures for consensus. The same accounts reached the mainnet code with the Ushuaia upgrade on 30 June 2026 but are still switched off there. On 18 December 2026 the core teams submitted the Vienna proposals, which add accounts with ML-DSA-44 and SLH-DSA-SHA2-128s keys and leave consensus for a later upgrade. Vienna B moved on to the exploration vote on 31 December. If bakers adopt it, it would activate around 25 February 2027, and the teams say it may need a patch first. A running testnet makes this stage 2, and Vienna on mainnet would make it stage 3.",
    "headline": "ML-DSA-44 accounts run on a public testnet, and a vote could bring them to mainnet around 25 February 2027",
    "why": "Tezos runs ML-DSA-44 accounts on Quantumnet, a public testnet announced on 24 September 2026, so it moves from the default stage 0 to stage 2.",
-   "checked": "2026-12-23",
+   "checked": "2027-01-02",
    "sources": [
     "https://research-development.nomadic-labs.com/preparing-for-a-post-quantum-world.html",
     "https://spotlight.tezos.com/introducing-quantumnet",
     "https://research-development.nomadic-labs.com/vienna-announcement.html",
-    "https://research-development.nomadic-labs.com/ushuaia-is-live.html"
+    "https://research-development.nomadic-labs.com/ushuaia-is-live.html",
+    "https://api.tzkt.io/v1/voting/proposals/PtViennaBpBo7SqMhW2PbXBeBDnKS4QyyaBb3pQNkAx86WL8Ezc"
    ]
   },
   {

@@ -1,33 +1,34 @@
 {
  "source": "Ethereum Foundation, PQAI 27 (pq.ethereum.org)",
  "url": "https://pq.ethereum.org/",
- "checked": "2026-12-25",
+ "checked": "2027-01-02",
  "target": "H1 2027",
- "note": "Facts copied by hand from the Ethereum Foundation's own post-quantum site as it stood on 11 December 2026, with the hegota-devnet-0 facts added on 14 December from the ethPandaOps devnet spec and its live endpoints, and the decisions of 17 to 22 December added on 25 December from its dates feed. The site is a plan, so it is context for the stage and never a grade on its own.",
+ "note": "Facts copied by hand from the Ethereum Foundation's own post-quantum site as it stood on 11 December 2026, with the hegota-devnet-0 facts added on 14 December from the ethPandaOps devnet spec and its live endpoints, and the decisions of 17 to 29 December added from its dates feed, plan page and FAQ, last read on 2 January 2027. The site is a plan, so it is context for the stage and never a grade on its own.",
  "milestones": [
   {"when": "Mar 2014", "text": "Quantum safe accounts first proposed", "state": "past"},
   {"when": "Mar 2024", "text": "Quantum emergency plan", "state": "past"},
   {"when": "Oct 2026", "text": "Second post-quantum research workshop, Cambridge", "state": "past"},
   {"when": "Nov 2026", "text": "Devcon 8 keynote on the post-quantum transition", "state": "past"},
   {"when": "Dec 2026", "text": "Post-quantum devnets running on the consensus and execution layers", "state": "today"},
-  {"when": "Q1 2027", "text": "Hegotá on mainnet: opt-in post-quantum accounts, frame transactions", "state": "next"},
-  {"when": "Q1 or Q2 2027", "text": "Izar on mainnet, led by PQ Orbit, chosen on 22 December 2026", "state": "next"},
-  {"when": "H1 2027", "text": "Target: Ethereum is post-quantum", "state": "next"}
+  {"when": "No date yet", "text": "Heze and a companion fork on mainnet, where validators register post-quantum keys", "state": "next"},
+  {"when": "No date yet", "text": "Izar on mainnet, where validators move to hash-based signatures with PQ Orbit", "state": "next"},
+  {"when": "H1 2027", "text": "Target given by Ethlabs for the post-quantum transition", "state": "next"}
  ],
  "layers": [
-  {"layer": "Execution", "today": "ECDSA", "plan": "Accounts gain programmable authentication so they can adopt post-quantum signatures, then retire ECDSA. Frame transactions (EIP-8141) are scheduled for Hegotá."},
-  {"layer": "Consensus", "today": "BLS", "plan": "Validators move to hash-based signatures. Key registration (EIP-8483) is scheduled for Hegotá. PQ Orbit, which does not wait on leanVM, was scheduled on 22 December as the lead change for Izar."},
-  {"layer": "Data", "today": "KZG", "plan": "Blob commitments move to hash-based ones (EIP-8479). No step in Hegotá, leanDA sampling is listed for Izar."},
+  {"layer": "Execution", "today": "ECDSA", "plan": "Accounts gain programmable authentication so they can adopt post-quantum signatures, then retire ECDSA. Frame transactions (EIP-8141) are scheduled for Bogotá, the later of the two forks that Hegotá became on 29 December 2026."},
+  {"layer": "Consensus", "today": "BLS", "plan": "Validators move to hash-based signatures. Key registration (EIP-8483) comes first, in a fork next to Heze. PQ Orbit, which does not wait on leanVM, was scheduled on 22 December as the lead change for Izar."},
+  {"layer": "Data", "today": "KZG", "plan": "Blob commitments move to hash-based ones (EIP-8479). The plan page lists leanDA sampling as later work with no date."},
   {"layer": "All layers", "today": "Code", "plan": "Client code is hardened with formal verification and client diversity, continuously."}
  ],
  "devnets": [
   {"name": "hegota-devnet-0", "text": "Live since 14 December 2026 at 11:20 UTC, the first joint execution and consensus devnet for Hegotá. It tests unaggregated leanSPHINCS signatures in frame transactions (EIP-8141), moving an account off ECDSA (EIP-7851 and EIP-8151) and validator and builder post-quantum key registration (EIP-8483). The Heze consensus fork starts at epoch 20."},
-  {"name": "orb-devnet-0", "text": "Live since 17 December 2026. It tests PQ Orbit, the consensus design chosen for Izar, from its first block."},
+  {"name": "hegota-devnet-1", "text": "Live since 29 December 2026 at 15:01 UTC, the second joint devnet. It tests frame transactions, updated signatures, key registration and the VOUCH instruction (EIP-8565)."},
+  {"name": "orb-devnet-1", "text": "Live since 28 December 2026. It collects network data with PQ Orbit, the consensus design chosen for Izar, active from its first block. It follows orb-devnet-0, which ran from 17 to 26 December."},
   {"name": "Daisugi", "text": "Relaunched on 18 November 2026. It tests leanSPHINCS signatures for user transactions."},
-  {"name": "hegota-devnet-1", "text": "Next in line, with no launch on record as of 24 December 2026. It tests updated signatures, key registration and the VOUCH instruction (EIP-8565)."},
   {"name": "pq-devnet-1 to 4", "text": "Retired. They ran from 27 November to 14 December 2026 with validators signing with hash-based leanXMSS keys, and compared ways to relay the combined proofs."}
  ],
  "updates": [
+  {"date": "2026-12-29", "title": "Hegotá is split in two", "text": "ACDE #252 moved validator key registration (EIP-8483) to a fork that accompanies Heze. Frame transactions stay in Bogotá, a later fork. The full Bogotá specification freeze remained open."},
   {"date": "2026-12-22", "title": "PQ Orbit leads the Izar upgrade", "text": "ACDC #194 scheduled PQ Orbit as the lead change for Izar and set a zero registration fee for validator key registration (EIP-8483)."},
   {"date": "2026-12-17", "title": "Account migration is scheduled for Hegotá", "text": "ACDE #251 scheduled EIP-7851 and EIP-8151, which let an account move off ECDSA, and declined EIP-8148 and EIP-8298."},
   {"date": "2026-12-14", "title": "hegota-devnet-0 is live", "text": "The first joint Hegotá devnet started at 11:20 UTC and was producing blocks when checked. The 5,646 byte leanSPHINCS signature costs 21,200 gas to verify. The leanSPHINCS scheme is still under audit and no aggregation is in this devnet."},
@@ -37,9 +38,10 @@
   {"date": "2026-12-06", "title": "BN254 should be treated as insecure", "text": "Justin Drake and Antonio Sanso warned that the BN254 curve behind Tornado Cash and other SNARK systems should now be treated as insecure, including against classical attackers. Ethereum L1 and ordinary wallets are not affected. Tornado Cash users are advised to withdraw calmly over the coming weeks. RAILGUN and Privacy Pools users should look to those apps for guidance, and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth."}
  ],
  "calls": [
-  {"date": "2026-12-28", "time": "14:00 UTC", "title": "All Core Devs Testing #109"},
-  {"date": "2026-12-29", "time": "14:00 UTC", "title": "All Core Devs Execution #252, target for the Hegotá specification freeze"},
-  {"date": "2027-01-05", "time": "14:00 UTC", "title": "Post-quantum consensus breakout #12"}
+  {"date": "2027-01-04", "time": "14:00 UTC", "title": "All Core Devs Testing #110"},
+  {"date": "2027-01-05", "time": "14:00 UTC", "title": "Post-quantum consensus breakout #12"},
+  {"date": "2027-01-05", "time": "15:00 UTC", "title": "Post-quantum execution breakout #2"},
+  {"date": "2027-01-07", "time": "14:00 UTC", "title": "All Core Devs Consensus #195"}
  ],
  "users": "Users need to do nothing today and no practical attack is known. The site says to ignore anyone asking you to migrate or register keys. Post-quantum accounts are being tested and arrive through existing wallets."
 }

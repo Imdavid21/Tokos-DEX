@@ -1,4 +1,5 @@
 {"note":"Every logged change to a stage, its evidence, a grade or the list of entities, newest first.","rows":[
+{"date":"2027-01-02","id":"ethereum","name":"Ethereum","gradeFrom":"C2","gradeTo":"C2","why":"Core developers scheduled frame transactions (EIP-8141), which allow post-quantum accounts, for the upgrade now called Bogotá, and public devnets have run them since 14 December 2026.","url":"https://pq.ethereum.org/plan/","kind":"evidence","from":2,"to":2,"text":"Ethereum has new evidence. Stage 2 is unchanged."},
 {"date":"2027-01-02","kind":"grade","id":"stable-meli-dolar","name":"Meli Dolar","gradeFrom":"C2","gradeTo":"C2","why":null,"url":null,"text":"Meli Dolar now follows Polygon, the weakest chain it is tracked on."},
 {"date":"2027-01-01","kind":"added","id":"stable-saga-dollar","name":"Saga Dollar","text":"Saga Dollar added to stablecoins.","why":null,"url":null},
 {"date":"2026-12-31","kind":"grade","id":"stable-electronic-usd","name":"Electronic USD","gradeFrom":"C2","gradeTo":"C2","why":null,"url":null,"text":"Electronic USD now follows Ethereum, the weakest chain it is tracked on."},
